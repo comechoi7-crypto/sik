@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta property="og:title" content="의견서를 읽고 – 최광식 교무">
+<meta property="og:description" content="정책 설명회 안내와 함께 참고하실 만한 기록을 모았습니다.">
+<title>의견서를 읽고</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 조용하고 다정한 손편지, 그 뒤에 정갈한 참고 메모
+   IDEA: 편지 한 장과 그 뒤에 끼워 보낸 메모지 몇 장
+   PICTURE: 첫 화면의 편지지 자체
+   COLOUR and TYPE: 흰 편지지, 먹색, 짙은 청록 하나 / Noto Serif KR 편지 + Noto Sans KR 메모
+   LAYOUT: 편지 → 설명회 → 의견서 항목별 참고 대목 → 미리 알아 둘 것 → 여쭐 것 → 원문 */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f4f6f5,#121514);--paper:light-dark(#ffffff,#1b1f1e);
+ --ink:light-dark(#1d2120,#e6e9e7);--soft:light-dark(#5b6461,#a3aeaa);
+ --line:light-dark(#dfe3e1,#2f3634);--acc:light-dark(#0f5c56,#6fc7bc);--tint:light-dark(#eaf3f1,#1d2b29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.85 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(4vw,16px)}
+.letter{background:var(--paper);margin:clamp(20px,5vw,56px) auto 0;max-width:680px;border:1px solid var(--line);border-radius:4px;padding:clamp(28px,6vw,56px) clamp(22px,6vw,56px);box-shadow:0 18px 40px -28px rgba(0,0,0,.35);font:17px/2 "Noto Serif KR",serif}
+.letter p{margin:0 0 1.2em}
+.letter .hi{font-weight:700;font-size:19px}
+.letter .thanks{margin:1.6em 0 0}
+.event{margin:6px 0 1.4em;padding:18px 20px;border-radius:10px;background:var(--tint);font:15.5px/1.75 "Noto Sans KR",sans-serif}
+.event b{display:block;color:var(--acc);font-size:16.5px;margin-bottom:6px}
+.event dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;margin:0}
+.event dt{color:var(--soft)}.event dd{margin:0}
+h2{font:700 clamp(22px,3.4vw,28px)/1.35 "Noto Serif KR",serif;margin:0 0 8px;text-wrap:balance}
+.sec{padding:clamp(40px,6vw,64px) 0 0}
+.lead{color:var(--soft);margin:0 0 20px;font-size:15.5px}
+.cards{display:grid;gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card .k{display:inline-block;font-size:13px;font-weight:700;color:var(--acc);background:var(--tint);border-radius:12px;padding:1px 10px;margin-bottom:8px}
+.card h3{font-size:17.5px;line-height:1.5;margin:0 0 10px}
+.card blockquote{margin:0 0 10px;padding:10px 14px;border-left:3px solid var(--acc);background:var(--tint);border-radius:0 8px 8px 0;font:15.5px/1.85 "Noto Serif KR",serif}
+.card blockquote cite{display:block;font:12.5px/1.5 "Noto Sans KR";color:var(--soft);font-style:normal;margin-top:4px}
+.card p{margin:0;font-size:15.5px}
+.card ul{margin:6px 0 0;padding-left:1.2em;font-size:15.5px}
+ol.q{margin:0;padding:0;list-style:none;counter-reset:q;display:grid;gap:10px}
+ol.q li{counter-increment:q;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px 14px 56px;position:relative;font-size:15.5px}
+ol.q li::before{content:counter(q);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--paper);display:grid;place-items:center;font-weight:700;font-size:14px}
+.src{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--acc);color:#fff;border-radius:12px;padding:18px 20px}
+.src span{font-size:15px}
+.src a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:#fff;color:#0f5c56;font-weight:700;text-decoration:none;font-size:15px}
+.src a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+footer{color:var(--soft);font-size:13px;padding:40px 0 48px;text-align:center}
+@media(max-width:600px){body{font-size:16px}.letter{font-size:16px;border-radius:0;border-left:0;border-right:0;margin-top:0}}
+@media(prefers-reduced-motion:no-preference){.letter{animation:in .7s ease both}@keyframes in{from{opacity:0;transform:translateY(10px)}}}
+</style>
+</head>
+<body>
+
+<article class="letter" aria-label="편지">
+ <p class="hi">안녕하세요, 최광식 교무입니다.</p>
+ <p>보내주신 의견서를 읽으며<br>자녀분들의 출가 서원을 지지해 오신 마음과<br>교단의 미래를 염려하시는 마음이<br>깊이 와닿았습니다.</p>
+ <p>제가 이 일을 결정하는 자리에 있지는 않아<br>공식적으로 답을 드릴 수는 없습니다.<br>다만 부모님의 심정에 공감이 되어<br>조금이나마 도움이 되고 싶은 마음에<br>어떤 길이 있을지 함께 고민해 보았습니다.</p>
+ <p>교육부에 여쭈어 보니<br>아래 설명회에 학부모님께서도<br>참석하실 수 있다고 합니다.</p>
+ <div class="event">
+  <b>원불교 육영교육기관(학부) 구조조정에 관한 정책 설명회</b>
+  <dl>
+   <dt>일시</dt><dd>원기111년 12월 10일(목) 오후 1시 30분</dd>
+   <dt>장소</dt><dd>중앙총부 교정원 대회의실<br>(온라인 줌 병행)</dd>
+  </dl>
+ </div>
+ <p>의견서에 담으신 물음들을<br>그 자리에서 직접 나누어 보시면 좋겠습니다.<br>교단도 그 마음을 귀하게 들을 것이라 믿습니다.</p>
+ <p class="thanks">귀한 마음 나누어 주셔서 감사합니다. 🙏</p>
+</article>
+
+<main class="wrap">
+
+<section class="sec" aria-labelledby="h1">
+ <h2 id="h1">의견서와 함께 보시면 좋을 기록</h2>
+ <p class="lead">제가 『원불교100년사 논총 3』(원기103년)에 쓴 「원광대 원불교학과의 역사」에서, 의견서의 각 항목과 맞닿는 대목을 골랐습니다.</p>
+ <div class="cards">
+
+  <div class="card">
+   <span class="k">의견서 1항 · 역사성과 정체성</span>
+   <h3>뿌리는 1946년보다 앞선 대종사님의 뜻에 있습니다</h3>
+   <blockquote>소태산 대종사는 일제강점기인 원기25년(1940) 1월 25일 불교전수학원인 ‘유일학원(唯一學院)’을 설립하기 위해 청원서를 제출하였으나 전북도 당국에 의해 불허되었다.<cite>Ⅱ-1 유일학림의 설립 · 71쪽</cite></blockquote>
+   <p>정산 종사께서 해방 후 그 이름을 이어 유일학림(1946)을 세우셨습니다. “1946년에 시작된 교육”을 “대종사님의 뜻에서 비롯된 교육”으로 넓혀 말씀하실 수 있습니다.</p>
+  </div>
+
+  <div class="card">
+   <span class="k">의견서 2항 · 지성과 전문성</span>
+   <h3>교단 어른들이 밝힌 교육의 방향</h3>
+   <blockquote>“도학으로써 바탕되는 교육을 삼고 과학으로써 사용하는 교육을 삼으라”<cite>정산종사법어 세전 제2장 · 본문 Ⅰ, 71쪽</cite></blockquote>
+   <blockquote>“대학에서는 세 가지 목표를 세우고 공부해야 한다. 자기의 전공에 도저하게 공부해야 하고, 고매한 인격을 양성해야 하며, 인류의 행복과 평화에 기여하는 정신을 배워야 한다.”<cite>숭산 박길진 초대 총장 · 본문 Ⅰ, 71쪽</cite></blockquote>
+   <p>의견서가 말씀하신 ‘수행과 학문을 함께 갖춘 교역자’가 교단 어른들의 말씀에 이미 담겨 있습니다.</p>
+  </div>
+
+  <div class="card">
+   <span class="k">의견서 2항 · 열린 교육과 종교 간 교류</span>
+   <h3>처음부터 열린 학문의 자리였습니다</h3>
+   <ul>
+    <li>원기36년(1951) 원광초급대학 시절에도 김포광, 이병기, 정인승 등 당시 저명한 학자들이 일반 학문을 가르쳤습니다. <small>(Ⅱ-2, 72쪽)</small></li>
+    <li>원기40년(1955) 학생들이 만든 교학연구회는 대학생 종교제를 열고, 각 종단 예비교역자들이 만나는 자리를 마련했습니다. <small>(Ⅱ-3, 73쪽)</small></li>
+    <li>종교문제연구소(1967), 원불교사상연구원(1974), 마음인문학연구소(2010)로 연구 기반이 이어졌습니다. <small>(Ⅱ-3·4)</small></li>
+   </ul>
+  </div>
+
+  <div class="card">
+   <span class="k">의견서 3항 · 평가하고 개선하는 교육</span>
+   <h3>교단 규정에 이미 평가와 개선의 틀이 있습니다</h3>
+   <blockquote>현 『원불교 헌규집』의 「예비전무출신 교육에 관한 규칙」 ‘제7조의 2(교육인증제도)’에는 “예비교무 교육은 교육인증 제도를 활용한다.”고 명시되어 있다.<cite>Ⅲ-6 · 82쪽</cite></blockquote>
+   <p>원기86년(2001) 연구는 교육 성과를 현장에서 평가하고 그 결과로 교육과정을 고쳐 가는 ‘순환적 자율 개선형 교육 모델’을 제안했습니다. 다만 교육기관의 적극적인 참여를 끌어내지 못해 제대로 자리 잡지 못했다는 평가가 있습니다. “성과와 한계를 객관적으로 평가하자”는 의견서의 요청과 같은 방향입니다.</p>
+  </div>
+
+  <div class="card">
+   <span class="k">의견서 4항 · 당사자의 의견수렴</span>
+   <h3>교단은 예전에 이렇게 충분히 의견을 모았습니다</h3>
+   <p>원기75년(1990) 발족한 교육발전위원회는 9개월 동안 교단 각계각층의 여론 수렴을 위한 연구발표회·토론회·심포지엄, 예비교무 교육실태 설문조사, 교육관계자 연석토론회를 열어 “원불교 예비교무 교육발전안”을 만들었습니다. <small>(Ⅱ-4, 75쪽)</small></p>
+   <p style="margin-top:8px">막연한 요청보다 “교단이 했던 방식대로 해 주십사” 하는 구체적인 요청이 될 수 있습니다.</p>
+  </div>
+
+  <div class="card">
+   <span class="k">의견서 4·6항 · 결정의 근거</span>
+   <h3>불과 몇 해 전에는 ‘현 체제 유지’였습니다</h3>
+   <p>원기98~99년(2013~14) 교육개혁위원회는 1년간 논의한 끝에 현 교육체제를 그대로 유지하기로 하고, ‘서원관 교육 강화’와 ‘교육기관 간 연계성 강화’를 과제로 냈습니다. <small>(Ⅱ-4, Ⅲ-8, 84쪽)</small> 그 뒤 무엇이 달라졌는지 설명을 청하실 수 있습니다.</p>
+  </div>
+
+  <div class="card">
+   <span class="k">의견서 5항 · 출가 청년의 미래</span>
+   <h3>교육이 곧 교단의 미래라는 결론</h3>
+   <blockquote>이러한 예비교무들을 위한 교육의 발전이야말로 교단의 미래를 위한 투자라 할 수 있을 것이다.<cite>Ⅳ 미래지향적 새로운 방향 · 85쪽</cite></blockquote>
+   <p>앞으로 인간의 존엄성과 수양, 마음, 영성에 대한 요구가 커지면서 이를 전공으로 삼는 성직자에 대한 수요도 늘어날 것이라고 내다보았습니다.</p>
+  </div>
+
+ </div>
+</section>
+
+<section class="sec" aria-labelledby="h2">
+ <h2 id="h2">설명회에서 나올 수 있는 이야기</h2>
+ <p class="lead">같은 글에 이런 기록도 있습니다. 미리 알고 계시면 이야기를 나누시기 한결 수월하실 것입니다.</p>
+ <div class="cards">
+  <div class="card">
+   <h3>종합대학 제도 안에서의 어려움</h3>
+   <p>교단의 교육발전안(1991)은 대학과정 160학점을 요구했지만, 원불교학과는 종합대학 학사제도(최소전공인정학점제) 때문에 140학점 체제를 유지했습니다. 당시 평가보고서도 교육발전안 취지대로 “전면 재조정하기 어려운 실정”이라고 적었습니다. <small>(Ⅲ-5, 80쪽)</small></p>
+  </div>
+  <div class="card">
+   <h3>줄어드는 예비교무</h3>
+   <p>원불교학과 졸업생은 원기73년(1988) 43명(남 26·여 17)에서 원기100년(2015) 19명(남 15·여 4)으로 줄었습니다. <small>(Ⅳ, 85쪽)</small></p>
+  </div>
+ </div>
+</section>
+
+<section class="sec" aria-labelledby="h3">
+ <h2 id="h3">설명회에서 여쭈어 보실 만한 것</h2>
+ <p class="lead">의견서의 물음을 자료로 답을 들을 수 있는 질문으로 바꾸어 보았습니다.</p>
+ <ol class="q">
+  <li>통합을 결정한 근거 자료(입학·졸업, 예비교무 교육 성과 등)를 원광대와 영산으로 나누어 보여 주실 수 있는지</li>
+  <li>그 결과가 교육 장소 때문인지, 생활관 지도·교육과정·진로 지원 같은 다른 원인은 어떻게 분석했는지</li>
+  <li>2014년 교육개혁위원회가 낸 ‘서원관 교육 강화’는 어떻게 시행되었고 효과는 어떠했는지</li>
+  <li>통합 뒤에도 종합대학의 학문 교류(타 학문·타 종교와의 교류, 연구기관)를 어떻게 이어 갈 계획인지</li>
+  <li>재학생과 예비 서원자, 학부모의 의견을 앞으로 어떤 절차로 듣고 반영할 것인지</li>
+ </ol>
+</section>
+
+<section class="sec" aria-label="원문">
+ <div class="src">
+  <span>「원광대 원불교학과의 역사」 원문<br><small>『원불교100년사 논총 3』 70–87쪽</small></span>
+  <a href="https://ebook.won.or.kr/ecatalog5.jsp?Dir=91&amp;catimage=&amp;eclang=ko">전자책으로 보기</a>
+ </div>
+</section>
+
+</main>
+
+<footer>최광식 교무가 개인으로 정리한 참고자료입니다.</footer>
+
+</body>
+</html>
