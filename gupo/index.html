@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="googlebot" content="noindex, nofollow, noarchive">
+<title>구포교당 종재식 수행일정</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal and quiet: a briefing for a senior colleague about a 종재식, few hues, lots of air
+   IDEA a printed 출장 수행 일정표 handed over before departure, with the route as a line of stops
+   PICTURE the route band: 중앙총부 → 산청휴게소 → 구포교당, distances and times on the line
+   COLOUR white paper, 먹 black ink, warm stone panels, one deep brick accent for times and open items
+   TYPE Noto Serif KR for titles and times, Noto Sans KR for text
+   LAYOUT title + 요약 on top, route band full width, then schedule list with hanging times; stacks on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141312);--ink:light-dark(#191714,#ece8e2);--soft:light-dark(#5d5850,#aaa298);--panel:light-dark(#f3f0eb,#1f1d1a);--line:light-dark(#d9d3ca,#3a3631);--acc:light-dark(#9c2f1e,#e48a70);--accbg:light-dark(#f8ebe7,#2a1b17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding-block:clamp(28px,4vw,56px)}
+h1,h2,.t{font-family:"Noto Serif KR",serif}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.15;letter-spacing:-.02em;margin:6px 0 14px;text-wrap:balance}
+h2{font-size:22px;line-height:1.3;margin:0 0 16px;letter-spacing:-.01em}
+.date{color:var(--soft);font-size:15px;margin:0}
+.lead{font-size:17px;max-width:62ch;margin:0}
+.lead b{color:var(--acc)}
+.route{background:var(--panel);border-block:1px solid var(--line)}
+.stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
+.stops::before{content:"";position:absolute;left:calc(100%/6);right:calc(100%/6);top:15px;height:3px;background:var(--ink)}
+.stop{position:relative;text-align:center;padding:0 6px}
+.dot{width:33px;height:33px;border-radius:50%;margin:0 auto 12px;background:var(--bg);border:3px solid var(--ink);position:relative}
+.stop.mid .dot{border-color:var(--acc)}
+.stop.end .dot{background:var(--ink)}
+.stop .t{font-size:clamp(22px,3.4vw,30px);font-weight:700;color:var(--acc);white-space:nowrap;line-height:1.1}
+.stop .n{font-weight:700;font-size:17px;margin-top:4px}
+.stop .s{color:var(--soft);font-size:14px}
+.legs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:18px calc(100%/6) 0;color:var(--soft);font-size:14px;text-align:center}
+.via{margin:22px 0 0;font-size:15px;color:var(--soft);text-align:center}
+.sched{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sched li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.sched .t{font-size:22px;font-weight:700;white-space:nowrap;line-height:1.3}
+.sched .what{font-weight:700;font-size:17px}
+.sched p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.tbd{display:inline-block;background:var(--accbg);color:var(--acc);font-size:13px;font-weight:700;padding:1px 8px;border-radius:4px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{margin:4px 0;font-size:15px}
+.kv{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:2px 10px;font-size:15px;margin:8px 0}
+.kv dt{color:var(--soft)}.kv dd{margin:0}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--soft);font-size:14px}
+td.p{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.pick td:first-child{font-weight:700}
+tr.pick td:first-child::after{content:"담백";margin-left:8px;font-size:12px;font-weight:700;color:var(--acc);background:var(--accbg);padding:1px 6px;border-radius:4px}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}
+.check{list-style:none;margin:0;padding:0}
+.check li{border-bottom:1px solid var(--line)}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;cursor:pointer;min-height:44px}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--acc);flex:none}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+.check small{display:block;color:var(--soft);font-size:14px;text-decoration:none}
+.foot{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){
+.stops{grid-template-columns:minmax(0,1fr);gap:22px}
+.stops::before{left:15px;right:auto;top:16px;bottom:16px;width:3px;height:auto}
+.stop{text-align:left;display:grid;grid-template-columns:33px minmax(0,1fr);gap:0 14px;padding:0}
+.dot{margin:0;grid-row:span 3}
+.legs{display:none}
+.via{text-align:left}
+.sched li{grid-template-columns:minmax(0,1fr);gap:2px}
+.grid2{grid-template-columns:minmax(0,1fr)}
+table{font-size:14px}th,td{padding:8px 4px}
+}
+@media(prefers-reduced-motion:no-preference){.stop.mid .dot{animation:pulse 2.4s ease-in-out infinite}}
+@keyframes pulse{50%{box-shadow:0 0 0 7px var(--accbg)}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+<p class="date">원기111년 11월 29일(일) · 수위단회사무처 출가교화단 담당 최광식</p>
+<h1>상임중앙님 구포교당 종재식 설법 수행 일정</h1>
+<p class="lead">중앙총부 정문에서 <b>06:00</b>에 승용차로 출발해, 산청휴게소에서 아침 공양을 하고 <b>10시 전</b>에 구포교당에 도착합니다. 종재식 시작 시간은 아직 확인 중입니다.</p>
+</div></header>
+
+<section class="route band" aria-label="이동 경로"><div class="wrap">
+<ol class="stops">
+<li class="stop"><div class="dot"></div><div class="t">06:00</div><div class="n">중앙총부 정문</div><div class="s">전북 익산 출발</div></li>
+<li class="stop mid"><div class="dot"></div><div class="t">07:30</div><div class="n">산청휴게소</div><div class="s">통영방향 · 아침 공양 30분</div></li>
+<li class="stop end"><div class="dot"></div><div class="t">09:40</div><div class="n">구포교당</div><div class="s">부산 북구 낙동북로663번나길 10</div></li>
+</ol>
+<div class="legs"><span>약 1시간 30분</span><span>약 1시간 30분</span></div>
+<p class="via">익산장수고속도로 → 장수JC → 통영대전고속도로 → 남해고속도로 → 구포 · 전체 약 260km</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>시간대별 일정</h2>
+<ol class="sched">
+<li><div class="t">06:00</div><div><div class="what">중앙총부 정문 출발</div><p>해 뜨기 전입니다. 장수·함양 산간 구간은 결빙과 안개에 유의해 천천히 운행합니다.</p></div></li>
+<li><div class="t">07:30–07:40</div><div><div class="what">산청휴게소(통영방향) 도착</div><p>화장실 들르시고 아침 공양을 합니다.</p></div></li>
+<li><div class="t">08:10</div><div><div class="what">산청휴게소 출발</div><p>진주를 지나 남해고속도로 부산방향으로 갑니다.</p></div></li>
+<li><div class="t">09:30–09:40</div><div><div class="what">구포교당 도착</div><p>부산광역시 북구 낙동북로663번나길 10 (구포동 1015-4)</p></div></li>
+<li><div class="t">도착 후</div><div><div class="what">종재식 · 상임중앙님 설법</div></div></li>
+<li><div class="t">식 후</div><div><div class="what">유족 인사 · 공양 후 귀로</div><p>교당 점심 공양 여부를 확인 중입니다. 돌아오는 길도 약 3시간입니다.</p></div></li>
+</ol>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>쉬어 갈 휴게소</h2>
+<div class="grid2">
+<div class="card">
+<h3>산청휴게소 (통영방향)</h3>
+<dl class="kv"><dt>노선</dt><dd>통영대전고속도로</dd><dt>주소</dt><dd>경남 산청군 단성면 통영대전고속도로 77</dd><dt>전화</dt><dd>055-973-9036</dd></dl>
+<p>한국도로공사 휴게소 국민평가에서 중규모 1등급을 받은 곳입니다. 쉼터와 수유실은 24시간 엽니다.</p>
+<p class="note">한식 식당이 몇 시에 여는지는 공개된 자료에 없습니다. 도로공사 휴게소 식당은 보통 08시쯤, 푸드코트는 07시쯤 열어서 출발 전에 전화로 확인합니다.</p>
+</div>
+<div class="card">
+<h3>함안휴게소 (부산방향) · 예비</h3>
+<dl class="kv"><dt>노선</dt><dd>남해고속도로</dd><dt>위치</dt><dd>구포까지 약 40~50분 남은 지점</dd></dl>
+<p>산청에서 공양을 못 하셨거나, 도착 전에 한 번 더 들러야 할 때 이용합니다. 의령 한우국밥이 알려져 있습니다.</p>
+</div>
+</div>
+
+<h2 style="margin-top:32px">산청휴게소 식사 메뉴</h2>
+<div class="scroll"><table>
+<thead><tr><th>메뉴</th><th style="text-align:right">가격</th></tr></thead>
+<tbody id="meals"></tbody>
+</table></div>
+<details><summary>분식·우동·곁들임 메뉴 보기</summary>
+<div class="scroll"><table><tbody id="snacks"></tbody></table></div>
+</details>
+<p class="note">카카오맵에 한국도로공사가 등록한 메뉴(2026년 11월 28일 확인)입니다. 현장 메뉴와 가격은 다를 수 있습니다.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>출발 전 확인할 것</h2>
+<ul class="check" id="check"></ul>
+<p class="note">체크한 항목은 이 기기에만 저장됩니다.</p>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+수위단회사무처 출가교화단 담당 최광식 · 내용이 확인되는 대로 이 페이지를 고쳐 놓겠습니다.
+</div></footer>
+
+<script>
+{
+const meals=[["들깨미역국밥",7000,1],["우거지국밥",7000,1],["버섯들깨탕",9500,1],["더덕산채비빔밥",11000,1],["돌솥더덕비빔밥",12000,0],["감자수제비",7500,0],["우리돼지 김치찌개",10000,0],["애호박돼지찌개",11000,0],["한방우불고기",13000,0],["흑돼지소라찜",14000,0],["등심돈가스",11000,0],["치즈돈가스",11000,0]];
+const snacks=[["EX-라면",4000],["떡만두라면",5500],["해물짬뽕라면",6000],["실속우동",5500],["농심유부우동",6000],["농심가락우동",7000],["농심새우튀김우동",7500],["등심돈가스+사이다 세트",12000],["치즈돈가스+사이다 세트",12000],["계란 장조림",2000],["계란말이",3000],["산청흑돼지불고기",3500],["공기밥",1000]];
+const won=n=>n.toLocaleString("ko-KR")+"원";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("meals").innerHTML=meals.map(([n,p,k])=>`<tr${k?' class="pick"':''}><td>${esc(n)}</td><td class="p">${won(p)}</td></tr>`).join("");
+document.getElementById("snacks").innerHTML=snacks.map(([n,p])=>`<tr><td>${esc(n)}</td><td class="p">${won(p)}</td></tr>`).join("");
+const items=[
+["종재식 시작 시간과 식순","설법이 몇 번째 순서인지, 몇 분 정도인지"],
+["구포교당 주차","부산광역시 북구 낙동북로663번나길 10 (구포동 1015-4)"],
+["법복 챙기기","최광식 교무가 준비해 감"],
+["교당 점심 공양 여부","돌아오는 시간 계산에 필요"],
+["차량 점검과 준비물","주유, 보온병에 따뜻한 차, 간식, 담요, 교전, 휴대폰 충전기"]
+];
+const key="gupo-check-1129-v2";let st={};
+try{st=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
+const ul=document.getElementById("check");
+ul.innerHTML=items.map(([a,b],i)=>`<li><label><input type="checkbox" id="c${i}"${st[i]?" checked":""}><span>${esc(a)}<small>${esc(b)}</small></span></label></li>`).join("");
+ul.addEventListener("change",e=>{const i=e.target.id.slice(1);st[i]=e.target.checked;try{localStorage.setItem(key,JSON.stringify(st))}catch(err){}});
+}
+</script>
+</body>
+</html>
