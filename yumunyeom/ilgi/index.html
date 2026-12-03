@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta property="og:title" content="유무념 일기"><meta property="og:description" content="아침 심고부터 밤 반성까지, 여섯 장으로 채우는 유·무념 공부 일기">
+<title>유무념 일기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 고요하고 단정한 수행 일기 — 여백, 가는 선, 먹과 인주 두 빛.
+   IDEA: 한 장씩 채워 묶는 수첩. 하루를 다 채우면 인주 도장이 찍힌다.
+   PICTURE: 일원상 — 여섯 장을 채울수록 원이 이어져 하나의 원이 된다.
+   COLOUR/TYPE: 한지빛 흰 바탕, 먹 #1c1d1f, 인주 #b4302a, 쪽빛 회청 #3a4a5e. 고운바탕(제목·일기) + Noto Sans KR(조작).
+   LAYOUT: 위에 날짜와 일원상, 아래로 아침→낮→밤 여섯 장. 모아보기는 일·주·월·년 네 겹. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f6f2,#121315);--card:light-dark(#ffffff,#1b1c1f);--ink:light-dark(#1c1d1f,#ece9e2);
+--mute:light-dark(#6b6a66,#a19e97);--line:light-dark(#e4e1d9,#2c2d31);--soft:light-dark(#efede7,#232428);
+--seal:light-dark(#b4302a,#e2624f);--sealbg:light-dark(#f7e7e4,#3a2220);--blue:light-dark(#3a4a5e,#9fb3cc);--bluebg:light-dark(#e8ecf1,#222a35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.serif{font-family:"Gowun Batang",serif;font-weight:700;letter-spacing:-.01em}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style id="paperCss">
+.paper{background:var(--card,#fff);color:var(--ink,#1c1d1f);border:1px solid var(--line,#e4e1d9);border-radius:4px;padding:clamp(20px,4vw,44px);font-family:"Gowun Batang",serif;position:relative}
+.paper .ph{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;border-bottom:2px solid currentColor;padding-bottom:12px;margin-bottom:14px;flex-wrap:wrap}
+.paper .pt{font-size:28px;font-weight:700;line-height:1.1}
+.paper .pd{font-size:15px;margin-top:6px;color:var(--mute,#6b6a66)}
+.paper .pm{font-size:14px;text-align:right;line-height:1.7}
+.paper .psum{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;padding:8px 0 4px;color:var(--mute,#6b6a66)}
+.paper .psum b{color:var(--ink,#1c1d1f);font-size:17px;margin-left:4px}
+.paper section{border-top:1px solid var(--line,#e4e1d9);padding:12px 0 8px;break-inside:avoid}
+.paper h4{margin:0 0 8px;font-size:16px;display:flex;gap:10px;align-items:baseline}
+.paper h4 small{font-family:"Noto Sans KR",sans-serif;font-weight:500;font-size:12px;color:var(--mute,#6b6a66)}
+.paper .pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;font-size:14px}
+.paper .pr{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted var(--line,#e4e1d9);padding:3px 0}
+.paper .pr span:last-child{white-space:nowrap;font-family:"Noto Sans KR",sans-serif;font-size:13px}
+.paper .pg{grid-column:1/-1;font-size:12px;font-family:"Noto Sans KR",sans-serif;font-weight:700;color:var(--blue,#3a4a5e);padding:8px 0 2px}
+.paper .o{color:var(--blue,#3a4a5e);font-weight:700;font-size:15px}.paper .x{color:var(--seal,#b4302a);font-weight:700;font-size:15px}
+.paper p{margin:4px 0;font-size:15px;line-height:1.75;white-space:pre-wrap}
+.paper .q{font-family:"Noto Sans KR",sans-serif;font-size:12px;color:var(--mute,#6b6a66);display:block;margin-top:6px}
+.paper .psum{align-items:center}.paper .stamp{margin-left:auto;width:58px;height:58px;flex:none;border:3px solid var(--seal,#b4302a);color:var(--seal,#b4302a);border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:700;transform:rotate(-12deg);opacity:.85}
+.paper .empty{color:var(--mute,#6b6a66);font-size:14px}
+@media(max-width:560px){.paper .pl{grid-template-columns:minmax(0,1fr)}.paper .stamp{width:50px;height:50px;font-size:14px}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Gowun Batang",serif;font-weight:700;font-size:19px;margin-right:auto}
+.tabs{display:flex;gap:2px;background:var(--soft);border-radius:999px;padding:3px}
+.tabs button{border:0;background:none;padding:8px 16px;border-radius:999px;font-size:15px;min-height:40px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgb(0 0 0/.08)}
+.status{font-size:12px;color:var(--mute);white-space:nowrap}
+.status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mute);margin-right:6px;vertical-align:1px}
+.status.ok i{background:var(--blue)}.status.err i{background:var(--seal)}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="58 5" transform="rotate(-80 13 13)"/></svg>유무념 일기</div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="write" aria-selected="true">쓰기</button>
+    <button role="tab" data-tab="archive" aria-selected="false">모아보기</button>
+    <button role="tab" data-tab="guide" aria-selected="false">길잡이·설정</button>
+  </nav>
+  <span class="status" id="status"><i></i>불러오는 중</span>
+</div></header>
+
+<style>
+.hero{padding:clamp(22px,4vw,44px) 0 10px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center}
+.datebar{display:flex;align-items:center;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:18px}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;min-height:40px}
+.pill.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.datein{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:16px;min-height:40px}
+.hero h1{font-size:clamp(34px,5.4vw,50px);line-height:1.05;margin:4px 0 8px;text-wrap:balance}
+.wongi{font-size:15px;color:var(--mute)}
+.phrase{margin:16px 0 0;padding-left:14px;border-left:2px solid var(--seal);font-family:"Gowun Batang",serif;font-size:16px;line-height:1.7;max-width:34em}
+.phrase b{color:var(--seal)}
+.stats{display:flex;gap:clamp(14px,3vw,30px);margin-top:20px;flex-wrap:wrap}
+.stat small{display:block;font-size:13px;color:var(--mute)}
+.stat strong{font-family:"Gowun Batang",serif;font-size:26px;line-height:1.2}
+.ring{position:relative;width:min(100%,300px);aspect-ratio:1;justify-self:center}
+.ring svg{width:100%;height:100%;overflow:visible}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .c b{font-family:"Gowun Batang",serif;font-size:clamp(40px,6vw,54px);line-height:1}
+.ring .c span{font-size:13px;color:var(--mute);margin-top:6px}
+.seal{position:absolute;right:2%;bottom:4%;width:30%;aspect-ratio:1;border:3px solid var(--seal);color:var(--seal);border-radius:50%;display:none;place-items:center;font-family:"Gowun Batang",serif;font-weight:700;font-size:clamp(16px,2.6vw,22px);background:color-mix(in srgb,var(--bg) 70%,transparent);transform:rotate(-14deg)}
+.seal.show{display:grid;animation:stamp .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stamp{from{transform:scale(1.8) rotate(-14deg);opacity:0}to{transform:scale(1) rotate(-14deg);opacity:1}}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}.ring{width:220px;order:-1}}
+</style>
+<main id="v-write">
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="datebar">
+        <button class="ib" id="prevD" aria-label="전날">‹</button>
+        <input type="date" class="datein" id="dateIn" aria-label="날짜 선택">
+        <button class="ib" id="nextD" aria-label="다음날">›</button>
+        <button class="pill" id="todayB">오늘</button>
+      </div>
+      <h1 id="hDate"></h1>
+      <div class="wongi" id="hWongi"></div>
+      <p class="phrase" id="hPhrase"></p>
+      <div class="stats">
+        <div class="stat"><small>연속 기록</small><strong id="sStreak">0일</strong></div>
+        <div class="stat"><small>오늘 유념 · 무념</small><strong id="sYN">0 · 0</strong></div>
+        <div class="stat"><small>유념률</small><strong id="sRate">—</strong></div>
+      </div>
+    </div>
+    <div class="ring" aria-live="polite">
+      <svg viewBox="0 0 200 200" id="ringSvg" aria-hidden="true"></svg>
+      <div class="c"><b id="ringN">0/6</b><span>오늘의 여섯 장</span></div>
+      <div class="seal" id="seal">원만</div>
+    </div>
+  </section>
+</div>
+
+<style>
+.steps{display:grid;gap:14px;padding:18px 0 40px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,26px)}
+.step.done{border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}
+.sh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.when{font-size:12px;font-weight:700;color:var(--seal);background:var(--sealbg);border-radius:999px;padding:3px 10px}
+.when.d{color:var(--blue);background:var(--bluebg)}
+.sh h3{margin:0;font-size:21px;margin-right:auto}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.chk svg{width:20px;height:20px}
+.step.done .chk{color:var(--blue);font-weight:700}
+.guide{font-size:14px;color:var(--mute);margin:8px 0 14px;max-width:62ch}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 13px;font-size:14px;min-height:38px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:500}
+.fdesc{font-size:13px;color:var(--mute);margin:-6px 0 12px}
+.grp{font-size:12px;font-weight:700;color:var(--blue);margin:14px 0 4px;letter-spacing:.02em}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+.row{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:6px 0;min-height:50px}
+.row .lb{flex:1;font-size:15px;line-height:1.35}
+.tog{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-family:"Gowun Batang",serif;font-size:20px;font-weight:700;color:var(--mute);flex:none}
+.tog.o{border-color:var(--blue);color:var(--blue);background:var(--bluebg)}
+.tog.x{border-color:var(--seal);color:var(--seal);background:var(--sealbg)}
+.cnt{display:flex;align-items:center;flex:none;border-radius:999px;border:1px solid var(--line);overflow:hidden}
+.cnt button{border:0;background:var(--bg);min-width:44px;height:42px;font-size:14px;padding:0 10px;display:flex;align-items:center;gap:5px}
+.cnt .m{min-width:30px;padding:0;color:var(--mute);font-size:16px}
+.cnt.y button.p{color:var(--blue)}.cnt.n button.p{color:var(--seal)}
+.cnt b{font-family:"Gowun Batang",serif;font-size:17px;min-width:1ch}
+.tally{font-family:"Gowun Batang",serif;font-size:12px;letter-spacing:1px;opacity:.75}
+.bulk{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.lnk{border:0;background:none;color:var(--blue);font-size:14px;padding:8px 2px;text-decoration:underline;text-underline-offset:3px;min-height:40px}
+label.f{display:block;font-size:14px;font-weight:500;margin:12px 0 6px}
+.in,.ta{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:11px 13px;font-size:16px}
+.ta{min-height:84px;resize:vertical;font-family:"Gowun Batang",serif;line-height:1.7}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.grid5 label,.grid3 label{font-size:13px;color:var(--mute)}
+.big{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 18px;font-size:16px;min-height:52px}
+.big.on{border-color:var(--blue);background:var(--bluebg);color:var(--blue);font-weight:700}
+details.sg{margin:12px 0 0;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--bg)}
+details.sg summary{cursor:pointer;padding:12px 0;font-size:14px;color:var(--blue)}
+details.sg .prayer{font-family:"Gowun Batang",serif;font-size:16px;line-height:1.95;padding:4px 0 14px;white-space:pre-line}
+.trow{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}
+.trow b{font-family:"Gowun Batang",serif;font-size:15px;color:var(--mute)}
+.trow .in{padding:8px 10px}
+.addc{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.addc .in{flex:1 1 200px}
+.del{border:0;background:none;color:var(--mute);font-size:13px;min-width:36px;min-height:40px}
+.finish{display:flex;justify-content:center;padding:6px 0 50px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:999px;padding:12px 22px;font-size:15px;font-weight:500;min-height:46px}
+.btn.g{background:var(--card);color:var(--ink);border-color:var(--line)}
+@media(max-width:700px){.rows{grid-template-columns:minmax(0,1fr)}.grid5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){.grid3{grid-template-columns:minmax(0,1fr)}.cnt button{min-width:40px;padding:0 7px}}
+</style>
+<div class="wrap">
+  <div class="steps" id="steps"></div>
+  <div class="finish"><button class="btn" id="toPaper">오늘의 일기장 펼쳐 보기</button></div>
+</div>
+</main>
+
+<style>
+#v-archive,#v-guide{display:none;padding:26px 0 60px}
+.ahead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.ahead h2{font-size:clamp(26px,4vw,34px);margin:0 auto 0 4px;line-height:1.1}
+.atabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.search{flex:1 1 220px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-size:16px;min-height:42px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi small{font-size:13px;color:var(--mute);display:block}
+.kpi b{font-family:"Gowun Batang",serif;font-size:28px;line-height:1.2}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,22px);margin-bottom:14px}
+.panel h3{margin:0 0 10px;font-size:18px}
+.wk{display:grid;grid-template-columns:76px minmax(0,1fr) 120px;gap:12px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}
+.wk:hover{background:var(--soft)}
+.wk .d b{font-family:"Gowun Batang",serif;font-size:20px;display:block;line-height:1.1}
+.wk .d small{color:var(--mute);font-size:12px}
+.wk .t{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wk .t small{color:var(--mute)}
+.bar{height:8px;border-radius:999px;background:var(--sealbg);overflow:hidden;display:flex}
+.bar i{display:block;height:100%;background:var(--blue)}
+.wk .n{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .h{font-size:12px;color:var(--mute);text-align:center;padding-bottom:4px}
+.cal .c{aspect-ratio:1/1.05;border:1px solid var(--line);border-radius:10px;padding:6px;display:flex;flex-direction:column;justify-content:space-between;background:var(--bg);cursor:pointer;text-align:left}
+.cal .c.out{visibility:hidden}
+.cal .c .dn{font-size:13px;color:var(--mute)}
+.cal .c.today{border-color:var(--ink)}
+.dot{width:clamp(16px,3.4vw,30px);aspect-ratio:1;border-radius:50%;border:2px solid var(--seal);align-self:center;margin-bottom:2px}
+.cal .c small{font-size:11px;color:var(--mute);text-align:center}
+.yr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ym{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);cursor:pointer;text-align:left}
+.ym h4{margin:0 0 8px;font-size:16px;display:flex;justify-content:space-between}
+.ym h4 small{font-family:"Noto Sans KR";font-weight:400;font-size:12px;color:var(--mute)}
+.yd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.yd i{aspect-ratio:1;border-radius:50%;background:var(--soft)}
+.top5{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.li{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0;border-bottom:1px dotted var(--line)}
+.li b{white-space:nowrap;font-family:"Gowun Batang",serif}
+.rec{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 4px;cursor:pointer}
+.rec small{color:var(--mute);font-size:12px;display:block}
+.rec span{font-family:"Gowun Batang",serif;font-size:16px}
+.empty{color:var(--mute);font-size:15px;text-align:center;padding:30px 10px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.yr{grid-template-columns:repeat(2,minmax(0,1fr))}.top5{grid-template-columns:minmax(0,1fr)}.wk{grid-template-columns:62px minmax(0,1fr) 84px}}
+</style>
+<main id="v-archive"><div class="wrap">
+  <div class="atabs" id="aTabs">
+    <button class="pill on" data-av="day">일</button><button class="pill" data-av="week">주</button><button class="pill" data-av="month">월</button><button class="pill" data-av="year">년</button>
+    <input class="search" id="q" type="search" placeholder="다짐·감각감상·반성 글 찾기">
+  </div>
+  <div class="ahead">
+    <button class="ib" id="aPrev" aria-label="이전">‹</button>
+    <button class="ib" id="aNext" aria-label="다음">›</button>
+    <h2 id="aTitle"></h2>
+    <button class="btn g" id="aPrint">인쇄 · 저장</button>
+  </div>
+  <div id="aBody"></div>
+</div></main>
+
+<style>
+.gd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.gd .panel p{font-size:15px;margin:6px 0}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+table.t th{font-weight:700;color:var(--blue);white-space:nowrap}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:760px){.gd{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="v-guide"><div class="wrap">
+  <div class="gd">
+    <div class="panel">
+      <h3>나의 설정</h3>
+      <label class="f" for="setName">이름 (일기장과 심고문에 들어갑니다)</label>
+      <input class="in" id="setName" placeholder="예: 원정심">
+      <h3 style="margin-top:22px">보관 · 백업</h3>
+      <p class="note" id="storeNote"></p>
+      <div class="bulk">
+        <button class="btn g" id="expB">백업 파일 저장(.json)</button>
+        <label class="btn g" style="display:inline-flex;align-items:center">백업 불러오기<input type="file" id="impF" accept=".json,application/json" hidden></label>
+      </div>
+      <p class="note" id="bkMsg"></p>
+    </div>
+    <div class="panel">
+      <h3>이렇게 쓰면 쉬워요</h3>
+      <p>① 처음엔 <b>보통급 계문 + 일상수행의 요법</b>으로 시작하세요. 고른 양식은 다음 날에도 그대로 이어집니다.</p>
+      <p>② 경계를 만날 때마다 <b>유념 +1 / 무념 +1</b>만 누르면 됩니다. 정(正)자로 세던 번수를 대신 세어 줍니다.</p>
+      <p>③ 기록 장은 질문에 한두 줄씩만 답해도 일기가 됩니다.</p>
+      <p>④ 여섯 장을 모두 채우면 일원상이 이어지고 <b style="color:var(--seal)">원만</b> 도장이 찍힙니다. 다 못 채운 날도 그대로 소중한 기록입니다.</p>
+      <p class="note">기재법(원 자료): 유·무념은 한 번수 따라 正자로 한 획씩, 시간은 한 시간 수, 수시는 했으면 O 못했으면 X.</p>
+    </div>
+    <div class="panel">
+      <h3>유·무념 공부의 핵심</h3>
+      <p>「해야 할 조목 기어이 하고」, 「말아야 할 조목 기어이 않도록 하는」 공부.</p>
+      <table class="t"><tr><th>하자는 조목</th><th>말자는 조목</th></tr>
+      <tr><td>사은 보은 조목</td><td>사은 배은 조목</td></tr><tr><td>사요 실천 조목</td><td>사요 실천 조목 위반</td></tr>
+      <tr><td>삼학 공부 조목</td><td>삼학 공부 조목 위반</td></tr><tr><td>진행4조</td><td>사연4조</td></tr>
+      <tr><td>솔성요론</td><td>계문</td></tr><tr><td>당연등급</td><td>부당등급</td></tr>
+      <tr><td>일과 원칙</td><td>일과원칙 위반</td></tr><tr><td>환경 가꿈</td><td>환경 방치</td></tr><tr><td>기타 권장 조목</td><td>기타 금기 조목</td></tr></table>
+    </div>
+    <div class="panel">
+      <h3>공부인의 세 가지 일과</h3>
+      <p><b>아침</b> — 수양 정진 시간. 마음의 때를 벗기는 선 공부로 나날이 새 마음을. <span class="note">계정혜 · 공원정 · 일심원만수행</span></p>
+      <p><b>낮</b> — 보은 노력 시간. 부지런히 활동하여 사은에 보답하며 나날이 새 세상을. <span class="note">성경신 · 일체보은불공</span></p>
+      <p><b>밤</b> — 참회 반성 시간. 신·구·의 삼업으로 남을 해친 일이 있는가 반성하여 나날이 새 생활을. <span class="note">신구의삼업청정 · 원만구족</span></p>
+      <h3 style="margin-top:18px">심신작용처리 · 감각감상 평가기준</h3>
+      <table class="t" id="gradeTbl"></table>
+    </div>
+  </div>
+  <p class="note" style="margin-top:16px">원 자료: <a href="../" style="color:var(--blue)">「유념·무념 공부 다양한 응용일기 자료」</a> (좌산상사님 정리, 원기110년). 원본은 스캔본 글자 인식본이라 일부 오기가 있을 수 있습니다.</p>
+</div></main>
+
+<style>
+.ov{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--bg) 96%,transparent);display:none;overflow:auto}
+.ov.show{display:block}
+.ovbar{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:2}
+.ovbar .wrap{display:flex;gap:8px;align-items:center;min-height:62px;flex-wrap:wrap}
+.ovbar h3{margin:0 auto 0 0;font-size:18px}
+#pPages{display:grid;gap:18px;padding:22px 0 60px}
+.cover{text-align:center;padding:50px 20px}
+.cover .pt{font-size:34px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media print{
+  body>*:not(.ov){display:none!important}
+  .ov{position:static;display:block!important;background:#fff;overflow:visible}
+  .ovbar{display:none}
+  #pPages{display:block;padding:0}
+  #pPages .paper{border:0;page-break-after:always;padding:0}
+  :root{--card:#fff;--ink:#111;--mute:#555;--line:#ccc;--seal:#b4302a;--blue:#2c3b4f;color-scheme:light}
+}
+</style>
+<div class="ov" id="ov">
+  <div class="ovbar"><div class="wrap">
+    <h3 id="pTitle">인쇄 미리보기</h3>
+    <button class="btn" id="pPrint">인쇄하기</button>
+    <button class="btn g" id="pSave">인쇄용 파일 저장(.html)</button>
+    <button class="btn g" id="pClose">닫기</button>
+  </div><div class="wrap note" style="padding-bottom:10px">인쇄 창이 뜨지 않으면 ‘인쇄용 파일 저장’ 후 그 파일을 열면 바로 인쇄 창이 열립니다.</div></div>
+  <div class="wrap" id="pPages"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ───────── 원 자료 조목 ───────── */
+const GYEMUN={
+ g1:{n:'보통급 십계문',d:'보통급 계문실행 유·무념 일기',g:[['보통급 십계문',['연고 없이 살생을 말며','도둑질을 말며','간음을 말며','연고 없이 술을 마시지 말며','잡기를 말며','악한 말을 말며','연고 없이 쟁투를 말며','공금을 범하여 쓰지 말며','연고 없이 심교간 금전여수를 말며','연고 없이 담배를 피우지 말라']]]},
+ g2:{n:'특신급',d:'특신급 계문실행 유·무념 일기',g:[['특신급 십계문',['공중사 단독처리','타인 과(過) 말','금은보패에 정신 빼앗김','의복을 빛나게 꾸밈','부정한 벗 좇아 놂','두 사람이 아울러 말','신용 없음','비단같이 꾸미는 말','무고(無故) 잠','무례한 가무처에 놂']]]},
+ g3:{n:'법마상전급',d:'법마상전급 계문실행 유·무념 일기',g:[['법마상전급 십계문',['아만심','두 아내','무고 사육','나태','한 입으로 두 말','망녕된 말','시기심','탐심','진심(嗔心)','치심(癡心)']]]},
+ g4:{n:'초입교도',d:'초입교도 유·무념 일기 — 사종의무와 보통급 십계',g:[['사종의무',['조석심고','입교연원','보은헌공','예회 참석']],['보통급 십계문',['연고 없이 살생을 말며','도둑질을 말며','간음을 말며','연고 없이 술을 마시지 말며','잡기를 말며','악한 말을 말며','연고 없이 쟁투를 말며','공금을 범하여 쓰지 말며','연고 없이 심교간 금전여수를 말며','연고 없이 담배를 피우지 말라']]]}
+};
+const STUDY={
+ yoyo:{n:'일상수행의 요법',g:[['심지',['요란함','어리석음','그름']],['진행사조',['신(信)','분(忿)','의(疑)','성(誠)']],['사연사조',['불신','탐욕','나(懶)','우(愚)']],['그 밖에',['감사','자력','배움','가르침','공익심']]]},
+ saeun:{n:'사은 보은조항',g:[['천지은',['밝음의 도','정성의 도','공정의 도','순리자연의 도','합리의 도','광대무량(편착심)의 도','영원불멸의 도','길흉없음의 도','응용무념의 도']],['부모은',['공부요도 인생요도','심지안락 육체봉양','무자력 타인부모 보호','사후열반 기념추모']],['동포은',['사농공상 간 자리이타','금수 초목 보호']],['법률은',['수신법 배워행','제가법 배워행','치국법 배워행','사회법 배워행']]]},
+ sayo:{n:'사요 실천',g:[['자력양성',['의뢰생활 청산','자력생활 교육','자력생활 의무행','부모 받드는 의무행']],['지자본위',['솔성법 모시고 배움','정사 모시고 배움','생활 모시고 배움','학문기술 모시고 배움','상식 모시고 배움']],['타자녀교육',['교육기관 돕고','장학생 담당교육','장학공덕 표창']],['공도자숭배',['공도사업 실행','공도자숭배 추모']]]},
+ samhak:{n:'삼학 팔조',g:[['수양',['번뇌심 청산','보리심 양성']],['연구',['이치 연구','일 연구']],['취사',['불의 버리고','정의 취하고']],['팔조 · 간직할 것',['신','분','의','성']],['팔조 · 버릴 것',['불신','탐욕','나','우']]]},
+ samdae:{n:'삼대력 빠른 방법',g:[['정신수양',['요란경계 짖지 말고 멀리','담담한 맛 길들일 일','그 일 그 일에 일심할 일','염불 좌선']],['사리연구',['그 일 그 일에 알음알이 얻도록','스승 동지와 의견 교환','의심 해결','경전 연습','과거 도학가 경전 참고']],['작업취사',['정의 실행','불의 불행','끝까지 정성의 공 쌓을 일']]]},
+ solseong:{n:'솔성요론',g:[['솔성요론',['법을 믿을 것','제일 좋은 법 믿을 것','배우기를 좋아할 것','지자에게는 배우기 놓지 말 일','시간 낭비 말고 진리 연구','한편에 집착하지 말 것','공경심 놓지 말고 탐한 욕심을 사자같이 무서워하기','자기가 자기를 살필 일','원망 말고 자기를 살필 일','남의 그릇된 일에 자기 깨치고 안 드러냄','남의 잘한 일을 보고 드러내 줄 일','정당한 일에 남의 세정 알아줄 일','정당한 일은 죽기로써 할 것','부당한 일은 죽기로써 안 할 것','원 없는 일에 강권하지 말고 자기 할 일만 할 것','원하는 데에 대조 연마할 일']]]},
+ sangsi:{n:'상시 응용 주의사항',g:[['상시 응용 주의사항',['응용에 온전, 생각, 취사','응용 전 미리 연마','경전 법규 연마','화두 연마','조석 염불 좌선','실행 여부 대조']]]},
+ gyodang:{n:'교당 내왕시 주의사항',g:[['교당 내왕시 주의사항',['지낸 일 교당에서 문답','감각 보고 감정','의심 건 제출 해오','정기 입선 전문 공부','예회 참여 전문 공부','소득유무 반조 실생활 활용']]]},
+ hwahap:{n:'「화합」 대조',g:[['간직할 것',['감사','칭찬','자비어']],['버릴 것',['원망','비방','미워함']]]},
+ sinbun:{n:'신분검사법',g:[['신분검사 조목',['신심','서원','공심','겸양','통제','무상','인내','신의','전일','지혜','청렴','학문','기능','효성','진실','은악양선','심사결단']]]},
+ upjang:{n:'업장소멸 (나만의 조목)',custom:1},
+ goal:{n:'특별한 목표 (나만의 조목)',custom:1}
+};
+const ILGWA_LIST=['기상','세수','심고','교강 9조','좌선','서원문','반야심경','좌선문','경전봉독','심고가','체조','청소','아침식사','보은불공','보은학습','점심식사','저녁식사','세신','학습','잔무처리','반성','취침'];
+const ILGWA={ilgwa:{n:'일과 중심'},time:{n:'시간 중심'},basic:{n:'시간 기록 (기본일기)'}};
+const RECORD={gamgak:{n:'감각감상',qs:['무엇을 보고 듣고 겪었나요?','그 속에서 무엇을 느끼고 깨달았나요?']},simsin:{n:'심신작용처리',qs:['어떤 경계를 만났나요?','그때 내 마음은 어떻게 작용했나요?','어떻게 취사했나요? (다음엔 어떻게 하고 싶나요?)']}};
+const GRADES=[['사갑','종합적으로 완벽한 기초 위에 내용의 우수성 따라 갑을 추가해 감'],['삼갑','문장의 논리 전개가 아주 짜임새 있기까지 함'],['이갑','주제에도 맞을 뿐만 아니라 내용이 훌륭함'],['갑','주제에도 맞고 내용도 분명함'],['을','두 주제가 섞여 있으나 내용에 핵심이 있음'],['병','주제에 이탈되고 핵심 내용이 부실함'],['정','문장, 주제, 내용, 핵심 모두가 빗나감']];
+const MOODS=['맑음','잔잔함','흐림','요란함','개운함'];
+const PRAYER_HEAD='천지님 하감하옵소서 부모님 하감하옵소서\n동포님 응감하소서 법률님 응감하소서\n\n';
+const PRAYER_TAIL='\n\n거룩하신 법신불 사은이시여\n일원대도의 교법은 온 세상의 광명이요, 생령들의 유일한 희망이옵니다. 그러므로 모든 생령들이 신앙문과 수행문에 들어서서 인생의 길 사은사요와 수행의 길 삼학팔조를 유루없이 밟아 보은불공하고 정진적공하는 삶을 살게 하여 주시옵소서.\n그리하여 이 땅에 모든 중생심이 종식되고 불보살의 마음으로 충만하여 낙원이 건설되고 그 낙원에서 일체 생령들이 다 함께 행복을 즐기며 살게 하여 주시옵소서.\n일심으로 비옵나이다.';
+const AM=n=>PRAYER_HEAD+`피은자 ${n}는 삼가 법신불 사은전에 기원을 올리나이다. 오늘도 은혜 충만한 새 하루를 맞이하게 하여 주신 은혜 한없이 감사하옵나이다.\n이 소중한 하루 온통 보은불공하고 정진적공하여 수행의 절정을 돌파하고 여래지혜덕상을 갖추어 보은해 가는 밑거름이 되게 하여 주시옵소서.`+PRAYER_TAIL;
+const PM=n=>PRAYER_HEAD+`피은자 ${n}는 삼가 법신불 사은님께 기원을 올리나이다. 소중한 이 하루를 은혜 속에서 살게 하여 주심에 감사를 올리며 지금까지 알고도 모르고도 저지른 모든 잘못들을 깊이 깊이 참회하옵나이다. 이 참회가 내·외·중간 어디에도 티끌만한 죄상이 남아 있지 않을 때까지 참회하려 하오니 감응하여 주시옵소서.`+PRAYER_TAIL;
+const CHEERS=['한 번 챙긴 마음이 공부입니다.','오늘의 한 장을 채웠어요.','챙기는 만큼 마음이 자랍니다.','놓친 것을 아는 것도 유념입니다.','하나씩, 끝까지.'];
+
+/* ───────── 도우미 ───────── */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const keyOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const dOf=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(k,n)=>{const d=dOf(k);d.setDate(d.getDate()+n);return keyOf(d)};
+const WD='일월화수목금토';
+const fmtL=k=>{const d=dOf(k);return `${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일`};
+const fmtF=k=>{const d=dOf(k);return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${WD[d.getDay()]})`};
+const wongi=y=>y-1915;
+const today=()=>keyOf(new Date());
+const monday=k=>{const d=dOf(k);const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return keyOf(d)};
+const tally=n=>'正'.repeat(Math.floor(n/5))+(n%5?' '+'ㅣ'.repeat(n%5):'');
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
+
+/* ───────── 저장소 ───────── */
+const LS='ymn-diary-v1';
+const defSettings=()=>({name:'',last:{gyemun:'g1',study:'yoyo',ilgwa:'ilgwa',record:'gamgak'},custom:{upjang:[],goalPub:[],goalPri:[]}});
+const store={settings:defSettings(),days:{}};
+function mergeSettings(v){const d=defSettings();v=v||{};return {name:v.name||'',last:{...d.last,...(v.last||{})},custom:{...d.custom,...(v.custom||{})}}}
+try{const raw=localStorage.getItem(LS);if(raw){const v=JSON.parse(raw);store.days=v.days||{};store.settings=mergeSettings(v.settings)}}catch(e){}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}}
+addEventListener('pagehide',saveLocal);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveLocal()});
+let col=null,mode='local';const dirty=new Set(),timers={},queue={};
+function setStatus(s,txt){const el=$('#status');el.className='status '+s;el.innerHTML='<i></i>'+esc(txt)}
+function persist(id){
+  setTimeout(saveLocal,0);
+  if(!col){setStatus('','이 기기에 저장됨');return}
+  dirty.add(id);setStatus('','저장 중…');
+  clearTimeout(timers[id]);timers[id]=setTimeout(()=>flush(id),700);
+}
+function flush(id){
+  queue[id]=(queue[id]||Promise.resolve()).then(()=>{
+    const data=id==='settings'?store.settings:store.days[id.slice(1)];
+    if(!data)return;
+    return col.doc(id).set(JSON.parse(JSON.stringify(data)));
+  }).then(()=>{dirty.delete(id);setStatus('ok','안전하게 보관됨')})
+    .catch(e=>{setStatus('err','저장 실패 — 이 기기에는 보관됨');if(e&&e.code==='quota_exceeded')toast('보관 용량이 가득 찼어요. 백업 후 정리해 주세요.')});
+}
+const newDay=k=>({date:k,morning:{done:false,vow:''},gyemun:{form:store.settings.last.gyemun,marks:{}},study:{form:store.settings.last.study,counts:{}},ilgwa:{form:store.settings.last.ilgwa,checks:{},slots:{},hours:{}},record:{type:store.settings.last.record,title:'',a:'',b:'',c:'',grade:''},night:{done:false,body:'',mouth:'',mind:'',mood:''}});
+function getDay(k){return store.days[k]||newDay(k)}
+function touch(k){if(!store.days[k])store.days[k]=getDay(k);const d=store.days[k];d.updated=Date.now();persist('d'+k);return d}
+
+/* ───────── 계산 ───────── */
+function studyGroups(form){
+  const f=STUDY[form];if(!f)return [];
+  if(form==='upjang')return [['나의 업장 조목',store.settings.custom.upjang]];
+  if(form==='goal')return [['공적 목표',store.settings.custom.goalPub],['사적 목표',store.settings.custom.goalPri]];
+  return f.g;
+}
+function calc(d){
+  let y=0,n=0;
+  if(!d)return {y,n,steps:[0,0,0,0,0,0],done:0};
+  const m=d.gyemun?.marks||{};for(const v of Object.values(m)){if(v===1)y++;else if(v===-1)n++}
+  const c=d.study?.counts||{};let sAny=0;for(const v of Object.values(c)){y+=v[0]||0;n+=v[1]||0;if(v[0]||v[1])sAny=1}
+  const il=d.ilgwa||{};let iAny=0;
+  if(il.form==='time'){for(const v of Object.values(il.slots||{})){if(v.r===1)y++;else if(v.r===-1)n++;if(v.r||v.p)iAny=1}}
+  else if(il.form==='basic'){iAny=Object.values(il.hours||{}).some(v=>v!==''&&v!=null)?1:0}
+  else{for(const v of Object.values(il.checks||{})){if(v===1)y++;else if(v===-1)n++;if(v)iAny=1}}
+  const r=d.record||{};const nt=d.night||{};
+  const steps=[(d.morning?.done||d.morning?.vow)?1:0,Object.values(m).some(v=>v)?1:0,sAny,iAny,(r.title||r.a||r.b||r.c)?1:0,(nt.done||nt.body||nt.mouth||nt.mind||nt.mood)?1:0];
+  return {y,n,steps,done:steps.reduce((a,b)=>a+b,0)};
+}
+const rate=(y,n)=>y+n?Math.round(y/(y+n)*100)+'%':'—';
+function streak(){
+  let k=today(),s=0;if(!calc(store.days[k]).done)k=addD(k,-1);
+  while(calc(store.days[k]).done){s++;k=addD(k,-1)}
+  return s;
+}
+
+/* ───────── 쓰기 화면 ───────── */
+let cur=today();
+const CK='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 10.3l2.6 2.6L14 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function head(when,cls,title,done){return `<div class="sh"><span class="when ${cls}">${when}</span><h3>${title}</h3><span class="chk">${done?CK+'채움':'아직'}</span></div>`}
+function chips(cat,map,sel){return `<div class="chips" role="group">${Object.entries(map).map(([k,v])=>`<button class="chip" data-act="form" data-cat="${cat}" data-v="${k}" aria-pressed="${k===sel}">${esc(v.n)}</button>`).join('')}</div>`}
+const togCls=v=>v===1?'tog o':v===-1?'tog x':'tog';
+const togTxt=v=>v===1?'○':v===-1?'×':'·';
+
+function stepMorning(d,s){
+  const nm=store.settings.name||'OOO';
+  return `<section class="step ${s?'done':''}">${head('아침','','아침 심고',s)}
+  <p class="guide">하루를 여는 심고. 심고문을 마음으로 올리고, 오늘 꼭 챙길 한 가지를 적어 보세요.</p>
+  <button class="big ${d.morning.done?'on':''}" data-act="pray" data-k="morning">${d.morning.done?CK:''} ${d.morning.done?'아침 심고를 올렸어요':'아침 심고 올리기'}</button>
+  <details class="sg"><summary>아침 교법 심고문 펼쳐 보기</summary><div class="prayer">${esc(AM(nm))}</div></details>
+  <label class="f" for="vow">오늘의 다짐 한 줄</label>
+  <input class="in" id="vow" data-f="morning.vow" value="${esc(d.morning.vow)}" placeholder="예: 오늘은 말하기 전에 한 번 멈추기"></section>`;
+}
+function stepGyemun(d,s){
+  const f=GYEMUN[d.gyemun.form]||GYEMUN.g1;const m=d.gyemun.marks;
+  return `<section class="step ${s?'done':''}">${head('하루 내내','d','계문 점검',s)}
+  <p class="guide">내 법위에 맞는 계문 한 벌을 골라, 챙겨 지킨 조목은 ○ 유념, 놓친 조목은 × 무념. 동그라미를 누를 때마다 · → ○ → × 로 바뀝니다.</p>
+  ${chips('gyemun',GYEMUN,d.gyemun.form)}<p class="fdesc">${esc(f.d)}</p>
+  ${f.g.map(([g,items])=>`<div class="grp">${esc(g)}</div><div class="rows">${items.map(l=>{const k=g+'|'+l;return `<div class="row"><span class="lb">${esc(l)}</span><button class="${togCls(m[k])}" data-act="mark" data-cat="gyemun" data-k="${esc(k)}" aria-label="${esc(l)} 표시">${togTxt(m[k])}</button></div>`}).join('')}</div>`).join('')}
+  <div class="bulk"><button class="lnk" data-act="allok">모두 ○ 지켰어요</button><button class="lnk" data-act="clr" data-cat="gyemun">표시 지우기</button></div></section>`;
+}
+function stepStudy(d,s){
+  const form=d.study.form;const c=d.study.counts;const groups=studyGroups(form);
+  const rows=groups.map(([g,items])=>`<div class="grp">${esc(g)}</div><div class="rows">${items.length?items.map(l=>{const k=g+'|'+l;const v=c[k]||[0,0];return `<div class="row"><span class="lb">${esc(l)}${STUDY[form].custom?` <button class="del" data-act="delc" data-g="${esc(g)}" data-l="${esc(l)}" aria-label="${esc(l)} 빼기">빼기</button>`:''}</span>
+   <div class="cnt y"><button class="m" data-act="cnt" data-k="${esc(k)}" data-i="0" data-n="-1" aria-label="유념 하나 빼기">−</button><button class="p" data-act="cnt" data-k="${esc(k)}" data-i="0" data-n="1" aria-label="${esc(l)} 유념 더하기">유념 <b>${v[0]}</b></button></div>
+   <div class="cnt n"><button class="m" data-act="cnt" data-k="${esc(k)}" data-i="1" data-n="-1" aria-label="무념 하나 빼기">−</button><button class="p" data-act="cnt" data-k="${esc(k)}" data-i="1" data-n="1" aria-label="${esc(l)} 무념 더하기">무념 <b>${v[1]}</b></button></div></div>`}).join(''):'<p class="note" style="padding:6px 0">아래에서 조목을 더해 주세요.</p>'}</div>`).join('');
+  let add='';
+  if(form==='upjang')add=`<p class="fdesc" style="margin-top:12px">굳어진 습관, 제일 안 되는 일, 깊이 빠져 있는 것, 깊이 반복해 즐기는 곳을 조목으로 세워 보세요.</p><div class="addc"><input class="in" id="newC" placeholder="예: 늦잠, 남 탓하는 말"><button class="btn g" data-act="addc">조목 더하기</button></div>`;
+  if(form==='goal')add=`<div class="addc"><select class="in" id="newG" style="flex:0 0 130px"><option value="goalPub">공적 목표</option><option value="goalPri">사적 목표</option></select><input class="in" id="newC" placeholder="예: 법회 안내문 매주 발송"><button class="btn g" data-act="addc">목표 더하기</button></div>`;
+  const tot=Object.values(c).reduce((a,v)=>[a[0]+(v[0]||0),a[1]+(v[1]||0)],[0,0]);
+  return `<section class="step ${s?'done':''}">${head('낮','d','오늘의 공부 조목',s)}
+  <p class="guide">오늘 집중할 교법 한 가지를 고르세요. 경계를 만날 때마다 챙겼으면 유념, 놓쳤으면 무념을 한 번씩 — 正자로 세던 번수를 대신 세어 줍니다.</p>
+  ${chips('study',STUDY,form)}${rows}${add}
+  <p class="note" style="margin-top:10px">유념 ${tot[0]} <span class="tally">${tally(tot[0])}</span> · 무념 ${tot[1]} <span class="tally">${tally(tot[1])}</span></p></section>`;
+}
+function stepIlgwa(d,s){
+  const il=d.ilgwa;let body='';
+  if(il.form==='time'){
+    let r='';for(let h=5;h<=23;h++){const v=il.slots[h]||{};r+=`<div class="trow"><b>${h}시</b><input class="in" data-slot="${h}" value="${esc(v.p||'')}" placeholder="계획"><button class="${togCls(v.r)}" data-act="slot" data-k="${h}" aria-label="${h}시 실행">${togTxt(v.r)}</button></div>`}
+    body=`<p class="fdesc">시간마다 계획을 적고, 실행했으면 ○ 못했으면 ×.</p>${r}`;
+  }else if(il.form==='basic'){
+    const H=il.hours;const f=(k,l,u)=>`<div><label for="h-${k}">${l}</label><input class="in" id="h-${k}" inputmode="decimal" data-h="${k}" value="${esc(H[k]??'')}" placeholder="${u}"></div>`;
+    body=`<p class="fdesc">기본일기의 시간 기록. 한 시간 수로 적습니다.</p><div class="grid5">${f('su','수양','시간')}${f('yeon','연구','시간')}${f('jak','작업','시간')}${f('myeon','수면','시간')}${f('heo','허송','시간')}</div>
+    <details class="sg"><summary>수지대조 · 혜수 혜시 (선택)</summary><div class="grid3" style="padding:4px 0 14px">${f('in','수입','원')}${f('out','지출','원')}${f('hye','혜수·혜시 메모','')}</div></details>`;
+  }else{
+    const ch=il.checks;body=`<div class="rows">${ILGWA_LIST.map(l=>`<div class="row"><span class="lb">${esc(l)}</span><button class="${togCls(ch[l])}" data-act="mark" data-cat="ilgwa" data-k="${esc(l)}" aria-label="${esc(l)}">${togTxt(ch[l])}</button></div>`).join('')}</div><div class="bulk"><button class="lnk" data-act="clr" data-cat="ilgwa">표시 지우기</button></div>`;
+  }
+  return `<section class="step ${s?'done':''}">${head('낮','d','일과 · 시간',s)}
+  <p class="guide">하루 일과를 한 가지 방식으로 대조합니다. 했으면 ○, 못했으면 ×.</p>${chips('ilgwa',ILGWA,il.form)}${body}</section>`;
+}
+function stepRecord(d,s){
+  const r=d.record;const R=RECORD[r.type]||RECORD.gamgak;const keys=['a','b','c'];
+  return `<section class="step ${s?'done':''}">${head('낮','d','감각감상 · 심신작용처리',s)}
+  <p class="guide">둘 중 하나를 골라 질문에 한두 줄씩만 답하면 일기가 됩니다.</p>${chips('record',RECORD,r.type)}
+  <label class="f" for="rt">제목</label><input class="in" id="rt" data-f="record.title" value="${esc(r.title)}" placeholder="한 줄 제목">
+  ${R.qs.map((q,i)=>`<label class="f" for="r${keys[i]}">${esc(q)}</label><textarea class="ta" id="r${keys[i]}" data-f="record.${keys[i]}">${esc(r[keys[i]])}</textarea>`).join('')}
+  <details class="sg"><summary>스스로 평가해 보기 (선택) ${r.grade?'· '+esc(r.grade):''}</summary><div class="chips" style="padding-top:4px">${GRADES.map(([g,t])=>`<button class="chip" title="${esc(t)}" data-act="grade" data-v="${g}" aria-pressed="${r.grade===g}">${g}</button>`).join('')}</div><p class="note" style="margin:0 0 12px">${esc((GRADES.find(x=>x[0]===r.grade)||['', '갑: 주제에도 맞고 내용도 분명함 — 길잡이 탭에 기준 전체가 있어요.'])[1])}</p></details></section>`;
+}
+function stepNight(d,s){
+  const nt=d.night;const nm=store.settings.name||'OOO';
+  return `<section class="step ${s?'done':''}">${head('밤','','참회 반성 · 밤 심고',s)}
+  <p class="guide">오늘 몸·말·마음으로 남을 해친 일은 없었는지, 한 줄씩 돌아보세요. 없었다면 감사한 일을 적어도 좋습니다.</p>
+  <label class="f" for="nb">몸으로 (신)</label><input class="in" id="nb" data-f="night.body" value="${esc(nt.body)}">
+  <label class="f" for="nm">말로 (구)</label><input class="in" id="nm" data-f="night.mouth" value="${esc(nt.mouth)}">
+  <label class="f" for="nd">마음으로 (의)</label><input class="in" id="nd" data-f="night.mind" value="${esc(nt.mind)}">
+  <label class="f">오늘 마음 날씨</label><div class="chips">${MOODS.map(m=>`<button class="chip" data-act="mood" data-v="${m}" aria-pressed="${nt.mood===m}">${m}</button>`).join('')}</div>
+  <button class="big ${nt.done?'on':''}" data-act="pray" data-k="night">${nt.done?CK:''} ${nt.done?'밤 심고를 올렸어요':'밤 심고 올리기'}</button>
+  <details class="sg"><summary>밤 교법 심고문 펼쳐 보기</summary><div class="prayer">${esc(PM(nm))}</div></details></section>`;
+}
+function renderSteps(){
+  const d=getDay(cur);const c=calc(d);
+  $('#steps').innerHTML=[stepMorning,stepGyemun,stepStudy,stepIlgwa,stepRecord,stepNight].map((f,i)=>f(d,c.steps[i])).join('');
+}
+let lastDone=-1;
+function renderHero(){
+  const d=getDay(cur);const c=calc(d);
+  $('#hDate').textContent=fmtL(cur);
+  const dt=dOf(cur);$('#hWongi').textContent=`원기 ${wongi(dt.getFullYear())}년 · ${dt.getFullYear()}년${cur===today()?' · 오늘':''}`;
+  $('#dateIn').value=cur;$('#todayB').classList.toggle('on',cur===today());
+  const h=new Date().getHours();
+  $('#hPhrase').innerHTML=cur!==today()?'지난 날의 일기도 언제든 채우고 고칠 수 있습니다.':h<11?'<b>아침</b>은 수양 정진 시간 — 마음의 때를 벗기는 선 공부로 나날이 새 마음을 기릅니다.':h<18?'<b>낮</b>은 보은 노력 시간 — 부지런히 활동하여 사은에 보답하며 나날이 새 세상을 만듭니다.':'<b>밤</b>은 참회 반성 시간 — 신·구·의 삼업을 돌아보며 나날이 새 생활을 개척합니다.';
+  $('#sStreak').textContent=streak()+'일';$('#sYN').textContent=`${c.y} · ${c.n}`;$('#sRate').textContent=rate(c.y,c.n);
+  $('#ringN').textContent=`${c.done}/6`;
+  const names=['아침 심고','계문','공부 조목','일과','기록','밤 반성'];
+  const R=82,C=2*Math.PI*R,seg=C/6,gap=16;
+  $('#ringSvg').innerHTML=`<circle cx="100" cy="100" r="${R}" fill="none" stroke="var(--line)" stroke-width="2"/>`+c.steps.map((v,i)=>`<circle cx="100" cy="100" r="${R}" fill="none" stroke="${v?'var(--ink)':'transparent'}" stroke-width="${v?9:0}" stroke-linecap="round" stroke-dasharray="${seg-gap} ${C-seg+gap}" stroke-dashoffset="${-(i*seg)+C/4}" style="transition:stroke .4s"><title>${names[i]}</title></circle>`).join('');
+  const sealEl=$('#seal');
+  if(c.done===6){if(!sealEl.classList.contains('show'))sealEl.classList.add('show')}else sealEl.classList.remove('show');
+  if(lastDone>=0&&c.done>lastDone){toast(c.done===6?'여섯 장을 다 채웠어요. 원만한 하루입니다.':CHEERS[Math.floor(Math.random()*CHEERS.length)])}
+  lastDone=c.done;
+}
+function refreshStepState(){
+  const c=calc(getDay(cur));
+  document.querySelectorAll('#steps .step').forEach((el,i)=>{el.classList.toggle('done',!!c.steps[i]);const ck=el.querySelector('.chk');if(ck)ck.innerHTML=c.steps[i]?CK+'채움':'아직'});
+  renderHero();
+}
+function goDate(k){cur=k;lastDone=-1;renderSteps();renderHero()}
+
+$('#steps').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const act=b.dataset.act;let full=true;
+  if(act==='form'){
+    const cat=b.dataset.cat,v=b.dataset.v;const d=touch(cur);
+    if(cat==='record')d.record.type=v;else d[cat].form=v;
+    store.settings.last[cat]=v;persist('settings');
+  }else if(act==='pray'){const d=touch(cur);d[b.dataset.k].done=!d[b.dataset.k].done}
+  else if(act==='mark'){const d=touch(cur);const map=b.dataset.cat==='gyemun'?d.gyemun.marks:d.ilgwa.checks;const k=b.dataset.k;const v=map[k]||0;map[k]=v===0?1:v===1?-1:0;b.className=togCls(map[k]);b.textContent=togTxt(map[k]);full=false}
+  else if(act==='slot'){const d=touch(cur);const k=b.dataset.k;const s=d.ilgwa.slots[k]||(d.ilgwa.slots[k]={});const v=s.r||0;s.r=v===0?1:v===1?-1:0;b.className=togCls(s.r);b.textContent=togTxt(s.r);full=false}
+  else if(act==='allok'){const d=touch(cur);(GYEMUN[d.gyemun.form]||GYEMUN.g1).g.forEach(([g,it])=>it.forEach(l=>d.gyemun.marks[g+'|'+l]=1))}
+  else if(act==='clr'){const d=touch(cur);if(b.dataset.cat==='gyemun')d.gyemun.marks={};else d.ilgwa.checks={}}
+  else if(act==='cnt'){const d=touch(cur);const k=b.dataset.k,i=+b.dataset.i,n=+b.dataset.n;const v=d.study.counts[k]||[0,0];v[i]=Math.max(0,(v[i]||0)+n);d.study.counts[k]=v;const box=b.parentElement;box.querySelector('b').textContent=v[i];full=false;
+    const tot=Object.values(d.study.counts).reduce((a,x)=>[a[0]+(x[0]||0),a[1]+(x[1]||0)],[0,0]);const nt=b.closest('.step').querySelector('.step>.note:last-child');if(nt)nt.innerHTML=`유념 ${tot[0]} <span class="tally">${tally(tot[0])}</span> · 무념 ${tot[1]} <span class="tally">${tally(tot[1])}</span>`}
+  else if(act==='grade'){const d=touch(cur);d.record.grade=d.record.grade===b.dataset.v?'':b.dataset.v}
+  else if(act==='mood'){const d=touch(cur);d.night.mood=d.night.mood===b.dataset.v?'':b.dataset.v}
+  else if(act==='addc'){const inp=$('#newC');const t=inp.value.trim();if(!t){inp.focus();return}const form=getDay(cur).study.form;const list=form==='goal'?$('#newG').value:'upjang';if(!store.settings.custom[list].includes(t))store.settings.custom[list].push(t);persist('settings')}
+  else if(act==='delc'){const g=b.dataset.g,l=b.dataset.l;const list=g==='공적 목표'?'goalPub':g==='사적 목표'?'goalPri':'upjang';store.settings.custom[list]=store.settings.custom[list].filter(x=>x!==l);persist('settings')}
+  if(full){const y=window.scrollY;renderSteps();window.scrollTo(0,y)}
+  refreshStepState();
+});
+$('#steps').addEventListener('input',e=>{
+  const t=e.target;const d=touch(cur);
+  if(t.dataset.f){const [a,b]=t.dataset.f.split('.');d[a][b]=t.value}
+  else if(t.dataset.slot){const s=d.ilgwa.slots[t.dataset.slot]||(d.ilgwa.slots[t.dataset.slot]={});s.p=t.value}
+  else if(t.dataset.h){d.ilgwa.hours[t.dataset.h]=t.value}
+  else return;
+  refreshStepState();
+});
+$('#steps').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='newC'){e.preventDefault();e.target.parentElement.querySelector('[data-act=addc]').click()}});
+$('#prevD').onclick=()=>goDate(addD(cur,-1));$('#nextD').onclick=()=>goDate(addD(cur,1));$('#todayB').onclick=()=>goDate(today());
+$('#dateIn').onchange=e=>{if(e.target.value)goDate(e.target.value)};
+$('#toPaper').onclick=()=>{av='day';aKey=cur;showTab('archive')};
+
+/* ───────── 일기장 한 장 ───────── */
+const mk=v=>v===1?'<span class="o">○</span>':v===-1?'<span class="x">×</span>':'';
+function paper(k){
+  const d=store.days[k];const c=calc(d);const nm=store.settings.name;
+  const dt=dOf(k);
+  let h=`<article class="paper"><div class="ph"><div><div class="pt">유무념 일기</div><div class="pd">${fmtF(k)} · 원기 ${wongi(dt.getFullYear())}년</div></div><div class="pm">이름 ${esc(nm||'＿＿＿＿')}<br>마음 날씨 ${esc(d?.night?.mood||'—')}</div></div>`;
+  if(!d){return h+'<p class="empty">이 날의 기록이 없습니다.</p></article>'}
+  h+=`<div class="psum"><span>유념<b>${c.y}</b></span><span>무념<b>${c.n}</b></span><span>유념률<b>${rate(c.y,c.n)}</b></span><span>채운 장<b>${c.done}/6</b></span>${c.done===6?'<span class="stamp">원만</span>':''}</div>`;
+  h+=`<section><h4>아침 심고 <small>${d.morning.done?'○ 올림':'—'}</small></h4>${d.morning.vow?`<p><span class="q">오늘의 다짐</span>${esc(d.morning.vow)}</p>`:''}</section>`;
+  const gf=GYEMUN[d.gyemun.form]||GYEMUN.g1;
+  h+=`<section><h4>계문 점검 <small>${esc(gf.n)}</small></h4><div class="pl">${gf.g.map(([g,it])=>(gf.g.length>1?`<div class="pg">${esc(g)}</div>`:'')+it.map(l=>`<div class="pr"><span>${esc(l)}</span><span>${mk(d.gyemun.marks[g+'|'+l])}</span></div>`).join('')).join('')}</div></section>`;
+  const sf=STUDY[d.study.form]||STUDY.yoyo;const sg=studyGroups(d.study.form);
+  const extra=Object.keys(d.study.counts).filter(k2=>{const v=d.study.counts[k2];return (v[0]||v[1])&&!sg.some(([g,it])=>it.some(l=>g+'|'+l===k2))});
+  const yn=v=>`<span class="o">${v[0]?'유 '+v[0]:''}</span>${v[0]&&v[1]?' · ':''}<span class="x">${v[1]?'무 '+v[1]:''}</span>`;
+  const extraHtml=extra.length?`<div class="pg">그 밖에 센 조목</div>`+extra.map(k2=>`<div class="pr"><span>${esc(k2.split('|')[1])} <small>(${esc(k2.split('|')[0])})</small></span><span>${yn(d.study.counts[k2])}</span></div>`).join(''):'';
+  h+=`<section><h4>공부 조목 <small>${esc(sf.n)} 중심 · 유념/무념 번수</small></h4><div class="pl">${sg.map(([g,it])=>`<div class="pg">${esc(g)}</div>`+it.map(l=>{const v=d.study.counts[g+'|'+l]||[0,0];return `<div class="pr"><span>${esc(l)}</span><span>${yn(v)}</span></div>`}).join('')).join('')}${extraHtml}</div></section>`;
+  const il=d.ilgwa;let ib='';
+  if(il.form==='time'){const hs=Object.keys(il.slots).map(Number).sort((a,b)=>a-b).filter(x=>il.slots[x].p||il.slots[x].r);ib=hs.length?`<div class="pl">${hs.map(x=>`<div class="pr"><span>${x}시 ${esc(il.slots[x].p||'')}</span><span>${mk(il.slots[x].r)}</span></div>`).join('')}</div>`:'<p class="empty">—</p>'}
+  else if(il.form==='basic'){const H=il.hours;const L={su:'수양',yeon:'연구',jak:'작업',myeon:'수면',heo:'허송',in:'수입',out:'지출',hye:'혜수·혜시'};const ks=Object.keys(L).filter(x=>H[x]);ib=ks.length?`<div class="pl">${ks.map(x=>`<div class="pr"><span>${L[x]}</span><span>${esc(H[x])}${['in','out'].includes(x)?' 원':x==='hye'?'':' 시간'}</span></div>`).join('')}</div>`:'<p class="empty">—</p>'}
+  else ib=`<div class="pl">${ILGWA_LIST.map(l=>`<div class="pr"><span>${esc(l)}</span><span>${mk(il.checks[l])}</span></div>`).join('')}</div>`;
+  h+=`<section><h4>일과 · 시간 <small>${esc((ILGWA[il.form]||ILGWA.ilgwa).n)}</small></h4>${ib}</section>`;
+  const r=d.record;const R=RECORD[r.type]||RECORD.gamgak;
+  h+=`<section><h4>${esc(R.n)} <small>${r.grade?'스스로 평가 '+esc(r.grade):''}</small></h4>${r.title?`<p><b>${esc(r.title)}</b></p>`:''}${['a','b','c'].map((x,i)=>r[x]?`<p><span class="q">${esc(R.qs[i]||'')}</span>${esc(r[x])}</p>`:'').join('')}${!(r.title||r.a||r.b||r.c)?'<p class="empty">—</p>':''}</section>`;
+  const nt=d.night;
+  h+=`<section><h4>참회 반성 · 밤 심고 <small>${nt.done?'○ 올림':''}</small></h4>${[['body','몸으로'],['mouth','말로'],['mind','마음으로']].map(([x,l])=>nt[x]?`<p><span class="q">${l}</span>${esc(nt[x])}</p>`:'').join('')}${!(nt.body||nt.mouth||nt.mind)?'<p class="empty">—</p>':''}</section>`;
+  return h+'</article>';
+}
+
+/* ───────── 모아보기 ───────── */
+let av='day',aKey=today();
+function rangeKeys(a,b){const o=[];let k=a;while(k<=b){o.push(k);k=addD(k,1)}return o}
+function aggregate(keys){
+  let y=0,n=0,days=0,full=0;const items={};const recs=[];
+  for(const k of keys){const d=store.days[k];if(!d)continue;const c=calc(d);if(!c.done)continue;days++;if(c.done===6)full++;y+=c.y;n+=c.n;
+    for(const [ik,v] of Object.entries(d.study.counts||{})){const [gg,lb]=ik.split('|');const key=`${lb} · ${gg}`;const t=items[key]||(items[key]=[0,0]);t[0]+=v[0]||0;t[1]+=v[1]||0}
+    const gf=GYEMUN[d.gyemun.form];for(const [ik,v] of Object.entries(d.gyemun.marks||{})){if(!v)continue;const key=ik.split('|')[1]+' · 계문';const t=items[key]||(items[key]=[0,0]);if(v===1)t[0]++;else t[1]++}
+    if(d.record?.title||d.record?.a)recs.push(k)}
+  return {y,n,days,full,items,recs};
+}
+function kpis(a,total){return `<div class="kpis"><div class="kpi"><small>기록한 날</small><b>${a.days}</b><small>/ ${total}일 · 원만 ${a.full}일</small></div><div class="kpi"><small>유념</small><b>${a.y}</b></div><div class="kpi"><small>무념</small><b>${a.n}</b></div><div class="kpi"><small>유념률</small><b>${rate(a.y,a.n)}</b></div></div>`}
+function topItems(a){
+  const ent=Object.entries(a.items);
+  const ty=ent.filter(e=>e[1][0]).sort((p,q)=>q[1][0]-p[1][0]).slice(0,5);
+  const tn=ent.filter(e=>e[1][1]).sort((p,q)=>q[1][1]-p[1][1]).slice(0,5);
+  if(!ty.length&&!tn.length)return '';
+  const L=(arr,i)=>arr.length?arr.map(([k,v])=>`<div class="li"><span>${esc(k)}</span><b>${v[i]}</b></div>`).join(''):'<p class="note">아직 없어요</p>';
+  return `<div class="panel"><h3>가장 잘 챙긴 조목 · 자주 놓친 조목</h3><div class="top5"><div><p class="note">유념 많은 순</p>${L(ty,0)}</div><div><p class="note">무념 많은 순 — 다음 공부 거리</p>${L(tn,1)}</div></div></div>`;
+}
+function recList(keys){if(!keys.length)return '';return `<div class="panel"><h3>감각감상 · 심신작용처리</h3>${keys.map(k=>{const r=store.days[k].record;return `<button class="rec" data-go="${k}"><small>${fmtF(k)} · ${esc((RECORD[r.type]||RECORD.gamgak).n)}${r.grade?' · '+esc(r.grade):''}</small><span>${esc(r.title||(r.a||'').slice(0,40))}</span></button>`}).join('')}</div>`}
+function weekRow(k){const d=store.days[k];const c=calc(d);const dt=dOf(k);const pc=c.y+c.n?c.y/(c.y+c.n)*100:0;
+  return `<div class="wk" data-go="${k}" role="button" tabindex="0"><div class="d"><b>${dt.getDate()}</b><small>${WD[dt.getDay()]}요일</small></div><div class="t">${c.done?`${esc(d.record?.title||d.morning?.vow||'기록')} <small>· ${c.done}/6장${d.night?.mood?' · '+esc(d.night.mood):''}</small><div class="bar" style="margin-top:6px"><i style="width:${pc}%"></i></div>`:'<small>기록 없음</small>'}</div><div class="n">${c.done?`유 ${c.y} · 무 ${c.n}`:''}</div></div>`}
+function renderArchive(){
+  const q=$('#q').value.trim();
+  document.querySelectorAll('#aTabs [data-av]').forEach(b=>b.classList.toggle('on',b.dataset.av===av&&!q));
+  const body=$('#aBody'),title=$('#aTitle');
+  if(q){
+    const ql=q.toLowerCase();const hits=Object.keys(store.days).sort().reverse().filter(k=>{const d=store.days[k];return [d.morning?.vow,d.record?.title,d.record?.a,d.record?.b,d.record?.c,d.night?.body,d.night?.mouth,d.night?.mind].some(s=>(s||'').toLowerCase().includes(ql))});
+    title.textContent=`‘${q}’ 찾기 · ${hits.length}건`;
+    body.innerHTML=hits.length?`<div class="panel">${hits.map(k=>{const d=store.days[k];const txt=[d.record?.title,d.record?.a,d.morning?.vow,d.night?.mind].filter(Boolean).join(' · ');return `<button class="rec" data-go="${k}"><small>${fmtF(k)}</small><span>${esc(txt.slice(0,90))}</span></button>`}).join('')}</div>`:'<p class="empty">찾는 글이 없어요.</p>';
+    return;
+  }
+  if(av==='day'){
+    title.textContent=fmtF(aKey);
+    body.innerHTML=store.days[aKey]&&calc(store.days[aKey]).done?paper(aKey)+`<div class="finish" style="padding-top:16px"><button class="btn g" data-edit="${aKey}">이 날 일기 고치기</button></div>`:`<div class="panel empty">이 날의 일기는 아직 비어 있어요.<div style="margin-top:14px"><button class="btn" data-edit="${aKey}">이 날 일기 쓰러 가기</button></div></div>`;
+  }else if(av==='week'){
+    const s=monday(aKey),e=addD(s,6);const keys=rangeKeys(s,e);const a=aggregate(keys);
+    const ds=dOf(s),de=dOf(e);title.textContent=`${ds.getMonth()+1}월 ${ds.getDate()}일 – ${de.getMonth()+1}월 ${de.getDate()}일`;
+    body.innerHTML=kpis(a,7)+`<div class="panel">${keys.map(weekRow).join('')}</div>`+topItems(a)+recList(a.recs);
+  }else if(av==='month'){
+    const d=dOf(aKey);const Y=d.getFullYear(),M=d.getMonth();const first=new Date(Y,M,1),last=new Date(Y,M+1,0);
+    const keys=rangeKeys(keyOf(first),keyOf(last));const a=aggregate(keys);
+    title.textContent=`${Y}년 ${M+1}월 · 원기 ${wongi(Y)}년`;
+    let cal='<div class="cal">'+'월화수목금토일'.split('').map(w=>`<div class="h">${w}</div>`).join('');
+    const lead=(first.getDay()+6)%7;for(let i=0;i<lead;i++)cal+='<div class="c out"></div>';
+    keys.forEach(k=>{const c=calc(store.days[k]);const op=c.done?(.25+c.done/6*.75):0;cal+=`<button class="c ${k===today()?'today':''}" data-go="${k}" aria-label="${fmtF(k)} ${c.done}장"><span class="dn">${dOf(k).getDate()}</span>${c.done?`<span class="dot" style="background:color-mix(in srgb,var(--seal) ${Math.round(op*100)}%,transparent);${c.done===6?'':'border-style:dashed'}"></span><small>${c.y}·${c.n}</small>`:''}</button>`});
+    cal+='</div><p class="note" style="margin:10px 0 0">도장이 진할수록 많이 채운 날, 실선 도장은 여섯 장을 다 채운 원만한 날입니다. 숫자는 유념·무념.</p>';
+    body.innerHTML=kpis(a,keys.length)+`<div class="panel">${cal}</div>`+topItems(a)+recList(a.recs);
+  }else{
+    const Y=dOf(aKey).getFullYear();const keys=rangeKeys(`${Y}-01-01`,`${Y}-12-31`);const a=aggregate(keys);
+    title.textContent=`${Y}년 · 원기 ${wongi(Y)}년`;
+    let g='<div class="yr">';for(let m=0;m<12;m++){const f=new Date(Y,m,1),l=new Date(Y,m+1,0);const mk2=rangeKeys(keyOf(f),keyOf(l));const ma=aggregate(mk2);
+      g+=`<button class="ym" data-month="${keyOf(f)}"><h4>${m+1}월 <small>${ma.days}일 · ${rate(ma.y,ma.n)}</small></h4><div class="yd">${'<i style="visibility:hidden"></i>'.repeat((f.getDay()+6)%7)}${mk2.map(k=>{const c=calc(store.days[k]);return `<i style="${c.done?`background:color-mix(in srgb,var(--seal) ${Math.round((.2+c.done/6*.8)*100)}%,var(--soft))`:''}"></i>`}).join('')}</div></button>`}
+    body.innerHTML=kpis(a,keys.length)+`<div class="panel">${g}</div></div>`+topItems(a)+`<p class="note">감각감상·심신작용처리 ${a.recs.length}편 — 달을 누르면 목록을 볼 수 있어요.</p>`;
+  }
+}
+$('#aBody').addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){av='day';aKey=g.dataset.go;$('#q').value='';renderArchive();window.scrollTo(0,0);return}
+  const m=e.target.closest('[data-month]');if(m){av='month';aKey=m.dataset.month;renderArchive();return}
+  const ed=e.target.closest('[data-edit]');if(ed){goDate(ed.dataset.edit);showTab('write');window.scrollTo(0,0)}
+});
+$('#aBody').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.go)e.target.click()});
+$('#aTabs').addEventListener('click',e=>{const b=e.target.closest('[data-av]');if(!b)return;av=b.dataset.av;$('#q').value='';renderArchive()});
+$('#q').addEventListener('input',renderArchive);
+function shiftA(n){const d=dOf(aKey);if(av==='day')d.setDate(d.getDate()+n);else if(av==='week')d.setDate(d.getDate()+7*n);else if(av==='month'){d.setDate(1);d.setMonth(d.getMonth()+n)}else d.setFullYear(d.getFullYear()+n);aKey=keyOf(d);renderArchive()}
+$('#aPrev').onclick=()=>shiftA(-1);$('#aNext').onclick=()=>shiftA(1);
+
+/* ───────── 인쇄 ───────── */
+let printTitle='';
+function openPrint(){
+  let keys=[],title='',cover='';
+  if(av==='day'){keys=[aKey];title=`유무념 일기 ${aKey}`}
+  else{
+    let s,e;const d=dOf(aKey);
+    if(av==='week'){s=monday(aKey);e=addD(s,6);title=`유무념 일기 주간 ${s}`}
+    else if(av==='month'){s=keyOf(new Date(d.getFullYear(),d.getMonth(),1));e=keyOf(new Date(d.getFullYear(),d.getMonth()+1,0));title=`유무념 일기 ${d.getFullYear()}-${pad(d.getMonth()+1)}`}
+    else{s=`${d.getFullYear()}-01-01`;e=`${d.getFullYear()}-12-31`;title=`유무념 일기 ${d.getFullYear()}`}
+    const all=rangeKeys(s,e);keys=all.filter(k=>calc(store.days[k]).done);const a=aggregate(all);
+    cover=`<article class="paper cover"><div class="pt">유무념 일기</div><div class="pd">${esc($('#aTitle').textContent)}${store.settings.name?' · '+esc(store.settings.name):''}</div><div class="psum" style="justify-content:center;margin-top:24px">기록한 날<b>${a.days}</b> 원만한 날<b>${a.full}</b> 유념<b>${a.y}</b> 무념<b>${a.n}</b> 유념률<b>${rate(a.y,a.n)}</b></div></article>`;
+  }
+  if(!keys.length){toast('인쇄할 기록이 없어요.');return}
+  printTitle=title;$('#pTitle').textContent=`인쇄 미리보기 · ${keys.length}장`;
+  $('#pPages').innerHTML=cover+keys.map(paper).join('');$('#ov').classList.add('show');
+}
+$('#aPrint').onclick=openPrint;
+$('#pClose').onclick=()=>$('#ov').classList.remove('show');
+$('#pPrint').onclick=()=>{try{window.print()}catch(e){toast('이 화면에서는 인쇄 창을 열 수 없어요. 파일로 저장해 주세요.')}};
+let dl=null;
+function localSave(filename,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:filename.endsWith('.json')?'application/json':'text/html'}));a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+$('#pSave').onclick=async()=>{
+  const css=$('#paperCss').textContent;
+  const html=`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>${esc(printTitle)}</title><link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><style>:root{--card:#fff;--ink:#1c1d1f;--mute:#666;--line:#d8d5cc;--seal:#b4302a;--blue:#2f3e52}body{margin:0;background:#eee;font-family:"Noto Sans KR",sans-serif}main{max-width:820px;margin:0 auto;padding:24px 16px;display:grid;gap:18px}${css}.cover{text-align:center;padding:60px 20px}@page{size:A4;margin:14mm}@media print{body{background:#fff}main{display:block;padding:0}.paper{border:0;padding:0;page-break-after:always}}</style></head><body><main>${$('#pPages').innerHTML}</main><script>window.addEventListener('load',()=>setTimeout(()=>window.print(),600))<\/script></body></html>`;
+  if(!dl){localSave(`${printTitle.replace(/\s+/g,'_')}.html`,html);toast('저장했어요. 파일을 열면 인쇄 창이 뜹니다.');return}
+  try{await dl.save({filename:`${printTitle.replace(/\s+/g,'_')}.html`,data:html});toast('저장했어요. 파일을 열면 인쇄 창이 뜹니다.')}catch(e){if(e&&e.code!=='declined')toast('저장하지 못했어요.')}
+};
+
+/* ───────── 설정·백업 ───────── */
+$('#gradeTbl').innerHTML=GRADES.map(([g,t])=>`<tr><th>${g}</th><td>${esc(t)}</td></tr>`).join('');
+$('#setName').addEventListener('input',e=>{store.settings.name=e.target.value.trim();persist('settings')});
+$('#expB').onclick=async()=>{
+  const data=JSON.stringify({app:'yumunyeom-diary',v:1,exported:new Date().toISOString(),settings:store.settings,days:store.days},null,1);
+  if(!dl){localSave(`유무념일기_백업_${today()}.json`,data);$('#bkMsg').textContent='백업 파일을 저장했어요.';return}
+  try{await dl.save({filename:`유무념일기_백업_${today()}.json`,data});$('#bkMsg').textContent='백업 파일을 저장했어요.'}catch(e){if(e&&e.code!=='declined')$('#bkMsg').textContent='저장하지 못했어요.'}
+};
+$('#impF').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{const v=JSON.parse(await f.text());if(!v.days)throw 0;let n=0;
+    for(const [k,d] of Object.entries(v.days)){if(!/^\d{4}-\d{2}-\d{2}$/.test(k))continue;const ex=store.days[k];if(!ex||(d.updated||0)>=(ex.updated||0)){store.days[k]=d;n++;persist('d'+k)}}
+    if(v.settings){store.settings=mergeSettings({...v.settings,custom:{...v.settings.custom}});persist('settings')}
+    $('#bkMsg').textContent=`${n}일치 기록을 불러왔어요.`;renderAll();
+  }catch(err){$('#bkMsg').textContent='백업 파일을 읽지 못했어요.'}
+  e.target.value='';
+};
+function renderGuide(){$('#setName').value=store.settings.name;$('#storeNote').textContent=mode==='cloud'?'일기는 내 계정에만 보이도록 안전하게 보관되며, 다른 기기에서 열어도 그대로 이어집니다. 그래도 가끔 백업 파일을 받아 두세요.':'지금은 이 브라우저에만 보관됩니다. 브라우저 기록을 지우면 사라질 수 있으니 백업 파일을 자주 받아 두세요.'}
+
+/* ───────── 화면 전환 ───────── */
+function showTab(t){
+  document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  $('#v-write').style.display=t==='write'?'block':'none';$('#v-archive').style.display=t==='archive'?'block':'none';$('#v-guide').style.display=t==='guide'?'block':'none';
+  if(t==='archive')renderArchive();if(t==='guide')renderGuide();if(t==='write'){renderSteps();renderHero()}
+}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){showTab(b.dataset.tab);window.scrollTo(0,0)}});
+function renderAll(){const a=document.activeElement;const typing=a&&a.closest&&a.closest('#steps')&&/INPUT|TEXTAREA/.test(a.tagName);if(!typing)renderSteps();renderHero();if($('#v-archive').style.display==='block')renderArchive()}
+renderSteps();renderHero();setStatus('','이 기기에 저장됨');
+
+/* ───────── 계정 보관(db) 연결 ───────── */
+(async()=>{
+  if(!window.claude||!window.claude.use)return;
+  try{dl=await window.claude.use('downloads')}catch(e){}
+  let db=null,user=null,uid=null;
+  try{[db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);uid=user?await user.id():null}catch(e){}
+  if(!db||!uid){setStatus('','이 기기에 저장됨');return}
+  try{col=db.collection('data/users/'+uid)}catch(e){col=null;return}
+  mode='cloud';setStatus('','불러오는 중');
+  let first=true;const timer=setTimeout(()=>setStatus('err','연결이 늦어요 — 이 기기에 보관 중'),10000);
+  col.onSnapshot(snap=>{
+    let changed=false;
+    for(const doc of snap.docs){if(dirty.has(doc.id))continue;const v=JSON.parse(JSON.stringify(doc.data()||{}));
+      if(doc.id==='settings'){store.settings=mergeSettings(v);changed=true}
+      else if(doc.id[0]==='d'){const k=doc.id.slice(1);const ex=store.days[k];if(!ex||(v.updated||0)>=(ex.updated||0)){store.days[k]=v;changed=true}}}
+    if(!snap.metadata.fromCache){clearTimeout(timer);setStatus('ok','안전하게 보관됨');
+      if(first){first=false;const have=new Set(snap.docs.map(x=>x.id));
+        for(const k of Object.keys(store.days)){if(!have.has('d'+k))persist('d'+k)}
+        if(!have.has('settings')&&(store.settings.name||store.settings.custom.upjang.length))persist('settings')}}
+    saveLocal();if(changed)renderAll();
+  },err=>{clearTimeout(timer);col=null;mode='local';setStatus('err','계정 보관 끊김 — 이 기기에 보관 중')});
+})();
+}
+</script>
+</body>
+</html>
