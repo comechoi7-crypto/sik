@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="googlebot" content="noindex, nofollow, noarchive">
+<title>단원 결석현황 분석 결과보고</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fdfdfb;color:#1d2120;font:16px/1.7 "Noto Sans KR",sans-serif}
+main{max-width:760px;margin:0 auto;padding:48px 20px 64px}
+h1{font:700 28px/1.3 "Noto Serif KR",serif;margin:0 0 6px}
+h2{font:700 19px/1.4 "Noto Serif KR",serif;margin:40px 0 12px;color:#0f5c56}
+.meta{color:#5b6461;font-size:14px;margin:0 0 28px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{border:1px solid #dfe3e1;border-radius:12px;background:#fff;padding:14px 16px}
+.kpi b{display:block;font-size:26px;color:#0f5c56;line-height:1.3}
+.kpi span{font-size:13px;color:#5b6461}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff}
+th,td{border-bottom:1px solid #e6e9e7;padding:9px 8px;text-align:center;white-space:nowrap}
+th{background:#f3f6f5;font-weight:500;color:#3a4341}
+tr.sum td{font-weight:700;background:#f8faf9}
+.bars{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:10px;font-size:13.5px}
+.track{position:relative;height:22px;background:#eef1f0;border-radius:6px}
+.fill{height:100%;border-radius:6px;background:#0f5c56}
+.fill.low{background:#b5522c}
+.tick{position:absolute;top:-3px;bottom:-3px;width:2px;background:#1d2120}
+.track em{position:absolute;right:8px;top:0;line-height:22px;font-style:normal;font-weight:700;font-size:12.5px}
+.legend{font-size:13px;color:#5b6461;margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;background:#0f5c56;margin-right:4px;vertical-align:-1px}
+.legend i.t{width:2px;height:12px;background:#1d2120;border-radius:0}
+ul{padding-left:20px;margin:0}li{margin-bottom:8px}
+.note{font-size:13.5px;color:#5b6461;border-left:3px solid #dfe3e1;padding:4px 12px;margin-top:20px}
+@media(max-width:520px){.kpis{grid-template-columns:1fr}.kpi b{font-size:22px}}
+</style></head>
+<body><main>
+<h1>단원 결석현황 분석 결과보고</h1>
+<p class="meta">대상: 진항2단 황○경 교무 · 기간: 원기107년 2월 ~ 111년 12월 · 자료: 진항2단 단원별 결석현황(출력일 111.12.04) · 작성: 수위단회사무처</p>
+
+<div class="kpis">
+<div class="kpi"><b>76.3%</b><span>5년 누계 출석률 (107~111년, 59회 중 45회 · 불참 14)</span></div>
+<div class="kpi"><b>65.7%</b><span>최근 3년 누계 출석률 (109~111년, 35회 중 23회 · 불참 12)</span></div>
+<div class="kpi"><b>36.4%</b><span>원기111년 출석률 (11회 중 4회)</span></div>
+</div>
+
+<h2>1. 기간별 현황</h2>
+<div class="table-wrap"><table>
+<tr><th>기간</th><th>소속</th><th>불참</th><th>출석률</th><th>소속 각단 평균</th><th>진항2단 평균</th></tr>
+<tr><td>107.02~108.01</td><td>10각단</td><td>1</td><td><b>91.7%</b></td><td>96.2%</td><td>85.3%</td></tr>
+<tr><td>108.02~109.01</td><td>10각단</td><td>1</td><td><b>91.7%</b></td><td>90.0%</td><td>89.3%</td></tr>
+<tr><td>109.02~110.01</td><td>10각단</td><td>2</td><td><b>83.3%</b></td><td>77.5%</td><td>83.3%</td></tr>
+<tr><td>110.02~111.01</td><td>8각단</td><td>3</td><td><b>75.0%</b></td><td>78.8%</td><td>83.7%</td></tr>
+<tr><td>111.02~111.12</td><td>8각단</td><td>7</td><td><b>36.4%</b></td><td>61.4%</td><td>75.1%</td></tr>
+<tr class="sum"><td>5년 누계 (107~111)</td><td>–</td><td>14</td><td>76.3%</td><td>–</td><td>–</td></tr>
+<tr class="sum"><td>최근 3년 누계 (109~111)</td><td>–</td><td>12</td><td>65.7%</td><td>–</td><td>–</td></tr>
+</table></div>
+
+<h2>2. 출석률 추이</h2>
+<div class="bars">
+<div class="row"><span>원기107년</span><div class="track"><div class="fill" style="width:91.7%"></div><div class="tick" style="left:85.3%"></div><em>91.7%</em></div></div>
+<div class="row"><span>원기108년</span><div class="track"><div class="fill" style="width:91.7%"></div><div class="tick" style="left:89.3%"></div><em>91.7%</em></div></div>
+<div class="row"><span>원기109년</span><div class="track"><div class="fill" style="width:83.3%"></div><div class="tick" style="left:83.3%"></div><em>83.3%</em></div></div>
+<div class="row"><span>원기110년</span><div class="track"><div class="fill" style="width:75%"></div><div class="tick" style="left:83.7%"></div><em>75.0%</em></div></div>
+<div class="row"><span>원기111년</span><div class="track"><div class="fill low" style="width:36.4%"></div><div class="tick" style="left:75.1%"></div><em>36.4%</em></div></div>
+</div>
+<p class="legend"><i></i>본인 출석률 &nbsp; <i class="t"></i> 진항2단 평균</p>
+
+<h2>3. 분석</h2>
+<ul>
+<li>원기107~109년(10각단 소속)에는 출석률 83~92%로, 소속 각단 및 진항2단 평균과 비슷하거나 그보다 높았습니다.</li>
+<li>8각단으로 소속이 바뀐 원기110년부터 불참이 늘기 시작해(3회), 원기111년에는 7회로 크게 늘었습니다.</li>
+<li>원기111년 불참 7회는 8각단 단원 12명 중 세 번째로 많은 수치입니다.</li>
+<li>원기111년에는 진항2단 전체 불참도 203회(1인 평균 2.74회)로 늘었습니다. 그러나 본인 불참은 단 평균의 약 2.6배로, 전체 증가 추세만으로는 설명이 어렵습니다.</li>
+</ul>
+
+<h2>4. 향후 살펴볼 점</h2>
+<ul>
+<li>원기111년 불참이 집중된 시기와 사유(근무지·업무 일정, 건강, 각단 회합 시간 등)를 확인해 볼 필요가 있습니다.</li>
+<li>확인 결과에 따라 각단장님과 함께 참석 여건을 살피는 방향으로 검토하겠습니다.</li>
+</ul>
+
+<p class="note">출석률은 단회를 매월 1회 개최한 것으로 보고 계산했습니다(107~110년 각 12회, 111년은 12월까지 11회). 실제 개최 횟수가 다르면 수치가 달라질 수 있습니다. 동료 단원의 개인별 수치는 싣지 않았습니다.</p>
+</main></body></html>
