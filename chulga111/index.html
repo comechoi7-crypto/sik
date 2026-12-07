@@ -34,6 +34,14 @@ h2{font:700 19px/1.4 "Noto Serif KR",serif;margin:40px 0 12px;padding-bottom:6px
 .tl p{margin:4px 0 0;font-size:15px}
 .tl .muted{color:var(--soft)}
 .key{background:var(--accbg);border-left:4px solid var(--acc);border-radius:6px;padding:10px 12px;font-weight:700}
+.seat{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0 8px;font-size:14px;text-align:center}
+.stage{background:var(--panel);border-radius:8px;padding:8px;font:700 15px "Noto Serif KR",serif;letter-spacing:.3em;margin-bottom:10px}
+.sg{display:grid;grid-template-columns:1fr 28px 1fr;gap:6px;margin-top:6px;align-items:stretch}
+.sg>div{border:1px solid var(--line);border-radius:6px;padding:6px 4px;line-height:1.45}
+.sg>div.em0{border:none}
+.sg>div.me{border:2px solid var(--acc);background:var(--accbg);color:var(--acc)}
+.sg span{font-size:11px;color:var(--soft);line-height:1.2}
+.sg>b{font-weight:700;color:var(--soft)}
 .note{color:var(--warn);font-size:14.5px}
 .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 6px}
 .st{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;background:var(--panel);font-size:14.5px}
@@ -66,6 +74,17 @@ footer{margin-top:44px;font-size:13px;color:var(--soft)}
 <div><dt>동선 안내</dt><dd>윤항구 교무 (불단 아래 우측)</dd></div>
 <div><dt>사회</dt><dd>감산 이인성 교화훈련부장</dd></div>
 </dl>
+
+<h2>좌석 안내</h2>
+<p>중앙단원 두 분의 자리는 <b>불단 아래 다C열</b>입니다. 출가서원인 바로 뒤, 추천교무진 다음 줄입니다.</p>
+<div class="seat">
+<div class="stage">불 단</div>
+<div class="sg"><b>나열</b><span></span><b>다열</b></div>
+<div class="sg"><div>A · 출가서원인 1·2·3</div><span>중<br>앙<br>통<br>로</span><div>A · 출가서원인 4·5·6</div></div>
+<div class="sg"><div>B · 추천교무진</div><span></span><div>B · 추천교무진</div></div>
+<div class="sg"><div class="em0"></div><span></span><div class="me">C · 교정원장, 감찰원장,<br><b>중앙단원 2</b>, 수위단원 예비석</div></div>
+</div>
+<p class="muted" style="font-size:14px;color:var(--soft)">가열 B·C에는 간부진·중앙교의회의장·대학원대학교 총장, 가열 D·E에는 지도교무·예비교무가 앉습니다. 진행시트에 다C열 안의 자리 순서는 나와 있지 않아 현장 안내(윤항구 교무)를 따릅니다.</p>
 
 <h2>중앙단원 동선</h2>
 <ol class="tl">
