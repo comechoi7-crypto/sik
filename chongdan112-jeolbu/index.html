@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>원기 112년 총단회 절부합절</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a090c;--ink:#eadfc4;--mute:#7f748a;--gold:#d4ae57;--gold2:#ecd189;--card:#110e14;--line:#4b3f57}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 50% 46%,#1d1822 0,#121015 45%,var(--bg) 75%) fixed var(--bg);color:var(--ink);font:16px/1.55 "Noto Serif KR",serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<style>
+#veil{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:28px;background:var(--bg);transition:opacity 1.8s}
+#veil svg{width:72px;height:72px}
+#veil button{font-size:17px;letter-spacing:.2em;color:var(--gold2);padding:12px 22px;border:1px solid #d4ae5755;border-radius:2px;min-height:44px}
+#veil small{color:var(--mute);letter-spacing:.3em;font-size:13px}
+</style>
+<div id="veil">
+ <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#d4ae57" stroke-width="4"/></svg>
+ <small>원기 112년 총단회</small>
+ <button id="start">절부합절을 시작합니다</button>
+</div>
+
+<main id="main" style="opacity:0;transition:opacity 2.2s .3s">
+<style>
+header{text-align:center;padding:30px 16px 18px}
+header small{color:var(--mute);font-size:13px;letter-spacing:.35em}
+header h1{margin:4px 0 0;font:600 clamp(26px,6vw,38px)/1.1 "Noto Serif KR",serif;letter-spacing:.3em;color:var(--gold2);padding-left:.3em}
+</style>
+<header><small>원기 112년 총단회</small><h1>절부합절</h1></header>
+
+<style>
+.wrap{padding:10px 8px 0}
+.board{position:relative;width:min(100%,640px);aspect-ratio:1;margin:0 auto;container-type:inline-size}
+.board>svg.bg{position:absolute;inset:0;width:100%;height:100%;color:var(--line);overflow:visible}
+.ilwon{stroke:var(--gold);stroke-width:.55;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 5s ease-in-out .8s}
+.board.full .ilwon{stroke-dashoffset:0}
+.p{position:absolute;left:50%;top:50%;width:9.5cqw;height:17cqw;transform:translate(-50%,-50%) rotate(calc(var(--a)*1deg)) translate(calc(var(--x)*10.4cqw),calc(var(--r)*-1cqw))}
+.seat{border:1px dashed #d4ae5750;border-radius:1cqw;padding:0;display:grid;place-items:center}
+.seat .lab{color:var(--mute);font-weight:400}
+.lab{position:relative;display:block;font-weight:600;font-size:max(11px,2.3cqw);line-height:1.15;text-align:center;white-space:nowrap}
+.lab em{display:block;font-style:normal;font-weight:400;font-size:max(10px,2cqw)}
+.lab b{display:block;margin-top:.5cqw;font-size:max(11px,2.2cqw);color:var(--gold2)}
+.card{pointer-events:none;border:1px solid var(--gold);border-radius:1cqw;background:linear-gradient(#1c1720,var(--card));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45cqw;padding:.6cqw 0;overflow:hidden;opacity:0;
+ transform:translate(-50%,-50%) rotate(calc(var(--a)*1deg)) translate(calc(var(--x)*10.4cqw),calc(var(--r)*-1cqw)) scale(.6);
+ transition:transform 1s ease,opacity .9s ease,filter .5s}
+.card::after{content:'';position:absolute;inset:.45cqw;border:1px solid #d4ae5740;border-radius:.6cqw;pointer-events:none}
+.p.head{width:11cqw;height:19cqw}
+.card.head{border:1.5px solid var(--gold2);box-shadow:0 0 2.5cqw #d4ae5730}
+.card.head::after{border-color:#ecd18980}
+.card.head .em{width:7cqw;height:7cqw}
+.card.head .lab{font-size:max(10px,2.2cqw)}.card.head .lab b{font-size:max(11px,2.4cqw)}
+.card .em{flex:none;width:5.6cqw;height:5.6cqw;margin-bottom:.3cqw}
+.card .lab{font-size:max(9px,1.9cqw)}.card .lab em{font-size:max(9px,1.7cqw)}.card .lab b{margin-top:.25cqw;font-size:max(10px,2cqw)}
+.card .t{margin-top:.3cqw;font-size:max(8px,1.1cqw);line-height:1;color:#d4ae57aa;letter-spacing:.05em;white-space:nowrap}
+@container (max-width:599px){.card .t{display:none}.card{gap:0}.card .lab b{margin-top:0}}
+.card.on,.card.build{transform:translate(-50%,-50%) rotate(calc(var(--a)*1deg)) translate(calc(var(--x)*10.4cqw),calc(var(--r)*-1cqw))}
+.card.on{opacity:1}
+.card.build{opacity:calc(.06 + var(--p)*.94);filter:blur(calc((1 - var(--p))*2.5px)) grayscale(calc(1 - var(--p)));transition:opacity .6s,filter .6s}
+.big path{fill:none;stroke-width:1.3}
+.big .b0{stroke:#cfb46a;opacity:.4;transition:opacity 1.2s}
+.big .half .b0{opacity:.9}
+.big .b1{stroke:#d9d4c7;opacity:0;transform-origin:0 0;transform:scale(.9);filter:drop-shadow(0 0 0 #f3d47a00);transition:opacity 1.6s,transform 1.6s ease,stroke 7s ease-in-out 2.5s,filter 7s ease-in-out 2.5s}
+.board.full .big .b1{stroke:#e2c070;filter:drop-shadow(0 0 .5px #f3d47a99)}
+.big .whole .b0{opacity:0}.big .whole .b1{opacity:1;transform:none}
+.pt{position:absolute;left:0;top:0;width:4.4cqw;height:4.4cqw;margin:-2.2cqw 0 0 -2.2cqw;border-radius:50%;background:radial-gradient(circle,#fffbe6 0,#ffe39a 28%,#e8b347 50%,#e8b34700 72%);box-shadow:0 0 2.2cqw .4cqw #f1c25a55;color:#6b4a0e;font:700 max(8px,1.8cqw)/4.4cqw "Noto Serif KR",serif;text-align:center;pointer-events:none;z-index:2}
+.pt.dot{width:2.6cqw;height:2.6cqw;margin:-1.3cqw 0 0 -1.3cqw}
+.done{text-align:center;margin:26px 0 0;opacity:0;transition:opacity 2.5s 4.5s}
+.done strong{display:block;font-size:clamp(22px,5vw,30px);font-weight:600;letter-spacing:.35em;padding-left:.35em;color:var(--gold2)}
+.done span{color:var(--mute);font-size:14px;letter-spacing:.15em}
+.board.full+.done{opacity:1}
+</style>
+<div class="wrap">
+ <div class="board" id="board">
+  <svg class="bg" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor">
+   <circle cx="50" cy="50" r="47" stroke-width=".3"/>
+   <circle cx="50" cy="50" r="27.5" stroke-width=".3"/>
+   <g id="spokes" stroke-width=".25"></g>
+   <g class="big" id="big"></g>
+   <circle class="ilwon" cx="50" cy="50" r="49.3" pathLength="1" transform="rotate(-90 50 50)"/>
+  </svg>
+ </div>
+ <p class="done"><strong>총단 합절</strong><span id="date"></span></p>
+</div>
+
+<style>
+.foot{display:flex;justify-content:center;align-items:center;gap:6px;padding:28px 16px 30px;opacity:.4;transition:opacity .3s;font-size:13px;color:var(--mute)}
+.foot:hover,.foot:focus-within{opacity:1}
+.foot button{min-height:44px;padding:0 14px}
+</style>
+<div class="foot"><button id="all">시연</button>·<button id="reset">초기화</button>·<span><span id="n">0</span> / 19</span></div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id), board=$('board'), KEY='chongdan112-hapjeol';
+// 문왕팔괘 배치(단기와 같음): 위 이괘, 시계방향. 괘는 초효(안쪽)부터 1=양효
+const dirs=[['이',0,'101','離'],['곤',45,'000','坤'],['태',90,'110','兌'],['건',135,'111','乾'],['감',180,'010','坎'],['간',225,'001','艮'],['진',270,'100','震'],['손',315,'011','巽']];
+const names={건1:'나상호',건2:'오정도',감1:'모경희',감2:'김도천',간1:'정상덕',간2:'유형진',진1:'이형덕',진2:'양제우',손1:'이귀인',손2:'강덕제',이1:'민성효',이2:'전도연',곤1:'오은도',곤2:'김선명',태1:'양원석',태2:'백광문'};
+const seats=[{n:'중앙',s:'',nm:'박중훈',a:0,x:-1.08,r:0,k:'jung',h:'中'},{n:'총단장',s:'',nm:'성도종',a:0,x:0,r:0,k:'head',h:'團'},{n:'중앙',s:'',nm:'이경열',a:0,x:1.08,r:0,k:'jung',h:'中'},
+ ...dirs.flatMap(([d,a,,h])=>[1,2].map(k=>({n:d+'항',s:k+'단',nm:names[d+k],d,a,h,x:k==1?-.5:.5,r:37})))];
+let st=[];try{st=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, wait=ms=>new Promise(r=>setTimeout(r,ms));
+$('date').textContent='원기 112년 9월';
+
+// 절부 문양: 세 겹 고리로 그린 팔괘 (안쪽 고리가 초효)
+const arc=(r,a1,a2)=>{const p=a=>[r*Math.sin(a*Math.PI/180),-r*Math.cos(a*Math.PI/180)].map(v=>v.toFixed(2)).join(' ');return `M${p(a1)}A${r} ${r} 0 0 1 ${p(a2)}`};
+const triArc=(a,b,R=[28,36,44])=>R.map((r,j)=>b[j]=='1'?arc(r,a-18,a+18):arc(r,a-18,a-3)+arc(r,a+3,a+18)).join('');
+// 단기 문양: 일곱 괘는 금빛, 자기 괘는 은빛으로 한 칸 바깥에
+const triOut=(a,b)=>[33,41,49].map((r,j)=>b[j]=='1'?arc(r,a-18,a+18):arc(r,a-18,a-3)+arc(r,a+3,a+18)).join('');
+const pth=(d,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="6.5"/>`;
+const sym=(id,body)=>`<symbol id="${id}" viewBox="-56 -56 112 112">${body}</symbol>`;
+$('defs').innerHTML=sym('emb',pth(dirs.map(([,a,b])=>triArc(a,b)).join(''),'#d9c47c'))+
+ dirs.map(([d,a,b])=>sym('e-'+d,pth(dirs.filter(x=>x[0]!=d).map(([,a,b])=>triArc(a,b)).join(''),'#d9c47c')+pth(triOut(a,b),'#e9e9ee'))).join('');
+
+$('spokes').innerHTML=dirs.map(([,a])=>`<line x1="50" y1="22" x2="50" y2="3" transform="rotate(${a} 50 50)"/>`).join('');
+// 가운데 큰 단기 문양: 항의 1단·2단이 모두 합절되면 그 괘가 흰색으로 한 칸 나옴
+$('big').innerHTML=dirs.map(([d,a,b])=>`<g id="b-${d}" transform="translate(50 50)"><path class="b0" d="${triArc(a,b,[19.6,21.8,24])}"/><path class="b1" d="${triArc(a,b,[21.8,24,26.2])}"/></g>`).join('');
+const lab=(s,nm)=>`<span class="lab">${s.n}${s.s?`<em>${s.s}</em>`:''}${nm?`<b>${s.nm}</b>`:''}</span>`;
+// 문양은 방위를 지키고(자기 괘가 바깥), 가운데 한자는 카드 글씨와 같은 방향
+const em=s=>`<svg class="em" viewBox="-56 -56 112 112" aria-hidden="true"><use href="#${s.d?'e-'+s.d:'emb'}" x="-56" y="-56" width="112" height="112"/><text y="10.5" text-anchor="middle" font-size="30" font-weight="700" fill="#ececf0">${s.h}</text></svg>`;
+board.insertAdjacentHTML('beforeend',seats.map((s,i)=>{const v=`--a:${s.a};--x:${s.x};--r:${s.r}`;return(
+ `<button class="p seat${s.k=='head'?' head':''}" style="${v}" data-i="${i}" aria-pressed="false" aria-label="${s.n} ${s.s} ${s.nm} 절부">${lab(s)}</button>`+
+ `<div class="p card${s.k=='head'?' head':''}" style="${v}" id="c${i}">${em(s)}${lab(s,1)}<span class="t">敎化團節符</span></div>`)}).join(''));
+
+let wasFull=null;
+const sweep=()=>seats.forEach((s,i)=>$('c'+i).animate([{filter:'none'},{filter:'brightness(1.6) drop-shadow(0 0 8px #ffd77a)'},{filter:'none'}],{duration:1100,delay:1800+(s.r?s.a/45*260+(s.x>0?130:0):2300+(s.k=='head'?300:0)),easing:'ease-in-out'}));
+const paint=()=>{
+ dirs.forEach(([d])=>{const k=seats.filter((s,i)=>s.d==d&&st[i]).length,g=$('b-'+d);g.classList.toggle('half',k==1);g.classList.toggle('whole',k==2)});
+ seats.forEach((s,i)=>{$('c'+i).classList.toggle('on',!!st[i]);board.querySelector(`[data-i="${i}"]`).setAttribute('aria-pressed',!!st[i])});
+ const n=seats.filter((_,i)=>st[i]).length;
+ $('n').textContent=n;board.classList.toggle('full',n==seats.length);
+ if(n==seats.length&&wasFull===false&&!calm)sweep();wasFull=n==seats.length;
+};
+
+let gen=0;
+// 항단: 각단(角) 아홉이 자기 방위 구역에서 모여들고, 중앙: 여덟 방위의 빛이 모여듦. 하나 닿을 때마다 절부가 선명해짐
+const on=i=>new Promise(done=>{
+ const c=$('c'+i),s=seats[i];
+ if(st[i]||c.classList.contains('build'))return done();
+ const fin=()=>{c.classList.remove('build');st[i]=true;save();paint();
+  if(!calm)c.animate([{filter:'brightness(1.5)'},{filter:'none'}],{duration:1600,easing:'ease-out'});done()};
+ if(calm)return fin();
+ const g=gen;
+ if(s.k=='head'){ // 총단장: 위에서 천천히 내려앉음
+  c.classList.add('on');
+  c.animate([{opacity:0,filter:'blur(4px)',transform:'translate(-50%,-50%) translateY(-6cqw)'},{opacity:1,filter:'blur(0)',transform:'translate(-50%,-50%)'}],{duration:3600,easing:'cubic-bezier(.25,.1,.25,1)'}).onfinish=()=>{if(g==gen){st[i]=true;save();paint();done()}};
+  return;
+ }
+ const br=board.getBoundingClientRect(),W=br.width,cr=c.getBoundingClientRect();
+ const tx=cr.left+cr.width/2-br.left,ty=cr.top+cr.height/2-br.top;
+ const from=s.r?[...Array(9)].map(()=>{const f=(s.a+(Math.random()*42-21))*Math.PI/180,d=W*(.29+Math.random()*.2);return[W/2+Math.sin(f)*d,W/2-Math.cos(f)*d]})
+  :dirs.map(([,a])=>{const f=a*Math.PI/180;return[W/2+Math.sin(f)*W*.22,W/2-Math.cos(f)*W*.22]});
+ c.style.setProperty('--p',0);c.classList.add('build');
+ let n=0;
+ from.forEach(([sx,sy],k)=>{
+  const p=document.createElement('span');p.className=s.r?'pt':'pt dot';p.textContent=s.r?'角':'';board.append(p);
+  p.animate([{transform:`translate(${sx}px,${sy}px) scale(.6)`,opacity:0},{opacity:.35,offset:.3},
+   {transform:`translate(${tx}px,${ty}px) scale(1.05)`,opacity:1,offset:.92},{transform:`translate(${tx}px,${ty}px) scale(.3)`,opacity:0}],
+   {duration:s.r?1000:1900,delay:s.r?k*110:k*60,easing:'ease-in-out',fill:'both'}).onfinish=()=>{
+    p.remove();if(g!=gen)return;
+    c.animate([{boxShadow:'0 0 0 0 #ffd77a00'},{boxShadow:'0 0 14px 2px #ffd77acc'},{boxShadow:'0 0 0 0 #ffd77a00'}],{duration:520});
+    c.style.setProperty('--p',++n/from.length);if(n==from.length)setTimeout(fin,350);
+   };
+ });
+});
+board.addEventListener('click',e=>{const b=e.target.closest('.seat');if(!b)return;const i=+b.dataset.i;if(st[i]){st[i]=false;save();paint()}else on(i)});
+const clear=()=>{gen++;st=[];board.querySelectorAll('.pt').forEach(p=>p.remove());board.querySelectorAll('.build').forEach(c=>c.classList.remove('build'));save();paint()};
+$('reset').addEventListener('click',clear);
+// 시연: 건항부터 건감간진손이곤태 → 상임중앙·중앙 → 총단장, 하나씩 고요히
+const ring=[...'건감간진손이곤태'].flatMap(d=>seats.flatMap((s,i)=>s.d==d?[i]:[]));
+$('all').addEventListener('click',async()=>{clear();const g=gen;
+ for(const [i,pause] of [...ring.map(i=>[i,700]),[0,1600],[2,900],[1,1800]]){await wait(pause);if(g!=gen)return;await on(i)}});
+$('start').addEventListener('click',()=>{const v=$('veil');v.style.opacity=0;$('main').style.opacity=1;setTimeout(()=>v.remove(),calm?0:1900)});
+paint();
+}
+</script>
+</body>
+</html>
