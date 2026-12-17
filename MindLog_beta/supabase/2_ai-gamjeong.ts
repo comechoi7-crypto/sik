@@ -19,7 +19,9 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return out(405, { code: "method" });
 
-  const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  // 새 키 방식(SUPABASE_SECRET_KEYS)과 옛 방식(SUPABASE_SERVICE_ROLE_KEY) 모두 지원
+  const secret = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}").default;
+  const admin = createClient(Deno.env.get("SUPABASE_URL")!, secret);
   const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer /, "");
   const { data: u } = await admin.auth.getUser(jwt);
   if (!u?.user) return out(401, { code: "not_granted", message: "로그인이 필요합니다." });
