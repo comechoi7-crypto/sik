@@ -45,10 +45,12 @@ Deno.serve(async (req) => {
       "anthropic-version": "2023-06-01",
       "content-type": "application/json",
     },
-    body: JSON.stringify({ model: MODEL, max_tokens: 1200, messages: [{ role: "user", content: input }] }),
+    body: JSON.stringify({ model: MODEL, max_tokens: 4000, messages: [{ role: "user", content: input }] }),
   });
   if (!r.ok) return out(502, { code: "upstream", message: "AI 응답을 받지 못했습니다." });
   const j = await r.json();
-  const text = (j.content || []).filter((c: { type: string }) => c.type === "text").map((c: { text: string }) => c.text).join("");
+  let text = (j.content || []).filter((c: { type: string }) => c.type === "text").map((c: { text: string }) => c.text).join("");
+  // 모델이 속으로 생각하는 데도 한도를 쓰므로, 그래도 끊기면 알려 줌
+  if (j.stop_reason === "max_tokens") text = (text ? text + " … " : "") + "(답이 길어 여기서 끊겼습니다. 다시 눌러 주세요)";
   return out(200, { text });
 });
