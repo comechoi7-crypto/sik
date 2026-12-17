@@ -382,7 +382,7 @@ body[data-sec=m] .months button{background:light-dark(#C3CEE6,#2c3a5c);opacity:1
 #mldlg{border:0;border-radius:14px;padding:22px;max-width:360px;width:calc(100% - 32px);box-shadow:0 10px 40px rgba(0,0,0,.25)}
 #mldlg h3{margin:0 0 12px}#mldlg label{display:block;margin:8px 0;font-size:14px}
 #mldlg input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px;font:inherit;border:1px solid #ccc;border-radius:8px}
-#mldlg .mlnote{font-size:12.5px;color:#666;margin:10px 0 4px}#mldlg .mlmsg{font-size:13px;color:#b04a3c;min-height:1em;margin:4px 0}
+#mldlg .mlfg{border:0;background:none;padding:0;color:#3D7C7E;text-decoration:underline;font-size:12.5px}#mldlg2{border:0;border-radius:14px;padding:22px;max-width:360px;width:calc(100% - 32px);box-shadow:0 10px 40px rgba(0,0,0,.25)}#mldlg2 input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px;font:inherit;border:1px solid #ccc;border-radius:8px}#mldlg2 button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid rgba(0,0,0,.2);background:#fff}#mldlg2 .mlmsg{font-size:13px;color:#b04a3c;min-height:1em}#mldlg .mlnote{font-size:12.5px;color:#666;margin:10px 0 4px}#mldlg .mlmsg{font-size:13px;color:#b04a3c;min-height:1em;margin:4px 0}
 </style>
 <main class="wrap" id="view"></main>
 <button type="button" id="rq-fab" aria-expanded="false">연구 과제 점검</button>
@@ -411,8 +411,10 @@ const hm=t=>new Date(t).toTimeString().slice(0,5);
 const bar=()=>{const b=$q('#mlauth');if(!b)return;
   if(ses){const nm=ses.user.user_metadata?.name||ses.user.email;b.innerHTML='<span></span> <span class="mls"></span> <button type="button" data-mlout>로그아웃</button>';b.firstChild.textContent=nm+'님';b.querySelector('.mls').textContent=lastAt?'· 서버 저장 '+lastAt:'· 서버에 연결됨'}
   else b.innerHTML='<span>로그인하면 일기가 서버에도 저장되고 AI 감정을 쓸 수 있습니다.</span> <button type="button" data-mlin>로그인 · 가입</button>'};
-async function push(){if(!ses)return;const{error}=await sb.from('diaries').upsert({user_id:ses.user.id,data:local(),updated_at:new Date().toISOString()});
-  if(!error){lastAt=hm(Date.now());bar()}else{const s=$q('#mlauth .mls');if(s)s.textContent='· 서버 저장 실패(이 기기에는 저장됨)'}}
+async function push(){if(!ses)return false;const{error}=await sb.from('diaries').upsert({user_id:ses.user.id,data:local(),updated_at:new Date().toISOString()});
+  if(!error){lastAt=hm(Date.now());bar();return true}const s=$q('#mlauth .mls');if(s)s.textContent='· 서버 저장 실패(이 기기에는 저장됨)';return false}
+// 자주 나오는 오류를 한국어로
+const ko=m=>{const s=String(m||'');const w=s.match(/after (\d+) seconds/);return w?w[1]+'초 뒤에 다시 시도해 주세요.':/Invalid login/i.test(s)?'이메일이나 비밀번호가 맞지 않습니다.':/not confirmed|confirm/i.test(s)?'메일함의 확인 링크를 먼저 눌러 주세요.':/already registered|already been registered/i.test(s)?'이미 가입된 메일입니다. 로그인해 주세요.':/at least|weak/i.test(s)?'비밀번호를 6자 이상, 더 길게 정해 주세요.':/rate limit/i.test(s)?'메일을 너무 자주 보냈습니다. 잠시 뒤 다시 시도해 주세요.':/fetch|network/i.test(s)?'인터넷 연결을 확인해 주세요.':'다시 시도해 주세요. ('+s+')'};
 const orig=Storage.prototype.setItem;
 Storage.prototype.setItem=function(k,v){orig.call(this,k,v);if(this===localStorage&&KEYS.includes(k)&&ses){clearTimeout(pushT);pushT=setTimeout(push,1500)}};
 async function pull(){const{data}=await sb.from('diaries').select('data').eq('user_id',ses.user.id).maybeSingle();
@@ -424,23 +426,30 @@ function dlg(){const d=document.createElement('dialog');d.id='mldlg';d.innerHTML
 <label>법명(처음 가입할 때만)<input name="nm" autocomplete="name"></label>
 <p class="mlnote">적은 일기는 서버에 저장되며, 수위단회사무처가 데이터 관리를 위해 열람합니다. AI 감정은 관리자 승인 뒤에 쓸 수 있습니다.</p>
 <p class="mlmsg" aria-live="polite"></p>
-<div><button value="in">로그인</button> <button value="up">가입</button> <button value="x" formnovalidate>닫기</button></div></form>`;
+<div><button value="in">로그인</button> <button value="up">가입</button> <button value="x" formnovalidate>닫기</button></div>
+<p class="mlnote"><button type="button" class="mlfg" data-mlforgot>비밀번호를 잊으셨나요?</button></p></form>`;
   document.body.append(d);const f=d.querySelector('form'),msg=d.querySelector('.mlmsg');
   f.addEventListener('submit',async e=>{const v=e.submitter?.value;if(v==='x')return;e.preventDefault();const em=f.em.value.trim(),pw=f.pw.value;
     msg.textContent='잠시만요…';
     const r=v==='up'?await sb.auth.signUp({email:em,password:pw,options:{data:{name:f.nm.value.trim()},emailRedirectTo:location.href.split('#')[0]}}):await sb.auth.signInWithPassword({email:em,password:pw});
-    if(r.error){msg.textContent=r.error.message.includes('Invalid login')?'이메일이나 비밀번호가 맞지 않습니다.':r.error.message.includes('confirm')?'메일함의 확인 링크를 먼저 눌러 주세요.':'다시 시도해 주세요: '+r.error.message;return}
+    if(r.error){msg.textContent=ko(r.error.message);return}
     if(v==='up'&&!r.data.session){msg.textContent='확인 메일을 보냈습니다. 메일의 링크를 누른 뒤 로그인해 주세요.';return}
-    d.close()});return d}
+    d.close()});
+  d.querySelector('[data-mlforgot]').addEventListener('click',async()=>{const em=f.em.value.trim();if(!em){msg.textContent='이메일을 먼저 적어 주세요.';return}msg.textContent='잠시만요…';
+    const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.href.split('#')[0]});msg.textContent=error?ko(error.message):'비밀번호를 새로 정하는 링크를 메일로 보냈습니다. 메일의 링크를 눌러 주세요.'});return d}
+// 메일의 재설정 링크로 돌아왔을 때 새 비밀번호 정하기
+function resetDlg(){const d=document.createElement('dialog');d.id='mldlg2';d.innerHTML=`<form method="dialog"><h3>새 비밀번호 정하기</h3><label>새 비밀번호(6자 이상)<input name="pw" type="password" required minlength="6" autocomplete="new-password"></label><p class="mlmsg" aria-live="polite"></p><div><button value="ok">바꾸기</button></div></form>`;
+  document.body.append(d);const f=d.querySelector('form'),msg=d.querySelector('.mlmsg');
+  f.addEventListener('submit',async e=>{e.preventDefault();msg.textContent='잠시만요…';const{error}=await sb.auth.updateUser({password:f.pw.value});if(error){msg.textContent=ko(error.message);return}msg.style.color='#2e6b3a';msg.textContent='바꿨습니다. 이제 새 비밀번호로 로그인됩니다.';setTimeout(()=>d.close(),1500)});d.showModal()}
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-mlin],[data-mlout]');if(!t)return;
   if(t.dataset.mlin!=null)($q('#mldlg')||dlg()).showModal();
-  else{await push();await sb.auth.signOut();KEYS.forEach(k=>localStorage.removeItem(k));location.reload()}});
+  else{if(!await push()){alert('서버에 저장하지 못해 로그아웃을 멈췄습니다. 인터넷 연결을 확인한 뒤 다시 눌러 주세요. 일기는 이 기기에 그대로 있습니다.');return}await sb.auth.signOut();KEYS.forEach(k=>localStorage.removeItem(k));location.reload()}});
 const boot=()=>{const b=document.createElement('div');b.id='mlauth';document.body.prepend(b);bar();
   const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
   s.onload=async()=>{sb=supabase.createClient(SB_URL,SB_KEY);
     ses=(await sb.auth.getSession()).data.session;bar();
     if(ses&&!sessionStorage.getItem('ml-pulled'))await pull();else if(ses)lastAt='';sessionStorage.removeItem('ml-pulled');
-    sb.auth.onAuthStateChange((ev,s2)=>{const was=!!ses;ses=s2;bar();if(ev==='SIGNED_IN'&&!was)pull()})};
+    sb.auth.onAuthStateChange((ev,s2)=>{const was=!!ses;ses=s2;bar();if(ev==='PASSWORD_RECOVERY'){setTimeout(resetDlg,0);return}if(ev==='SIGNED_IN'&&!was)pull()})};
   document.head.append(s)};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',boot):boot();
 })();
