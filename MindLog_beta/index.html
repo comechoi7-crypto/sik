@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>매일에서 3년까지 — 출가교화단 공부 일기 (베타)</title>
+<title>MindLog · 공부 일기 (베타)</title>
 <meta name="claude:search" content="원불교 출가교화단의 상시일기(매일), 월 누계(매월), 신분검사(매년), 법위사정(3년)을 하나의 흐름으로 잇는 시범 도구입니다. 상시일기에 계문 범과와 유무념을 적으면 월·연 누계와 신분검사 부당등급 제안값이 따라 바뀌고, 3년치가 교도 법위 기초 조사서 칸 순서로 모여 단장이 판단하는 화면까지 이어집니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1609,7 +1609,7 @@ document.body.insertAdjacentHTML('beforeend',`<div id="svst" role="status" aria-
 ['input','change'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.closest?.('#me-panel,#rq'))return;svSoon()}));
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('#me-panel,#rq,#flow,.role'))return;if(b.dataset.savenow){if(saveD()){const m=$('#svmsg');if(m)m.textContent='저장했습니다 · '+svHM(SVAT)}return}svSoon()});
 // 머리는 얇게: 제목·설명·예시 안내·시범판 도구(본인/단장, 연구용 보기)는 맨 아래 안내로
-{const hd=document.querySelector('header.hero .wrap');if(hd){const h=hd.querySelector('h1'),mv=[h,h?.nextElementSibling,hd.querySelector('.sample')],tl=[hd.querySelector('.role'),document.getElementById('b-rs')],ft=document.createElement('footer');ft.className='foot';if(h)h.textContent='매일에서 3년까지 · 시범판';ft.innerHTML='<div class="wrap"><div class="ftl"></div><div class="ftb"><p class="ftq">문의 : 수위단회사무처 출가교화단과 최광식 · <a href="https://comechoi7-crypto.github.io/sik/MindLogGuide/" target="_blank" rel="noopener">사용 안내서 ↗</a></p><div class="ftt"><span>시범판 도구</span></div></div></div>';mv.forEach(e=>e&&ft.querySelector('.ftl').append(e));{const n=document.createElement('p');n.className='ftn';n.textContent="AI 감정·소견은 로그인하면 쓸 수 있습니다.";ft.querySelector('.wrap').append(n)}tl.forEach(e=>e&&ft.querySelector('.ftt').append(e));document.body.append(ft)}const fl=document.getElementById('flow');if(fl){fl.classList.add('bnav');document.body.append(fl)}}
+{const hd=document.querySelector('header.hero .wrap');if(hd){const h=hd.querySelector('h1'),mv=[h,h?.nextElementSibling,hd.querySelector('.sample')],tl=[hd.querySelector('.role'),document.getElementById('b-rs')],ft=document.createElement('footer');ft.className='foot';if(h)h.textContent='MindLog · 공부 일기 (베타)';ft.innerHTML='<div class="wrap"><div class="ftl"></div><div class="ftb"><p class="ftq">문의 : 수위단회사무처 출가교화단과 최광식 · <a href="https://comechoi7-crypto.github.io/sik/MindLogGuide/" target="_blank" rel="noopener">사용 안내서 ↗</a></p><div class="ftt"><span>시범판 도구</span></div></div></div>';mv.forEach(e=>e&&ft.querySelector('.ftl').append(e));{const n=document.createElement('p');n.className='ftn';n.textContent="AI 감정·소견은 로그인하면 쓸 수 있습니다.";ft.querySelector('.wrap').append(n)}tl.forEach(e=>e&&ft.querySelector('.ftt').append(e));document.body.append(ft)}const fl=document.getElementById('flow');if(fl){fl.classList.add('bnav');document.body.append(fl)}}
 render();
 PK.forEach(k=>$('#mp-'+k).value=PROFILE[k]||'');$('#mp-open').checked=OPEN;rstk();
 // 말로 적기: 받아쓰기를 쓸 수 있는 브라우저에서만 단추가 보임
