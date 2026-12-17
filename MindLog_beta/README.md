@@ -2,7 +2,7 @@
 
 Claude 베타판을 GitHub로 옮기고, 회원가입·서버 저장·AI 감정을 붙인 시험판입니다.
 
-- 페이지: https://comechoi7-crypto.github.io/sik/MindLog_beta/
+- 페이지: https://comechoi7-crypto.github.io/sik/MindLog_beta/ (Supabase 연결됨)
 - 서버: Supabase 한 곳(가입·일기 저장·AI 중계)
 - AI: 관리자 Claude API 계정(기본 모델 claude-haiku-5-5), 승인된 단원만, 한 사람 하루 30번
 
