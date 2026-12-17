@@ -1,0 +1,31 @@
+# MindLog 베타 · 자체 가입판
+
+Claude 베타판을 GitHub로 옮기고, 회원가입·서버 저장·AI 감정을 붙인 시험판입니다.
+
+- 페이지: https://comechoi7-crypto.github.io/sik/MindLog_beta/
+- 서버: Supabase 한 곳(가입·일기 저장·AI 중계)
+- AI: 관리자 Claude API 계정(기본 모델 claude-haiku-5-5), 승인된 단원만, 한 사람 하루 30번
+
+Supabase 설정 전에는 지금처럼 일기가 그 기기에만 저장됩니다.
+
+## 설정 순서 (관리자가 한 번)
+
+1. **Supabase 가입·프로젝트 만들기**: supabase.com → New project. 이름은 `MindLog`, 지역은 `Northeast Asia (Seoul)`. 데이터베이스 비밀번호는 따로 적어 둡니다.
+2. **표 만들기**: 왼쪽 `SQL Editor` → `supabase/1_setup.sql` 내용을 통째로 붙여 넣고 `Run`.
+3. **AI 열쇠 넣기**: Claude 콘솔(platform.claude.com)에서 새 열쇠 `MindLog 감정`을 만들어, 곧바로 Supabase `Edge Functions` → `Secrets`에 이름 `ANTHROPIC_API_KEY`로 붙여 넣고 저장. 쓰지 않는 예전 열쇠는 지웁니다.
+4. **AI 중계 올리기**: `Edge Functions` → `Deploy a new function` → `Via Editor`. 이름은 `ai-gamjeong`, 내용은 `supabase/2_ai-gamjeong.ts`를 통째로 붙여 넣고 `Deploy function`.
+5. **확인 메일 돌아올 주소**: `Authentication` → `URL Configuration` → Site URL에 `https://comechoi7-crypto.github.io/sik/MindLog_beta/`.
+6. **페이지에 연결**: 프로젝트 설정의 API 화면에서 Project URL과 공개 키(publishable 또는 anon)를 확인해 Claude에게 알려 줍니다. 이 둘은 공개해도 되는 값입니다. `service_role`·`secret` 키는 절대 보내지 않습니다.
+7. **관리자 지정**: 페이지에서 가입한 뒤, `Table Editor` → `members`에서 본인 줄의 `approved`와 `is_admin`을 체크합니다.
+
+## 운영
+
+- **단원 승인**: `members`에서 `approved` 체크 → AI 감정 사용 가능.
+- **일기 열람**: `Table Editor` → `diaries` (관리자만 전체 열람).
+- **사용 횟수**: `ai_usage`. 하루 한도와 모델은 `2_ai-gamjeong.ts` 맨 위 `DAILY`, `MODEL`에서 바꿉니다.
+- **로그아웃**하면 그 기기의 일기는 지워지고 서버에만 남습니다(함께 쓰는 컴퓨터 대비).
+
+## Claude 베타판과 다른 점
+
+- AI 감정·소견은 Claude 로그인 대신 이 페이지 로그인 + 관리자 승인으로 씁니다.
+- 이달의 일기 함께 읽기, 말로 적기, 이미지 내려받기 단추는 Claude 전용이라 여기서는 꺼져 있습니다(이미지는 길게 눌러 저장).
