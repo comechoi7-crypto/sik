@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>매일에서 3년까지 — 신분검사·법위사정 연계 시범판 (2차)</title>
-<meta name="claude:search" content="원불교 출가교화단의 상시일기(매일), 월 누계(매월), 신분검사(매년), 법위사정(3년)을 하나의 흐름으로 잇는 시범 도구입니다. 상시일기에 계문 범과와 유무념을 적으면 월·연 누계와 신분검사 부당등급 제안값이 따라 바뀌고, 3년치가 교도 법위 기초 조사서 칸 순서로 모여 단장이 판단하는 화면까지 이어집니다. 청자 청록 바탕의 네 걸음 흐름표, 가상 기록으로 채운 시범판입니다.">
+<title>매일에서 3년까지 — 출가교화단 공부 일기 (베타)</title>
+<meta name="claude:search" content="원불교 출가교화단의 상시일기(매일), 월 누계(매월), 신분검사(매년), 법위사정(3년)을 하나의 흐름으로 잇는 시범 도구입니다. 상시일기에 계문 범과와 유무념을 적으면 월·연 누계와 신분검사 부당등급 제안값이 따라 바뀌고, 3년치가 교도 법위 기초 조사서 칸 순서로 모여 단장이 판단하는 화면까지 이어집니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -120,7 +120,7 @@ body:not(.rs) :is(.whyb,tr.why,#trace,#rq-fab,#rq,[data-cmp],.tagx,.tagd,.rsx){d
     <a href="#yearly"><b>매년</b><span>신분검사 · 일기로 부당등급</span></a>
     <a href="#three"><b>3년</b><span>법위사정 · 기초조사서 근거</span></a>
   </nav>
-  <p class="sample">예시 단원의 가상 기록(원기111~113년)으로 채웠습니다. 적은 일기는 이 기기, 이 브라우저에 저장됩니다.</p>
+  <p class="sample">로그인하면 일기가 서버에 저장되어 휴대폰과 컴퓨터 어디서나 이어 쓸 수 있습니다. 로그인하지 않으면 이 기기에만 저장됩니다.</p>
 </div></header>
 
 <style>
@@ -377,6 +377,7 @@ body[data-sec] .hero{background:var(--hdr);color:var(--hdrk);transition:backgrou
 body[data-sec=m] .months button{background:light-dark(#C3CEE6,#2c3a5c);opacity:1}body[data-sec=m] .months button[aria-current=true]{background:var(--sun)}
 .mwd span.y{background:var(--sun)!important;color:#fff!important}.mwd span:not(.y){background:light-dark(#F1E2DF,#3a2522);color:light-dark(#8A4A42,#f0cfc9)}body[data-sec=m] .hb:not(.y) i{background:light-dark(#C98F86,#a8746c)}
 .gvgo{margin-bottom:10px!important}.gvhow{display:block;text-align:center;margin:0 26px 26px;font-size:13.5px;color:var(--sub)}.ftq a{color:var(--sun)}.ftn{margin:8px 0 0;font-size:12px;color:var(--sub)}
+body:not(.mladmin) .role,body:not(.mladmin) #b-rs,body:not(.mladmin) .ftt,body:not(.mladmin) #me-panel{display:none!important}
 #mlauth{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;padding:7px 14px;font-size:14px;background:var(--soft,#eef3ee);color:inherit;border-bottom:1px solid rgba(0,0,0,.08)}
 #mlauth button,#mldlg button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid rgba(0,0,0,.2);background:#fff;cursor:pointer}
 #mldlg{border:0;border-radius:14px;padding:22px;max-width:360px;width:calc(100% - 32px);box-shadow:0 10px 40px rgba(0,0,0,.25)}
@@ -395,7 +396,18 @@ const KEYS=['yeongye-diary','yeongye-profile'];
 let sb=null,ses=null,pushT=null,lastAt='';
 const $q=s=>document.querySelector(s);
 // 본문이 부르는 window.claude?.use?.('sample') 자리에 우리 AI 중계를 넣음. 다른 기능(db·받아쓰기 등)은 없음(null).
+// 크롬·안드로이드 음성인식으로 '말로 적기'(본문이 쓰는 start·stop·onFinal·onPartial·onState 모양 그대로)
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const dict=()=>{if(!SR)return null;let rec=null;const F=[],P=[],S=[],emit=(a,x)=>a.forEach(cb=>{try{cb(x)}catch(e){}});
+  return{onFinal:cb=>F.push(cb),onPartial:cb=>P.push(cb),onState:cb=>S.push(cb),stop:async()=>{rec?.stop()},
+  start:()=>new Promise((res,rej)=>{rec=new SR();rec.lang='ko-KR';rec.continuous=true;rec.interimResults=true;
+    rec.onstart=()=>{emit(S,{state:'listening'});res()};
+    rec.onresult=e=>{let part='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)emit(F,{text:r[0].transcript.trim()});else part+=r[0].transcript}if(part)emit(P,{text:part})};
+    rec.onerror=e=>{rej({code:e.error==='not-allowed'||e.error==='service-not-allowed'?'not_granted':e.error})};
+    rec.onend=()=>{rec=null;emit(S,{state:'idle'})};
+    emit(S,{state:'starting'});try{rec.start()}catch(e){rec=null;emit(S,{state:'idle'});rej({code:'error'})}})}};
 window.claude={use:async n=>{
+  if(n==='dictation')return dict();
   if(n!=='sample'||!ses)return null;
   return async(input,o={})=>{
     const r=await fetch(SB_URL+'/functions/v1/ai-gamjeong',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+ses.access_token,apikey:SB_KEY},body:JSON.stringify({input:typeof input==='string'?input:input.map(m=>m.content).join('\n\n')})});
@@ -408,6 +420,8 @@ if(!SB_URL||!SB_KEY)return;           // 설정 전에는 지금처럼 이 기�
 const local=()=>Object.fromEntries(KEYS.map(k=>[k,localStorage.getItem(k)]).filter(([,v])=>v!=null));
 const atOf=d=>{try{return JSON.parse(d?.['yeongye-diary']||'null')?.at||0}catch(e){return 0}};
 const hm=t=>new Date(t).toTimeString().slice(0,5);
+// 관리자(members.is_admin)일 때만 시범판 도구(본인·단장 보기, 연구용 보기)를 보임
+const adm=async()=>{let a=false;if(ses){const{data}=await sb.from('members').select('is_admin').eq('user_id',ses.user.id).maybeSingle();a=!!data?.is_admin}document.body.classList.toggle('mladmin',a)};
 const bar=()=>{const b=$q('#mlauth');if(!b)return;
   if(ses){const nm=ses.user.user_metadata?.name||ses.user.email;b.innerHTML='<span></span> <span class="mls"></span> <button type="button" data-mlout>로그아웃</button>';b.firstChild.textContent=nm+'님';b.querySelector('.mls').textContent=lastAt?'· 서버 저장 '+lastAt:'· 서버에 연결됨'}
   else b.innerHTML='<span>로그인하면 일기가 서버에도 저장되고 AI 감정을 쓸 수 있습니다.</span> <button type="button" data-mlin>로그인 · 가입</button>'};
@@ -419,6 +433,8 @@ const orig=Storage.prototype.setItem;
 Storage.prototype.setItem=function(k,v){orig.call(this,k,v);if(this===localStorage&&KEYS.includes(k)&&ses){clearTimeout(pushT);pushT=setTimeout(push,1500)}};
 async function pull(){const{data}=await sb.from('diaries').select('data').eq('user_id',ses.user.id).maybeSingle();
   if(data&&atOf(data.data)>atOf(local())){KEYS.forEach(k=>data.data[k]!=null&&orig.call(localStorage,k,data.data[k]));sessionStorage.setItem('ml-pulled','1');location.reload();return}
+  // 처음 로그인이고 내 정보에 법명이 없으면, 가입 때 적은 법명을 넣음
+  const nm=ses.user.user_metadata?.name;if(!data&&nm){try{const pf=JSON.parse(localStorage.getItem('yeongye-profile')||'{}');if(!pf.name){pf.name=nm;orig.call(localStorage,'yeongye-profile',JSON.stringify(pf));await push();sessionStorage.setItem('ml-pulled','1');location.reload();return}}catch(e){}}
   await push()}
 function dlg(){const d=document.createElement('dialog');d.id='mldlg';d.innerHTML=`<form method="dialog"><h3>로그인 · 가입</h3>
 <label>이메일<input name="em" type="email" required autocomplete="email"></label>
@@ -447,9 +463,9 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-mlin
 const boot=()=>{const b=document.createElement('div');b.id='mlauth';document.body.prepend(b);bar();
   const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
   s.onload=async()=>{sb=supabase.createClient(SB_URL,SB_KEY);
-    ses=(await sb.auth.getSession()).data.session;bar();
+    ses=(await sb.auth.getSession()).data.session;bar();adm();
     if(ses&&!sessionStorage.getItem('ml-pulled'))await pull();else if(ses)lastAt='';sessionStorage.removeItem('ml-pulled');
-    sb.auth.onAuthStateChange((ev,s2)=>{const was=!!ses;ses=s2;bar();if(ev==='PASSWORD_RECOVERY'){setTimeout(resetDlg,0);return}if(ev==='SIGNED_IN'&&!was)pull()})};
+    sb.auth.onAuthStateChange((ev,s2)=>{const was=!!ses;ses=s2;bar();adm();if(ev==='PASSWORD_RECOVERY'){setTimeout(resetDlg,0);return}if(ev==='SIGNED_IN'&&!was)pull()})};
   document.head.append(s)};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',boot):boot();
 })();
@@ -554,20 +570,20 @@ const N=dates.length, ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padSta
 const idx=Object.fromEntries(dates.map((d,i)=>[ymd(d),i]));
 const yr=i=>dates[i].getFullYear()-2026, span=y=>[idx[`${2026+y}-01-01`],y<2?idx[`${2027+y}-01-01`]:N];
 const bum=dates.map(()=>[]), yu=new Array(N), mu=new Array(N);
-const RATE={'진심':[60,20,14],'나태':[30,20,14],'아만심':[3,2,2],'치심':[3,3,2],'시기심':[2,2,0],'망어':[2,0,0],'타인의 과실':[10,8,3],'아울러 말함':[2,2,0],'악한 말':[2,0,0],'아상':[3,2,2],'편심':[2,0,0]};
+const RATE={};// 제로 베이스: 예시 범과 없음
 K.forEach(([n],k)=>(RATE[n]||[0,0,0]).forEach((c,y)=>{const[a,b]=span(y);for(let j=0;j<c;j++)bum[a+Math.floor(r()*(b-a))].push(k)}));
-for(let i=0;i<N;i++){const t=[.58,.66,.74][yr(i)]+(r()-.5)*.3,tot=5+Math.floor(r()*4);yu[i]=Math.max(0,Math.min(tot,Math.round(tot*t)));mu[i]=tot-yu[i]}
+yu.fill(0);mu.fill(0);
 // 첨1·첨2: 각자 정한 유무념 공부 거리, 날마다 이행 여부
-const CH=['아침 좌선 시간 지키기','성나는 순간 한 호흡 멈추기'],cy=dates.map(()=>[r()<.78?1+Math.floor(r()*2):0,r()<.6?1+Math.floor(r()*3):0]),cm=dates.map(()=>[r()<.3?1:0,r()<.5?1+Math.floor(r()*2):0]);
+const CH=['',''],cy=dates.map(()=>[0,0]),cm=dates.map(()=>[0,0]);
 const chSum=(a,b,j)=>{let u=0,m=0;for(let i=a;i<b;i++){u+=cy[i][j]||0;m+=cm[i][j]||0}return[u,m]};
 const setN=(arr,k,n)=>{for(let j=arr.length-1;j>=0;j--)if(arr[j]===k)arr.splice(j,1);for(let j=0;j<n;j++)arr.push(k)};
 // 심계: 스스로 세운 말자는 조목, 날마다 범한 번수
-const SIM=['남의 허물을 마음에 담아 두지 말 것','약속 시간에 늦지 말 것','잠들기 전 휴대폰을 붙잡지 말 것'];
+const SIM=[];
 // 심계 예시 조목: 허위·편심·아상(K 30~32). 값은 bum에 그대로 두어 신분검사 부당등급·법위 계산과 이어짐
 const SIMK=[30,31,32];
-const sb=dates.map(()=>SIM.map((_,j)=>j).filter(j=>r()<[.04,.03,.1][j]));
+const sb=dates.map(()=>[]);
 // 일기를 적지 않은 날(예시): 해마다 조금씩 줄어듦
-for(let i=0;i<N;i++)if(r()<[.14,.09,.05][yr(i)]){yu[i]=mu[i]=0;bum[i]=[];cy[i]=[0,0];cm[i]=[0,0];sb[i]=[]}
+
 const JG={},L1={},ST={},AI={},M1={},TL={},MO=new Set();
 const AIP=`당신은 원불교 정기일기를 읽고 첫 감정을 돕는 연습 상대입니다. 단장의 감정을 대신하지 않습니다.
 아래 네 제목과 순서로, 모두 합쳐 400자 안팎의 따뜻하고 쉬운 한국어로 답하세요. 마크다운 기호는 쓰지 마세요.
@@ -598,17 +614,11 @@ const chDays=(a,b,j)=>{let n=0;for(let i=a;i<b;i++)if(cy[i][j]>0)n++;return n};
 const dGrade=n=>n>=25?0:n>=20?1:n>=15?2:n>=10?3:n>=5?4:5;
 // 본인 신분검사 기록 (당연등급은 갈래 단위로 단순화)
 const SELF=[
- {d:[10,10,10,6,6,6,4,8,4,8,8,6,4,8,6,4,6,6,6,6,6,6,6],scene:new Set(),bu:{}},
- {d:[10,10,10,6,6,6,6,8,6,8,8,8,4,8,6,6,6,6,6,8,6,6,6],scene:new Set(['지혜']),bu:{}},
- {d:[10,10,10,8,6,8,6,8,6,8,8,8,4,8,8,6,6,8,6,8,8,6,8],scene:new Set(['지혜','학문','보시']),bu:{28:1}}];
+ {d:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],scene:new Set(),bu:{}},{d:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],scene:new Set(),bu:{}},{d:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],scene:new Set(),bu:{}}];
 // 수지대조(만 원)와 자기평가 예시
-const SUJI=[{hyesiPrev:3200,hyesi:180,income:2400,lend:0,hyesuPrev:2900,hyesu:60,expense:1900,borrow:0,hg:null},
- {hyesiPrev:3380,hyesi:210,income:2450,lend:0,hyesuPrev:2960,hyesu:50,expense:1950,borrow:0,hg:null},
- {hyesiPrev:3590,hyesi:240,income:2500,lend:100,hyesuPrev:3010,hyesu:40,expense:2000,borrow:0,hg:null}];
+const SUJI=[0,1,2].map(()=>({hyesiPrev:0,hyesi:0,income:0,lend:0,hyesuPrev:0,hyesu:0,expense:0,borrow:0,hg:null}));
 SELF.forEach((S,y)=>S.suji=SUJI[y]);
-SELF[0].self={find:'성내는 마음이 생각보다 자주 일어났다',bpick:'진심',dpick:'인내',plan:'성나는 순간 한 호흡 멈추기',total:'조금씩 나아지고 있다'};
-SELF[1].self={find:'게으름이 저녁 시간에 몰린다',bpick:'나태',dpick:'전일',plan:'아침 좌선 시간 지키기',total:'진심은 줄었고 나태가 남았다'};
-SELF[2].self={};
+SELF.forEach(S=>S.self={});
 // 수지대조 작성 방법 (수위단회사무처 초안 그대로)
 const LEDGER=[
  ["수입","收入","대",["그해(本年分)에 받은 기본용금, 직원복리비, 생활지원금, 급료, 수당, 강의료, 연구비 등 정당한 노력의 대가로 받은 현금이나 물질(현금환산)의 총액을 적는다."]],
@@ -664,9 +674,7 @@ const PK=['hang','gak','name','ho','sex','birth','ip','chul'];
 const saveP=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PROFILE))}catch(e){}};
 const SHEET=(y,m)=>SHEETS[y+'-'+m]??={g:{},v:[]};
 // 예시 월 점검표(원기111~113년): 3·4조는 낮게, 5조는 점점 오르게
-for(let y=0;y<3;y++)for(let m=0;m<12;m++){const st=SHEET(y,m),p=(b,n)=>Math.max(0,Math.min(5,b+Math.floor(r()*n)));
- st.g={j1:p(1,2),j2:p(1,2),j3:y<2?p(3,2):p(2,2),j4:p(3,2),j5:y?p(1,2):p(2,2),j6:p(0,2),pray:p(0,2)};
- st.v=[2+Math.floor(r()*3),1+Math.floor(r()*2),Math.floor(r()*2),3+Math.floor(r()*2),2+Math.floor(r()*2)].map(String);st.hg=String(Math.max(0,+st.v[3]-(r()<[.8,.6,.3][y]?1:0)))}
+
 const yAvg=(y,k)=>{const a=[];for(let m=0;m<12;m++){const v=SHEET(y,m).g[k];if(v!=null)a.push(v)}return a.length?Math.round(a.reduce((p,q)=>p+q,0)/a.length):null};
 const vSum=(y,i)=>{let s=0;for(let m=0;m<12;m++)s+=+(SHEET(y,m).v[i]||0);return s};
 const gG=i=>i==null?'—':['특','갑','을','병','병','병'][i];
@@ -688,9 +696,9 @@ function sheetForm(y,m){
  <p class="small muted">상시일기장의 점검표 양식 그대로 이미지를 만듭니다. 戒文 칸(보통급·특신급·상전급)은 이달 일기에서 범한 계문 수로 저절로 잡힙니다(지금 ${[0,1,2].map(g=>`${G[g]} ${kcnt(M.c,g)}개`).join(' · ')}). 나머지는 실행한 정도를 고릅니다.</p>${(()=>{const[a,b]=mr(y,m),w=k=>stSum(a,b,k),won=n=>n.toLocaleString()+'원',hb=(c,tt)=>[w(c)?won(w(c)):'',w(tt)?fmin(w(tt)):''].filter(Boolean).join(' · ')||'0원';return `<p class="small" style="margin:0 0 12px;padding:8px 12px;border-radius:10px;background:var(--soft)"><b>이달 일기 합계</b> 수입 ${won(w('inc'))} · 지출 ${won(w('exp'))} · 혜시 ${hb('hc','hcT')} · 혜수 ${hb('hs','hsT')}</p>`})()}
  <fieldset class="ju"><legend>상시응용주의사항 · 조목별 실행 정도</legend><p class="small muted" style="margin:0 0 6px">금색 테두리 칸은 일기장에 적은 날수로 미리 셈 값이 있습니다. 2조 내일 계획을 세운 날 · 3조 경전 연습한 날 · 4조 의두를 연마한 날 · 5조 염불·좌선한 날 · 6조 계획을 대조한 날 · 심고·기도를 올린 날. 교당내왕은 문답·감정·해오·소득 실행을 적은 날과 예회에 참석한 날(이달 법회 ${SG.beop}일)로 채웁니다. <button type="button" class="rqgo" data-sgfill="1">일기 값으로 채우기</button> 채운 뒤에도 고칠 수 있습니다.</p><div class="sg6">${SROWS.slice(0,6).map(([k,t])=>sel(k,t,GR.map((g,j)=>g+(GSUB[j]?' '+GSUB[j].replace(' 이상',''):'')))).join('')}</div></fieldset>
  <fieldset class="ju"><legend>심고·기도 · 첨 · 심계</legend><div class="sg">${sel('pray','심고·기도',GR.map((g,j)=>g+(GSUB[j]?` (${GSUB[j]})`:'')))}</div>
- <div class="word">${[0,1].map(j=>{const n=chDays(...mr(y,m),j);return `<span class="y">첨${j+1} · ${esc(CH[j])}: ${n}일 → ${GR[dGrade(n)]}</span>`}).join('')}${(()=>{const n=simCnt(...mr(y,m)).filter(x=>x>0).length+simKn(...mr(y,m)).length;return `<span class="y">심계 ${n}개 범함 → ${KH[Math.min(n,5)]}</span>`})()}</div><p class="small muted" style="margin:-8px 0 10px">첨1·첨2와 심계는 매일 일기에서 저절로 채워집니다.</p></fieldset>
+ <div class="word">${[0,1].map(j=>{const n=chDays(...mr(y,m),j);return `<span class="y">첨${j+1} · ${esc(CH[j]||'조목 미정')}: ${n}일 → ${GR[dGrade(n)]}</span>`}).join('')}${(()=>{const n=simCnt(...mr(y,m)).filter(x=>x>0).length+simKn(...mr(y,m)).length;return `<span class="y">심계 ${n}개 범함 → ${KH[Math.min(n,5)]}</span>`})()}</div><p class="small muted" style="margin:-8px 0 10px">첨1·첨2와 심계는 매일 일기에서 저절로 채워집니다.</p></fieldset>
  <fieldset class="ju"><legend>교당내왕시주의사항 · 행한 날수</legend><div class="sg6">${VISIT.map(([t,b],i)=>`<div><label for="sv-${i}" title="${esc(b)}">${t}</label><input id="sv-${i}" data-sv="${i}" inputmode="numeric" placeholder="일" value="${esc(st.v[i]??'')}"></div>${i===3?`<div><label for="sv-hg" title="법회에 나가 보은헌공으로 마음을 챙긴 번수">그중 헌공</label><input id="sv-hg" data-hgm="1" inputmode="numeric" placeholder="번" value="${esc(st.hg??'')}"></div>`:''}`).join('')}</div></fieldset>
- <fieldset class="ju"><legend>제출자</legend><p class="small muted" style="margin:2px 0 6px">맨 위 '내 정보 설정'에 한 번 적어 두면 여기에 저절로 들어갑니다. 여기서 고쳐도 함께 저장됩니다.</p><div class="sg">${[['hang','항단'],['gak','각단'],['name','법명']].map(([k,t])=>`<div><label for="pf-${k}">${t}</label><input id="pf-${k}" data-pf="${k}" value="${esc(PROFILE[k])}" placeholder="${{name:'예시 단원',hang:'예: 진항2단',gak:'예: 10각단'}[k]}"></div>`).join('')}</div></fieldset>
+ <fieldset class="ju"><legend>제출자</legend><p class="small muted" style="margin:2px 0 6px">맨 위 '내 정보 설정'에 한 번 적어 두면 여기에 저절로 들어갑니다. 여기서 고쳐도 함께 저장됩니다.</p><div class="sg">${[['hang','항단'],['gak','각단'],['name','법명']].map(([k,t])=>`<div><label for="pf-${k}">${t}</label><input id="pf-${k}" data-pf="${k}" value="${esc(PROFILE[k])}" placeholder="${{name:'법명',hang:'예: 진항2단',gak:'예: 10각단'}[k]}"></div>`).join('')}</div></fieldset>
  <div class="bar"><button type="button" class="btn" id="b-sheet">이미지로 만들기</button><button type="button" class="btn" id="b-dl" hidden>이미지 내려받기</button><span class="small muted" id="dl-msg"></span></div><div id="sheet-out"></div></section>`;
 }
 function sheetPng(y,m){
@@ -714,9 +722,9 @@ function sheetPng(y,m){
  const ky=Y;R(G1,Y,GX-G1,RH);KH.forEach((t,j)=>{R(GX+j*CW,Y,CW,RH);F(13);T(t,CX(j),Y+RH/2)});Y+=RH;
  [['보통급',0],['특신급',1],['상전급',2],['심 계',null]].forEach(([t,gi])=>{const v=gi==null?Math.min(sc.filter(x=>x>0).length+simKn(ma,mb).length,5):Math.min(kcnt(c,gi),5);R(G1,Y,GX-G1,RH);F(17);T(t,(G1+GX)/2,Y+RH/2);GR.forEach((_,j)=>{R(GX+j*CW,Y,CW,RH);if(v===j)O(CX(j),Y+RH/2)});Y+=RH});
  R(L,ky,G1-L,RH*5);vert('戒文',(L+G1)/2,ky,RH*5);
- F(17);R(L,Y,250,RH);T(`${suf(PROFILE.hang,'항단')}   ${suf(PROFILE.gak,'각단')}`,L+125,Y+RH/2);R(L+250,Y,250,RH);T(`법명  ${PROFILE.name||'예시 단원'}`,L+262,Y+RH/2,'left');R(L+500,Y,RX-L-500,RH);T('단장',L+512,Y+RH/2,'left');T('인',RX-14,Y+RH/2,'right');Y+=RH+30;
+ F(17);R(L,Y,250,RH);T(`${suf(PROFILE.hang,'항단')}   ${suf(PROFILE.gak,'각단')}`,L+125,Y+RH/2);R(L+250,Y,250,RH);T(`법명  ${PROFILE.name||''}`,L+262,Y+RH/2,'left');R(L+500,Y,RX-L-500,RH);T('단장',L+512,Y+RH/2,'left');T('인',RX-14,Y+RH/2,'right');Y+=RH+30;
  const list=K.map(([n],k)=>c[k]&&!SIMK.includes(k)?`${n} ${c[k]}번`:'').filter(Boolean).join(', ');
- g.fillStyle='#444';F(14);[...[0,1].map(j=>{const[u,m2]=chSum(ma,mb,j);return `첨${j+1} ${CH[j]} — 이행 ${cn[j]}일, 유념 ${u} · 무념 ${m2}`}),`일기 누계 — 유념 ${M.u} · 무념 ${M.m} · 유념 비율 ${pct(M.rate)}`,`범한 계문 — ${list||'없음'}`,`범한 심계 — ${[...SIMK.map(k=>c[k]?`${K[k][0]} ${c[k]}번`:''),...SIM.map((n,j)=>sc[j]?`${n} ${sc[j]}번`:'')].filter(Boolean).join(', ')||'없음'}`,'※ 戒文은 각급 계문의 범과한 계문수에 ○표 한다.'].forEach(t=>{let s='';for(const w of t.split(' ')){const n=s?s+' '+w:w;if(g.measureText(n).width>W-2*L&&s){T(s,L,Y,'left');Y+=21;s=w}else s=n}T(s,L,Y,'left');Y+=26});
+ g.fillStyle='#444';F(14);[...[0,1].map(j=>{const[u,m2]=chSum(ma,mb,j);return `첨${j+1} ${CH[j]||'조목 미정'} — 이행 ${cn[j]}일, 유념 ${u} · 무념 ${m2}`}),`일기 누계 — 유념 ${M.u} · 무념 ${M.m} · 유념 비율 ${pct(M.rate)}`,`범한 계문 — ${list||'없음'}`,`범한 심계 — ${[...SIMK.map(k=>c[k]?`${K[k][0]} ${c[k]}번`:''),...SIM.map((n,j)=>sc[j]?`${n} ${sc[j]}번`:'')].filter(Boolean).join(', ')||'없음'}`,'※ 戒文은 각급 계문의 범과한 계문수에 ○표 한다.'].forEach(t=>{let s='';for(const w of t.split(' ')){const n=s?s+' '+w:w;if(g.measureText(n).width>W-2*L&&s){T(s,L,Y,'left');Y+=21;s=w}else s=n}T(s,L,Y,'left');Y+=26});
  return cv.toDataURL('image/png');
 }
 
@@ -749,7 +757,7 @@ const PTS={'특':40,'갑':30,'을':20,'병':10};
 
 // 화면: 매일
 const kchip=(n,k,v)=>`<span class="kc"><button type="button" data-k="${k}" aria-pressed="${v>0}" aria-label="${n} 범과 한 번 더하기">${n}${v?` <b>${v}번</b>`:''}</button>${v?`<button type="button" data-kd="${k}" aria-label="${n} 범과 한 번 빼기">−</button>`:''}</span>`;
-let day=idx['2028-12-15'], month={y:2,m:11}, year=2, TR=28;
+let day=idx[ymd(new Date())]??(new Date()<dates[0]?0:N-1), month={y:yr(day),m:dates[day].getMonth()}, year=yr(day), TR=28;
 let TD=day,CM=null,CSEL=null,HF='all',HQ='';const ADD={};
 // 연동 확인: 하루 → 한 달 → 한 해 → 신분검사 → 3년 칸
 function traceHTML(){
@@ -769,7 +777,7 @@ function vDaily(){
  <div class="cnt"><div><label for="n-yu">챙긴 순간 <small class="muted">유념</small></label><input class="num" id="n-yu" type="number" min="0" inputmode="numeric" data-n="yu" value="${yu[i]}"><span class="small muted">번</span></div>
  <div><label for="n-mu">놓친 순간 <small class="muted">무념</small></label><input class="num" id="n-mu" type="number" min="0" inputmode="numeric" data-n="mu" value="${mu[i]}"><span class="small muted">번</span></div></div>`:''}
  ${S('ch')?`<p class="small muted">나의 유무념(첨1·첨2, 하자는 조목): 스스로 정한 공부 거리를 유념·무념 번수로 적습니다. 유념이 한 번 이상인 날수가 월 점검표의 첨 칸(甲~否)으로 이어집니다.</p>
- <div class="chx">${[0,1].map(j=>`<div><label for="ch-${j}">첨${j+1}</label><input id="ch-${j}" data-ch="${j}" value="${esc(CH[j])}"><input class="num" type="number" min="0" inputmode="numeric" data-cy="${j}" value="${cy[i][j]}" aria-label="첨${j+1} 유념 번수" title="유념"><input class="num" type="number" min="0" inputmode="numeric" data-cm="${j}" value="${cm[i][j]}" aria-label="첨${j+1} 무념 번수" title="무념"></div>`).join('')}</div>
+ <div class="chx">${[0,1].map(j=>`<div><label for="ch-${j}">첨${j+1}</label><input id="ch-${j}" data-ch="${j}" value="${esc(CH[j])}" placeholder="조목 이름"><input class="num" type="number" min="0" inputmode="numeric" data-cy="${j}" value="${cy[i][j]}" aria-label="첨${j+1} 유념 번수" title="유념"><input class="num" type="number" min="0" inputmode="numeric" data-cm="${j}" value="${cm[i][j]}" aria-label="첨${j+1} 무념 번수" title="무념"></div>`).join('')}</div>
  <p class="small muted" style="margin-top:-10px">숫자 칸은 앞이 유념, 뒤가 무념 번수입니다.</p>`:''}
  ${S('sim')||S('kye')?`<details class="more" data-mo="kye" ${MO.has('kye')||c.length||sb[i].length?'open':''}><summary>${[S('sim')&&'심계',S('kye')&&'계문 범과'].filter(Boolean).join(' · ')} 적기</summary>${S('sim')?`<p class="small muted">나의 심계(말자는 조목): 30계문을 넘어 스스로 세운 계입니다. 필요 없는 조목은 ×로 뺍니다. 범한 번수를 적고, 이달 범한 심계 수가 월 점검표 戒文의 심계 줄로 이어집니다.</p>
  <div class="nums">${SIM.length?'':'<p class="small muted">아직 정한 심계가 없습니다.</p>'}${SIM.map((n,j)=>{const v=sb[i].filter(x=>x===j).length;return `<label class="sl ${v?'on':''}"><span class="sn">${esc(n)}</span><input class="num" type="number" min="0" inputmode="numeric" data-sn="${j}" value="${v||''}" placeholder="0"><button type="button" class="del" data-sdel="${j}" aria-label="${esc(n)} 빼기">×</button></label>`}).join('')}</div>
@@ -822,8 +830,8 @@ const numB=(i,k,t,u,w)=>`<label class="stc">${t} <input class="num" type="number
 const BODY={
  cs:i=>chkB(i,'cs','출석'),ye:i=>`<div class="stg">${chkB(i,'ye','예회 참석')}${chkB(i,'ip','입선 참석')}</div>`,
  jw:i=>numB(i,'jw','','분'),gj:i=>numB(i,'gj','','분'),
- yumu:i=>{const s=yx(i);ytot(i);return `<div class="ytot"><b>${yu[i]}</b><span>유념</span><b class="m">${mu[i]}</b><span>무념</span><small>아래 조목이 모여 저절로 셉니다</small></div><div class="yhd" aria-hidden="true"><span>유념</span><span>무념</span></div>${CH.map((n,j)=>`<div class="yrow"><input class="ynm" data-ch="${j}" value="${esc(n)}" aria-label="유무념 조목 ${j+1} 이름"><input class="num" type="number" min="0" inputmode="numeric" data-cy="${j}" value="${cy[i][j]||0}" aria-label="${esc(n)} 유념"><input class="num" type="number" min="0" inputmode="numeric" data-cm="${j}" value="${cm[i][j]||0}" aria-label="${esc(n)} 무념"><button type="button" class="del" data-chdel="${j}" aria-label="${esc(n)} 조목 빼기">×</button></div>`).join('')}<div class="yrow"><span class="ynm" style="color:var(--sub)">그 밖에 챙긴 순간</span><input class="num" type="number" min="0" inputmode="numeric" data-yx="yuX" value="${s.yuX}" aria-label="그 밖에 챙긴 순간 유념"><input class="num" type="number" min="0" inputmode="numeric" data-yx="muX" value="${s.muX}" aria-label="그 밖에 챙긴 순간 무념"><span class="del" aria-hidden="true"></span></div><div class="bar" style="margin:8px 0 0"><input id="ch-new" class="stx" style="flex:1;margin:0" placeholder="새 유무념 조목 · 예) 남의 말 끝까지 듣기" aria-label="새 유무념 조목"><button type="button" class="rqgo" data-chadd="1">+ 더하기</button></div><p class="ytip">전체 유념·무념은 조목 번수가 모여 저절로 셉니다. 조목 밖에서 챙긴 순간은 '그 밖에 챙긴 순간'에 적으세요. 앞의 두 조목이 월 점검표의 첨1·첨2로 이어집니다.</p>`},
- ch:i=>`<p class="small muted" style="margin:4px 0"><span class="cap">첨 · 하자는 조목</span> 스스로 정한 공부 거리를 유념·무념 번수로 적습니다. 유념한 날수가 월 점검표의 첨 칸(甲~否)으로 이어집니다.</p><div class="chx" style="margin-bottom:6px">${[0,1].map(j=>`<div><label for="ch-${j}">첨${j+1}</label><input id="ch-${j}" data-ch="${j}" value="${esc(CH[j])}"><input class="num" type="number" min="0" inputmode="numeric" data-cy="${j}" value="${cy[i][j]}" aria-label="첨${j+1} 챙긴 순간 번수" title="챙긴 순간(유념)"><input class="num" type="number" min="0" inputmode="numeric" data-cm="${j}" value="${cm[i][j]}" aria-label="첨${j+1} 놓친 순간 번수" title="놓친 순간(무념)"></div>`).join('')}</div>`,
+ yumu:i=>{const s=yx(i);ytot(i);return `<div class="ytot"><b>${yu[i]}</b><span>유념</span><b class="m">${mu[i]}</b><span>무념</span><small>아래 조목이 모여 저절로 셉니다</small></div><div class="yhd" aria-hidden="true"><span>유념</span><span>무념</span></div>${CH.map((n,j)=>`<div class="yrow"><input class="ynm" data-ch="${j}" value="${esc(n)}" placeholder="조목 이름 적기" aria-label="유무념 조목 ${j+1} 이름"><input class="num" type="number" min="0" inputmode="numeric" data-cy="${j}" value="${cy[i][j]||0}" aria-label="${esc(n)} 유념"><input class="num" type="number" min="0" inputmode="numeric" data-cm="${j}" value="${cm[i][j]||0}" aria-label="${esc(n)} 무념"><button type="button" class="del" data-chdel="${j}" aria-label="${esc(n)} 조목 빼기">×</button></div>`).join('')}<div class="yrow"><span class="ynm" style="color:var(--sub)">그 밖에 챙긴 순간</span><input class="num" type="number" min="0" inputmode="numeric" data-yx="yuX" value="${s.yuX}" aria-label="그 밖에 챙긴 순간 유념"><input class="num" type="number" min="0" inputmode="numeric" data-yx="muX" value="${s.muX}" aria-label="그 밖에 챙긴 순간 무념"><span class="del" aria-hidden="true"></span></div><div class="bar" style="margin:8px 0 0"><input id="ch-new" class="stx" style="flex:1;margin:0" placeholder="새 유무념 조목 · 예) 남의 말 끝까지 듣기" aria-label="새 유무념 조목"><button type="button" class="rqgo" data-chadd="1">+ 더하기</button></div><p class="ytip">전체 유념·무념은 조목 번수가 모여 저절로 셉니다. 조목 밖에서 챙긴 순간은 '그 밖에 챙긴 순간'에 적으세요. 앞의 두 조목이 월 점검표의 첨1·첨2로 이어집니다.</p>`},
+ ch:i=>`<p class="small muted" style="margin:4px 0"><span class="cap">첨 · 하자는 조목</span> 스스로 정한 공부 거리를 유념·무념 번수로 적습니다. 유념한 날수가 월 점검표의 첨 칸(甲~否)으로 이어집니다.</p><div class="chx" style="margin-bottom:6px">${[0,1].map(j=>`<div><label for="ch-${j}">첨${j+1}</label><input id="ch-${j}" data-ch="${j}" value="${esc(CH[j])}" placeholder="조목 이름"><input class="num" type="number" min="0" inputmode="numeric" data-cy="${j}" value="${cy[i][j]}" aria-label="첨${j+1} 챙긴 순간 번수" title="챙긴 순간(유념)"><input class="num" type="number" min="0" inputmode="numeric" data-cm="${j}" value="${cm[i][j]}" aria-label="첨${j+1} 놓친 순간 번수" title="놓친 순간(무념)"></div>`).join('')}</div>`,
  sim:i=>`<div class="simw"><p class="small muted">말자는 조목 · 30계문을 넘어 스스로 세운 계입니다. 필요 없는 조목은 ×로 뺍니다. 이달 범한 심계 수가 월 점검표 戒文의 심계 줄로 이어집니다. 허위·편심·아상은 신분검사 부당등급에서도 함께 점검합니다.</p><div class="nums">${SIM.length||SIMK.length?'':'<p class="small muted">아직 정한 심계가 없습니다.</p>'}${SIMK.map(k=>{const v=bum[i].filter(x=>x===k).length;return `<label class="sl ${v?'on':''}"><span class="sn">${K[k][0]}<em class="sgk">↗ 신분검사 부당등급</em></span><input class="num" type="number" min="0" inputmode="numeric" data-kn="${k}" value="${v||''}" placeholder="0"><button type="button" class="del" data-skdel="${k}" aria-label="${K[k][0]} 빼기">×</button></label>`}).join('')}${SIM.map((n,j)=>{const v=sb[i].filter(x=>x===j).length;return `<label class="sl ${v?'on':''}"><span class="sn">${esc(n)}</span><input class="num" type="number" min="0" inputmode="numeric" data-sn="${j}" value="${v||''}" placeholder="0"><button type="button" class="del" data-sdel="${j}" aria-label="${esc(n)} 빼기">×</button></label>`}).join('')}</div><div class="bar"><input id="sim-new" aria-label="새 심계 조목" placeholder="나에게 필요한 조목을 스스로 정해 적어 보세요" style="flex:1;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)"><button type="button" class="btn" id="b-sim-add">더하기</button></div></div>`,
  kye:i=>`<div class="kyw"><p class="small" style="margin:0 0 4px"><b>계문 범과</b> <span class="muted">${LVL===9?'모든 급':G.slice(0,Math.min(LVL,2)+1).join('·')}</span></p><p class="small muted kyh">범과가 있는 계문에 범한 번수를 적습니다. 빈 칸은 범과 없음입니다. 급은 '내 정보 설정'에서 바꿉니다. 조목 이름 옆 ⓘ를 누르면 『계문 공부길』의 풀이와 대치방법이 그 조목 바로 아래에 펼쳐집니다.</p><div class="kgs" data-n="${G.filter((_,gi)=>gi<3&&(LVL===9||gi<=LVL)).length}">${G.map((g,gi)=>gi===3||(LVL!==9&&gi>LVL)?'':`<div class="kg"><div class="grp">${g}${gi===3?' <span class="small muted" style="font-weight:400">· 30계문 밖이지만 신분검사 부당등급에서 함께 점검하는 항목입니다</span>':''}</div><div class="nums">${K.map(([n,gg],k)=>{if(gg!==gi)return'';const v=bum[i].filter(x=>x===k).length;return `<label class="${v?'on':''}">${n}${k<30?`<button type="button" class="kbi" data-kb="${k}" aria-expanded="${KBO===k}" aria-label="${KB[k][0]} 풀이" title="풀이 보기">ⓘ</button>`:''}<input class="num" type="number" min="0" inputmode="numeric" data-kn="${k}" value="${v||''}" placeholder="0"></label>${KBO===k?`<div class="kbin">${kbBody(k,false)}<button type="button" class="kbx" data-kb="${k}">닫기</button></div>`:''}`}).join('')}</div></div>`).join('')}</div><p class="kbsrc">계문 풀이 출처 : ${KBSRC}</p></div>`,
  wt:i=>wtHTML(i),pre:i=>preHTML(i),
@@ -1562,13 +1570,13 @@ document.addEventListener('change',e=>{
  else if(d.j!=null){t.value?JUDGE[d.j]=t.value:delete JUDGE[d.j];keepScroll()}
 });
 // 저장: 이 브라우저에 자동 저장(바꾸면 잠시 뒤), 저장 시각을 늘 보여 줌. 서버 저장은 정보전산실 몫
-const DK='yeongye-diary',DA={yu,mu,bum,sb,cy,cm,CH,SIM,SIMK},DO={JG,L1,ST,AI,M1,TL,PL,ADD};let SVT=null,SVAT=null;
+const DK='yeongye-diary',DA={yu,mu,bum,sb,cy,cm,CH,SIM,SIMK},DO={JG,L1,ST,AI,M1,TL,PL,ADD,SHEETS,KAI};let SVT=null,SVAT=null;
 const svHM=t=>{const d=new Date(t);return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 const svShow=(t,ok=true)=>{const e=document.getElementById('svst');if(e){e.textContent=t;e.dataset.ok=ok?'1':''}const m=document.getElementById('svmini');if(m)m.textContent=(ok&&t.startsWith('저장됨')?'✓ ':'')+t};
-function saveD(){clearTimeout(SVT);try{localStorage.setItem(DK,JSON.stringify({v:1,at:Date.now(),a:DA,o:DO}));SVAT=Date.now();svShow('저장됨 · '+svHM(SVAT));return true}catch(e){svShow('저장하지 못했습니다',false);return false}}
+function saveD(){clearTimeout(SVT);try{localStorage.setItem(DK,JSON.stringify({v:1,at:Date.now(),a:DA,o:DO,x:SELF.map(S=>({dq:S.dq,bu:S.bu,self:S.self,suji:S.suji,scene:[...S.scene]})),op:OPIN}));SVAT=Date.now();svShow('저장됨 · '+svHM(SVAT));return true}catch(e){svShow('저장하지 못했습니다',false);return false}}
 const svSoon=()=>{clearTimeout(SVT);svShow('저장 중…');SVT=setTimeout(saveD,700)};
 function svBar(){return `<div class="svbar"><button type="button" class="btn" data-savenow="1">오늘 일기 저장</button><span class="small muted" id="svmsg">적는 대로 저절로 저장됩니다. 로그인하면 서버에도 저장됩니다.</span></div>`}
-try{const s=JSON.parse(localStorage.getItem(DK)||'null');if(s?.v===1){for(const[k,a]of Object.entries(DA)){const x=s.a?.[k];if(Array.isArray(x)&&(k==='CH'||k==='SIM'||k==='SIMK'||x.length===a.length))a.splice(0,a.length,...x)}for(const[k,o]of Object.entries(DO)){const x=s.o?.[k];if(x&&typeof x==='object'){for(const q of Object.keys(o))delete o[q];Object.assign(o,x)}}SVAT=s.at}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(DK)||'null');if(s?.v===1){for(const[k,a]of Object.entries(DA)){const x=s.a?.[k];if(Array.isArray(x)&&(k==='CH'||k==='SIM'||k==='SIMK'||x.length===a.length))a.splice(0,a.length,...x)}for(const[k,o]of Object.entries(DO)){const x=s.o?.[k];if(x&&typeof x==='object'){for(const q of Object.keys(o))delete o[q];Object.assign(o,x)}}if(typeof s.op==='string')OPIN=s.op;if(Array.isArray(s.x))s.x.forEach((v,y)=>{const S=SELF[y];if(S&&v){Object.assign(S,v);S.scene=new Set(v.scene||[])}});SVAT=s.at}}catch(e){}
 document.body.insertAdjacentHTML('beforeend',`<div id="svst" role="status" aria-live="polite" data-ok="1">${SVAT?'저장됨 · '+svHM(SVAT):'아직 저장 전'}</div>`);
 ['input','change'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.closest?.('#me-panel,#rq'))return;svSoon()}));
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('#me-panel,#rq,#flow,.role'))return;if(b.dataset.savenow){if(saveD()){const m=$('#svmsg');if(m)m.textContent='저장했습니다 · '+svHM(SVAT)}return}svSoon()});
