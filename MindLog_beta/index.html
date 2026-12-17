@@ -450,7 +450,7 @@ function dlg(){const d=document.createElement('dialog');d.id='mldlg';d.innerHTML
 <label>이메일<input name="em" type="email" required autocomplete="email"></label>
 <label>비밀번호(6자 이상)<input name="pw" type="password" required minlength="6" autocomplete="current-password"></label>
 <label>법명(처음 가입할 때만)<input name="nm" autocomplete="name"></label>
-<p class="mlnote">적은 일기는 서버에 저장되며, 수위단회사무처가 데이터 관리를 위해 열람합니다. AI 감정은 관리자 승인 뒤에 쓸 수 있습니다.</p>
+<p class="mlnote">적은 일기는 서버에 저장되며, 수위단회사무처가 데이터 관리를 위해 열람합니다. 로그인하면 AI 감정도 쓸 수 있습니다.</p>
 <p class="mlmsg" aria-live="polite"></p>
 <div><button value="in">로그인</button> <button value="up">가입</button> <button value="x" formnovalidate>닫기</button></div>
 <p class="mlnote"><button type="button" class="mlfg" data-mlforgot>비밀번호를 잊으셨나요?</button></p></form>`;
@@ -1488,14 +1488,14 @@ document.addEventListener('click',e=>{
  if(t.dataset.wq){WQ=!WQ;keepScroll();return}
  if(t.dataset.stab){SGT=t.dataset.stab;render();document.querySelector('.stw')?.scrollIntoView({block:'start'});return}
  if(t.dataset.kb!=null){const k=+t.dataset.kb;KBO=KBO===k?-1:k;keepScroll();return}
- if(t.dataset.kai){const key=t.dataset.kai,out=document.getElementById('kai-'+key);(async()=>{const s=await window.claude?.use?.('sample');if(!s){out.textContent='AI 소견은 맨 위에서 로그인하면 쓸 수 있습니다(관리자 승인 뒤). 로그인하지 않아도 일기는 이 기기에 저장됩니다.';return}
+ if(t.dataset.kai){const key=t.dataset.kai,out=document.getElementById('kai-'+key);(async()=>{const s=await window.claude?.use?.('sample');if(!s){out.textContent='AI 소견은 맨 위에서 로그인하면 쓸 수 있습니다. 로그인하지 않아도 일기는 이 기기에 저장됩니다.';return}
   t.disabled=true;out.textContent='소견을 준비하고 있습니다…';
   try{const r=await s(KAIP+'\n\n'+KAP[key],{onText:({text})=>{out.textContent=text}});out.textContent=r.text;KAI[key]=r.text}
   catch(e){out.textContent=e?.code==='rate_limited'?(e.message||'잠시 뒤 다시 눌러 주세요.'):e?.code==='not_granted'?'관리자 승인 뒤에 쓸 수 있습니다.':'소견을 받지 못했습니다. 잠시 뒤 다시 눌러 주세요.'}
   finally{t.disabled=false}})();return}
  if(t.dataset.ai){(async()=>{const j=JG[day]||{},out=$('#ai-out'),i0=day,body=j.t==='c'?`주제: 심신작용 처리건\n경계와 처리한 실경: ${j.gyeong||''}\n시비이해: ${j.sibi||''}`:`주제: 감각감상(${j.k||'감각·감상 미정'})\n경계와 알아진 것: ${j.al||''}\n밝아진 것: ${(j.d||[]).join('·')||'고르지 않음'}\n대소유무 대조: ${j.daejo||''}`;
   if(!(j.gyeong||j.al||'').trim()){out.textContent='먼저 일기를 적어 주세요.';return}
-  const s=await window.claude?.use?.('sample');if(!s){out.textContent='AI 감정은 맨 위에서 로그인하면 쓸 수 있습니다(관리자 승인 뒤). 로그인하지 않아도 일기는 이 기기에 저장됩니다.';return}
+  const s=await window.claude?.use?.('sample');if(!s){out.textContent='AI 감정은 맨 위에서 로그인하면 쓸 수 있습니다. 로그인하지 않아도 일기는 이 기기에 저장됩니다.';return}
   t.disabled=true;out.textContent='감정을 준비하고 있습니다…';
   try{const r=await s(AIP+'\n\n[일기]\n'+body,{onText:({text})=>{out.textContent=text}});out.textContent=r.text;AI[i0]=r.text}
   catch(e){out.textContent=e?.code==='rate_limited'?(e.message||'잠시 뒤 다시 눌러 주세요.'):e?.code==='not_granted'?'관리자 승인 뒤에 쓸 수 있습니다.':'감정을 받지 못했습니다. 잠시 뒤 다시 눌러 주세요.'}finally{t.disabled=false}})();return}
@@ -1594,7 +1594,7 @@ document.body.insertAdjacentHTML('beforeend',`<div id="svst" role="status" aria-
 ['input','change'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.closest?.('#me-panel,#rq'))return;svSoon()}));
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('#me-panel,#rq,#flow,.role'))return;if(b.dataset.savenow){if(saveD()){const m=$('#svmsg');if(m)m.textContent='저장했습니다 · '+svHM(SVAT)}return}svSoon()});
 // 머리는 얇게: 제목·설명·예시 안내·시범판 도구(본인/단장, 연구용 보기)는 맨 아래 안내로
-{const hd=document.querySelector('header.hero .wrap');if(hd){const h=hd.querySelector('h1'),mv=[h,h?.nextElementSibling,hd.querySelector('.sample')],tl=[hd.querySelector('.role'),document.getElementById('b-rs')],ft=document.createElement('footer');ft.className='foot';if(h)h.textContent='매일에서 3년까지 · 시범판';ft.innerHTML='<div class="wrap"><div class="ftl"></div><div class="ftb"><p class="ftq">문의 : 수위단회사무처 출가교화단과 최광식 · <a href="https://comechoi7-crypto.github.io/sik/MindLogGuide/" target="_blank" rel="noopener">사용 안내서 ↗</a></p><div class="ftt"><span>시범판 도구</span></div></div></div>';mv.forEach(e=>e&&ft.querySelector('.ftl').append(e));{const n=document.createElement('p');n.className='ftn';n.textContent="AI 감정·소견은 로그인하고 관리자 승인을 받으면 쓸 수 있습니다.";ft.querySelector('.wrap').append(n)}tl.forEach(e=>e&&ft.querySelector('.ftt').append(e));document.body.append(ft)}const fl=document.getElementById('flow');if(fl){fl.classList.add('bnav');document.body.append(fl)}}
+{const hd=document.querySelector('header.hero .wrap');if(hd){const h=hd.querySelector('h1'),mv=[h,h?.nextElementSibling,hd.querySelector('.sample')],tl=[hd.querySelector('.role'),document.getElementById('b-rs')],ft=document.createElement('footer');ft.className='foot';if(h)h.textContent='매일에서 3년까지 · 시범판';ft.innerHTML='<div class="wrap"><div class="ftl"></div><div class="ftb"><p class="ftq">문의 : 수위단회사무처 출가교화단과 최광식 · <a href="https://comechoi7-crypto.github.io/sik/MindLogGuide/" target="_blank" rel="noopener">사용 안내서 ↗</a></p><div class="ftt"><span>시범판 도구</span></div></div></div>';mv.forEach(e=>e&&ft.querySelector('.ftl').append(e));{const n=document.createElement('p');n.className='ftn';n.textContent="AI 감정·소견은 로그인하면 쓸 수 있습니다.";ft.querySelector('.wrap').append(n)}tl.forEach(e=>e&&ft.querySelector('.ftt').append(e));document.body.append(ft)}const fl=document.getElementById('flow');if(fl){fl.classList.add('bnav');document.body.append(fl)}}
 render();
 PK.forEach(k=>$('#mp-'+k).value=PROFILE[k]||'');$('#mp-open').checked=OPEN;rstk();
 // 말로 적기: 받아쓰기를 쓸 수 있는 브라우저에서만 단추가 보임
