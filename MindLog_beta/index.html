@@ -397,6 +397,8 @@ body:not(.mladmin) .role,body:not(.mladmin) #b-rs,body:not(.mladmin) .ftt,body:n
 @media (prefers-reduced-motion:reduce){.hgin{animation:none}}
 
 .gvfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 4px;padding-top:14px;border-top:1px solid var(--line)}
+/* 안내 창 아래 줄(오늘은 다시 보지 않기·닫기)은 내리지 않아도 늘 보이게 */
+.gvfoot{position:sticky;bottom:0;z-index:1;background:var(--bg);margin-bottom:0;padding-bottom:14px}
 .gvskip{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);cursor:pointer}.gvskip input{width:18px;height:18px;accent-color:var(--navy)}
 .gvx2{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 20px;font:inherit;font-weight:700;cursor:pointer}
 /* 어두운 화면: 흐리던 링크와 머리 단추 */
