@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>일기 연계 시범판 베타 사용 안내서</title>
+<meta property="og:title" content="일기 연계 시범판 베타 사용 안내서">
+<meta property="og:description" content="날마다 적는 일기가 한 달·한 해·3년의 공부 점검으로 이어집니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Serif+KR:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBFAF6}
+a{color:#2C4A7A}a:hover{color:#1B3359}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.sec{padding:56px 0 8px}
+.h2{display:flex;align-items:center;gap:14px;margin:0 0 24px;font-family:'Noto Serif KR',serif;font-size:28px;line-height:1.3;color:#1F1E1C}
+.num{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans KR',sans-serif;font-size:17px;font-weight:700;color:#fff}
+.card{background:#fff;border:1px solid #E6E2D8;border-radius:16px;padding:22px 24px}
+.ct{margin:0 0 8px;font-size:17px;font-weight:700;color:#1F1E1C}
+.cp{margin:0;font-size:15px;line-height:1.75;color:#4A4741}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700}
+ul.l{margin:0;padding-left:20px;font-size:15px;line-height:1.75;color:#4A4741}
+ul.l li{margin-bottom:6px}
+@media (max-width:640px){[style*="minmax(400px"]{grid-template-columns:1fr !important}.h2{font-size:23px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<div style="font-family: 'Noto Sans KR', sans-serif; color: #1F1E1C; background: #FBFAF6; word-break: keep-all; padding-bottom: 64px">
+
+<!-- 머리 -->
+<header style="background: #1F2A24; color: #F4F1E8; padding: 64px 0 56px">
+<div class="wrap">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px">
+<span class="tag" style="background: #F4F1E8; color: #1F2A24">BETA</span>
+<span class="tag" style="background: rgba(244,241,232,0.14); color: #F4F1E8">2026년 12월 17일</span>
+</div>
+<h1 style="margin: 0 0 14px; font-family: 'Noto Serif KR', serif; font-size: 44px; line-height: 1.25; font-weight: 700">일기 연계 시범판<br>베타 사용 안내서</h1>
+<p style="margin: 0 0 28px; font-size: 17px; line-height: 1.7; color: #D9D4C6; max-width: 640px">날마다 적는 일기가 한 달·한 해·3년의 공부 점검으로 그대로 이어집니다. 일기를 한 번 적으면 따로 다시 적지 않아도 됩니다.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<a href="https://claude.ai/artifact/6WE9FfrBJgA7eux38k6Ha2" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #F4F1E8; color: #1F2A24; font-size: 16px; font-weight: 700; text-decoration: none">시범판 열기 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<span style="font-size: 14px; color: #B9B3A3">수위단회사무처 출가교화단과</span>
+</div>
+</div>
+</header>
+
+<div class="wrap">
+
+<!-- 1. 흐름 -->
+<section class="sec">
+<h2 class="h2"><span class="num" style="background: #1F2A24">1</span>시범판은 이런 것입니다</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+<div style="background: #fff; border: 1px solid #E6E2D8; border-radius: 16px; overflow: hidden">
+<div style="height: 8px; background: #8DBF7E"></div>
+<div style="padding: 20px 22px 24px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px"><span style="font-family: 'Noto Serif KR', serif; font-size: 26px; font-weight: 700; color: #3B6E33">매일</span><span style="font-size: 13px; color: #6B675F">연초록</span></div>
+<p class="cp">상시일기와 정기일기를 적습니다.</p>
+</div>
+</div>
+<div style="background: #fff; border: 1px solid #E6E2D8; border-radius: 16px; overflow: hidden">
+<div style="height: 8px; background: #2C4A7A"></div>
+<div style="padding: 20px 22px 24px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px"><span style="font-family: 'Noto Serif KR', serif; font-size: 26px; font-weight: 700; color: #2C4A7A">매월</span><span style="font-size: 13px; color: #6B675F">쪽빛</span></div>
+<p class="cp">한 달 일기가 모여 상시일기 점검표가 되고, 교화단회에서 함께 봅니다.</p>
+</div>
+</div>
+<div style="background: #fff; border: 1px solid #E6E2D8; border-radius: 16px; overflow: hidden">
+<div style="height: 8px; background: #B57A2C"></div>
+<div style="padding: 20px 22px 24px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px"><span style="font-family: 'Noto Serif KR', serif; font-size: 26px; font-weight: 700; color: #8A5A1C">매년</span><span style="font-size: 13px; color: #6B675F">황토</span></div>
+<p class="cp">한 해 일기가 신분검사의 근거가 됩니다.</p>
+</div>
+</div>
+<div style="background: #fff; border: 1px solid #E6E2D8; border-radius: 16px; overflow: hidden">
+<div style="height: 8px; background: #7A2E5C"></div>
+<div style="padding: 20px 22px 24px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px"><span style="font-family: 'Noto Serif KR', serif; font-size: 26px; font-weight: 700; color: #7A2E5C">3년</span><span style="font-size: 13px; color: #6B675F">자주</span></div>
+<p class="cp">신분검사와 일기가 모여 교도법위 기초조사서의 참고값이 됩니다.</p>
+</div>
+</div>
+</div>
+<p style="margin: 16px 0 28px; font-size: 15px; line-height: 1.7; color: #4A4741">화면 아래의 <b>매일 · 매월 · 매년 · 3년</b> 단추로 언제든 오갈 수 있습니다. 갈래마다 위쪽 띠 색이 다릅니다.</p>
+
+<div style="background: #F3EFE4; border-radius: 16px; padding: 24px 26px">
+<p style="margin: 0 0 14px; font-size: 16px; font-weight: 700; color: #1F1E1C">미리 알아 두실 것</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px">
+<div style="display: flex; gap: 12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6B675F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"></path><path d="M8 7h6M8 11h6"></path></svg><p class="cp">처음 열면 예시 단원의 가상 기록(원기 111~113년)이 채워져 있습니다. 어떻게 이어지는지 보여 드리려는 것입니다.</p></div>
+<div style="display: flex; gap: 12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A8441E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><rect x="6" y="2" width="12" height="20" rx="2"></rect><path d="M11 18h2"></path></svg><p class="cp"><b style="color: #A8441E">적은 일기는 지금 쓰는 기기, 지금 쓰는 브라우저에만 저장됩니다.</b> 다른 기기나 다른 브라우저에서는 보이지 않습니다.</p></div>
+<div style="display: flex; gap: 12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B6E33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M20 6L9 17l-5-5"></path></svg><p class="cp">적는 대로 저절로 저장됩니다. 화면에 <b>'저장됨 · 시각'</b>이 보이면 저장된 것입니다.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 2. 처음 시작하기 -->
+<section class="sec">
+<h2 class="h2"><span class="num" style="background: #1F2A24">2</span>처음 시작하기</h2>
+<div class="grid">
+<div class="card"><div style="font-family: 'Noto Serif KR', serif; font-size: 30px; font-weight: 700; color: #8A8474; line-height: 1; margin-bottom: 10px">01</div><p class="ct">일기법 안내 보기</p><p class="cp">첫 화면 맨 위 말씀 줄의 <b>'일기법 안내 ›'</b>를 누르면 원불교 일기법이 어떤 공부인지 안내 창이 열립니다. 처음이라면 한 번 읽어 보세요.</p></div>
+<div class="card"><div style="font-family: 'Noto Serif KR', serif; font-size: 30px; font-weight: 700; color: #8A8474; line-height: 1; margin-bottom: 10px">02</div><p class="ct">내 정보 설정</p><p class="cp">위쪽 띠 오른쪽 <b>'내 정보 설정'</b>에서 법명, 항단·각단, 계문 급을 적습니다. 법명은 심고문과 점검표 이미지에, 계문 급은 계문 칸에 쓰입니다.</p></div>
+<div class="card"><div style="font-family: 'Noto Serif KR', serif; font-size: 30px; font-weight: 700; color: #8A8474; line-height: 1; margin-bottom: 10px">03</div><p class="ct">오늘 한 줄</p><p class="cp">오늘 마음을 챙긴 순간을 한 줄 적습니다. <b>한 줄만 적어도 오늘 일기를 적은 날로 셉니다.</b> '말로 적기'를 누르면 말로 적을 수 있고, 다시 누르면 멈춥니다.</p></div>
+<div class="card"><div style="font-family: 'Noto Serif KR', serif; font-size: 30px; font-weight: 700; color: #8A8474; line-height: 1; margin-bottom: 10px">04</div><p class="ct">회고 거울</p><p class="cp"><b>'회고 거울 비추기'</b>를 누르면 지난주 같은 날과 견주어 오늘을 비춰 줍니다. 점수가 아니라 변화만 보여 줍니다.</p></div>
+<div class="card"><div style="font-family: 'Noto Serif KR', serif; font-size: 30px; font-weight: 700; color: #8A8474; line-height: 1; margin-bottom: 10px">05</div><p class="ct">내 일기장 꾸미기</p><p class="cp">처음부터 모든 칸을 적을 필요는 없습니다. <b>'✎ 내 일기장 꾸미기'</b>에서 내 수준에 맞는 칸만 붙이고, 필요 없는 칸은 뗄 수 있습니다. '한 번에 고르기'에서 묶음을 고를 수도 있습니다.</p></div>
+<div class="card" style="background: #EAF3E6; border-color: #CFE2C7"><p class="ct" style="color: #3B6E33">이번 주 줄과 달력</p><p class="cp">첫 화면의 이번 주 줄에는 일기를 적은 날에 초록 점이 찍힙니다. 날짜를 누르면 그날 일기로 갑니다. <b>'이달 달력 ›'</b>은 한 달을 한눈에 보여 줍니다.</p></div>
+</div>
+</section>
+
+<!-- 3. 매일 -->
+<section class="sec">
+<h2 class="h2"><span class="num" style="background: #3B6E33">3</span><span>매일 · 상시일기와 정기일기</span></h2>
+<p style="margin: -8px 0 24px; font-size: 15px; line-height: 1.75; color: #4A4741">첫 화면 '오늘 더 적어 볼까요'에서 상시일기나 정기일기를 누릅니다. 넓은 화면에서는 왼쪽 끝 목록, 휴대폰에서는 위쪽 이동 줄로 오늘의 일기·상시일기·정기일기·달력·지난 일기·이달의 일기를 오갈 수 있습니다.</p>
+<div class="grid">
+<div style="background: #fff; border: 1px solid #CFE2C7; border-radius: 16px; padding: 24px">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px"><span class="tag" style="background: #EAF3E6; color: #3B6E33">상시일기</span><span style="font-size: 15px; font-weight: 700">날마다 가볍게 · 네 갈래</span></div>
+<ul class="l">
+<li><b>상시응용 주의사항</b> · 내 유무념 조목마다 챙긴 순간(유념)과 놓친 순간(무념)의 번수를 적습니다. 전체 유념·무념은 저절로 더해집니다. 내일 할 일을 시간 구간으로 미리 그려 보는 '미리 연마', 경전·의두·염불좌선 시간도 적습니다. 6조 '오늘 돌아보기'는 저절로 모입니다.</li>
+<li><b>심고·기도</b> · 아침·밤 심고를 올렸는지 표시합니다. '심고문 보기'를 누르면 좌산상사 기획 교법 심고문이 내 법명과 함께 나옵니다.</li>
+<li><b>교당 내왕시 주의사항</b> · 문답·감정·해오, 입선·예회, 소득 반조를 표시합니다. 조목마다 정전 원문이 곁에 있습니다.</li>
+<li><b>계문</b> · 범과가 있는 계문에만 번수를 적습니다. 빈 칸은 범과 없음입니다. 조목 옆 ⓘ를 누르면 『계문 공부길』의 풀이·범계의 원인·대치방법이 그 아래에 펼쳐집니다. 심계에는 스스로 세운 말자는 조목을 적고, 허위·편심·아상도 여기서 점검합니다.</li>
+</ul>
+</div>
+<div style="background: #fff; border: 1px solid #CFE2C7; border-radius: 16px; padding: 24px">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px"><span class="tag" style="background: #3B6E33; color: #fff">정기일기</span><span style="font-size: 15px; font-weight: 700">하루 한 가지를 깊이</span></div>
+<ul class="l">
+<li><b>작업 시간 수</b> · 오늘 시간을 구간으로 적고 가치·허송으로 가릅니다. 어젯밤 미리 연마한 계획이 있으면 그대로 나와 대조할 수 있습니다.</li>
+<li><b>수입·지출·혜시·혜수</b> · 수입과 지출, 대가 없이 베푼 것(혜시)과 받은 것(혜수)을 적습니다. 정신육신은 분, 물질은 원으로 적습니다. 한 해 합계가 신분검사 수지대조로 이어집니다.</li>
+<li><b>오늘의 공부 기록</b> · 심신작용 처리건(있었던 일과 내 대처)이나 감각감상(오늘 알아진 것) 가운데 하나를 고르면, 적는 법 다섯 단계가 입력칸 위에 나옵니다. '감정 기준 · 본보기 보기'를 누르면 감정 기준과 본보기 일기가 옆(휴대폰은 아래)에 열려 대조하며 쓸 수 있습니다.</li>
+<li><b>AI 감정</b> · 다 적은 뒤 누르면 감정 기준에 견주어 연습 감정을 해 줍니다. 사람에게 문답 받기 전 연습 상대일 뿐, 공식 감정이나 법위 자료에는 들어가지 않습니다. 누를 때만 쓰이며, 누른 사람의 Claude 사용량이 쓰입니다.</li>
+<li><b>이달의 일기에 내기</b> · 원하면 정기일기를 이름 없이 '이달의 일기'에 내어 단원들과 함께 읽을 수 있습니다.</li>
+</ul>
+</div>
+</div>
+<div style="margin-top: 16px; background: #fff; border: 1px solid #E6E2D8; border-radius: 16px; padding: 22px 24px">
+<p class="ct">지난 날 일기</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div><span class="tag" style="background: #EAF3E6; color: #3B6E33; margin-bottom: 8px">어제까지</span><p class="cp">어제 일기까지는 고칠 수 있습니다.</p></div>
+<div><span class="tag" style="background: #F3EFE4; color: #6B675F; margin-bottom: 8px">그 전 날</span><p class="cp">보기만 할 수 있고, 빠뜨린 것은 '덧붙이기'로 남기면 덧붙인 날짜가 함께 표시됩니다.</p></div>
+<div><span class="tag" style="background: #F3EFE4; color: #6B675F; margin-bottom: 8px">찾기</span><p class="cp">'지난 일기 보기'에서 낱말로 찾아볼 수 있습니다.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 4. 매월 -->
+<section class="sec">
+<h2 class="h2"><span class="num" style="background: #2C4A7A">4</span><span>매월 · 교화단회 점검</span></h2>
+<div class="grid">
+<div class="card" style="background: #E6ECF5; border-color: #C9D5E8"><p class="ct" style="color: #2C4A7A">이달 단회에서 나눌 것</p><p class="cp">맨 위에 유념 비율과 가장 잦은 계문이 한 줄로 나옵니다. 단회에서 이 줄로 이야기를 시작하면 됩니다.</p></div>
+<div class="card"><p class="ct">유념 비율 막대</p><p class="cp">달마다 유념 비율 막대를 누르면 그 달로 바뀝니다.</p></div>
+<div class="card"><p class="ct">이달 많이 적힌 계문 <span class="tag" style="background: #F3EFE4; color: #6B675F; margin-left: 4px">본인만 봄</span></p><p class="cp">『계문 공부길』의 풀이와 대치방법이 함께 나오고, 'AI 소견 받아 보기'는 원할 때만 누릅니다.</p></div>
+</div>
+<div style="margin-top: 16px; background: #fff; border: 1px solid #C9D5E8; border-radius: 16px; padding: 24px">
+<p class="ct" style="color: #2C4A7A; margin-bottom: 16px">상시일기 점검표 · 세 걸음</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div style="display: flex; gap: 12px"><span class="num" style="background: #2C4A7A; width: 32px; height: 32px; font-size: 14px">1</span><p class="cp"><b>금색 테두리 칸</b>은 일기에 적은 날수로 미리 셈 값이 있는 칸입니다. '일기 값으로 채우기'를 누르면 한 번에 채워지고, 채운 뒤에도 고칠 수 있습니다.</p></div>
+<div style="display: flex; gap: 12px"><span class="num" style="background: #2C4A7A; width: 32px; height: 32px; font-size: 14px">2</span><p class="cp">계문·첨·심계 칸은 일기에서 저절로 잡힙니다.</p></div>
+<div style="display: flex; gap: 12px"><span class="num" style="background: #2C4A7A; width: 32px; height: 32px; font-size: 14px">3</span><p class="cp">제출자(항단·각단·법명)를 확인하고 <b>'이미지로 만들기'</b>를 누르면 상시일기장 양식 그대로 제출용 이미지가 만들어집니다.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 5. 매년 -->
+<section class="sec">
+<h2 class="h2"><span class="num" style="background: #8A5A1C">5</span><span>매년 · 신분검사</span></h2>
+<p style="margin: -8px 0 24px; font-size: 15px; line-height: 1.75; color: #4A4741">한 해 동안 적은 일기를 곁에 두고 스스로를 돌아보는 화면입니다.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 16px">
+<div class="card" style="border-top: 4px solid #B57A2C"><p class="ct" style="color: #8A5A1C">당연등급</p><p class="cp">덕목마다 문항을 고릅니다. 일기 기록이 참고로 함께 보이고, 기록과 어긋나는 곳은 짚어 줍니다. 점수는 원자료 만점(대부분 20점, 기능 30점) 그대로 보입니다.</p></div>
+<div class="card" style="border-top: 4px solid #B57A2C"><p class="ct" style="color: #8A5A1C">부당등급</p><p class="cp">한 해 계문 범과 횟수를 보고 일기 기준 값을 미리 골라 둡니다. 본인이 눌러 확정합니다.</p></div>
+<div class="card" style="border-top: 4px solid #B57A2C"><p class="ct" style="color: #8A5A1C">수지대조</p><p class="cp">일기에서 모은 수입·지출·혜시·혜수 값을 '넣기'로 옮길 수 있습니다. 처음 수지대조를 하는 사람은 '전년도까지 계' 계산을 도와줍니다. 정신육신 혜시·혜수 한 해 합계(시간)도 보여 주며, 돈으로 얼마로 칠지는 각자 정합니다.</p></div>
+<div class="card" style="border-top: 4px solid #B57A2C"><p class="ct" style="color: #8A5A1C">자기평가</p><p class="cp">한 해 계문의 흐름과 대치방법으로 스스로를 돌아봅니다.</p></div>
+</div>
+</section>
+
+<!-- 6. 3년 -->
+<section class="sec">
+<h2 class="h2"><span class="num" style="background: #7A2E5C">6</span><span>3년 · 법위사정 기초조사서</span></h2>
+<div class="grid">
+<div class="card"><p class="ct" style="color: #7A2E5C">미리 채워지는 참고값</p><p class="cp">3년 동안의 일기·월 점검표·신분검사가 교도법위 기초조사서 칸마다 참고값과 추천 등급으로 미리 채워집니다.</p></div>
+<div class="card"><p class="ct" style="color: #7A2E5C">제출용 이미지</p><p class="cp">칸마다 등급을 누르고 의견을 적은 뒤 <b>'기초조사서 이미지로 만들기'</b>를 누르면 등급만 남긴 제출용 이미지를 내려받을 수 있습니다.</p></div>
+<div class="card"><p class="ct" style="color: #7A2E5C">문답할 거리</p><p class="cp">추천과 다르게 고른 칸은 '문답할 거리'로 정리되어, 사정 전에 단장과 나눌 이야기가 됩니다.</p></div>
+</div>
+<div style="margin-top: 16px; background: #F3E4EC; border-radius: 16px; padding: 20px 24px; display: flex; gap: 12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A2E5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg><p class="cp" style="color: #4A2338">표의 등급은 <b>참고값</b>입니다. 기초조사서의 특·갑·을·병은 단장이 문답 뒤에 매깁니다. 연동되지 않는 칸은 출력해서 손으로 적습니다.</p></div>
+</section>
+
+<!-- 7. 자주 묻는 것 -->
+<section class="sec">
+<h2 class="h2"><span class="num" style="background: #1F2A24">7</span>자주 묻는 것</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div class="card"><p class="ct"><span style="color: #A8441E; margin-right: 6px">Q</span>적은 일기가 사라졌어요.</p><p class="cp">다른 기기나 다른 브라우저에서 열었는지 확인해 주세요. 일기는 처음 적은 기기·브라우저에만 저장됩니다. 브라우저의 방문 기록·사이트 데이터를 지우면 함께 지워질 수 있습니다.</p></div>
+<div class="card"><p class="ct"><span style="color: #A8441E; margin-right: 6px">Q</span>모든 칸을 다 적어야 하나요?</p><p class="cp">아닙니다. 오늘 한 줄만 적어도 적은 날로 셉니다. '내 일기장 꾸미기'에서 내게 맞는 칸만 남기고 하나부터 시작하세요.</p></div>
+<div class="card"><p class="ct"><span style="color: #A8441E; margin-right: 6px">Q</span>말로 적기가 안 돼요.</p><p class="cp">처음 누르면 마이크 허락 창이 뜹니다. 허락해야 쓸 수 있습니다. 듣는 동안에는 단추가 빨갛게 바뀌고, 다시 누르면 멈춥니다.</p></div>
+<div class="card"><p class="ct"><span style="color: #A8441E; margin-right: 6px">Q</span>AI 감정이나 AI 소견은 꼭 써야 하나요?</p><p class="cp">아닙니다. 누를 때만 쓰이는 선택 기능이고, 연습용 참고입니다. 공식 감정과 법위 자료에는 들어가지 않습니다. AI 감정·소견은 Claude에 로그인하면 쓸 수 있고, 로그인하지 않아도 일기는 그대로 쓰고 저장됩니다. 이 기능은 앞으로 '모두의 AI'로 옮겨 운영할 예정입니다.</p></div>
+<div class="card"><p class="ct"><span style="color: #A8441E; margin-right: 6px">Q</span>접기·펼치기 상태가 그대로 남아요.</p><p class="cp">접어 둔 곳은 다음에 열어도 접힌 채로 보이도록 브라우저가 기억합니다. 다시 펼치면 됩니다.</p></div>
+</div>
+</section>
+
+<!-- 문의 -->
+<footer style="margin-top: 56px; background: #1F2A24; color: #F4F1E8; border-radius: 20px; padding: 28px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div><p style="margin: 0 0 4px; font-size: 14px; color: #B9B3A3">문의</p><p style="margin: 0; font-size: 18px; font-weight: 700">수위단회사무처 출가교화단과 최광식</p></div>
+<a href="https://claude.ai/artifact/6WE9FfrBJgA7eux38k6Ha2" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(244,241,232,0.4); color: #F4F1E8; font-size: 15px; font-weight: 700; text-decoration: none">시범판 열기</a>
+</footer>
+
+</div>
+</div>
+</body>
+</html>
