@@ -468,8 +468,8 @@ const orig=Storage.prototype.setItem;
 Storage.prototype.setItem=function(k,v){orig.call(this,k,v);if(this===localStorage&&KEYS.includes(k)&&mine()){clearTimeout(pushT);pushT=setTimeout(push,1500)}};
 async function pull(){const{data}=await sb.from('diaries').select('data').eq('user_id',ses.user.id).maybeSingle();
   if(data&&(!mine()||atOf(data.data)>atOf(local()))){KEYS.forEach(k=>{data.data[k]!=null?orig.call(localStorage,k,data.data[k]):localStorage.removeItem(k)});orig.call(localStorage,OWN,ses.user.id);sessionStorage.setItem('ml-pulled','1');location.reload();return}
-  // 처음 로그인이고 내 정보에 법명이 없으면, 가입 때 적은 법명을 넣음
-  const nm=ses.user.user_metadata?.name;if(!data&&nm){try{const pf=JSON.parse(localStorage.getItem('yeongye-profile')||'{}');if(!pf.name){pf.name=nm;orig.call(localStorage,'yeongye-profile',JSON.stringify(pf));await push(true);sessionStorage.setItem('ml-pulled','1');location.reload();return}}catch(e){}}
+  // 내 정보에 법명이 비어 있으면, 가입 때 적은 법명을 넣음(처음 로그인이 아니어도)
+  const nm=ses.user.user_metadata?.name;if(nm){try{const pf=JSON.parse(localStorage.getItem('yeongye-profile')||'{}');if(!pf.name){pf.name=nm;orig.call(localStorage,'yeongye-profile',JSON.stringify(pf));await push(true);sessionStorage.setItem('ml-pulled','1');location.reload();return}}catch(e){}}
   await push(true)}
 function dlg(){const d=document.createElement('dialog');d.id='mldlg';d.innerHTML=`<form method="dialog"><h3>로그인 · 가입</h3>
 <label>이메일<input name="em" type="email" required autocomplete="email"></label>
@@ -1368,17 +1368,17 @@ function formPng(){
    if(k!=null&&selfDiff(k)){g.beginPath();g.moveTo(cellR-12,cellT+3);g.lineTo(cellR-3,cellT+3);g.lineTo(cellR-3,cellT+12);g.closePath();g.fill()}};
   let Y=36;F(13);T('양식 1',L,Y,'left');Y+=34;F(26,700);T('교 도  법 위  기 초  조 사 서',W/2,Y);Y+=34;
   // 머리
-  const P=PROFILE,age=/^\d{4}$/.test(P.birth)?String(new Date().getFullYear()-+P.birth):'',hh=44,PW=110,HX=R-PW;
+  const P=PROFILE,age=/^\d{4}$/.test(P.birth)?String(new Date().getFullYear()-+P.birth):'',hh=44,PW=135,HX=R-PW;
   const cols=[[L,54,'법명',1],[L+54,120,P.name||''],[L+174,54,'연령',1],[L+228,80,(age?age:'    ')+' 세'],[L+308,54,'성별',1],[L+362,70,P.sex||''],[L+432,54,'입교',1],[L+486,HX-L-486,`원기 ${P.ip||'     '} 년`]];
   cols.forEach(([x,w,t,th])=>{Rc(x,Y,w,hh,th?'#f2f2ef':null);F(15,th?600:400);T(t,x+w/2,Y+hh/2)});
   Rc(L,Y+hh,54,hh,'#f2f2ef');F(15,600);T('법호',L+27,Y+hh*1.5);Rc(L+54,Y+hh,120,hh);F(15);T(P.ho||'',L+114,Y+hh*1.5);
   Rc(L+174,Y+hh,258,hh);F(13);g.fillStyle='#555';T([P.hang&&suf(P.hang,'항단'),P.gak&&suf(P.gak,'각단')].filter(Boolean).join(' '),L+303,Y+hh*1.5);g.fillStyle='#111';
   Rc(L+432,Y+hh,54,hh,'#f2f2ef');F(15,600);T('출가',L+459,Y+hh*1.5);Rc(L+486,Y+hh,HX-L-486,hh);F(15);T(`원기 ${P.chul||'     '} 년`,L+486+(HX-L-486)/2,Y+hh*1.5);
-  Rc(HX,Y,PW,hh*2);F(13);g.fillStyle='#666';T('사진',HX+PW/2,Y+24);T('(3×4)',HX+PW/2,Y+44);F(11);T('정식법강항마위',HX+PW/2,Y+64);T('승급대상자만',HX+PW/2,Y+78);g.fillStyle='#111';
+  Rc(HX,Y,PW,hh*2+92);F(13);g.fillStyle='#666';T('사진',HX+PW/2,Y+66);T('(3×4)',HX+PW/2,Y+86);F(11);T('정식법강항마위',HX+PW/2,Y+112);T('승급대상자만',HX+PW/2,Y+126);g.fillStyle='#111';
   Y+=hh*2;
   // 기초 항목 8
   const bh=46,half=(R-L)/2,NW=150;
-  for(let r=0;r<4;r++)for(let s=0;s<2;s++){const[c]=BASE[r*2+s],x=L+s*half;Rc(x,Y,NW,bh,'#f2f2ef');F(15,600);T(c.length<=4?c.split('').join(' '):c,x+12,Y+bh/2,'left');Rc(x+NW,Y,half-NW,bh);grades(x+NW+(half-NW)/2,Y+bh/2,'b'+c,x+half,Y);if(s===1)Y+=bh}
+  for(let r=0;r<4;r++)for(let s=0;s<2;s++){const[c]=BASE[r*2+s],x=L+s*half,nw=s?120:NW,gw=half-nw-(s&&r<2?PW:0);Rc(x,Y,nw,bh,'#f2f2ef');F(15,600);T(c.length<=4?c.split('').join(' '):c,x+12,Y+bh/2,'left');Rc(x+nw,Y,gw,bh);grades(x+nw+gw/2,Y+bh/2,'b'+c,x+nw+gw,Y);if(s===1)Y+=bh}
   Y+=12;
   // 법위 조항
   const LW=54,GW=200,TX=L+LW,TW=R-L-LW-GW,PRE=['예특','예법','예항','예출'],G=[['특신급',[1,2,3],0],['법마상전급',[5,6,7],4],['법강항마위',[9,10,11],8],['출가위',[13,14,15],12]];
@@ -1554,7 +1554,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.skdel!=null){const j=SIMK.indexOf(+t.dataset.skdel);if(j>=0)SIMK.splice(j,1);keepScroll();return}  if(t.dataset.sdel!=null){const j=+t.dataset.sdel;SIM.splice(j,1);sb.forEach((a,i)=>sb[i]=a.filter(x=>x!==j).map(x=>x>j?x-1:x));keepScroll();return}
  if(t.id==='b-me-close'){PK.forEach(k=>{PROFILE[k]=$('#mp-'+k).value.trim();if(['birth','ip','chul'].includes(k))PROFILE[k]=PROFILE[k].replace(/\D/g,'');document.querySelectorAll(`[data-pf="${k}"]`).forEach(i=>i.value=PROFILE[k])});saveP();$('#me-panel').hidden=true;const b=$('#b-me');b.setAttribute('aria-expanded',false);b.textContent='저장했습니다';setTimeout(()=>b.textContent='내 정보 설정',1800);if(location.hash==='#three')keepScroll();return}
  if(t.id==='b-me'||t.id==='b-me-close'){const p=$('#me-panel'),open=t.id==='b-me'?p.hidden:false;p.hidden=!open;$('#b-me').setAttribute('aria-expanded',open);if(open){rstk();$('#mp-hang').focus()}return}
- if(t.id==='b-form'){(async()=>{try{await document.fonts?.ready}catch(e){}LASTF={url:formPng(),name:['교도법위기초조사서',...[PROFILE.hang&&suf(PROFILE.hang,'항단'),PROFILE.gak&&suf(PROFILE.gak,'각단'),PROFILE.name].filter(Boolean).map(v=>v.replace(/[^\p{L}\p{N} ._-]/gu,'').trim()).filter(Boolean)].join('_')+'.png'};$('#b-fdl').hidden=false;$('#fdl-msg').textContent='';$('#form-out').innerHTML=`<img class="sheet-img" src="${LASTF.url}" alt="교도 법위 기초 조사서 이미지">`})();return}
+ if(t.id==='b-form'){(async()=>{try{await document.fonts?.ready}catch(e){}LASTF={url:formPng(),name:['교도법위기초조사서',...[PROFILE.hang&&suf(PROFILE.hang,'항단'),PROFILE.gak&&suf(PROFILE.gak,'각단'),PROFILE.name].filter(Boolean).map(v=>v.replace(/[^\p{L}\p{N} ._-]/gu,'').trim()).filter(Boolean)].join('_')+'.png'};$('#b-fdl').hidden=false;$('#fdl-msg').textContent=PROFILE.hang&&PROFILE.gak&&PROFILE.name?'':'내 정보에 소속(항단·각단)과 법명을 적어 주세요. 비어 있으면 이미지와 파일 이름에서 빠집니다.';$('#form-out').innerHTML=`<img class="sheet-img" src="${LASTF.url}" alt="교도 법위 기초 조사서 이미지">`})();return}
  if(t.id==='b-fdl'){(async()=>{const msg=$('#fdl-msg'),dl=await window.claude?.use?.('downloads');if(!dl){msg.textContent='이 화면에서는 내려받기를 쓸 수 없습니다. 아래 이미지를 길게 눌러 저장하세요.';return}const b=atob(LASTF.url.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);try{await dl.save({filename:LASTF.name,data:a});msg.textContent='저장했습니다.'}catch(err){msg.textContent=err?.code==='declined'?'저장을 취소했습니다.':'저장하지 못했습니다. 이미지를 길게 눌러 저장하세요.'}})();return}
  if(t.id==='b-dl'){(async()=>{const msg=$('#dl-msg'),dl=await window.claude?.use?.('downloads');if(!dl){msg.textContent='이 화면에서는 내려받기를 쓸 수 없습니다. 아래 이미지를 길게 눌러 저장하세요.';return}
   const b=atob(LAST.url.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);
@@ -1570,7 +1570,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.yu){yu[day]=Math.max(0,yu[day]+ +t.dataset.yu);keepScroll();return}
  if(t.dataset.mu){mu[day]=Math.max(0,mu[day]+ +t.dataset.mu);keepScroll();return}
  if(t.dataset.m!=null){month.m=+t.dataset.m;keepScroll()}
- if(t.id==='b-sheet'){(async()=>{try{await document.fonts?.ready}catch(e){}LAST={url:sheetPng(month.y,month.m),name:[`상시일기점검표_원기${WK(2026+month.y)}년_${month.m+1}월`,...[PROFILE.hang&&suf(PROFILE.hang,'항단'),PROFILE.gak&&suf(PROFILE.gak,'각단'),PROFILE.name].filter(Boolean).map(v=>v.replace(/[^\p{L}\p{N} ._-]/gu,'').trim()).filter(Boolean)].join('_')+'.png'};$('#b-dl').hidden=false;$('#dl-msg').textContent='';$('#sheet-out').innerHTML=`<img class="sheet-img" src="${LAST.url}" alt="${month.m+1}월 상시일기 점검표"><div class="flag" style="border-color:var(--sun)"><b>제출 안내</b><br>내려받은 점검표 이미지를 출가교화단 활동보고서의 상시일기 칸에 첨부해 제출해 주세요. 단회 때 함께 보며 문답감정의 자료로 삼습니다.
+ if(t.id==='b-sheet'){(async()=>{try{await document.fonts?.ready}catch(e){}LAST={url:sheetPng(month.y,month.m),name:[`상시일기점검표_원기${WK(2026+month.y)}년_${month.m+1}월`,...[PROFILE.hang&&suf(PROFILE.hang,'항단'),PROFILE.gak&&suf(PROFILE.gak,'각단'),PROFILE.name].filter(Boolean).map(v=>v.replace(/[^\p{L}\p{N} ._-]/gu,'').trim()).filter(Boolean)].join('_')+'.png'};$('#b-dl').hidden=false;$('#dl-msg').textContent=PROFILE.hang&&PROFILE.gak&&PROFILE.name?'':'내 정보에 소속(항단·각단)과 법명을 적어 주세요. 비어 있으면 이미지와 파일 이름에서 빠집니다.';$('#sheet-out').innerHTML=`<img class="sheet-img" src="${LAST.url}" alt="${month.m+1}월 상시일기 점검표"><div class="flag" style="border-color:var(--sun)"><b>제출 안내</b><br>내려받은 점검표 이미지를 출가교화단 활동보고서의 상시일기 칸에 첨부해 제출해 주세요. 단회 때 함께 보며 문답감정의 자료로 삼습니다.
  <ol class="small" style="margin:8px 0 0;padding-left:1.3em"><li>출가교화단 활동보고서 상시일기 칸에서 <b>자기 이름</b>을 고릅니다.</li><li><b>첨부파일 → 파일 선택</b>을 눌러 내려받은 이미지를 붙입니다.</li></ol>
  <div class="mock" aria-label="출가교화단 활동보고서 상시일기 칸 예시"><div class="mk-h">상시일기</div><div class="mk-tabs">${['단원1','단원2','내 이름','단원4','단원5','단원6','단원7','단원8','단원9','단원10'].map(n=>n==='내 이름'?`<span class="on"><i class="nb">1</i>${n}</span>`:`<span>${n}</span>`).join('')}</div><div class="mk-f"><span class="mk-b">첨부파일</span><i class="nb">2</i><span class="mk-i">파일 선택</span><span>선택된 파일 없음</span></div></div>
  <span class="small muted">화면의 이름은 예시입니다.</span><br><span class="small muted">내려받기가 되지 않으면 휴대폰은 이미지를 길게 눌러, 컴퓨터는 오른쪽 클릭으로 저장할 수 있습니다.</span></div>`})()}
