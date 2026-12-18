@@ -1120,11 +1120,11 @@ function vMonthly(){
  const {y,m}=month,Y=2026+y,a=idx[`${Y}-${String(m+1).padStart(2,'0')}-01`],b=m<11?idx[`${Y}-${String(m+2).padStart(2,'0')}-01`]:span(y)[1],M=count(a,b);
  const rates=Array.from({length:12},(_,j)=>{const aa=idx[`${Y}-${String(j+1).padStart(2,'0')}-01`],bb=j<11?idx[`${Y}-${String(j+2).padStart(2,'0')}-01`]:span(y)[1];return count(aa,bb).rate});
  const rows=K.map(([n],k)=>[n,M.c[k]]).filter(x=>x[1]).sort((p,q)=>q[1]-p[1]),mx=Math.max(1,...rows.map(x=>x[1]));
- const pm=m?rates[m-1]:null,top=rows[0],DM=mMode(y,m),on=v=>DM===v?' aria-pressed="true" style="background:var(--sun);border-color:var(--sun);color:#fff"':' aria-pressed="false"';
- const tg=`<div class="bar" role="group" aria-label="적는 방식"><button type="button" class="btn" data-mmode="d"${on('d')}>일기로 채우기</button><button type="button" class="btn" data-mmode="m"${on('m')}>한 달 점검으로 적기</button><span class="small muted">${MMODE?'직접 고른 방식입니다':'이달 일기 기록에 따라 저절로 골랐습니다'}</span></div>`;
+ const pm=m?rates[m-1]:null,top=rows[0],DM=mMode(y,m);
+ const tg=`<div class="stk" role="group" aria-label="적는 방식"><button type="button" data-mmode="m" aria-pressed="${DM==='m'}">한 달을 돌아보며 직접 적기</button><button type="button" data-mmode="d" aria-pressed="${DM==='d'}">매일 쓴 일기로 채우기</button></div><p class="small muted" style="margin:-4px 0 12px">매일 일기를 쓰는 분은 '매일 쓴 일기로 채우기'를 고르면 점검표 칸이 일기 값으로 미리 채워집니다.</p>`;
  const ysel=`<select id="my" aria-label="연도">${YRS.map((Y,j)=>`<option value="${j}" ${j===y?'selected':''}>원기 ${WK(Y)}년</option>`).join('')}</select>`;
  if(DM==='m')return `<h2>매월 · 교화단회 점검</h2><p class="lead">한 달을 돌아보며 점검표를 적고, 제출용 점검표 이미지와 단회 발표 예문을 만듭니다.</p>${tg}
- <div class="bar">${ysel}${Array.from({length:12},(_,j)=>`<button type="button" class="btn" data-m="${j}" aria-current="${j===m}"${j===m?' style="background:var(--soft);font-weight:700"':''}>${j+1}월</button>`).join('')}</div>
+ <div class="bar">${ysel}<select id="mm" aria-label="월">${Array.from({length:12},(_,j)=>`<option value="${j}" ${j===m?'selected':''}>${j+1}월</option>`).join('')}</select></div>
  <p class="small muted">매일 일기를 쓰면 유념 비율, 많이 적힌 계문 같은 한 달 분석이 여기에 함께 보입니다.</p>${sheetForm(y,m)}`;
  return `<h2>매월 · 교화단회 점검</h2><p class="lead">한 달 일기가 저절로 모이고, 교화단회에서 이 누계를 함께 보며 점검합니다. 단회 준비로 따로 적는 것은 없습니다.</p>${tg}
  <div class="flag" style="border-color:var(--sun)"><b>이달 단회에서 나눌 것</b><br>
@@ -1656,6 +1656,7 @@ document.addEventListener('change',e=>{
   if(d.sn!=null){setN(sb[day],+d.sn,n);t.closest('label').classList.toggle('on',n>0);return}}
  if(t.id==='dd'&&idx[t.value]!=null){day=idx[t.value];render()}
  else if(t.id==='my'){month.y=+t.value;render()}
+ else if(t.id==='mm'){month.m=+t.value;render()}
  else if(t.id==='yy'){year=+t.value;render()}
  else if(d.bu!=null){SELF[year].bu[d.bu]=+t.value;keepScroll()}
  else if(d.dq!=null){SELF[year].dq[d.dq]=+t.value;keepScroll()}
