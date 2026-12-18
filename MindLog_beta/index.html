@@ -309,7 +309,7 @@ main h2{font-size:clamp(26px,4vw,34px);margin-bottom:6px}#view>h2:first-child{ma
 .ref{font-size:13px;color:var(--sun);margin:4px 2px 0}.rule{background:light-dark(#fff8e1,#2a2410);border:1.5px solid var(--gold);border-radius:14px;padding:12px 14px;margin:8px 0 6px;font-size:14px}.rh{margin:0 0 8px;font-size:16px}.sw{display:inline-block;width:18px;height:18px;border-radius:6px;background:var(--soft);box-shadow:inset 0 0 0 2px var(--gold);vertical-align:-3px;margin-right:6px}.cl{margin:0 0 4px;font-size:12px;color:var(--sub)}.conv{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.conv span{display:flex;flex-direction:column;align-items:center;background:var(--bg);border-radius:10px;padding:4px 10px;min-width:66px}.conv small{font-size:12px;color:var(--sub)}.conv b{font-size:16px}.rule ul{margin:0;padding-left:1.1em;color:var(--sub);font-size:13px;line-height:1.6}.ysc button.sug{box-shadow:inset 0 0 0 2px var(--gold)}.ysc button em{font-style:normal;font-size:11px;color:var(--sun);font-weight:700}.ysc button[aria-pressed=true] em{color:var(--gold)}
 details.ex{margin:8px 0 0;font-size:14px;color:var(--sub);line-height:1.65}details.ex summary{cursor:pointer;color:var(--sun);font-weight:700;padding:4px 0;width:max-content}details.ex[open]{background:var(--soft);border-radius:12px;padding:6px 14px 12px}details.ex p{margin:4px 0 0}
 .ytool{display:flex;justify-content:flex-end;margin-bottom:6px}.exbtn{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;font-weight:700}.gn{color:var(--sub);margin:2px 0 4px;font-size:14px}
-.sjg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.sjh{font-weight:700;color:var(--sun);margin:8px 0 2px}.sjf{display:flex;flex-direction:column;gap:4px;margin:12px 0}.sjf label{font-weight:700}.sjf textarea,.sjf select{font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}.unit{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sjr{font-size:17px;border-top:1.5px solid var(--line);padding-top:12px}.hg{background:var(--soft);border-radius:14px;padding:12px 16px;margin:14px 0}.hg .bar{flex-wrap:wrap}
+.sjg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.sjh{font-weight:700;color:var(--sun);margin:8px 0 2px}.sjf{display:flex;flex-direction:column;gap:4px;margin:12px 0}.sjf label{font-weight:700}.sjf textarea,.sjf select,.sjf input{font:inherit;color:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}.unit{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sjr{font-size:17px;border-top:1.5px solid var(--line);padding-top:12px}.hg{background:var(--soft);border-radius:14px;padding:12px 16px;margin:14px 0}.hg .bar{flex-wrap:wrap}
 .whyb{border:0;background:none;color:var(--sun);font-weight:700;font-size:13px;padding:6px 0;min-height:32px;cursor:pointer}tr.why td{background:var(--soft);font-size:13px;line-height:1.6;padding:8px 14px;color:var(--ink)}tr.why p{margin:4px 0}tr.why .muted{color:var(--sub)}
 #rq-fab{position:fixed;right:16px;bottom:16px;z-index:40;border:0;border-radius:999px;padding:12px 18px;min-height:48px;background:var(--sun);color:#fff;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
 #rq{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--bg);z-index:45;box-shadow:-8px 0 30px rgba(0,0,0,.22);display:flex;flex-direction:column}
@@ -434,6 +434,11 @@ body.deco .dgs[data-gs=au] .bmv[data-mv]{display:none}.tcards{display:grid;grid-
 .f-m tr.why td{font-size:13px}
 .f-m tr.nox td{background:#f6f6f4}.f-m tr.nox .noxt{color:#8a4b00}
 .fo{width:100%;box-sizing:border-box;font:inherit;font-size:15px;border:1px dashed #999;border-radius:6px;padding:6px 8px;resize:vertical}
+/* 기초조사서는 종이 양식: 다크 모드에서도 라이트 색으로 고정(안쪽 var()·light-dark()도 라이트 값으로 풀림) */
+.f11{color-scheme:light;--ink:#111;--sub:#555;--line:#333;--soft:#f4f4f2;--bg:#fff}
+.f11 :is(.f-h,.f-b,.f-m,.rfc){color:#111}.f11 .rfb{color:#333}.f11 :is(.small.muted,.f-h .ph,.rf){color:#555}
+.f11 :is(textarea,textarea.fo,input,select){background:#fff;color:#111;border-color:#555}
+.rbasis{border:1.5px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14px;line-height:1.6;color:var(--ink)}.rbasis ul{margin:4px 0 0;padding-left:1.2em}.rbasis li{margin:2px 0}
 .f-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:12px;flex-wrap:wrap}.f-sign{text-align:right;font-size:15px}
 @media (max-width:640px){.rcb{white-space:normal}.f-b{grid-template-columns:1fr}.fb-i:nth-child(odd){border-right:0}.f-m td.fg{width:auto}.f-h .ph{display:none}.f-h{font-size:13px}}
 .tagx{display:inline-block;font-size:12px;border:1px solid var(--sun);color:var(--sun);border-radius:999px;padding:0 8px;margin-top:4px}
@@ -633,25 +638,27 @@ const SYNC='ml-sync',DIRTY='ml-dirty',tok=()=>localStorage.getItem(SYNC),dirty=(
 const row=async f=>{const{data,error}=await sb.from('diaries').select(f).eq('user_id',ses.user.id).maybeSingle();if(error)throw error;return data};
 const load=d=>{KEYS.forEach(k=>{d.data[k]!=null?orig.call(localStorage,k,d.data[k]):localStorage.removeItem(k)});orig.call(localStorage,OWN,ses.user.id);orig.call(localStorage,SYNC,d.updated_at||'');localStorage.removeItem(DIRTY);sessionStorage.setItem('ml-pulled','1');location.reload()};
 const bak=srv=>{try{orig.call(localStorage,'yeongye-bak-device',JSON.stringify({at:Date.now(),d:local()}));orig.call(localStorage,'yeongye-bak-server',JSON.stringify({at:Date.now(),d:srv}))}catch(e){}};
-const askLoad=()=>confirm('다른 기기에서 적은 기록이 서버에 있습니다.\n\n[확인] 서버 기록을 불러옵니다.\n[취소] 이 기기 기록으로 서버를 덮습니다.\n\n어느 쪽을 골라도 두 기록은 이 기기에 따로 보관해 둡니다.');
-async function push(force){if(!ses||(!force&&!mine()))return false;
+// 기록이 엇갈리면 묻지 않고 더 최근에 적은 쪽(atOf)으로 맞춤. 다른 쪽은 bak()으로 이 기기에 따로 보관
+async function push(force,out){if(!ses||(!force&&!mine()))return false;
   if(!force&&tok()!==null){let d=null;try{const h=await row('updated_at');if(h&&h.updated_at!==tok())d=await row('data,updated_at')}catch(e){}
-    if(d){bak(d.data);if(askLoad()){load(d);return true}}}  // 그사이 다른 기기가 서버를 바꿈 → 덮기 전에 묻기
+    if(d){bak(d.data);if(atOf(d.data)>atOf(local())){if(!out)load(d);return true}}}  // 그사이 다른 기기가 더 최근에 적음 → 조용히 불러옴(로그아웃 중이면 서버 것을 그대로 둠)
   const at=new Date().toISOString();const{error}=await sb.from('diaries').upsert({user_id:ses.user.id,data:local(),updated_at:at});
   if(!error){orig.call(localStorage,OWN,ses.user.id);orig.call(localStorage,SYNC,at);localStorage.removeItem(DIRTY);lastAt=hm(Date.now());bar();return true}const s=$q('#mlauth .mls');if(s)s.textContent='· 서버 저장 실패(이 기기에는 저장됨)';return false}
 // 자주 나오는 오류를 한국어로
 const ko=m=>{const s=String(m||'');const w=s.match(/after (\d+) seconds/);return w?w[1]+'초 뒤에 다시 시도해 주세요.':/Invalid login/i.test(s)?'이메일이나 비밀번호가 맞지 않습니다.':/not confirmed|confirm/i.test(s)?'메일함의 확인 링크를 먼저 눌러 주세요.':/already registered|already been registered/i.test(s)?'이미 가입된 메일입니다. 로그인해 주세요.':/at least|weak/i.test(s)?'비밀번호를 6자 이상, 더 길게 정해 주세요.':/rate limit/i.test(s)?'메일을 너무 자주 보냈습니다. 잠시 뒤 다시 시도해 주세요.':/fetch|network/i.test(s)?'인터넷 연결을 확인해 주세요.':'다시 시도해 주세요. ('+s+')'};
 const orig=Storage.prototype.setItem;
-Storage.prototype.setItem=function(k,v){orig.call(this,k,v);if(this===localStorage&&KEYS.includes(k)&&mine()){orig.call(this,DIRTY,'1');clearTimeout(pushT);pushT=setTimeout(push,1500)}};
+Storage.prototype.setItem=function(k,v){orig.call(this,k,v);if(this===localStorage&&KEYS.includes(k)&&mine()){orig.call(this,DIRTY,'1');clearTimeout(pushT);pushT=setTimeout(push,5000)}};
+// 5초 기다리는 사이 앱을 닫거나 다른 앱으로 가면 바로 올림
+const flush=()=>{if(pushT&&dirty()&&mine()){clearTimeout(pushT);pushT=null;push()}};document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});addEventListener('pagehide',flush);
 async function pull(){const data=await row('data,updated_at');
   const lo=local()['yeongye-diary'];
-  if(data&&!mine()&&atOf(local())&&lo!==data.data?.['yeongye-diary']){ // 로그인 전에 이 기기에 적은 기록이 있음 → 묻고, 두 쪽 다 따로 보관
+  if(data&&!mine()&&atOf(local())&&lo!==data.data?.['yeongye-diary']){ // 로그인 전에 이 기기에 적은 기록이 있음 → 더 최근 쪽으로 맞추고, 두 쪽 다 따로 보관
     try{orig.call(localStorage,'yeongye-bak-device',JSON.stringify({at:Date.now(),d:local()}));orig.call(localStorage,'yeongye-bak-server',JSON.stringify({at:Date.now(),d:data.data}))}catch(e){}
-    if(!confirm('이 기기에 서버와 다른 일기 기록이 있습니다.\n\n[확인] 서버 기록을 불러옵니다.\n[취소] 이 기기 기록을 서버에 올립니다.\n\n어느 쪽을 골라도 두 기록은 이 기기에 따로 보관해 둡니다.')){orig.call(localStorage,OWN,ses.user.id);await push(true);bar();return}}
+    if(atOf(local())>atOf(data.data)){orig.call(localStorage,OWN,ses.user.id);await push(true);bar();return}}
   if(data&&!mine()){load(data);return}
   if(data){const t=tok();
     if(t===null){if(atOf(data.data)>atOf(local())){load(data);return}}  // 이 판 이전 기기: 한 번만 예전 방식으로 견줌
-    else if(data.updated_at!==t){if(!dirty()){load(data);return}bak(data.data);if(askLoad()){load(data);return}}}
+    else if(data.updated_at!==t){if(!dirty()){load(data);return}bak(data.data);if(atOf(data.data)>atOf(local())){load(data);return}}}
   // 내 정보에 법명이 비어 있으면, 가입 때 적은 법명을 넣음(처음 로그인이 아니어도)
   const nm=ses.user.user_metadata?.name;if(nm){try{const pf=JSON.parse(localStorage.getItem('yeongye-profile')||'{}');if(!pf.name){pf.name=nm;orig.call(localStorage,'yeongye-profile',JSON.stringify(pf));await push(true);sessionStorage.setItem('ml-pulled','1');location.reload();return}}catch(e){}}
   if(!data||dirty()||tok()===null)await push(true)}
@@ -665,7 +672,7 @@ function dlg(){const d=document.createElement('dialog');d.id='mldlg';d.innerHTML
 <label>비밀번호(6자 이상)<input name="pw" type="password" required minlength="6" autocomplete="current-password"></label>
 <label>법명(처음 가입할 때만)<input name="nm" autocomplete="name"></label>
 <p class="mlnote">적은 일기는 서버에 저장되며, 수위단회사무처가 데이터 관리를 위해 열람합니다. 로그인하면 AI 감정도 쓸 수 있습니다.</p>
-<p class="mlnote">휴대폰과 컴퓨터에서 함께 쓸 수 있습니다. 다만 두 기기에서 같은 때에 적으면 어느 쪽 기록을 남길지 묻게 되니, 한쪽에서 다 적은 뒤 다른 기기를 여세요.</p>
+<p class="mlnote">휴대폰과 컴퓨터에서 함께 쓸 수 있습니다. 두 기기의 기록이 엇갈리면 더 최근에 적은 쪽으로 저절로 맞춰지고, 다른 쪽 기록은 이 기기에 따로 보관됩니다. 한쪽에서 다 적은 뒤 다른 기기를 여는 것이 가장 안전합니다.</p>
 <p class="mlmsg" aria-live="polite"></p>
 <div><button value="in">로그인</button> <button value="up">가입</button> <button value="x" formnovalidate>닫기</button></div>
 <p class="mlnote"><button type="button" class="mlfg" data-mlforgot>비밀번호를 잊으셨나요?</button></p></form>`;
@@ -684,7 +691,7 @@ function resetDlg(){const d=document.createElement('dialog');d.id='mldlg2';d.inn
   f.addEventListener('submit',async e=>{e.preventDefault();msg.textContent='잠시만요…';const{error}=await sb.auth.updateUser({password:f.pw.value});if(error){msg.textContent=ko(error.message);return}msg.style.color='#2e6b3a';msg.textContent='바꿨습니다. 이제 새 비밀번호로 로그인됩니다.';setTimeout(()=>d.close(),1500)});d.showModal()}
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-mlin],[data-mlout]');if(!t)return;
   if(t.dataset.mlin!=null)($q('#mldlg')||dlg()).showModal();
-  else{if(mine()&&!await push()){alert('서버에 저장하지 못해 로그아웃을 멈췄습니다. 인터넷 연결을 확인한 뒤 다시 눌러 주세요. 일기는 이 기기에 그대로 있습니다.');return}await sb.auth.signOut();[...KEYS,OWN,SYNC,DIRTY].forEach(k=>localStorage.removeItem(k));location.reload()}});
+  else{clearTimeout(pushT);if(mine()&&!await push(false,true)){alert('서버에 저장하지 못해 로그아웃을 멈췄습니다. 인터넷 연결을 확인한 뒤 다시 눌러 주세요. 일기는 이 기기에 그대로 있습니다.');return}await sb.auth.signOut();[...KEYS,OWN,SYNC,DIRTY].forEach(k=>localStorage.removeItem(k));location.reload()}});
 const boot=()=>{const b=document.createElement('div');b.id='mlauth';const me=document.getElementById('b-me');me?me.before(b):document.body.prepend(b);bar();
   const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
   s.onload=async()=>{sb=supabase.createClient(SB_URL,SB_KEY);
@@ -824,7 +831,7 @@ const AIP=`당신은 원불교 정기일기를 읽고 첫 감정을 돕는 연�
 감각감상 乙: 선과 악이 모두 나의 선생이고, 응용무념·사시 순환·사 없이 주는 것 등 대소유무가 모두 선생이라는 느낌. → 틀은 지켜졌고 소(小) 자리가 밝아지는 면이 있으나, 선악의 차별을 분명히 가르지 못하고 실례가 대·소·유무 가운데 어디에 속하는지 논리적 연결이 미약해 밝음이 보통.
 감각감상 甲: 부처와 성현이 얼굴과 몸에 있지 않고 도덕과 정의에 있음을 깨닫고, 가르치신 대로 따르면 현생에 부처·성현이 될 수 있음을 알아 즐거움. → 틀이 모두 지켜졌고 소 자리와 유무 자리가 밝아졌으며 핵심이 논리적으로 드러남.`;
 // 내 일기장 꾸미기: 항목(스티커)을 붙이고 떼기. 간이일기 구성이 기본
-const STK=[['ye','예회·입선'],['jw','염불·좌선'],['gj','경전 연습'],['ui','의두·성리 연마'],['sg','심고·기도'],['mdh','문답·감정·해오'],['sd','소득 실행'],['kye','계문'],['yumu','유념·무념'],['sim','심계(말자는 조목)'],['pre','미리 연마'],['wt','작업 시간 수'],['mn','수입·지출·혜시·혜수'],['jg','심신작용 처리건·감각감상']];
+const STK=[['ye','예회·입선'],['jw','염불·좌선'],['gj','경전·법규 연습'],['ui','의두·성리 연마'],['sg','심고·기도'],['mdh','문답·감정·해오'],['sd','소득 실행'],['kye','계문'],['yumu','유념·무념'],['sim','심계(말자는 조목)'],['pre','미리 연마'],['wt','작업 시간 수'],['mn','수입·지출·혜시·혜수'],['jg','심신작용 처리건·감각감상']];
 const PRE={'간이일기':['ye','jw','gj','kye','jg'],'상시일기':['ye','jw','gj','ui','sg','mdh','sd','kye','yumu','pre','sim','jg'],'정기일기까지':STK.map(x=>x[0])};
 let TOFF=new Set(),DTAB=null,CFG=false,ORD=[...PRE['정기일기까지']],LVL=0,DECO=false,BRD=['ye','jw','ui','sg','mdh','sd','yumu','pre','wt','tl','mn','ch','kye','sim','jg'],BR=new Set(BRD);try{const s=JSON.parse(localStorage.getItem('yeongye-stk')||'null');if(s){ORD=s.on.map(k=>k==='ip'?'ye':k==='tl'?'pre':k==='ch'?'yumu':k).filter((k,j,a)=>STK.some(x=>x[0]===k)&&a.indexOf(k)===j);LVL=s.lv;if(s.br)BR=new Set(s.br);if(s.toff)TOFF=new Set(s.toff);if(!s.v2&&!ORD.includes('jg'))ORD.push('jg');if(!s.v3){ORD=[...PRE['정기일기까지']];BR=new Set(BRD)}}}catch(e){}
 const S=k=>ORD.includes(k),stkSave=()=>{try{localStorage.setItem('yeongye-stk',JSON.stringify({on:ORD,lv:LVL,br:[...BR],toff:[...TOFF],v2:1,v3:1}))}catch(e){}};MO.add('intro'); // 정기일기: 날짜별 {t:주제 c|g, k:감각|감상, d:[대·소·유무], gyeong, sibi, al, daejo, c0~c4}
@@ -930,7 +937,7 @@ function sheetForm(y,m){
  return `<section class="sheet"><h3>${m+1}월 상시일기 점검 · 제출과 발표</h3>
  <p class="small muted">${DM==='d'?'금색 테두리 칸은 이달 일기에서 센 값이 있습니다. 채운 뒤에도 고칠 수 있습니다.':'한 달을 돌아보며 아래 칸을 차례로 채우세요. 적는 순서가 단회 발표 순서와 같습니다.'}</p>
  ${DM==='d'?(()=>{const w=k=>stSum(ma,mb,k),won=n=>n.toLocaleString()+'원',hb=(c,tt)=>[w(c)?won(w(c)):'',w(tt)?fmin(w(tt)):''].filter(Boolean).join(' · ')||'0원';return `<p class="small" style="margin:0 0 12px;padding:8px 12px;border-radius:10px;background:var(--soft)"><b>이달 일기 합계</b> 수입 ${won(w('inc'))} · 지출 ${won(w('exp'))} · 혜시 ${hb('hc','hcT')} · 혜수 ${hb('hs','hsT')}</p>`})():''}
- <fieldset class="ju"><legend>1. 상시응용주의사항 · 심고·기도</legend>${DM==='d'?`<p class="small muted" style="margin:0 0 6px">1조 유념(온전한 생각으로 취사를 챙긴 순간)이 있는 날 · 2조 내일 계획을 세운 날 · 3조 경전 연습한 날 · 4조 의두를 연마한 날 · 5조 염불·좌선한 날 · 6조 계획을 대조한 날 · 심고·기도를 올린 날로 셉니다. <button type="button" class="rqgo" data-sgfill="1">일기 값으로 채우기</button></p>`:''}<div class="sg6">${SROWS.slice(0,7).map(([k,t])=>sel(k,t,GO)).join('')}</div></fieldset>
+ <fieldset class="ju"><legend>1. 상시응용주의사항 · 심고·기도</legend>${DM==='d'?`<p class="small muted" style="margin:0 0 6px">1조 유념(온전한 생각으로 취사를 챙긴 순간)이 있는 날 · 2조 내일 계획을 세운 날 · 3조 경전·법규 연습한 날 · 4조 의두를 연마한 날 · 5조 염불·좌선한 날 · 6조 계획을 대조한 날 · 심고·기도를 올린 날로 셉니다. <button type="button" class="rqgo" data-sgfill="1">일기 값으로 채우기</button></p>`:''}<div class="sg6">${SROWS.slice(0,7).map(([k,t])=>sel(k,t,GO)).join('')}</div></fieldset>
  <fieldset class="ju"><legend>2. 교당내왕시주의사항 · 행한 날수</legend><div class="sg6">${VISIT.map(([t,b],i)=>`<div><label for="sv-${i}" title="${esc(b)}">${t}</label><input id="sv-${i}" data-sv="${i}" inputmode="numeric" placeholder="일" value="${esc(st.v[i]??'')}"></div>${i===3?`<div><label for="sv-hg" title="법회에 나가 보은헌공으로 마음을 챙긴 번수">그중 헌공</label><input id="sv-hg" data-hgm="1" inputmode="numeric" placeholder="번" value="${esc(st.hg??'')}"></div>`:''}`).join('')}</div></fieldset>
  <fieldset class="ju"><legend>3. 계문 · 범한 계문 수</legend><div class="sg6">${[['보통급',0],['특신급',1],['상전급',2],['심계',3]].map(([t,i])=>ksel(i,t)).join('')}</div></fieldset>
  <fieldset class="ju"><legend>4. 유무념 (첨1 · 첨2)</legend>${yrow(0)}${yrow(1)}</fieldset>
@@ -1144,7 +1151,7 @@ function blk(k,i){const grp=gsOf(k)==='au'?[k]:ORD.filter(x=>gsOf(x)===gsOf(k)&&
 const DESC={ye:['예회와 입선에 참석했는지','↗ 월 점검표 법회'],jw:['염불·좌선한 시간(분)','↗ 월 점검표 5조 · 기초조사서'],gj:['경전·법규를 익힌 시간(분)','↗ 월 점검표 3조'],ui:['의두를 연마한 시간과 붙든 의두 한 줄','↗ 월 점검표 4조'],sg:['아침·저녁 심고를 올렸는지','↗ 월 점검표 심고·기도'],mdh:['지도인과 문답·감정·해오를 했는지','↗ 월 점검표 교당내왕'],sd:['교당에서 얻은 것을 생활에 어떻게 썼는지','↗ 월 점검표 교당내왕 소득'],kye:['내 급까지의 계문에 범한 번수','↗ 신분검사 부당등급'],yumu:['내가 정한 유무념 조목마다 챙긴·놓친 번수','↗ 월 점검표 유념 비율 · 첨'],sim:['스스로 세운 말자는 조목을 범한 번수','↗ 월 점검표 심계'],pre:['밤에 내일 할 일을 미리 그려 봄','↪ 정기일기 작업 시간 수에서 대조'],wt:['오늘 시간을 가치·허송으로 가름','↪ 상시일기 미리 연마의 계획을 대조'],mn:['수입·지출, 대가 없이 베푼 것·받은 것','↗ 신분검사 수지대조'],jg:['심신작용 처리건·감각감상 가운데 하나를 깊이','↪ 오늘 한 줄을 옮겨 적기 · AI 감정']};
 function trayHTML(){const gj=location.hash==='#jeonggi',rest=STK.filter(([k])=>!S(k)&&JGK.has(k)===gj&&(gj||!DTAB||gsOf(k)===DTAB));return `<div class="tray" id="tray"><p class="small" style="margin:0 0 8px"><b>${gj?'정기일기':GS.find(g=>g[0]===DTAB)?.[1]||'상시일기'} 칸 서랍</b> · 눌러서 붙이거나, 끌어서 원하는 자리에 놓습니다</p><div class="tcards">${rest.map(([k,n])=>`<button type="button" class="chip tcard" data-chip="${k}"><b>+ ${n}</b><small>${DESC[k]?.[0]||''}</small><em>${DESC[k]?.[1]||''}</em></button>`).join('')||'<span class="small muted">이 쪽 칸을 모두 붙였습니다.</span>'}</div><div class="bar" style="margin:8px 0 0"><button type="button" class="btn" data-deco="1" style="margin-left:auto;background:${gj?'var(--navy)':'var(--sun)'};border-color:${gj?'var(--navy)':'var(--sun)'};color:#fff">다 됐어요</button></div></div>`}
 // 1층 '내 일기장 설정': 탭(기능)을 켜고 끄고, 탭마다 무엇이 들어 있는지 안내. 칸 세부 조정은 각 탭의 '이 탭 꾸미기'
-const TABS=[['sg','심고·기도','아침·밤 교법 심고를 올렸는지'],['au','상시응용 주의사항','1~6조: 유념·무념, 미리 연마, 경전 연습, 의두 연마, 염불·좌선, 오늘 돌아보기'],['ky','계문','급별 계문 범과, 심계(말자는 조목)'],['j','정기일기','작업 시간 수, 수입·지출·혜시·혜수, 심신작용 처리건·감각감상']];
+const TABS=[['sg','심고·기도','아침·밤 교법 심고를 올렸는지'],['au','상시응용 주의사항','1~6조: 유념·무념, 미리 연마, 경전·법규 연습, 의두 연마, 염불·좌선, 오늘 돌아보기'],['ky','계문','급별 계문 범과, 심계(말자는 조목)'],['j','정기일기','작업 시간 수, 수입·지출·혜시·혜수, 심신작용 처리건·감각감상']];
 const tabKs=id=>id==='j'?STK.map(x=>x[0]).filter(k=>JGK.has(k)):GS.find(g=>g[0]===id)[2];
 function cfgHTML(){return `<section class="cfg" id="cfg"><h3>내 일기장 설정</h3><p class="small muted">쓸 기능을 켜고 끕니다. 켠 기능은 상시일기·정기일기 화면에 탭으로 나오고, 칸의 세부 조정은 그 탭의 <b>이 탭 꾸미기</b>에서 합니다.</p>
 <div class="tpre"><span class="small">한 번에 고르기</span>${Object.keys(PRE).map(p=>`<button type="button" class="rqgo" data-pre="${p}">${p}</button>`).join('')}</div>
@@ -1233,6 +1240,7 @@ function jgHTML(i){const j=JG[i]||{},t=j.t||'',d=j.d||[];
  return `<div class="more jgw" id="jg"><p class="jgh"><b>오늘의 공부 기록</b></p>
  <p class="jgq">무엇을 적을까요 <span class="muted">그날 일은 그날 적습니다</span></p>
  <div class="jgseg">${pick([['c','심신작용 처리건','있었던 일과 내 대처'],['g','감각감상','오늘 알아진 것']],'jgt',v=>v===t)}</div>
+ ${t?`<div class="sjf"><div class="tah"><label for="jg-title">제목</label><span class="small muted">선택 · 매주 정리와 감정 목록에 이 제목이 한 줄로 나옵니다</span></div><input id="jg-title" data-jg="title" maxlength="40" placeholder="${t==='c'?'예: 회의에서 말이 끊겼을 때':'예: 낙엽 길에서 알아진 것'}" value="${esc(j.title||'')}"></div>`:''}
  <div class="jgmr"><span class="jgq">어떻게 적을까요</span><span class="jgpl">${[['g','길잡이 따라 적기'],['f','자유롭게 적기']].map(([v,b])=>`<button type="button" data-jgm="${v}" aria-pressed="${(j.m==='f'?'f':'g')===v}">${b}</button>`).join('')}</span></div>
  <div class="jgst">${t?`<details class="jgw5"><summary>적는 법 다섯 가지</summary><span>${STP[t==='c'?0:1].map((s,k)=>`${'①②③④⑤'[k]} ${s}`).join(' ')}</span></details>`:'<span>처리건이나 감각감상 가운데 하나를 고르면 적는 칸이 나옵니다.</span>'}<button type="button" class="rqgo" data-gdopen="1">감정 기준 · 본보기 보기</button></div>
  <div class="${t?'jgbody':''}">${t&&j.m==='f'?ta('fr',t==='c'?'심신작용 처리건':'감각감상',t==='c'?'있었던 일과 그때 내 마음, 어떻게 취사했는지를 자유롭게 적습니다.':'보고 듣는 가운데 알아진 것과 밝아진 것을 자유롭게 적습니다.','').replace('rows="4"','rows="9"'):t==='c'?`<p class="small" style="margin:12px 0 0"><b>처리하는 순서</b> 경계를 당한 순간 온전한 생각으로 취사하겠다고 먼저 챙기기 → 온전한 마음 → 시비이해 생각 → 옳은 것 실행</p>`
@@ -1641,7 +1649,11 @@ function vThree(){
  const sum=(ids)=>ids.reduce((a,i)=>a+(PTS[JUDGE[i]]||0),0), all=ids=>ids.every(i=>JUDGE[i]);
  const groups=[['특신급',[1,2,3],0],['법마상전급',[5,6,7],4],['법강항마위',[9,10,11],8]];
  return `<h2>3년 · 법위사정</h2><p class="lead" id="t-lead">세 해 동안 거둔 것을 곳간에 갈무리하는 자리입니다.<span>신분검사 세 번과 3년치 일기가 기초조사서 칸 순서로 모이고, 특·갑·을·병은 단장이 문답 뒤에 매깁니다.</span></p><p class="small muted" style="margin:4px 0 6px">해마다 거둔 수확 증서가 법위사정의 바탕이 됩니다. 누르면 그해 증서로 갑니다.</p>${hvBarn(-1)}<div class="promo"><b>교도 법위 기초 조사서, 여기서 작성하세요</b><p>아래 양식에 참고값과 추천 등급이 미리 채워져 있습니다. 칸마다 등급을 누르고 의견을 적은 뒤 <b>기초조사서 이미지로 만들기</b>를 누르면, 등급만 남긴 제출용 이미지를 내려받을 수 있습니다. 연동되지 않는 칸은 출력해서 손으로 적으면 됩니다.</p><button type="button" class="btn" data-goform="1">기초조사서 작성하러 가기 ↓</button></div>
- <div class="hrow" style="align-items:flex-start"><p class="small muted" style="margin:0;flex:1;min-width:240px"><b style="color:#1f6f5c">초록</b> 추천 등급 · <b style="color:#1d3a8a">진한 파랑</b> 본인이 고른 등급(추천과 다르면 '문답·감정 필요') · <b style="color:#b3261e">빨간 동그라미</b> 단장 판정(단장 화면에서 누름)<span class="rsx"><br>추천은 3년 참고값을 ${YRS.map((Y,y)=>`${WK(Y)}년 ${RW[y]*100}%`).join(' · ')}로 평균(특40·갑30·을20·병10)해 가장 가까운 등급(한가운데면 낮은 쪽)입니다. '반영 근거'를 누르면 계산 과정이 펼쳐집니다.</span></p><button type="button" class="btn ghost" data-cmp="1">${CO.size?'조항 대조 모두 접기':'조항 대조 모두 펼치기'}</button></div>
+ <div class="hrow" style="align-items:flex-start"><p class="small muted" style="margin:0;flex:1;min-width:240px"><b style="color:#1f6f5c">초록</b> 추천 등급 · <b style="color:#1d3a8a">진한 파랑</b> 본인이 고른 등급(추천과 다르면 '문답·감정 필요') · <b style="color:#b3261e">빨간 동그라미</b> 단장 판정(단장 화면에서 누름)<span class="rsx"><br>평균이 두 등급 한가운데면 낮은 쪽을 추천합니다. '반영 근거'를 누르면 계산 과정이 펼쳐집니다.</span></p><button type="button" class="btn ghost" data-cmp="1">${CO.size?'조항 대조 모두 접기':'조항 대조 모두 펼치기'}</button></div>
+ <div class="rbasis" role="note"><b>추천 등급은 이렇게 계산합니다</b><ul>
+ <li><b>쓰는 자료</b> 3년간의 상시일기(유념·무념·계문 범과), 월 점검표, 신분검사(당연등급·부당등급) 기록</li>
+ <li><b>연도별 반영 비율</b> ${YRS.map((Y,y)=>`${y+1}년차(원기 ${WK(Y)}년) ${Math.round(RW[y]*100)}%`).join(' · ')}. 최근 해를 무겁게 가중 평균(특 40 · 갑 30 · 을 20 · 병 10점)해 가장 가까운 등급을 추천합니다.</li>
+ <li><b>참고용입니다</b> 추천 값은 정확한 판정이 아닙니다. 기초조사서를 작성할 때와 단장 문답 때 <b>참고 데이터로만</b> 활용하세요. 등급은 본인이 고르고, 단장이 문답 뒤에 매깁니다.</li></ul></div>
  ${formHTML()}
  <div class="bar" style="margin-top:6px"><button type="button" class="btn" id="b-form">기초조사서 이미지로 만들기</button><button type="button" class="btn" id="b-fdl" hidden>이미지 내려받기</button><button type="button" class="btn ghost" onclick="window.print()">PDF로 저장 / 인쇄</button><span class="small" id="fdl-msg" role="status"></span></div>
  <p class="small muted">이미지에는 <b>매긴 등급(동그라미)과 머리 칸, 의견만</b> 들어갑니다. 참고·추천·반영 근거는 들어가지 않습니다. 단장이 매긴 등급이 있으면 그것을, 없으면 본인이 고른 등급을 동그라미로 칩니다. 연동되지 않는 칸(판단할 수 없는 칸·개발 과제 칸)은 동그라미 없이 비워 두니, 내려받아 출력한 뒤 손으로 적으면 됩니다.</p>
@@ -1661,6 +1673,7 @@ function vThree(){
 let WKO=0;
 const wkR=()=>{const c=Math.min(N-1,Math.max(0,day+WKO*7)),a=c-dates[c].getDay();return[Math.max(0,a),Math.min(N,a+7)]};
 const mdd=i=>`${dates[i].getMonth()+1}/${dates[i].getDate()}`;
+function jgLine(i,n){const j=JG[i];if(!j?.t)return '';const ti=String(j.title||'').trim(),x=String((j.m==='f'?j.fr:j.gyeong||j.al)||'').replace(/\s+/g,' ').trim(),y=ti||(x.length>n?x.slice(0,n)+'…':x);return y&&`[${j.t==='g'?'감각감상':'처리건'}] ${y}`}
 function wkSum(a,b){const C=count(a,b),P=a>0?count(Math.max(0,a-7),a):null,L=[];
  L.push(`일기 적은 날: ${dsum(a,b,wrote)}/${b-a}일`);
  L.push(`유념 비율: ${C.u+C.m?pct(C.rate):'—'} (유념 ${C.u} · 무념 ${C.m})${P&&P.u+P.m?` · 지난주 ${pct(P.rate)}`:''}`);
@@ -1670,9 +1683,9 @@ function wkSum(a,b){const C=count(a,b),P=a>0?count(Math.max(0,a-7),a):null,L=[];
  const sc=SIM.map(()=>0);for(let i=a;i<b;i++)sb[i].forEach(j=>sc[j]++);const sv=SIM.map((n,j)=>[n,sc[j]]).filter(x=>x[1]);
  if(sv.length)L.push('심계: '+sv.map(([n,c])=>`${n} ${c}번`).join(', '));
  L.push(`교당내왕: 문답 ${dsum(a,b,i=>ST[i]?.mdA)}일 · 감정 받음 ${dsum(a,b,i=>ST[i]?.mdB)} · 해오 받음 ${dsum(a,b,i=>ST[i]?.mdC)} · 예회 ${dsum(a,b,i=>ST[i]?.ye)?'참석':'—'}`);
- L.push(`상시응용: 3조 경전 연습 ${dsum(a,b,i=>ST[i]?.gj>0)}일 · 4조 의두 ${dsum(a,b,i=>ST[i]?.ui>0)}일 · 5조 염불·좌선 ${dsum(a,b,i=>ST[i]?.jw>0)}일 · 심고 ${dsum(a,b,i=>ST[i]?.sgA||ST[i]?.sgP)}일`);
+ L.push(`상시응용: 3조 경전·법규 연습 ${dsum(a,b,i=>ST[i]?.gj>0)}일 · 4조 의두 ${dsum(a,b,i=>ST[i]?.ui>0)}일 · 5조 염불·좌선 ${dsum(a,b,i=>ST[i]?.jw>0)}일 · 심고 ${dsum(a,b,i=>ST[i]?.sgA||ST[i]?.sgP)}일`);
  const ls=(f,t)=>{const r=[];for(let i=a;i<b;i++){const x=f(i);if(x)r.push(`- ${mdd(i)} ${x}`)}if(r.length)L.push(t,...r)};
- ls(i=>{const j=JG[i],x=String((j?.m==='f'?j.fr:j?.gyeong||j?.al)||'').trim();return x&&`${j.t==='g'?'감각감상':'처리건'}: ${x.length>40?x.slice(0,40)+'…':x}`},'정기일기:');
+ ls(i=>jgLine(i,28),'정기일기:');
  ls(i=>String(ST[i]?.uiT||'').trim(),'붙든 의두:');
  ls(i=>String(ST[i]?.mdT||'').trim(),'여쭌 것·얻은 답:');
  ls(i=>String(L1[i]||'').trim(),'오늘 한 줄:');
@@ -1687,7 +1700,7 @@ function vWeekly(){const[a,b]=wkR(),f=d=>`${d.getMonth()+1}월 ${d.getDate()}일
  // 2·3조: 감정·해오 받을 것 목록 — 받음 표시는 그 글을 적은 날의 감정(mdB)·해오(mdC) 칸에 저장
  const list=(k,items,empty)=>{const has=new Set(items.map(x=>x[0]));const old=days.filter(i=>ST[i]?.[k]&&!has.has(i)).map(i=>[i,'','그 밖에 받은 날']);const all=[...items,...old];
   return all.length?all.map(([i,tag,x])=>`<label class="wkl"><input type="checkbox" data-wst="${k}" data-wi="${i}" ${ST[i]?.[k]?'checked':''} ${i>TD?'disabled':''}><span><em>${mdd(i)}${tag?' '+tag:''}</em>${esc(x)}${ST[i]?.[k]?'<i>받음</i>':''}</span></label>`).join(''):note(empty)};
- const gam=days.map(i=>{const j=JG[i],x=String((j?.m==='f'?j.fr:j?.gyeong||j?.al)||'').trim();return x&&[i,j.t==='g'?'감각감상':'처리건',cut(x)]}).filter(Boolean);
+ const gam=days.map(i=>{const x=jgLine(i,60);return x&&[i,'',x]}).filter(Boolean);
  const hae=days.flatMap(i=>[String(ST[i]?.uiT||'').trim()&&[i,'의두',cut(ST[i].uiT.trim())],String(ST[i]?.mdT||'').trim()&&[i,'여쭐 것',cut(ST[i].mdT.trim())]].filter(Boolean));
  const ws=yi; // 소득 반조는 예회 날 일기에 적음
  const oth=days.filter(i=>i!==ws&&String(ST[i]?.sdT||'').trim()).map(i=>`<li>${mdd(i)} ${esc(ST[i].sdT)}</li>`).join('');

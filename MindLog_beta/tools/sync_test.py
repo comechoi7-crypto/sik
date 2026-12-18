@@ -26,16 +26,17 @@ async def main():
     b=await p.chromium.launch(args=['--no-sandbox'])
     A=await dev(b,'A',log);B=await dev(b,'B',log)
     # 1) B가 적음 → A는 안 건드린 채 화면으로 돌아옴 → B 기록을 불러와야 함
-    await note(B,'B가 적은 한 줄');await B.wait_for_timeout(2500)
+    await note(B,'B가 적은 한 줄');await B.wait_for_timeout(6500)  # 자동 저장은 5초 뒤
     await A.wait_for_timeout(8000)  # 같은 화면 복귀 확인은 10초에 한 번
     await A.evaluate("document.dispatchEvent(new Event('visibilitychange'))");await A.wait_for_timeout(2500)
     r1=await l1(A);print('1) A가 돌아오자 불러옴:',r1);assert r1=='B가 적은 한 줄'
-    # 2) B가 또 적어 올림, 그사이 A도 옛 상태에서 적음 → A는 덮지 말고 물어야 함(확인=서버 불러오기)
-    await note(B,'B가 또 적음');await B.wait_for_timeout(2500)
-    await A.wait_for_timeout(10000);await note(A,'A가 적음');await A.wait_for_timeout(4000)
-    r2=await l1(A);bk=await A.evaluate("localStorage.getItem('yeongye-bak-device')||''")
-    print('2) 충돌 뒤 A:',r2,'| A 기록 따로 보관:','A가 적음' in bk);assert r2=='B가 또 적음' and 'A가 적음' in bk
+    # 2) B가 또 적어 올림, 그사이 A도 옛 상태에서 더 늦게 적음 → 묻지 않고 더 최근(A) 것으로 올리고, 서버(B) 것은 A에 따로 보관
+    await note(B,'B가 또 적음');await B.wait_for_timeout(6500)
+    await A.wait_for_timeout(10000);await note(A,'A가 적음');await A.wait_for_timeout(6500)
+    r2=await l1(A);bk=await A.evaluate("localStorage.getItem('yeongye-bak-server')||''")
+    print('2) 충돌 뒤 A:',r2,'| 서버(B) 기록 따로 보관:','B가 또 적음' in bk);assert r2=='A가 적음' and 'B가 또 적음' in bk
+    assert json.loads(SERVER['row']['data']['yeongye-diary'])['o']['L1']['999']=='A가 적음'
     print('서버 최종:',json.loads(SERVER['row']['data']['yeongye-diary'])['o']['L1']['999'])
-    print('\n'.join(log));assert not any('ERR' in x for x in log)
+    print('\n'.join(log));assert not any('ERR' in x or '물음' in x for x in log)
     await b.close()
 asyncio.run(main())
