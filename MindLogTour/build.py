@@ -162,7 +162,7 @@ rest = '''<section id="rest" class="sec"><p class="kick">더 있는 화면</p><h
 
 start = '''<section id="start" class="sec end"><h2>이제 내 일기로 시작해 봅니다</h2><p>한결의 3년도 하루 한 줄에서 시작했습니다.</p>
 <a class="btn" href="https://comechoi7-crypto.github.io/sik/MindLog_beta/">가입하고 내 일기 적기 ›</a>
-<a class="lnk" href="https://comechoi7-crypto.github.io/sik/MindLogGuide/">사용 안내서 ›</a><a class="lnk" href="../MindLog/">처음 화면으로 ›</a>
+<a class="lnk" href="../MindLog/">처음 화면으로 ›</a>
 <p class="note">화면은 MindLog 베타(원기111년 12월 18일 기준)에서 찍었습니다. 앱이 바뀌면 그림과 조금 다를 수 있습니다.<br>문의 : 수위단회사무처 출가교화단과 최광식</p></section>'''
 
 CSS = '''

@@ -26,10 +26,11 @@ h1 small{font-size:20px;font-weight:500;color:var(--sub);margin-left:6px;letter-
 .gold{background:linear-gradient(120deg,#C9A04A 0%,#F4E2A6 22%,#B98A34 45%,#EFD58E 68%,#C79A43 100%)}
 .u{width:56px;height:4px;border-radius:2px;margin:20px 0 18px}
 .lead{margin:0;font-family:"Gowun Batang","Noto Serif CJK KR",serif;font-size:22px;line-height:1.55}
-.flow{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.flow{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .flow li{border-radius:14px;padding:12px 10px;text-align:center}
 /* 갈래 색: 앱의 띠 색(파스텔 바탕 + 짙은 글씨)과 같게 */
 .flow .d{background:light-dark(#CFE3D8,#1e3a31);color:light-dark(#1F4E3F,#d7ebe2)}
+.flow .w{background:light-dark(#CCE3E8,#1c363d);color:light-dark(#1D4B57,#d4e9ee)}
 .flow .m{background:light-dark(#D3DCEE,#1f2a44);color:light-dark(#2B3F6B,#d9e1f2)}
 .flow .y{background:light-dark(#EEDFC4,#3a2d1a);color:light-dark(#5E4220,#f0e2c8)}
 .flow .t{background:light-dark(#E1D6E6,#33263b);color:light-dark(#432F4E,#e8dcef)}
@@ -48,7 +49,18 @@ h1 small{font-size:20px;font-weight:500;color:var(--sub);margin-left:6px;letter-
 .note{margin:22px 0 0;font-size:13px;color:var(--sub)}
 .foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between}
 .foot a{color:var(--sun)}
-@media(max-width:420px){h1{font-size:44px}.flow{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){h1{font-size:44px}.flow{grid-template-columns:repeat(3,1fr)}}
+.foot button{border:0;background:none;padding:0;font:inherit;color:var(--sun);text-decoration:underline;cursor:pointer}
+/* 소개 창: 본 사이트 '원불교 일기법' 안내 창과 같은 모양(가운데 흰 창, 아래 줄 고정) */
+.pv{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,20,16,0);transition:background .5s ease}
+.pv.on{background:rgba(10,20,16,.55)}.pv[hidden]{display:none}
+.pvc{width:min(760px,100%);height:min(calc(100vh - 32px),900px);display:flex;flex-direction:column;background:var(--bg);border-radius:22px;overflow:hidden;opacity:0;transform:scale(.94);transition:opacity .5s ease,transform .5s ease;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.pv.on .pvc{opacity:1;transform:none}
+.pvc iframe{flex:1;width:100%;border:0;background:var(--paper)}
+.pvf{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 24px 14px;border-top:1px solid var(--line);background:var(--bg)}
+.pvf label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);cursor:pointer}.pvf input{width:18px;height:18px;accent-color:var(--sun)}
+.pvf button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 20px;font:inherit;font-weight:700;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.pv,.pvc{transition:none}}
 </style>
 </head>
 <body>
@@ -60,6 +72,7 @@ h1 small{font-size:20px;font-weight:500;color:var(--sub);margin-left:6px;letter-
 
   <ol class="flow" aria-label="공부 점검 흐름">
     <li class="d"><b>매일</b><span>오늘 한 줄<br>상시·정기일기</span></li>
+    <li class="w"><b>매주</b><span>법회<br>교당내왕</span></li>
     <li class="m"><b>매월</b><span>상시일기<br>점검표</span></li>
     <li class="y"><b>매년</b><span>신분검사<br>등급 추천</span></li>
     <li class="t"><b>3년</b><span>기초조사서<br>등급 추천</span></li>
@@ -74,7 +87,23 @@ h1 small{font-size:20px;font-weight:500;color:var(--sub);margin-left:6px;letter-
 
   <p class="note">①은 가상 단원의 기록으로 만든 안내입니다. ②에 적은 일기는 서버에 저장되며, 수위단회사무처가 데이터 관리를 위해 열람합니다.</p>
 
-  <div class="foot"><span>문의 : 수위단회사무처 출가교화단과 최광식</span><a href="https://comechoi7-crypto.github.io/sik/MindLogGuide/">사용 안내서 ›</a></div>
+  <div class="foot"><span>문의 : 수위단회사무처 출가교화단과 최광식</span><button type="button" id="pvopen">MindLog 소개 ›</button></div>
 </main>
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-label="MindLog 소개" hidden><div class="pvc">
+  <iframe src="../MindLogGuide/" title="MindLog 소개"></iframe>
+  <div class="pvf"><label><input type="checkbox" id="pvskip"> 오늘은 다시 보지 않기</label><button type="button" id="pvx">닫기</button></div>
+</div></div>
+<script>
+// 처음 들어오면 소개 창을 띄움. '오늘은 다시 보지 않기'를 체크하면 그날은 띄우지 않음
+{const K='ml-intro-skip',v=document.getElementById('pv'),day=()=>new Date().toLocaleDateString('sv');
+ const open=()=>{v.hidden=false;requestAnimationFrame(()=>v.classList.add('on'));document.getElementById('pvx').focus()};
+ const close=()=>{v.classList.remove('on');setTimeout(()=>v.hidden=true,300)};
+ document.getElementById('pvskip').addEventListener('change',e=>{try{e.target.checked?localStorage.setItem(K,day()):localStorage.removeItem(K)}catch(_){}});
+ document.getElementById('pvx').addEventListener('click',close);
+ document.getElementById('pvopen').addEventListener('click',open);
+ v.addEventListener('click',e=>{if(e.target===v)close()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!v.hidden)close()});
+ let sk='';try{sk=localStorage.getItem(K)||''}catch(_){} if(sk!==day())open()}
+</script>
 </body>
 </html>
