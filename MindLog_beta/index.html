@@ -426,8 +426,21 @@ const dict=()=>{if(!SR)return null;let rec=null;const F=[],P=[],S=[],emit=(a,x)=
     rec.onerror=e=>{rej({code:e.error==='not-allowed'||e.error==='service-not-allowed'?'not_granted':e.error})};
     rec.onend=()=>{rec=null;emit(S,{state:'idle'})};
     emit(S,{state:'starting'});try{rec.start()}catch(e){rec=null;emit(S,{state:'idle'});rej({code:'error'})}})}};
+// 이달의 일기: 본문이 쓰던 db 자리(pick·share)를 Supabase 함수(list_shares·add_share·del_share)로 대신함. 낸 일기는 가입자 모두에게 바로 보임
+let rdy;const ready=new Promise(r=>rdy=r),LIS=[];
+const rpc=async(f,a)=>{await ready;if(!ses)throw{code:'login'};const{data,error}=await sb.rpc(f,a);if(error)throw error;return data};
+const refresh=async()=>{let a=[];try{a=await rpc('list_shares',{})||[]}catch(e){}
+  const snap={docs:a.map(x=>({id:x.id,data:()=>({t:x.t,text:x.body,m:x.m,nm:x.nm||'',mine:!!x.mine,at:x.at})}))};LIS.forEach(f=>{try{f(snap)}catch(e){}})};
+const shareDB={collection:p=>({onSnapshot:f=>{if(p==='pick'){LIS.push(f);refresh()}else f({docs:[]});return()=>{}}}),
+  doc:path=>{const[c,id]=path.split('/');return{
+    set:async v=>{if(c!=='share')return;await rpc('add_share',{p_id:id,p_t:v.t,p_text:v.text,p_m:v.m,p_named:!!v.named});refresh()},
+    delete:async()=>{await rpc('del_share',{p_id:id});refresh()}}}};
+// 이미지 내려받기: 본문이 쓰던 downloads.save({filename,data})를 브라우저 보통 내려받기로 대신함
+const downloads={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data])),a=document.createElement('a');a.href=u;a.download=filename||'image.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
 window.claude={use:async n=>{
   if(n==='dictation')return dict();
+  if(n==='db')return shareDB;
+  if(n==='downloads')return downloads;
   if(n!=='sample'||!ses)return null;
   return async(input,o={})=>{
     const r=await fetch(SB_URL+'/functions/v1/ai-gamjeong',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+ses.access_token,apikey:SB_KEY},body:JSON.stringify({input:typeof input==='string'?input:input.map(m=>m.content).join('\n\n')})});
@@ -485,7 +498,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-mlin
 const boot=()=>{const b=document.createElement('div');b.id='mlauth';document.body.prepend(b);bar();
   const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
   s.onload=async()=>{sb=supabase.createClient(SB_URL,SB_KEY);
-    ses=(await sb.auth.getSession()).data.session;bar();adm();
+    ses=(await sb.auth.getSession()).data.session;bar();adm();rdy();
     if(ses&&!sessionStorage.getItem('ml-pulled'))await pull();else if(ses)lastAt='';sessionStorage.removeItem('ml-pulled');
     sb.auth.onAuthStateChange((ev,s2)=>{const was=!!ses;ses=s2;bar();adm();if(ev==='PASSWORD_RECOVERY'){setTimeout(resetDlg,0);return}if(ev==='SIGNED_IN'&&!was)pull()})};
   document.head.append(s)};
@@ -837,7 +850,7 @@ function vHist(){const L=lockD();if(L)return L;const sh=location.hash==='#share'
  <div class="card2" style="display:flex;gap:12px;align-items:center;padding:12px 14px"><span class="pcm" style="background:var(--sun);width:36px;height:36px;font-size:16px" aria-hidden="true">常</span><span style="flex:1;font-size:13px;color:var(--sub)"><b style="display:block;font-size:14px;color:var(--ink)">상시일기는 매월 점검표에서 봅니다</b>날마다 적은 번수가 한 달씩 모여 단회에서 함께 점검합니다.</span><a class="rqgo" href="#monthly" style="text-decoration:none">점검표 →</a></div>
  <div id="hlist">${histList()}</div>`}
 function vSangsi(){const L=lockD();if(L)return L;const i=day;return `<h2 class="hS">상시일기</h2>${dbar(i)}<div class="${i<TD-1?'ro':''}">${boardHTML(i,'s')}</div>${svBar()}<a class="gojump j" href="#jeonggi"><span><small>마음이 크게 흔들린 일이 있었나요?</small>정기일기로 깊이 적기</span><span aria-hidden="true">›</span></a>`}
-function vJeonggi(){const L=lockD();if(L)return L;const i=day;return `<h2 class="hJ">정기일기</h2>${dbar(i)}<div class="${i<TD-1?'ro':''}">${boardHTML(i,'j')}</div>${svBar()}${S('jg')&&JG[i]?.t?`<details class="shr${i<TD-1?' ro':''}"><summary>이달의 일기에 이름 없이 내기</summary><div class="bar" style="margin:8px 0 0"><label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="share-ok" style="width:20px;height:20px"> 이름 없이 '이달의 일기'에 실려도 좋습니다</label><button type="button" class="btn ghost" data-share="1">이달의 일기에 내기</button><span class="small muted" id="share-msg" role="status"></span></div><p class="small muted" style="margin:4px 0 0">이름은 저장하지 않습니다. 다만 시범판이라 내는 사람이 적으면 낸 시간으로 누구인지 짐작될 수 있습니다.</p></details>`:''}<div class="pick" style="margin-top:22px"><a class="gojump s" href="#sangsi" style="margin:0">상시일기 마저 적기<span aria-hidden="true">›</span></a><a class="gojump" href="#daily" style="margin:0;background:var(--bg);color:var(--ink);border:1.5px solid var(--line)">오늘의 일기로<span aria-hidden="true">›</span></a></div>`}
+function vJeonggi(){const L=lockD();if(L)return L;const i=day;return `<h2 class="hJ">정기일기</h2>${dbar(i)}<div class="${i<TD-1?'ro':''}">${boardHTML(i,'j')}</div>${svBar()}${S('jg')&&JG[i]?.t?`<details class="shr${i<TD-1?' ro':''}"><summary>이달의 일기에 내기</summary><div class="bar" style="margin:8px 0 0"><label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="share-ok" style="width:20px;height:20px"> '이달의 일기'에 실려도 좋습니다</label><label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="share-nm" style="width:20px;height:20px"> 법명을 밝히고 싣기</label><button type="button" class="btn ghost" data-share="1">이달의 일기에 내기</button><span class="small muted" id="share-msg" role="status"></span></div><p class="small muted" style="margin:4px 0 0">가입한 단원 모두가 바로 읽을 수 있습니다. '법명을 밝히고 싣기'에 표시하지 않으면 이름 없이 실리고, 낸 일기는 이달의 일기에서 언제든 거둘 수 있습니다. 다만 내는 사람이 적으면 낸 시간으로 누구인지 짐작될 수 있습니다.</p></details>`:''}<div class="pick" style="margin-top:22px"><a class="gojump s" href="#sangsi" style="margin:0">상시일기 마저 적기<span aria-hidden="true">›</span></a><a class="gojump" href="#daily" style="margin:0;background:var(--bg);color:var(--ink);border:1.5px solid var(--line)">오늘의 일기로<span aria-hidden="true">›</span></a></div>`}
 // 근거: 원불교 교사 2편 3장 2절(통치조단 규약 세칙의 일기 조사법)·3절(원기18년 간이 일기법 시행)
 const GEUN=`수준에 따라 항목을 줄여 공부하게 한 초기 교단의 일기법에서 착안한 기능입니다. 원기16년(1931) 7월 발간된 「불법연구회 통치조단 규약」은 세칙으로 일기 조사법 등을 밝혔고(『원불교 교사』 제2편 3장 2절), 원기18년(1933)에는 간이 일기법이 시행되었습니다(같은 장 3절). 규약의 일기 양식 가운데 간이일기인 「단원 매월 성적 조사표(團員每月成績調査表·簡易日記)」는 단원이 한 달 공부를 적어 관할 단장을 거쳐 교무부에 내는 표로, 출석·염불좌선·입선·예회와 계문(보통부·특신부·법마상전부) 칸이 있습니다. 간이일기 묶음은 이 양식을 따랐습니다(일부 칸은 판독 확인 중).`,GEUN0=`수준에 따라 항목을 줄여 공부하게 한 초기 교단의 일기법에서 착안한 기능입니다. 원기16년(1931) 7월 발간된 「불법연구회 통치조단 규약」은 세칙으로 일기 조사법 등을 밝혔고(『원불교 교사』 제2편 3장 2절), 원기18년(1933)에는 간이 일기법이 시행되었습니다(같은 장 3절). 간이일기 묶음(출석·염불좌선·경전 연습·입선·예회·급별 계문)은 간이일기 양식의 항목을 따랐습니다(양식 중 흐린 두 줄은 판독 미상).`;
 const NM=Object.fromEntries(STK);
@@ -1492,9 +1505,9 @@ document.addEventListener('click',e=>{
  if(t.dataset.tlok){const x=(TL[day]??=[])[+t.dataset.tlok];if(x){x.ok=((x.ok||0)+1)%3;keepScroll()}return}
  if(t.dataset.tl){const a=TL[day]??=[],h=+t.dataset.tl,x=a[h]??={s:0,t:''};x.s=(x.s+1)%3;const st=ST[day]??={};st.wt1=a.filter(y=>y?.s===1).length;st.wt2=a.filter(y=>y?.s===2).length;keepScroll();return}
  if(t.dataset.share){const msg=$('#share-msg'),j=JG[day]||{},body=(j.t==='c'?[j.gyeong,j.sibi]:[j.al,j.daejo]).filter(Boolean).join('\n\n').trim();
-  if(!DB){msg.textContent='이 화면에서는 이달의 일기를 쓸 수 없습니다.';return}if(!body){msg.textContent='먼저 일기를 적어 주세요.';return}if(!$('#share-ok')?.checked){msg.textContent='이름 없이 실려도 좋다는 칸에 먼저 표시해 주세요.';return}
+  if(!DB){msg.textContent='이 화면에서는 이달의 일기를 쓸 수 없습니다.';return}if(!body){msg.textContent='먼저 일기를 적어 주세요.';return}if(!$('#share-ok')?.checked){msg.textContent='\'이달의 일기\'에 실려도 좋다는 칸에 먼저 표시해 주세요.';return}
   const d=dates[day],id=(crypto.randomUUID?.()||String(Date.now())+Math.random().toString(36).slice(2)).replace(/[^\w-]/g,'');
-  t.disabled=true;Promise.resolve(DB.doc('share/'+id).set({t:j.t,text:body.slice(0,3000),m:`원기 ${WK(d.getFullYear())}년 ${d.getMonth()+1}월`,at:Date.now()})).then(()=>{msg.textContent='냈습니다. 매니저가 고르면 이달의 일기에 이름 없이 실립니다.'},()=>{msg.textContent='내지 못했습니다. 잠시 뒤 다시 눌러 주세요.'}).finally(()=>{t.disabled=false});return}
+  t.disabled=true;Promise.resolve(DB.doc('share/'+id).set({t:j.t,text:body.slice(0,3000),m:`원기 ${WK(d.getFullYear())}년 ${d.getMonth()+1}월`,named:!!$('#share-nm')?.checked,at:Date.now()})).then(()=>{msg.textContent='냈습니다. 이달의 일기에 바로 실렸습니다.'},()=>{msg.textContent='내지 못했습니다. 로그인했는지 확인하고 다시 눌러 주세요.'}).finally(()=>{t.disabled=false});return}
  if(t.dataset.pick){const x=SHARES.find(s=>s.id===t.dataset.pick);if(x&&DB)Promise.resolve(DB.doc('pick/'+x.id).set({t:x.t,text:x.text,m:x.m,at:Date.now()})).catch(()=>{});return}
  if(t.dataset.unpick){if(DB)Promise.resolve(DB.doc('pick/'+t.dataset.unpick).delete()).catch(()=>{});return}
  if(t.dataset.openme){const p=$('#me-panel');p.hidden=false;$('#b-me').setAttribute('aria-expanded',true);rstk();p.scrollIntoView({block:'start'});return}
@@ -1621,8 +1634,8 @@ var DICT=null,MIC=null,MACC='';
 var DB=null,PICKS=[],SHARES=[];
 const KIND={c:'오늘 있었던 일과 내 대처',g:'오늘 알아진 것'};
 function shareHTML(){if(!DB)return '';const dan=document.body.classList.contains('dan'),pk=new Set(PICKS.map(x=>x.id));
- const card=(x,btn)=>`<div class="rqi"><p class="small muted" style="margin:0 0 4px">${esc(x.m||'')} · ${esc(KIND[x.t]||'일기')}</p><p style="white-space:pre-wrap;margin:0">${esc(x.text||'')}</p>${btn||''}</div>`;
- return `<details class="more" data-mo="share" ${MO.has('share')?'open':''}><summary>이달의 일기 · 함께 읽기 <small class="muted">${PICKS.length}편</small></summary><p class="small muted">동의를 받아 이름 없이 실은 일기입니다. 다른 사람의 공부를 읽는 것도 공부입니다.</p>${PICKS.length?PICKS.map(x=>card(x,dan?`<button type="button" class="rqgo" data-unpick="${esc(x.id)}">내리기</button>`:'')).join(''):'<p class="muted small">아직 실린 일기가 없습니다.</p>'}${dan?`<h4 style="margin:14px 0 4px">들어온 일기 <small class="muted">단장·매니저 화면</small></h4>${SHARES.filter(x=>!pk.has(x.id)).map(x=>card(x,`<button type="button" class="rqgo" data-pick="${esc(x.id)}">이달의 일기로 싣기</button>`)).join('')||'<p class="muted small">새로 들어온 일기가 없습니다.</p>'}`:''}</details>`}
+ const card=(x,btn)=>`<div class="rqi"><p class="small muted" style="margin:0 0 4px">${esc(x.m||'')} · ${esc(KIND[x.t]||'일기')}${x.nm?' · '+esc(x.nm):''}</p><p style="white-space:pre-wrap;margin:0">${esc(x.text||'')}</p>${btn||''}</div>`;
+ return `<details class="more" data-mo="share" ${MO.has('share')?'open':''}><summary>이달의 일기 · 함께 읽기 <small class="muted">${PICKS.length}편</small></summary><p class="small muted">본인이 동의하고 낸 일기입니다. 다른 사람의 공부를 읽는 것도 공부입니다.</p>${PICKS.length?PICKS.map(x=>card(x,x.mine||dan?`<button type="button" class="rqgo" data-unpick="${esc(x.id)}">${x.mine?'거두기':'내리기'}</button>`:'')).join(''):'<p class="muted small">아직 실린 일기가 없습니다.</p>'}</details>`}
 const paintShare=()=>{const b=$('#share-box');if(b)b.innerHTML=shareHTML()};
 Promise.resolve(window.claude?.use?.('db')).then(db=>{if(!db)return;DB=db;paintShare();
  const sub=(p,f)=>{try{db.collection(p).onSnapshot(s=>{f(s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0)));paintShare()},()=>{})}catch(e){}};
