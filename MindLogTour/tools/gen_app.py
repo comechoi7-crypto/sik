@@ -73,6 +73,13 @@ def days():
     s.update(yu=6, mu=2, bum=[KI['진심']], cy=[2, 1], cm=[1, 0], sb=[], st={'jw': 30, 'gj': 20, 'sgA': True, 'sgP': True},
              l1='회의에서 성을 냈지만, 돌아와 바로 그 마음을 들여다보았다.',
              jg={'t': 'c', 'gyeong': JG_C[0][0], 'sibi': JG_C[0][1]})
+    # 표본 주(원기113년 11월 12~18일): 매주 화면에 보일 교당내왕 기록
+    wk = {dt.date(2028, 11, 12): {'ye': True, 'sdT': '이번 주는 회의 때마다 남의 안부터 듣기로 했다.'},
+          dt.date(2028, 11, 13): {'mdA': True, 'mdT': '성내는 마음을 바로 알아차리는 법을 여쭘 · 알아차리는 그 마음이 이미 공부라 하심'},
+          dt.date(2028, 11, 15): {'mdB': True}}
+    for x in out:
+        d = D0 + dt.timedelta(x['i'])
+        if d in wk: x['st'].update(wk[d])
     return out
 
 MOFF = {(y, m): random.gauss(0, .05) for y in range(3) for m in range(1, 13)}
