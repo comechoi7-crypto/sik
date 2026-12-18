@@ -236,7 +236,12 @@ details.grp2{background:var(--bg);border:1.5px solid var(--line);border-radius:1
 .ro :is(input,textarea,select,.stp,.tls,.bmv,[data-l1save],[data-mic],[data-padd],[data-tadd],[data-jgt],[data-jgk],[data-jgd],[data-ai],[data-share]){pointer-events:none;opacity:.55}
 @media(min-width:900px){.hubg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}.hubg .l1{margin-top:22px}.hubg .pick{grid-template-columns:1fr}}
 @media(min-width:1000px){body:not(.deco) #board .bd[data-g=s]:has(>details.grp2){display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:0 16px;align-items:start}body:not(.deco) #board .bd[data-g=s]>details.grp2[data-mo=g-au]{grid-row:1 / -1}}
-/* 매주 */.wkbar{justify-content:space-between;flex-wrap:nowrap}.wkbar b{flex:1;text-align:center}@media(max-width:560px){.wkbar b{font-size:14px}.wkbar .btn{padding:0 10px;min-height:40px;white-space:nowrap}}.wkh{margin:22px 0 8px;font-size:18px}.wkg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px}.wkc{display:block;text-align:center;cursor:pointer;position:relative}.wkc input{position:absolute;opacity:0;pointer-events:none}.wkc span{display:block;border:1.5px solid var(--line);border-radius:12px;padding:6px 0;font-size:14px}.wkc small{display:block;font-size:11px;color:var(--sub)}.wkc input:checked+span{background:var(--sun);border-color:var(--sun);color:#fff}.wkc input:checked+span small{color:#fff}.wkc input:focus-visible+span{outline:2px solid var(--sun);outline-offset:2px}.wkc input:disabled+span{opacity:.4;cursor:default}.wkc.td span{border-color:var(--sun)}.wks{white-space:pre-wrap;background:var(--soft);border-radius:14px;padding:14px 16px;font:inherit;font-size:14px;line-height:1.75;margin:0 0 10px}.wko{margin:6px 0 0;padding-left:18px}.pet{display:block;width:100%;margin:8px 0 10px;border:0;border-radius:14px;background:var(--soft);padding:14px 16px;font:inherit;font-size:15px;line-height:1.75;color:var(--ink);resize:none;overflow:hidden}
+/* 매주 */.wkbar{justify-content:space-between;flex-wrap:nowrap}.wkbar b{flex:1;text-align:center}@media(max-width:560px){.wkbar b{font-size:14px}.wkbar .btn{padding:0 10px;min-height:40px;white-space:nowrap}}.wkh{margin:22px 0 8px;font-size:18px}.wkg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px}.wkc{display:block;text-align:center;cursor:pointer;position:relative}.wkc input{position:absolute;opacity:0;pointer-events:none}.wkc span{display:block;border:1.5px solid var(--line);border-radius:12px;padding:6px 0;font-size:14px}.wkc small{display:block;font-size:11px;color:var(--sub)}.wkc input:checked+span{background:var(--sun);border-color:var(--sun);color:#fff}.wkc input:checked+span small{color:#fff}.wkc input:focus-visible+span{outline:2px solid var(--sun);outline-offset:2px}.wkc input:disabled+span{opacity:.4;cursor:default}.wkc.td span{border-color:var(--sun)}.wks{white-space:pre-wrap;background:var(--soft);border-radius:14px;padding:14px 16px;font:inherit;font-size:14px;line-height:1.75;margin:0 0 10px}.wko{margin:6px 0 0;padding-left:18px}
+.symb{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;border-radius:50%;background:var(--soft);color:var(--sun);margin-right:.32em;vertical-align:-.16em;flex:none}.symb svg{width:68%;height:68%}
+.sym{display:inline-flex;width:20px;height:20px;flex:none}.sym svg{width:100%;height:100%}#flow.bnav a .sym{margin-right:5px}#flow:not(.bnav) a .sym{display:block;margin-bottom:4px}
+.bpday b svg{width:16px;height:16px}.sdy{background:#EAF3E6;color:#2F5E27}.sdy b{border-color:#5C9A4E!important;font-size:inherit!important;color:#3B6E33}
+.hvbarn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 18px}.hvb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font:inherit;text-align:left;border:1.5px dashed light-dark(#D8C9A6,#5a4a30);background:transparent;border-radius:14px;padding:10px 12px;cursor:pointer;color:var(--sub)}.hvb .hvi{width:22px;height:22px;color:light-dark(#C9B48A,#8a7550)}.hvb .hvi svg{width:100%;height:100%}.hvb b{font-size:14px;color:var(--ink)}.hvb small{font-size:12px}.hvb.on{border-style:solid;border-color:light-dark(#B57A2C,#c99a55);background:light-dark(#FAF1E2,#2b2215)}.hvb.on .hvi{color:light-dark(#B57A2C,#e0b878)}.hvb.cur{outline:2px solid light-dark(#B57A2C,#c99a55);outline-offset:1px}
+.hvz{position:relative;overflow:hidden;margin:30px 0 0;border:1.5px solid light-dark(#E2D2AE,#4a3c25);background:light-dark(#FDF9F0,#211b11);border-radius:18px;padding:20px 22px}.hvz>*{position:relative}.hvz .hvbg{position:absolute;right:-18px;top:-22px;width:170px;height:170px;color:light-dark(#F1E2C0,#3a2f1c)}.hvz .hvbg svg{width:100%;height:100%}.hvz h3{margin:0 0 6px}.hvc{font-family:ui-monospace,monospace;letter-spacing:.04em}.hvsd{margin:14px 0 10px}.hvsg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.hvsg label{display:flex;flex-direction:column;gap:4px}.hvimg{max-width:360px;display:block;margin:10px 0 6px;border-radius:10px;border:1px solid var(--line)}.pet{display:block;width:100%;margin:8px 0 10px;border:0;border-radius:14px;background:var(--soft);padding:14px 16px;font:inherit;font-size:15px;line-height:1.75;color:var(--ink);resize:none;overflow:hidden}
 .bp{position:relative}.bp::after{content:'법회';position:absolute;top:-7px;right:-3px;font-size:10px;line-height:1;padding:3px 5px 2px;border-radius:9px;background:#fff;color:#2F6A78;border:1.5px solid #2F6A78;font-weight:700;letter-spacing:-.02em;pointer-events:none}.bp.bpo::after{content:'법회 ●';background:#2F6A78;color:#fff}.cd.bp::after{top:1px;right:1px}
 .bpday{display:flex;gap:10px;align-items:center;background:#E1EDF0;color:#1D4B57;border-radius:14px;padding:10px 14px;margin:16px 0 12px;font-size:15px}.bpday b{display:inline-grid;place-items:center;width:26px;height:26px;border:2.5px solid #2F6A78;border-radius:50%;flex:none;font-size:0}
 .wkn{margin:2px 0 0}.blk>.wkl{margin:0!important}.wkl{display:flex;gap:10px;align-items:flex-start;padding:8px 2px;border-bottom:1px dashed var(--line);cursor:pointer}.wkl:last-child{border-bottom:0}.wkl input{margin-top:4px;width:18px;height:18px;accent-color:var(--sun);flex:none}.wkl em{font-style:normal;color:var(--sub);font-size:13px;margin-right:6px}.wkl i{font-style:normal;font-size:12px;color:var(--sun);margin-left:6px;white-space:nowrap}.wky{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.wky .wkc{flex:1;min-width:140px}.wky .wkc span{padding:10px 8px}
@@ -867,7 +872,7 @@ const rt=()=>{const e=$('#trace');if(e)e.innerHTML=traceHTML()};
 function vDaily(){
  if(document.body.classList.contains('dan')&&!OPEN)return `<h2>매일 · 상시일기</h2><div class="flag">본인이 매일 일기 내용 공개에 동의하지 않아 단장 화면에서는 볼 수 없습니다. 달마다 낸 점검표는 매월 화면에서 봅니다.</div>`;
  const i=day,c=bum[i];
- return `<div class="dhd"><div><p class="dhk">${md(i)} ${WD[dates[i].getDay()]}요일 · 원기 ${WK(dates[i].getFullYear())}년</p><h2 class="dht">오늘의 일기</h2><label class="dpick">다른 날 고르기<input type="date" id="dd" min="2026-01-01" max="2028-12-31" value="${ymd(dates[i])}"></label></div><button type="button" class="rqgo" data-cfg="1" aria-expanded="${CFG}">⚙ 내 일기장 설정</button></div> ${CFG?cfgHTML():''}${dates[i].getDay()===YD()?`<div class="bpday"><b>○</b><span>${i===TD?'오늘은':'이날은'} <strong>법회 가는 날</strong>이에요. 모든 일을 미리 처결해 두고, 교당에서는 공부에만 전심해요.</span></div>`:''}${roHTML(i)}${introHTML()}<div class="${i<TD-1?'ro':''}">${l1HTML(i)}</div>${wkHTML(i)}${pickHTML(i)}<div class="lnk2 dsec"><a href="#hist">지난 일기 보기<span aria-hidden="true">›</span></a><a href="#share">이달의 일기 함께 읽기<span aria-hidden="true">›</span></a></div><p class="svmini"><span id="svmini">${SVAT?'✓ 저장됨 · '+svHM(SVAT):'아직 저장 전'}</span> · 적는 대로 저절로 저장됩니다 <button type="button" class="lk" data-savenow="1">지금 저장</button></p>${''/* 이전 배치(쓰지 않음)<h3 style="margin-top:26px;font-size:24px">상시일기</h3>
+ return `<div class="dhd"><div><p class="dhk">${md(i)} ${WD[dates[i].getDay()]}요일 · 원기 ${WK(dates[i].getFullYear())}년</p><h2 class="dht">오늘의 일기</h2><label class="dpick">다른 날 고르기<input type="date" id="dd" min="2026-01-01" max="2028-12-31" value="${ymd(dates[i])}"></label></div><button type="button" class="rqgo" data-cfg="1" aria-expanded="${CFG}">⚙ 내 일기장 설정</button></div> ${CFG?cfgHTML():''}${(()=>{const d=dates[i],py=YRS.indexOf(d.getFullYear()-1),sd=py>=0&&d.getMonth()===0?SELF[py].hv?.seed:null,l=hvSeedTxt(sd);return l.length?`<div class="bpday sdy"><b aria-hidden="true">${symSvg('daily')}</b><span><strong>올해 심은 씨앗</strong> · ${l.map(esc).join(' · ')}</span></div>`:''})()}${dates[i].getDay()===YD()?`<div class="bpday"><b>○</b><span>${i===TD?'오늘은':'이날은'} <strong>법회 가는 날</strong>이에요. 모든 일을 미리 처결해 두고, 교당에서는 공부에만 전심해요.</span></div>`:''}${roHTML(i)}${introHTML()}<div class="${i<TD-1?'ro':''}">${l1HTML(i)}</div>${wkHTML(i)}${pickHTML(i)}<div class="lnk2 dsec"><a href="#hist">지난 일기 보기<span aria-hidden="true">›</span></a><a href="#share">이달의 일기 함께 읽기<span aria-hidden="true">›</span></a></div><p class="svmini"><span id="svmini">${SVAT?'✓ 저장됨 · '+svHM(SVAT):'아직 저장 전'}</span> · 적는 대로 저절로 저장됩니다 <button type="button" class="lk" data-savenow="1">지금 저장</button></p>${''/* 이전 배치(쓰지 않음)<h3 style="margin-top:26px;font-size:24px">상시일기</h3>
  ${studyHTML(i)}${S('yumu')?`<p class="small muted">챙긴 순간(유념)·놓친 순간(무념) 번수를 숫자로 적습니다.</p>
  <div class="cnt"><div><label for="n-yu">챙긴 순간 <small class="muted">유념</small></label><input class="num" id="n-yu" type="number" min="0" inputmode="numeric" data-n="yu" value="${yu[i]}"><span class="small muted">번</span></div>
  <div><label for="n-mu">놓친 순간 <small class="muted">무념</small></label><input class="num" id="n-mu" type="number" min="0" inputmode="numeric" data-n="mu" value="${mu[i]}"><span class="small muted">번</span></div></div>`:''}
@@ -1298,7 +1303,7 @@ function selfP(y,C){const S=SELF[y].self,P=y?SELF[y-1].self:null,top=K.map((x,k)
 function vYearly(){
  const y=year,C=yearC(y),S=SELF[y];
  return `<h2>매년 · 신분검사</h2><p class="lead">수위단회사무처 신분검사 초안의 문항·척도·화면 방식을 그대로 씁니다. 부당등급은 기억이 아니라 한 해 일기 범과 횟수를 보며 매기도록 일기 기준을 미리 골라 두었고, 본인이 눌러 확정합니다.</p>
- <div class="bar"><select id="yy" aria-label="연도">${YRS.map((Y,j)=>`<option value="${j}" ${j===y?'selected':''}>원기 ${WK(Y)}년 신분검사</option>`).join('')}</select></div>
+ <div class="bar"><select id="yy" aria-label="연도">${YRS.map((Y,j)=>`<option value="${j}" ${j===y?'selected':''}>원기 ${WK(Y)}년 신분검사</option>`).join('')}</select></div>${hvBarn(y)}
  <p class="small"><b>법위 말로 보면</b> (기초조사서와 같은 말)</p>
  <div class="word">${G.slice(0,3).map((g,gi)=>`<span>${g} 부당 ${bsum(y,gi)}점 · 따로 뗄 것 없음 ${keep(y,gi)}/10</span>`).join('')}<span class="y">유념 비율 ${pct(C.rate)}</span></div>
  ${ystep(y,C,S)}
@@ -1307,8 +1312,74 @@ function vYearly(){
  <div class="scroll"><table class="mt"><thead><tr><th>조목</th>${Array.from({length:12},(_,m)=>`<th>${m+1}월</th>`).join('')}<th>한 해</th></tr></thead><tbody>
  ${SROWS.slice(0,7).map(([k,t])=>`<tr><td>${t.length<4?'상시응용 '+t:t}</td>${Array.from({length:12},(_,m)=>`<td>${GR[SHEET(y,m).g[k]]??''}</td>`).join('')}<td><b>${GR[yAvg(y,k)]??'—'}</b></td></tr>`).join('')}
  ${VISIT.map(([t],i)=>`<tr><td>${t} (일)</td>${Array.from({length:12},(_,m)=>`<td>${esc(SHEET(y,m).v[i]??'')}</td>`).join('')}<td><b>${vSum(y,i)}</b></td></tr>${i===3?`<tr><td>그중 헌공 (번)</td>${Array.from({length:12},(_,m)=>`<td>${esc(SHEET(y,m).hg??'')}</td>`).join('')}<td><b>${hgN(y)}</b></td></tr>`:''}`).join('')}
- </tbody></table></div>`;
+ </tbody></table></div>
+ ${document.body.classList.contains('dan')?'':hvHTML(y)}`;
 }
+// 단계 상징(마음밭 농사의 한 해): 매일 새싹 · 매주 물방울 · 매월 달 · 매년 볏단 · 3년 곳간
+const SYM={daily:'<path d="M12 21v-8"/><path d="M12 13C12 9 9.5 6.5 5 6.5c0 4 2.6 6.5 7 6.5z"/><path d="M12 11c0-3.6 2.4-6 7-6 0 4-2.7 6-7 6z"/>',
+ weekly:'<path d="M12 3.5c3.4 4.2 6 7.5 6 10.8a6 6 0 0 1-12 0c0-3.3 2.6-6.6 6-10.8z"/><path d="M9.2 14.6a2.9 2.9 0 0 0 2.4 2.7"/>',
+ monthly:'<path d="M18.8 15.2A7.8 7.8 0 0 1 8.8 5.2a7.8 7.8 0 1 0 10 10z"/>',
+ yearly:'<path d="M12 21.5V8.5"/><path d="M12 8.5c-1.9-.9-2.9-2.7-2.9-4.8 1.9.9 2.9 2.7 2.9 4.8zm0 0c1.9-.9 2.9-2.7 2.9-4.8-1.9.9-2.9 2.7-2.9 4.8z"/><path d="M12 13.3c-2.3-.4-3.9-1.9-4.4-4 2.3.4 3.9 1.9 4.4 4zm0 0c2.3-.4 3.9-1.9 4.4-4-2.3.4-3.9 1.9-4.4 4z"/><path d="M12 18c-2.3-.4-3.9-1.9-4.4-4 2.3.4 3.9 1.9 4.4 4zm0 0c2.3-.4 3.9-1.9 4.4-4-2.3.4-3.9 1.9-4.4 4z"/>',
+ three:'<path d="M3 10.6 12 4l9 6.6"/><path d="M5.3 9.2V20h13.4V9.2"/><path d="M9.6 20v-5.6h4.8V20"/><path d="M8 12h8"/>'};
+const symSvg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${SYM[k]||''}</svg>`;
+// 수확 증서: 신분검사를 마치면 한 해 농사를 거두고(거둔 시각·확인 번호), 내년 씨앗을 고름. 단장 확인용(이미지와 번호를 견줌)
+const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+function hvSum(y){const[a,b]=span(y),C=yearC(y),e=Math.min(b,TD+1),m0=count(a,Math.min(e,a+31)),m1=count(Math.max(a,e-31),e);
+ const top=K.map(([n],k)=>[n,C.c[k]]).filter(x=>x[1]>0).sort((p,q)=>q[1]-p[1]).slice(0,2);
+ const sh=Array.from({length:12},(_,m)=>SHEETS[y+'-'+m]).filter(x=>x&&(Object.keys(x.g||{}).length||(x.v||[]).some(v=>v!==''&&v!=null))).length;
+ return{w:wdays(a,b),n:b-a,r0:m0.u+m0.m?m0.rate:null,r1:m1.u+m1.m?m1.rate:null,jg:dsum(a,b,i=>!!JG[i]?.t),top,beop:dsum(a,b,i=>ST[i]?.ye),md:dsum(a,b,i=>ST[i]?.mdA),sh}}
+// 확인 번호는 신분검사 값으로만 만듦(거둔 뒤 일기를 더 적어도 번호는 그대로). 한 해 숫자는 거둘 때 그대로 담아 둠
+const hvCode=y=>{const S=SELF[y],x=JSON.stringify([YRS[y],PROFILE.name||'',S.dq,S.bu,S.suji,S.self]),h=fnv(x).toString(16).toUpperCase().padStart(8,'0');return h.slice(0,4)+'-'+h.slice(4)};
+const hvAt=t=>{const d=new Date(t);return `원기${WK(d.getFullYear())}. ${d.getMonth()+1}. ${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+const hvDang=y=>D.slice(0,3).map((n,gi)=>`${n} ${Math.round(dv(y,gi)*10)/10}`).join(' · ');
+const hvBu=y=>G.slice(0,3).map((g,gi)=>`${g} ${bsum(y,gi)}점`).join(' · ');
+const hvSuji=y=>{const s=SELF[y].suji||{},t=k=>Math.round(+s[k]||0);return `혜시 ${t('hyesi')} · 혜수 ${t('hyesu')} (만 원)`};
+const hvSeedTxt=sd=>[sd?.a&&`조목 · ${sd.a}`,sd?.b&&`조목 · ${sd.b}`,sd?.k&&`고쳐 갈 계문 · ${sd.k}`].filter(Boolean);
+let HVIMG=null;const hvIn=()=>document.documentElement.dataset.ml==='in'; // 로그인해서 서버에 저장되는 기록인가
+function hvHTML(y){const S=SELF[y],h=S.hv,Y=WK(YRS[y]);
+ if(!h)return `<section class="hvz" id="hvz"><div class="hvbg" aria-hidden="true">${symSvg('yearly')}</div><h3>원기 ${Y}년 농사 거두기</h3><p class="small">당연등급·부당등급·수지대조·자기평가를 다 매겼으면 한 해 농사를 거둡니다. 거둔 날짜·시각과 <b>확인 번호</b>가 찍힌 수확 증서가 만들어집니다. 증서 이미지를 단장께 보내 드려 확인받습니다.</p><button type="button" class="btn hvbtn" data-hv="${y}">원기 ${Y}년 농사 거두기</button></section>`;
+ const cur=hvCode(y),ch=cur!==h.code,sd=h.seed||{},sm=hvSum(y);
+ return `<section class="hvz" id="hvz"><div class="hvbg" aria-hidden="true">${symSvg('yearly')}</div><h3>원기 ${Y}년 수확 증서</h3>
+ <p class="small">거둔 날 <b>${hvAt(h.at)}</b> · 확인 번호 <b class="hvc">${h.code}</b>${h.first?` <span class="muted">(처음 거둔 날 ${hvAt(h.first.at)}, 번호 ${h.first.code})</span>`:''}</p>
+ ${ch?`<div class="flag">거둔 뒤에 신분검사 값이 바뀌었습니다. 지금 값으로는 확인 번호가 <b class="hvc">${cur}</b>입니다. 증서를 새로 내려면 다시 거두세요. <button type="button" class="btn ghost" data-hv="${y}">다시 거두기</button></div>`:''}
+ <div class="hvsd"><p class="small" style="margin:0 0 6px"><b>내년에 심을 씨앗</b> <span class="muted">증서에 들어가고, 새해 첫 달 오늘의 일기 맨 위에 뜹니다</span></p>
+ <div class="hvsg"><label class="small">조목 하나<input class="stx" data-hvs="a" data-hy="${y}" value="${esc(sd.a??(CH[0]||''))}" placeholder="예: 말하기 전에 한 번 멈추기"></label><label class="small">조목 둘<input class="stx" data-hvs="b" data-hy="${y}" value="${esc(sd.b??(CH[1]||''))}" placeholder="예: 아침 좌선"></label><label class="small">고쳐 갈 계문<select data-hvs="k" data-hy="${y}"><option value="">고르기</option>${K.map(([n])=>`<option ${(sd.k??sm.top[0]?.[0])===n?'selected':''}>${n}</option>`).join('')}</select></label></div></div>
+ <div class="bar"><button type="button" class="btn" data-hvimg="${y}">증서 이미지 만들기</button>${HVIMG?.y===y?`<a class="btn ghost" style="text-decoration:none" href="${HVIMG.url}" download="${HVIMG.name}">이미지 내려받기</a>`:''}</div>
+ ${HVIMG?.y===y?`<img class="sheet-img hvimg" src="${HVIMG.url}" alt="원기 ${Y}년 수확 증서"><p class="small muted">내려받기가 안 되면 이미지를 길게 눌러 저장하세요. 단장께는 이 이미지를 보내 드리고, 확인 번호가 지금 앱의 번호와 같은지 견주어 보시면 됩니다.</p>`:''}
+ ${hvIn()?'':'<p class="small muted">로그인하지 않고 쓰는 기록입니다. 증서에 "이 기기에만 저장된 기록"이 함께 적힙니다.</p>'}</section>`}
+const hvBarn=(cur)=>`<div class="hvbarn">${YRS.map((Y,y)=>{const h=SELF[y].hv;return `<button type="button" class="hvb${h?' on':''}${y===cur?' cur':''}" data-hvgo="${y}"><span class="hvi" aria-hidden="true">${symSvg('yearly')}</span><b>원기 ${WK(Y)}년</b><small>${h?'거둠 · '+h.code:'아직'}</small></button>`}).join('')}</div>`;
+function hvPng(y){const S=SELF[y],h=S.hv,sm=h.sm||hvSum(y),Y=WK(YRS[y]),cv=document.createElement('canvas'),W=720,H=1040;cv.width=W;cv.height=H;const g=cv.getContext('2d');
+ const F=(z,w=400,s='"Noto Sans KR",sans-serif')=>g.font=`${w} ${z}px ${s}`,T=(t,x,yy,c='#1E2421',al='left')=>{g.fillStyle=c;g.textAlign=al;g.textBaseline='alphabetic';g.fillText(t,x,yy)};
+ g.fillStyle='#FBF8F1';g.fillRect(0,0,W,H);g.strokeStyle='#D8C9A6';g.lineWidth=2;g.strokeRect(18,18,W-36,H-36);
+ const ic=new Image();
+ F(15,700);T('MindLog · 마음밭 농사 수확 증서',48,78,'#8A5A1C');
+ F(40,700,'"Gowun Batang",serif');T(`원기 ${Y}년 한 해 농사`,48,132);
+ F(19);T([PROFILE.hang&&suf(PROFILE.hang,'항단'),PROFILE.gak&&suf(PROFILE.gak,'각단'),PROFILE.name].filter(Boolean).join(' · ')||'(내 정보에 소속·법명을 적어 주세요)',48,168,'#5E625D');
+ const seal=(cx,cy)=>{g.save();g.translate(cx,cy);g.rotate(-.14);g.strokeStyle='#B57A2C';g.lineWidth=3;g.beginPath();g.arc(0,0,54,0,7);g.stroke();g.lineWidth=1.2;g.beginPath();g.arc(0,0,46,0,7);g.stroke();F(24,700,'"Gowun Batang",serif');T('거둠',0,4,'#8A5A1C','center');F(13);T(`원기${Y}`,0,26,'#8A5A1C','center');g.restore()};
+ seal(W-110,112);
+ let Y0=214;const H3=t=>{F(16,700);T(t,48,Y0,'#8A5A1C');Y0+=14;g.fillStyle='#E7DCC4';g.fillRect(48,Y0,W-96,1.5);Y0+=34};
+ H3('한 해 농사');
+ const box=(i,lb,v)=>{const bw=(W-96-24)/3,x=48+i*(bw+12);g.fillStyle='#F2ECDF';g.fillRect(x,Y0-26,bw,82);F(14);T(lb,x+14,Y0-2,'#6B675F');F(28,700);T(v,x+14,Y0+40)};
+ box(0,'일기 적은 날',`${sm.w}일`);box(1,'유념 비율',sm.r0!=null&&sm.r1!=null?`${pct(sm.r0)}→${pct(sm.r1)}`:'—');box(2,'정기일기',`${sm.jg}편`);Y0+=96;
+ F(17);T(`많이 맨 잡초 · ${sm.top.length?sm.top.map(([n,c])=>`${n} ${c}번`).join(', '):'없음'}`,48,Y0);Y0+=32;
+ T(`법회 참석 ${sm.beop}번 · 문답 ${sm.md}일 · 단회 점검표 ${sm.sh}달`,48,Y0);Y0+=56;
+ H3('신분검사');
+ [['당연등급',hvDang(y)],['부당등급',hvBu(y)],['수지대조',hvSuji(y)]].forEach(([a,b])=>{F(16);T(a,48,Y0,'#6B675F');F(17);T(b,W-48,Y0,'#1E2421','right');Y0+=38});Y0+=22;
+ H3('내년에 심을 씨앗');
+ const sl=hvSeedTxt(h.seed);(sl.length?sl:['(고르지 않음)']).forEach(t=>{F(17);T(t,48,Y0,'#3B6E33');Y0+=32});
+ Y0+=30;const H2=Y0+150;g.setLineDash([6,6]);g.strokeStyle='#CDBF9F';g.beginPath();g.moveTo(48,Y0);g.lineTo(W-48,Y0);g.stroke();g.setLineDash([]);Y0+=34;
+ F(16);T(`거둔 날 ${hvAt(h.at)}`,48,Y0,'#5E625D');F(18,700,'ui-monospace,monospace');T(`확인 번호 ${h.code}`,W-48,Y0,'#1E2421','right');Y0+=28;
+ F(13);T(h.first?`처음 거둔 날 ${hvAt(h.first.at)} · 번호 ${h.first.code} → 다시 거둠`:'',48,Y0,'#8A8474');Y0+=26;
+ T(`단장 확인용 · 원기 ${Y}년 신분검사${hvIn()?'':' · 이 기기에만 저장된 기록'}`,48,Y0,'#8A8474');
+ const o=document.createElement('canvas');o.width=W;o.height=H2;const og=o.getContext('2d');og.drawImage(cv,0,0);og.fillStyle='#FBF8F1';og.fillRect(0,H2-30,W,30);og.strokeStyle='#D8C9A6';og.lineWidth=2;og.strokeRect(18,18,W-36,H2-36);return o.toDataURL('image/png')} // 씨앗 줄 수에 맞춰 높이를 줄임
+document.addEventListener('click',e=>{const t=e.target.closest('[data-hv],[data-hvimg],[data-hvgo]');if(!t)return;
+ if(t.dataset.hvgo!=null){year=+t.dataset.hvgo;if(location.hash!=='#yearly')location.hash='yearly';else render();setTimeout(()=>document.getElementById('hvz')?.scrollIntoView({block:'start'}),50);return}
+ if(t.dataset.hvimg!=null){const y=+t.dataset.hvimg;(async()=>{try{await document.fonts?.ready}catch(e){}HVIMG={y,url:hvPng(y),name:[`수확증서_원기${WK(YRS[y])}년`,PROFILE.name].filter(Boolean).map(v=>v.replace(/[^\p{L}\p{N} ._-]/gu,'').trim()).join('_')+'.png'};keepScroll()})();return}
+ const y=+t.dataset.hv,S=SELF[y],old=S.hv;
+ if(!confirm(old?'지금 값으로 다시 거둘까요? 확인 번호가 새로 바뀌고, 처음 거둔 날과 번호는 증서에 작게 남습니다.':`원기 ${WK(YRS[y])}년 농사를 거둘까요? 거둔 날짜·시각과 확인 번호가 찍힙니다. 거둔 뒤에도 고칠 수 있지만, 고치면 번호가 바뀝니다.`))return;
+ S.hv={at:Date.now(),code:hvCode(y),sm:hvSum(y),seed:old?.seed||{a:CH[0]||'',b:CH[1]||'',k:hvSum(y).top[0]?.[0]||''},...(old?{first:old.first||{at:old.at,code:old.code}}:{})};HVIMG=null;saveD();keepScroll()});
+document.querySelectorAll('#flow a').forEach(a=>a.insertAdjacentHTML('afterbegin',`<i class="sym" aria-hidden="true">${symSvg(a.hash.slice(1))}</i>`));
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d?.hvs==null)return;const S=SELF[+d.hy];if(!S.hv)return;(S.hv.seed??={})[d.hvs]=e.target.value;HVIMG=null;saveD()});
 // 3년 (법위사정)
 function flags(){
  const out=[];
@@ -1468,7 +1539,7 @@ function vThree(){
  const fl=selfFlags().concat(flags()),grade=g=>g==='—'?'—':`<span class="g ${g}">${g}</span>`;
  const sum=(ids)=>ids.reduce((a,i)=>a+(PTS[JUDGE[i]]||0),0), all=ids=>ids.every(i=>JUDGE[i]);
  const groups=[['특신급',[1,2,3],0],['법마상전급',[5,6,7],4],['법강항마위',[9,10,11],8]];
- return `<h2>3년 · 법위사정</h2><div class="promo"><b>교도 법위 기초 조사서, 여기서 작성하세요</b><p>3년 동안의 상시일기·월 점검표·신분검사가 아래 양식에 참고값과 추천 등급으로 미리 채워져 있습니다. 칸마다 등급을 누르고 의견을 적은 뒤 <b>기초조사서 이미지로 만들기</b>를 누르면, 등급만 남긴 제출용 이미지를 내려받을 수 있습니다. 연동되지 않는 칸은 출력해서 손으로 적으면 됩니다.</p><button type="button" class="btn" data-goform="1">기초조사서 작성하러 가기 ↓</button></div><p class="lead" id="t-lead">신분검사 세 번과 3년치 일기가 출가용 기초조사서 칸 순서로 모입니다. 표의 등급은 참고값이고, 기초조사서의 특·갑·을·병은 단장이 문답 뒤에 매깁니다.</p>
+ return `<h2>3년 · 법위사정</h2><p class="small" style="margin:4px 0 6px"><b>세 해의 곳간</b> <span class="muted">해마다 거둔 수확 증서가 법위사정의 바탕이 됩니다. 누르면 그해 증서로 갑니다.</span></p>${hvBarn(-1)}<div class="promo"><b>교도 법위 기초 조사서, 여기서 작성하세요</b><p>3년 동안의 상시일기·월 점검표·신분검사가 아래 양식에 참고값과 추천 등급으로 미리 채워져 있습니다. 칸마다 등급을 누르고 의견을 적은 뒤 <b>기초조사서 이미지로 만들기</b>를 누르면, 등급만 남긴 제출용 이미지를 내려받을 수 있습니다. 연동되지 않는 칸은 출력해서 손으로 적으면 됩니다.</p><button type="button" class="btn" data-goform="1">기초조사서 작성하러 가기 ↓</button></div><p class="lead" id="t-lead">신분검사 세 번과 3년치 일기가 출가용 기초조사서 칸 순서로 모입니다. 표의 등급은 참고값이고, 기초조사서의 특·갑·을·병은 단장이 문답 뒤에 매깁니다.</p>
  <div class="hrow" style="align-items:flex-start"><p class="small muted" style="margin:0;flex:1;min-width:240px"><b style="color:#1f6f5c">초록</b> 추천 등급 · <b style="color:#1d3a8a">진한 파랑</b> 본인이 고른 등급(추천과 다르면 '문답·감정 필요') · <b style="color:#b3261e">빨간 동그라미</b> 단장 판정(단장 화면에서 누름)<span class="rsx"><br>추천은 3년 참고값을 ${YRS.map((Y,y)=>`${WK(Y)}년 ${RW[y]*100}%`).join(' · ')}로 평균(특40·갑30·을20·병10)해 가장 가까운 등급(한가운데면 낮은 쪽)입니다. '반영 근거'를 누르면 계산 과정이 펼쳐집니다.</span></p><button type="button" class="btn ghost" data-cmp="1">${CO.size?'조항 대조 모두 접기':'조항 대조 모두 펼치기'}</button></div>
  ${formHTML()}
  <div class="bar" style="margin-top:6px"><button type="button" class="btn" id="b-form">기초조사서 이미지로 만들기</button><button type="button" class="btn" id="b-fdl" hidden>이미지 내려받기</button><span class="small" id="fdl-msg" role="status"></span></div>
@@ -1589,7 +1660,7 @@ const l1g=()=>{const e=document.getElementById('l1-t');if(e){e.style.height='aut
 const SEC=h=>({weekly:'w',monthly:'m',yearly:'y',three:'t'})[h]||'d';
 const DNAV=[['daily','오늘의 일기','오늘'],['sangsi','상시일기','상시'],['jeonggi','정기일기','정기'],['cal','달력','달력'],['hist','지난 일기','지난 일기'],['share','이달의 일기','이달의 일기']];
 const dnavHTML=h=>`<nav id="dnav" aria-label="매일 화면 이동">${DNAV.map(([k,l,s])=>`<a href="#${k}"${k===h?' aria-current="page"':''}><span class="dl">${l}</span><span class="ds">${s}</span></a>`).join('')}</nav>`;
-function render(){const h=V[location.hash.slice(1)]?location.hash.slice(1):'daily';if(h!=='jeonggi'&&document.getElementById('gdrw'))gdOpen(false);document.body.dataset.v=h;document.body.dataset.sec=SEC(h);$('#view').innerHTML=(SEC(h)==='d'?dnavHTML(h):'')+V[h]();steppers();l1g();{const c=$('.ychips'),b=c&&c.querySelector('[aria-current=true]');if(b)c.scrollLeft=b.offsetLeft-(c.clientWidth-b.offsetWidth)/2}document.querySelectorAll('#flow a').forEach(a=>{if(a.hash==='#'+(['sangsi','jeonggi','cal','hist','share'].includes(h)?'daily':h))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+function render(){const h=V[location.hash.slice(1)]?location.hash.slice(1):'daily';if(h!=='jeonggi'&&document.getElementById('gdrw'))gdOpen(false);document.body.dataset.v=h;document.body.dataset.sec=SEC(h);$('#view').innerHTML=(SEC(h)==='d'?dnavHTML(h):'')+V[h]();{const t=$('#view h2');if(t&&!t.querySelector('.symb'))t.insertAdjacentHTML('afterbegin',`<span class="symb" aria-hidden="true">${symSvg({d:'daily',w:'weekly',m:'monthly',y:'yearly',t:'three'}[SEC(h)])}</span>`)}steppers();l1g();{const c=$('.ychips'),b=c&&c.querySelector('[aria-current=true]');if(b)c.scrollLeft=b.offsetLeft-(c.clientWidth-b.offsetWidth)/2}document.querySelectorAll('#flow a').forEach(a=>{if(a.hash==='#'+(['sangsi','jeonggi','cal','hist','share'].includes(h)?'daily':h))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 // 접기·펴기: 모두 펼친 채로 시작하고, 접은 것만 이 브라우저에 기억해 다음에도 접어 둠
 const FK='yeongye-fold';let FOLD=new Set();try{FOLD=new Set(JSON.parse(localStorage.getItem(FK)||'[]'))}catch(e){}
 const fkey=d=>(location.hash||'#daily')+'|'+(d.dataset.mo||(d.querySelector(':scope>summary')?.textContent||'').replace(/[\d,.·]+/g,'').replace(/\s+/g,' ').trim().slice(0,40));
@@ -1600,7 +1671,7 @@ addEventListener('resize',()=>eqSg());
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.matches('details:not(.tpane)'))fapply(n.parentNode);else fapply(n)}))).observe(document.getElementById('view'),{childList:true,subtree:true});
 document.addEventListener('toggle',e=>{const d=e.target;if(!(d instanceof HTMLDetailsElement)||!d.closest('#view')||d.matches('.tpane'))return;const k=fkey(d);if(fdc(d)){if(d.open)FOLD.add('o:'+k);else FOLD.delete('o:'+k)}else if(d.open)FOLD.delete(k);else FOLD.add(k);setTimeout(eqSg);try{localStorage.setItem(FK,JSON.stringify([...FOLD]))}catch(x){}},true);
 const keepScroll=()=>{const y=scrollY;render();scrollTo(0,y)};
-addEventListener('hashchange',render);
+addEventListener('hashchange',()=>{render();scrollTo(0,0)}); // 화면(탭)이 바뀌면 맨 위부터
 addEventListener('keydown',e=>{if(e.key==='Escape'){gvClose();gdOpen(false)}if(e.key==='Escape'&&CMP){CMP=false;document.body.style.overflow='';keepScroll()}});
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
@@ -1745,7 +1816,7 @@ document.addEventListener('change',e=>{
 const DK='yeongye-diary',DA={yu,mu,bum,sb,cy,cm,CH,SIM,SIMK},DO={JG,L1,ST,AI,M1,TL,PL,ADD,SHEETS,KAI};let SVT=null,SVAT=null;
 const svHM=t=>{const d=new Date(t);return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 const svShow=(t,ok=true)=>{const e=document.getElementById('svst');if(e){e.textContent=t;e.dataset.ok=ok?'1':''}const m=document.getElementById('svmini');if(m)m.textContent=(ok&&t.startsWith('저장됨')?'✓ ':'')+t};
-function saveD(){clearTimeout(SVT);try{localStorage.setItem(DK,JSON.stringify({v:1,z:1,at:Date.now(),a:DA,o:DO,x:SELF.map(S=>({dq:S.dq,bu:S.bu,self:S.self,suji:S.suji,scene:[...S.scene]})),op:OPIN}));SVAT=Date.now();svShow('저장됨 · '+svHM(SVAT));return true}catch(e){svShow('저장하지 못했습니다',false);return false}}
+function saveD(){clearTimeout(SVT);try{localStorage.setItem(DK,JSON.stringify({v:1,z:1,at:Date.now(),a:DA,o:DO,x:SELF.map(S=>({dq:S.dq,bu:S.bu,self:S.self,suji:S.suji,scene:[...S.scene],hv:S.hv})),op:OPIN}));SVAT=Date.now();svShow('저장됨 · '+svHM(SVAT));return true}catch(e){svShow('저장하지 못했습니다',false);return false}}
 const svSoon=()=>{clearTimeout(SVT);svShow('저장 중…');SVT=setTimeout(saveD,700)};
 function svBar(){return `<div class="svbar"><button type="button" class="btn" data-savenow="1">오늘 일기 저장</button><span class="small muted" id="svmsg">적는 대로 저절로 저장됩니다. 로그인하면 서버에도 저장됩니다.</span></div>`}
 try{const s=JSON.parse(localStorage.getItem(DK)||'null');if(s?.v===1){if(s.z)for(const[k,a]of Object.entries(DA)){const x=s.a?.[k];if(Array.isArray(x)&&(k==='CH'||k==='SIM'||k==='SIMK'||x.length===a.length))a.splice(0,a.length,...x)}for(const[k,o]of Object.entries(DO)){if(!s.z&&k==='ST')continue;// 가상 기록판에서 저장된 값은 숫자를 버리고 글만 살림

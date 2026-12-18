@@ -34,7 +34,7 @@ h1 small{font-size:20px;font-weight:500;color:var(--sub);margin-left:6px;letter-
 .flow .m{background:light-dark(#D3DCEE,#1f2a44);color:light-dark(#2B3F6B,#d9e1f2)}
 .flow .y{background:light-dark(#EEDFC4,#3a2d1a);color:light-dark(#5E4220,#f0e2c8)}
 .flow .t{background:light-dark(#E1D6E6,#33263b);color:light-dark(#432F4E,#e8dcef)}
-.flow b{display:block;font-size:17px}
+.flow .sym{display:block;height:22px;margin-bottom:4px}.flow b{display:block;font-size:17px}
 .flow span{display:block;font-size:12px;opacity:.85;line-height:1.4;margin-top:2px}
 .go{display:grid;gap:12px;margin-top:34px}
 .go a{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;transition:transform .15s,box-shadow .15s}
@@ -71,11 +71,11 @@ h1 small{font-size:20px;font-weight:500;color:var(--sub);margin-left:6px;letter-
   <p class="lead">날마다 적는 한 줄이<br>3년 공부 점검으로 이어집니다</p>
 
   <ol class="flow" aria-label="공부 점검 흐름">
-    <li class="d"><b>매일</b><span>오늘 한 줄<br>상시·정기일기</span></li>
-    <li class="w"><b>매주</b><span>법회<br>교당내왕</span></li>
-    <li class="m"><b>매월</b><span>상시일기<br>점검표</span></li>
-    <li class="y"><b>매년</b><span>신분검사<br>등급 추천</span></li>
-    <li class="t"><b>3년</b><span>기초조사서<br>등급 추천</span></li>
+    <li class="d"><i class="sym"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13C12 9 9.5 6.5 5 6.5c0 4 2.6 6.5 7 6.5z"/><path d="M12 11c0-3.6 2.4-6 7-6 0 4-2.7 6-7 6z"/></svg></i><b>매일</b><span>오늘 한 줄<br>상시·정기일기</span></li>
+    <li class="w"><i class="sym"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3.4 4.2 6 7.5 6 10.8a6 6 0 0 1-12 0c0-3.3 2.6-6.6 6-10.8z"/><path d="M9.2 14.6a2.9 2.9 0 0 0 2.4 2.7"/></svg></i><b>매주</b><span>법회<br>교당내왕</span></li>
+    <li class="m"><i class="sym"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.8 15.2A7.8 7.8 0 0 1 8.8 5.2a7.8 7.8 0 1 0 10 10z"/></svg></i><b>매월</b><span>상시일기<br>점검표</span></li>
+    <li class="y"><i class="sym"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5V8.5"/><path d="M12 8.5c-1.9-.9-2.9-2.7-2.9-4.8 1.9.9 2.9 2.7 2.9 4.8zm0 0c1.9-.9 2.9-2.7 2.9-4.8-1.9.9-2.9 2.7-2.9 4.8z"/><path d="M12 13.3c-2.3-.4-3.9-1.9-4.4-4 2.3.4 3.9 1.9 4.4 4zm0 0c2.3-.4 3.9-1.9 4.4-4-2.3.4-3.9 1.9-4.4 4z"/><path d="M12 18c-2.3-.4-3.9-1.9-4.4-4 2.3.4 3.9 1.9 4.4 4zm0 0c2.3-.4 3.9-1.9 4.4-4-2.3.4-3.9 1.9-4.4 4z"/></svg></i><b>매년</b><span>신분검사<br>등급 추천</span></li>
+    <li class="t"><i class="sym"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.6 12 4l9 6.6"/><path d="M5.3 9.2V20h13.4V9.2"/><path d="M9.6 20v-5.6h4.8V20"/><path d="M8 12h8"/></svg></i><b>3년</b><span>기초조사서<br>등급 추천</span></li>
   </ol>
 
   <nav class="go">

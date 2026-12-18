@@ -116,10 +116,19 @@ def year(pg):
     pg.evaluate("document.querySelector('[data-yb=\"28\"]').closest('div').parentElement.id='jin'")
     shot(pg, 'y_diff', '#jin', ('#jin', 'bottom'), marks=['일기 기준', '일기보다'])
     pg.locator('[data-yb="28"][data-v="3"]').click(); pg.wait_for_timeout(300); pg.locator('#yy').select_option('2')
+    hv_all(pg); pg.locator('[data-hvimg]').click(); pg.wait_for_timeout(1500)
+    shot(pg, 'y6_hv', '#hvz', ('#hvz', 'bottom'), marks=['수확 증서', '확인 번호', '내년에 심을 씨앗', '증서 이미지 만들기', '거둠'])
+
+def hv_all(pg):  # 세 해를 모두 거둠(확인 창은 승인)
+    pg.on('dialog', lambda d: d.accept())
+    for y in ['0', '1', '2']:
+        go(pg, 'yearly'); pg.locator('#yy').select_option(y); pg.wait_for_timeout(400)
+        if pg.locator('#hvz > button[data-hv]').count(): pg.locator('#hvz > button[data-hv]').click(); pg.wait_for_timeout(400)
 
 def three(pg):
+    hv_all(pg)
     go(pg, 'three')
-    shot(pg, 't1_top', 'h2', height=440, marks=['기초조사서 작성하러', '초록'])
+    shot(pg, 't1_top', 'h2', height=560, marks=['기초조사서 작성하러', '초록', '세 해의 곳간'])
     tag(pg, "[...document.querySelectorAll('#view *')].find(e=>e.children.length===0&&e.textContent.trim()==='양식 1')", 'form1')
     shot(pg, 't1_form', '#form1', height=820, marks=['양식 1', '참고', '추천'])
     tag(pg, "[...document.querySelectorAll('td,th')].find(e=>e.textContent.trim().startsWith('1. 법마상전급'))", 'bm1')
