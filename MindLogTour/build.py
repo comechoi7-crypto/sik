@@ -195,14 +195,20 @@ LOG = [
   '본인 선택이 추천과 다르면 "문답·감정 필요", 문답할 거리 자동 기재, 기초조사서를 출가용 양식1 배치로, 제출용 이미지',
   '연구용 도구: 반영 근거, 조항별 대조표, 연구 과제 점검 창(27개)',
   '바로잡은 오류: "한 입 두말" 계산 누락, 융화 점수 환산, 4조 "의두 연마"·5조 문구를 정전 원문대로, 연원지도 풀이, 근거 없는 유지비 설명·칸 삭제, 휴대폰 탭 잘림',
-  '남은 한계: 정보 과다, 입력 저장 안 됨, 한 사람·한 브라우저 범위']),
+  '남은 한계: 정보 과다, 입력 저장 안 됨, 한 사람·한 브라우저 범위'], ['log_alpha']),
  ('베타버전 · 2차 시범판', '원기111. 12. 17', '알파판을 복사해 "매일 중심"으로 다시 짠 판.', [
   '화면 아래 매일·매월·매년·3년 단추 고정, 갈래별 파스텔 상징색',
   '오늘의 일기: 오늘 한 줄, 회고 거울, 이번 주 달력, 일기법 안내 카드 창',
   '상시일기를 탭으로(심고·기도 / 상시응용 / 교당 내왕시 / 계문), 교법 심고문, 『계문 공부길』 풀이 연결',
   '내 일기장 꾸미기(통치조단 규약의 간이일기 착안)',
   '정기일기: 작업 시간 수, 수입·지출·혜시·혜수, 처리건·감각감상 적는 법 5단계와 감정 기준·본보기 서랍',
-  'AI 연습 감정·소견(법위사정 자료에 넣지 않음)']),
+  'AI 연습 감정·소견(법위사정 자료에 넣지 않음)'], ['log_beta']),
+ ('디자인 시안 · 일기장 개편', '원기111. 12. 17 · 반영 예정', '오늘의 일기·상시일기·정기일기 화면을 다시 그린 시안(실제 앱에는 아직 반영 전).', [
+  '색은 세 가지만: 상시 초록(날마다 자라는 공부), 정기 남색(한 걸음 더 깊이), 오늘 한 줄 꿀색(잠들기 전 등불) — 나머지는 먹색과 한지색',
+  '칠하는 규칙: 꽉 찬 색은 한 화면에 주요 단추 하나, 고른 것은 연한 바탕과 ✓, 다른 일기로 가는 단추는 가는 쪽의 색',
+  '오늘의 일기: 원불교 일기법 안내 한 줄, 잠들기 전 1분 "오늘 한 줄", 상시·정기일기 카드에 이어 쓰기 상태',
+  '상시일기: 상시응용 1~6조를 한 화면에, 탭마다 적은 정도(○/6조) 표시, 내 급이 하나일 때 계문 두 줄 배치',
+  '일기장 안내·꾸미기: 칸마다 이어지는 곳(↪ 정기일기, ↗ 점검표) 표시'], ['log_design01', 'log_design02', 'log_design05', 'log_design10']),
  ('베타버전 · GitHub 자체 가입판', '원기111. 12. 17 ~', '가입해서 쓰고, 일기가 서버에 저장되는 판.', [
   '이메일 가입·서버 저장·AI 감정 중계, 비밀번호 재설정, 오류 문구 한국어화',
   '가상 기록을 지우고 오늘 날짜에서 시작(제로 베이스), 말로 적기(음성 인식)',
@@ -210,11 +216,12 @@ LOG = [
   '이달의 일기(가입자 함께 읽기·법명 공개 선택·거두기), 기초조사서 머리 칸을 원본 양식대로',
   '매월: 단회 발표 예문, 일기로 채우기/한 달 점검 자동 전환, 점검표 5단계 재구성',
   '12. 18 저녁: 매주(법회·교당내왕시 주의사항) 단계, 상시응용 1~6조 원문 제목, 꾸미기 두 층(내 일기장 설정/이 탭 꾸미기)과 빈 탭 안내, 내 급 기본값, 정기일기 길잡이 따라 적기/자유롭게 적기, 내 정보 설정을 모든 단원에게',
-  '입구 페이지, 첫 방문 소개 창, 활용 가이드(가상 단원 3년치 실제 화면)']),
+  '입구 페이지, 첫 방문 소개 창, 활용 가이드(가상 단원 3년치 실제 화면)'], []),
 ]
 log = '<section id="log" class="sec log"><h2>개발 로그</h2>' + ''.join(
-    f'<details><summary><b>{t}</b> <small>{d}</small><span>{s}</span></summary><ul>{"".join(f"<li>{x}</li>" for x in l)}</ul></details>' for t, d, s, l in LOG) + \
-    '<p class="small">다음 작업: 로그인해야 보이는 화면(AI 감정·이달의 일기·단장 화면) 캡처 · 디자인 시안(일기장 개편) 반영 예정<br>근거 자료: 『정전』 일기법·상시 훈련법, 『계문 공부길』, 감정기준 연구(원기103), 이용선(2015), 정금희·전영국(2014) 외</p></section>'
+    f'<details><summary><b>{t}</b> <small>{d}</small><span>{s}</span></summary><ul>{"".join(f"<li>{x}</li>" for x in l)}</ul>'
+    + (f'<div class="lgi">{"".join(f"<a href=img/{g}.webp target=_blank><img src=img/{g}.webp alt=\"{t} 화면\" loading=lazy></a>" for g in im)}</div>' if im else '') + '</details>' for t, d, s, l, im in LOG) + \
+    '<p class="small">다음 작업: 로그인해야 보이는 화면(AI 감정·이달의 일기·단장 화면) 캡처 · 디자인 시안 반영<br>근거 자료: 『정전』 일기법·상시 훈련법, 『계문 공부길』, 감정기준 연구(원기103), 이용선(2015), 정금희·전영국(2014) 외</p></section>'
 
 CSS = '''
 :root{--paper:#F6F3EC;--ink:#1E2421;--sub:#5E625D;--line:#E4DFD3;--sun:#2E6B57}
@@ -247,7 +254,7 @@ figure img{display:block;width:100%;height:auto}
 .lnk{display:inline-block;margin:6px 10px;color:var(--sun)}.note{color:var(--sub);font-size:14px;margin-top:24px}
 .log{border:0;font-size:14px;color:var(--sub)}.log h2{font-size:18px;color:var(--ink)}.small{font-size:13px}
 .log details{border-top:1px solid var(--line);padding:8px 0}.log summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
-.log summary b{color:var(--ink)}.log summary span{flex-basis:100%;padding-left:1.1em}.log ul{margin:6px 0 4px;padding-left:2.2em}.log li{margin:2px 0}
+.log summary b{color:var(--ink)}.log summary span{flex-basis:100%;padding-left:1.1em}.log ul{margin:6px 0 4px;padding-left:2.2em}.lgi{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 6px 1.1em;align-items:flex-start}.lgi a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}.lgi img{display:block;width:220px;height:auto;max-height:300px;object-fit:cover;object-position:top}.log li{margin:2px 0}
 @media(max-width:760px){.ex{grid-template-columns:1fr}header h1{font-size:32px}h2{font-size:24px}nav a{font-size:14px}.pin{width:20px;height:20px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 '''
