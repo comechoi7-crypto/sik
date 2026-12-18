@@ -215,9 +215,15 @@ LOG = [
   '이달의 일기(가입자 함께 읽기·법명 공개 선택·거두기), 기초조사서 머리 칸을 원본 양식대로',
   '매월: 단회 발표 예문, 일기로 채우기/한 달 점검 자동 전환, 점검표 5단계 재구성',
   '12. 18 저녁: 매주(법회·교당내왕시 주의사항) 단계, 상시응용 1~6조 원문 제목, 꾸미기 두 층(내 일기장 설정/이 탭 꾸미기)과 빈 탭 안내, 내 급 기본값, 정기일기 길잡이 따라 적기/자유롭게 적기, 내 정보 설정을 모든 단원에게',
-  '입구 페이지, 첫 방문 소개 창, 활용 가이드(가상 단원 3년치 실제 화면)'], []),
+  '입구 페이지, 첫 방문 소개 창, 활용 가이드(가상 단원 3년치 실제 화면)',
+  '12. 18 밤: 매주를 『정전』 교당내왕시 주의사항대로 개편 — 한 주 정리를 맨 위로, 1조 문답(교당·전화 모두), 2·3조 감정·해오 받을 것 목록, 5조 예회는 법회 날 하루(미리 처결함·참석), 6조 소득 반조 상시',
+  '법회 딱지(달력·매주), 법회 날 오늘의 일기 인사, 내 정보 설정에 법회 요일',
+  '상시일기에서 교당 내왕시 탭을 빼고 매주 화면으로(기록은 그대로), 매주 3조에 여쭐 것 적는 칸',
+  '정기일기 머리 정리(무엇을 → 어떻게, 적는 법 접기), 단회 발표 예문을 스크롤 없이 한눈에',
+  '로그인 때 기기 기록을 말없이 덮지 않게(어느 쪽을 쓸지 묻고 두 기록을 따로 보관), 화면 제목 위 여백',
+  '소개 페이지에 매주 카드·매주 장, 시범판 → MindLog 이름 통일'], []),
 ]
-log = '<section id="log" class="sec log"><h2>개발 로그</h2>' + ''.join(
+log = '<section id="log" class="sec log"><h2>개발 로그</h2><p class="small" style="margin:-6px 0 8px">줄마다 누르면 고친 내용과 그때 화면이 펼쳐집니다.</p>' + ''.join(
     f'<details><summary><b>{t}</b> <small>{d}</small><span>{s}</span></summary><ul>{"".join(f"<li>{x}</li>" for x in l)}</ul>'
     + (f'<div class="lgi">{"".join(f"<a href=img/{g}.webp target=_blank><img src=img/{g}.webp alt=\"{t} 화면\" loading=lazy></a>" for g in im)}</div>' if im else '') + '</details>' for t, d, s, l, im in LOG) + \
     '<p class="small">다음 작업: 로그인해야 보이는 화면(AI 감정·이달의 일기·단장 화면) 캡처<br>근거 자료: 『정전』 일기법·상시 훈련법, 『계문 공부길』, 감정기준 연구(원기103), 이용선(2015), 정금희·전영국(2014) 외</p></section>'
@@ -252,7 +258,9 @@ figure img{display:block;width:100%;height:auto}
 .btn{display:block;margin:20px auto 10px;max-width:420px;padding:18px;border-radius:18px;background:#2E6B57;color:#fff;font-weight:800;font-size:18px;text-decoration:none;border:2px solid #C9A548}
 .lnk{display:inline-block;margin:6px 10px;color:var(--sun)}.note{color:var(--sub);font-size:14px;margin-top:24px}
 .log{border:0;font-size:14px;color:var(--sub)}.log h2{font-size:18px;color:var(--ink)}.small{font-size:13px}
-.log details{border-top:1px solid var(--line);padding:8px 0}.log summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.log details{border-top:1px solid var(--line);padding:8px 0}.log summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;list-style:none;position:relative;padding-right:5.5em}.log summary::-webkit-details-marker{display:none}
+.log summary::before{content:'›';display:inline-block;width:1em;color:var(--sun);font-weight:800;transition:transform .15s}.log details[open]>summary::before{transform:rotate(90deg)}
+.log summary::after{content:'펼쳐 보기';position:absolute;right:0;top:2px;font-size:12px;color:var(--sun);border:1px solid var(--line);border-radius:999px;padding:0 9px;background:#fff}.log details[open]>summary::after{content:'접기'}.log summary:hover b{text-decoration:underline}
 .log summary b{color:var(--ink)}.log summary span{flex-basis:100%;padding-left:1.1em}.log ul{margin:6px 0 4px;padding-left:2.2em}.lgi{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 6px 1.1em;align-items:flex-start}.lgi a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}.lgi img{display:block;width:220px;height:auto;max-height:300px;object-fit:cover;object-position:top}.log li{margin:2px 0}
 @media(max-width:760px){.ex{grid-template-columns:1fr}header h1{font-size:32px}h2{font-size:24px}nav a{font-size:14px}.pin{width:20px;height:20px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
