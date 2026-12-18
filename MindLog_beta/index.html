@@ -471,7 +471,7 @@ const atOf=d=>{try{return JSON.parse(d?.['yeongye-diary']||'null')?.at||0}catch(
 const hm=t=>new Date(t).toTimeString().slice(0,5);
 // 관리자(members.is_admin)일 때만 시범판 도구(본인·단장 보기, 연구용 보기)를 보임
 const adm=async()=>{let a=false;if(ses){const{data}=await sb.from('members').select('is_admin').eq('user_id',ses.user.id).maybeSingle();a=!!data?.is_admin}document.body.classList.toggle('mladmin',a)};
-const bar=()=>{const b=$q('#mlauth');if(!b)return;
+const bar=()=>{document.documentElement.dataset.ml=ses?'in':'out';const b=$q('#mlauth');if(!b)return;
   if(ses){const nm=ses.user.user_metadata?.name||ses.user.email;b.innerHTML='<span></span> <span class="mls"></span> <button type="button" data-mlout>로그아웃</button>';b.firstChild.textContent=nm+'님';b.querySelector('.mls').textContent=lastAt?'· 서버 저장 '+lastAt:'· 서버에 연결됨'}
   else b.innerHTML='<button type="button" data-mlin>로그인 · 가입</button>'};
 // 기기의 일기가 누구 것인지 표시(로그아웃 뒤나 로그인 없이 쓴 빈 기록이 서버를 덮어쓰지 않게)
@@ -743,7 +743,8 @@ function sjSum(y){const[a,b]=span(y),m={income:'inc',expense:'exp',hyesu:'hs',hy
 // 매월 화면 방식: 이달 일기 기록이 있으면 '일기로 채우기', 없으면 '한 달 점검으로 적기'(버튼으로 바꿀 수 있음)
 let MMODE=null;
 const mHas=(y,m)=>{const[a,b]=mr(y,m);return dsum(a,b,i=>bum[i].length||yu[i]||mu[i]||(ST[i]&&Object.values(ST[i]).some(Boolean))||String(L1[i]||'').trim()||(PL[i]||[]).length)>0};
-const mMode=(y,m)=>MMODE||(mHas(y,m)?'d':'m');
+// 로그인하지 않은 사람은 예시 기록이 아니라 기록 없는 사람 기준(한 달 점검)으로 보여 줌
+const mMode=(y,m)=>MMODE||(document.documentElement.dataset.ml==='out'?'m':mHas(y,m)?'d':'m');
 // 직접 적은 값이 먼저, 없으면 일기 모드에서만 일기에서 센 값(한 달 점검 모드는 빈칸)
 const kAuto=(y,m)=>{const[a,b]=mr(y,m),c=count(a,b).c;return[...[0,1,2].map(g=>Math.min(kcnt(c,g),5)),Math.min(simCnt(a,b).filter(x=>x>0).length+simKn(a,b).length,5)]};
 const kv=(y,m,i)=>SHEET(y,m).k?.[i]??(mMode(y,m)==='d'?kAuto(y,m)[i]:null);
