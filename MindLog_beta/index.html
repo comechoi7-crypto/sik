@@ -1339,8 +1339,8 @@ function formHTML(){
  return `<div class="f11">
  <div class="f-top"><span>양식 1</span></div>
  <h3 class="f-t">교도 법위 기초 조사서</h3>
- <table class="f-h"><tr><th>법명</th><td>${esc(PROFILE.name)}</td><th>연령</th><td>${/^\d{4}$/.test(PROFILE.birth)?new Date().getFullYear()-+PROFILE.birth:'　'}세</td><th>성별</th><td>${esc(PROFILE.sex)}</td><th>입교</th><td>원기 ${esc(PROFILE.ip)||'　'}년</td><td rowspan="2" class="ph">사진<br><span class="small">(3×4)</span><br><span class="small">정식법강항마위<br>승급대상자만</span></td></tr>
- <tr><th>법호</th><td>${esc(PROFILE.ho)}</td><td colspan="4" class="small muted">${PROFILE.hang?esc(suf(PROFILE.hang,'항단')):''} ${PROFILE.gak?esc(suf(PROFILE.gak,'각단')):''}</td><th>출가</th><td>원기 ${esc(PROFILE.chul)||'　'}년</td></tr></table>
+ <table class="f-h"><tr><th>법명</th><td>${esc(PROFILE.name)}</td><th>연령</th><td>${/^\d{4}$/.test(PROFILE.birth)?new Date().getFullYear()-+PROFILE.birth:'　'}세</td><th>성별</th><td>${esc(PROFILE.sex)}</td><th>입교</th><td>원기 ${esc(PROFILE.ip)||'　'}년</td><td rowspan="2" class="ph"><span class="small">(정식법강항마위<br>승급대상자만 부착)</span><br>사 진<br><span class="small">(3×4)</span></td></tr>
+ <tr><th>법호</th><td>${esc(PROFILE.ho)}</td><th>교화단</th><td colspan="3">${PROFILE.hang?esc(suf(PROFILE.hang,'항단')):''} ${PROFILE.gak?esc(suf(PROFILE.gak,'각단')):''}</td><th>출가</th><td>원기 ${esc(PROFILE.chul)||'　'}년</td></tr></table>
  <div class="f-b">${[0,1,2,3,4,5,6,7].map(bc).join('')}</div>
  <table class="f-m" id="t-rows">
  ${G.map(([g,ids,pre],gi)=>row(pre,`<th class="pre" colspan="1">${PRE[gi]}</th>`,1)+ids.map((i,k)=>row(i,`${k===0?`<th class="vg" rowspan="${ids.length+ids.filter(j=>WHY.has('r'+j)&&!NOX(j)).length+ids.filter(j=>cbub(CKEY[j])).length}">${g.split('').join('<br>')}</th>`:''}`.replace('<td class="ft">','')).replace('<td class="ft">',`<td class="ft"><b>${k+1}.</b> `)).join('')).join('')}
