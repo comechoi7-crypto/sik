@@ -1368,17 +1368,17 @@ function formPng(){
    if(k!=null&&selfDiff(k)){g.beginPath();g.moveTo(cellR-12,cellT+3);g.lineTo(cellR-3,cellT+3);g.lineTo(cellR-3,cellT+12);g.closePath();g.fill()}};
   let Y=36;F(13);T('양식 1',L,Y,'left');Y+=34;F(26,700);T('교 도  법 위  기 초  조 사 서',W/2,Y);Y+=34;
   // 머리
-  const P=PROFILE,age=/^\d{4}$/.test(P.birth)?String(new Date().getFullYear()-+P.birth):'',hh=44,PW=135,HX=R-PW;
-  const cols=[[L,54,'법명',1],[L+54,120,P.name||''],[L+174,54,'연령',1],[L+228,80,(age?age:'    ')+' 세'],[L+308,54,'성별',1],[L+362,70,P.sex||''],[L+432,54,'입교',1],[L+486,HX-L-486,`원기 ${P.ip||'     '} 년`]];
+  const P=PROFILE,age=/^\d{4}$/.test(P.birth)?String(new Date().getFullYear()-+P.birth):'',hh=34,PW=153,HX=R-PW;
+  const cols=[[L,54,'법명',1],[L+54,96,P.name||''],[L+150,54,'연령',1],[L+204,75.5,(age?age:'    ')+' 세'],[L+279.5,54,'성별',1],[L+333.5,96,P.sex||''],[L+429.5,54,'입교',1],[L+483.5,HX-L-483.5,`원기 ${P.ip||'     '} 년`]];
   cols.forEach(([x,w,t,th])=>{Rc(x,Y,w,hh,th?'#f2f2ef':null);F(15,th?600:400);T(t,x+w/2,Y+hh/2)});
-  Rc(L,Y+hh,54,hh,'#f2f2ef');F(15,600);T('법호',L+27,Y+hh*1.5);Rc(L+54,Y+hh,120,hh);F(15);T(P.ho||'',L+114,Y+hh*1.5);
-  Rc(L+174,Y+hh,258,hh);F(13);g.fillStyle='#555';T([P.hang&&suf(P.hang,'항단'),P.gak&&suf(P.gak,'각단')].filter(Boolean).join(' '),L+303,Y+hh*1.5);g.fillStyle='#111';
-  Rc(L+432,Y+hh,54,hh,'#f2f2ef');F(15,600);T('출가',L+459,Y+hh*1.5);Rc(L+486,Y+hh,HX-L-486,hh);F(15);T(`원기 ${P.chul||'     '} 년`,L+486+(HX-L-486)/2,Y+hh*1.5);
-  Rc(HX,Y,PW,hh*2+184);g.fillStyle='#666';F(11);T('(정식법강항마위',HX+PW/2,Y+104);T('승급대상자만 부착)',HX+PW/2,Y+120);F(13);T('사진',HX+PW/2,Y+156);T('(3×4)',HX+PW/2,Y+176);g.fillStyle='#111';
+  Rc(L,Y+hh,54,hh,'#f2f2ef');F(15,600);T('법호',L+27,Y+hh*1.5);Rc(L+54,Y+hh,96,hh);F(15);T(P.ho||'',L+102,Y+hh*1.5);
+  Rc(L+150,Y+hh,54,hh,'#f2f2ef');F(15,600);T('교화단',L+177,Y+hh*1.5);Rc(L+204,Y+hh,225.5,hh);F(15);T([P.hang&&suf(P.hang,'항단'),P.gak&&suf(P.gak,'각단')].filter(Boolean).join(' '),L+316.75,Y+hh*1.5);
+  Rc(L+429.5,Y+hh,54,hh,'#f2f2ef');F(15,600);T('출가',L+456.5,Y+hh*1.5);Rc(L+483.5,Y+hh,HX-L-483.5,hh);F(15);T(`원기 ${P.chul||'     '} 년`,L+483.5+(HX-L-483.5)/2,Y+hh*1.5);
+  Rc(HX,Y,PW,hh*6);g.fillStyle='#666';F(11);T('(정식법강항마위',HX+PW/2,Y+66);T('승급대상자만 부착)',HX+PW/2,Y+82);F(13);T('사 진',HX+PW/2,Y+124);T('(3×4)',HX+PW/2,Y+142);g.fillStyle='#111';
   Y+=hh*2;
   // 기초 항목 8
-  const bh=46,half=(R-L)/2,NW=150;
-  for(let r=0;r<4;r++)for(let s=0;s<2;s++){const[c]=BASE[r*2+s],x=L+s*half,nw=s?120:NW,gw=half-nw-(s?PW:0);Rc(x,Y,nw,bh,'#f2f2ef');F(15,600);T(c.length<=4?c.split('').join(' '):c,x+12,Y+bh/2,'left');Rc(x+nw,Y,gw,bh);grades(x+nw+gw/2,Y+bh/2,'b'+c,x+nw+gw,Y);if(s===1)Y+=bh}
+  const bh=hh,NW=150,gw=(R-L-2*NW-PW)/2;
+  for(let r=0;r<4;r++)for(let s=0;s<2;s++){const[c]=BASE[r*2+s],x=L+s*(NW+gw),nw=NW;Rc(x,Y,nw,bh,'#f2f2ef');F(15,600);T(c.length<=4?c.split('').join(' '):c,x+12,Y+bh/2,'left');Rc(x+nw,Y,gw,bh);grades(x+nw+gw/2,Y+bh/2,'b'+c,x+nw+gw,Y);if(s===1)Y+=bh}
   Y+=12;
   // 법위 조항
   const LW=54,GW=200,TX=L+LW,TW=R-L-LW-GW,PRE=['예특','예법','예항','예출'],G=[['특신급',[1,2,3],0],['법마상전급',[5,6,7],4],['법강항마위',[9,10,11],8],['출가위',[13,14,15],12]];
