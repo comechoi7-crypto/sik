@@ -750,7 +750,19 @@ function sheetForm(y,m){
  <div class="word">${[0,1].map(j=>{const n=chDays(...mr(y,m),j);return `<span class="y">첨${j+1} · ${esc(CH[j]||'조목 미정')}: ${n}일 → ${GR[dGrade(n)]}</span>`}).join('')}${(()=>{const n=simCnt(...mr(y,m)).filter(x=>x>0).length+simKn(...mr(y,m)).length;return `<span class="y">심계 ${n}개 범함 → ${KH[Math.min(n,5)]}</span>`})()}</div><p class="small muted" style="margin:-8px 0 10px">첨1·첨2와 심계는 매일 일기에서 저절로 채워집니다.</p></fieldset>
  <fieldset class="ju"><legend>교당내왕시주의사항 · 행한 날수</legend><div class="sg6">${VISIT.map(([t,b],i)=>`<div><label for="sv-${i}" title="${esc(b)}">${t}</label><input id="sv-${i}" data-sv="${i}" inputmode="numeric" placeholder="일" value="${esc(st.v[i]??'')}"></div>${i===3?`<div><label for="sv-hg" title="법회에 나가 보은헌공으로 마음을 챙긴 번수">그중 헌공</label><input id="sv-hg" data-hgm="1" inputmode="numeric" placeholder="번" value="${esc(st.hg??'')}"></div>`:''}`).join('')}</div></fieldset>
  <fieldset class="ju"><legend>제출자</legend><p class="small muted" style="margin:2px 0 6px">맨 위 '내 정보 설정'에 한 번 적어 두면 여기에 저절로 들어갑니다. 여기서 고쳐도 함께 저장됩니다.</p><div class="sg">${[['hang','항단'],['gak','각단'],['name','법명']].map(([k,t])=>`<div><label for="pf-${k}">${t}</label><input id="pf-${k}" data-pf="${k}" value="${esc(PROFILE[k])}" placeholder="${{name:'법명',hang:'예: 진항2단',gak:'예: 10각단'}[k]}"></div>`).join('')}</div></fieldset>
- <div class="bar"><button type="button" class="btn" id="b-sheet">이미지로 만들기</button><button type="button" class="btn" id="b-dl" hidden>이미지 내려받기</button><span class="small muted" id="dl-msg"></span></div><div id="sheet-out"></div></section>`;
+ <div class="bar"><button type="button" class="btn" id="b-sheet">이미지로 만들기</button><button type="button" class="btn" id="b-dl" hidden>이미지 내려받기</button><span class="small muted" id="dl-msg"></span></div><div id="sheet-out"></div>
+ <fieldset class="ju" style="margin-top:18px"><legend>단회 발표 예문</legend><p class="small muted" style="margin:0 0 6px">위 점검표 값으로 상시일기 발표 예문을 만듭니다. 단회에서는 이 예문만 나누고, 일기 원문은 공유되지 않습니다.</p>
+ <div class="sg">${[['ok','잘된 이유'],['ng','잘 안된 이유']].map(([k,t])=>`<div><label for="pe-${k}">${t}</label><input id="pe-${k}" data-pe="${k}" value="${esc(st.pe?.[k]??'')}"></div>`).join('')}<div><label for="pe-pick">나누고 싶은 공부거리</label><select id="pe-pick" data-pe="pick"><option value="">—</option>${peOpts().map(o=>`<option ${st.pe?.pick===o?'selected':''}>${esc(o)}</option>`).join('')}</select></div></div>
+ <div class="bar"><button type="button" class="btn" id="b-pe">발표 예문 만들기</button></div><div id="pe-out"></div></fieldset></section>`;
+}
+// 단회 발표 예문: 자료집 '상시일기 점검 예시문' 틀에 이달 점검표 값을 채움
+const peOpts=()=>[...SROWS.slice(0,6).map(([,t])=>'상시응용주의사항 '+t),'심고·기도',...VISIT.map(([t])=>'교당내왕시주의사항 '+t),...CH.filter(Boolean).map(n=>'유무념 '+n)];
+function peText(y,m){
+ const st=SHEET(y,m),pe=st.pe||{},c=count(...mr(y,m)).c,[a,b]=mr(y,m);
+ const g=k=>st.g[k]!=null?GR[st.g[k]]+(GSUB[st.g[k]]?`(${GSUB[st.g[k]]})`:''):'(  )',v=i=>st.v[i]?st.v[i]+'일':'(  )',kc=gi=>{const n=kcnt(c,gi);return n?n+'계범':'무범'};
+ const L=[['온전한 생각으로 취사하기는','j1'],['미리 준비하기는','j2'],['경전 법규 연습하기는','j3'],['의두 연마하기는','j4'],['염불 좌선은','j5'],['매사반성 공부는','j6'],['심고·기도는','pray']];
+ const yu=[0,1].filter(j=>CH[j]).map(j=>{const[u,n]=chSum(a,b,j);return `- 유무념 '${CH[j]}'은(는) 유념 ${u}번, 무념 ${n}번으로 ${u>=n?'유념':'무념'}이 많았습니다.`});
+ return ['저의 상시일기를 발표하겠습니다.','먼저 상시응용주의사항 공부로',...L.map(([t,k])=>`- ${t} ${g(k)}`),'입니다.','','다음은 교당내왕시주의사항 공부로',...['문답은','감정은','해오는','법회는','소득실행은'].map((t,i)=>`- ${t} ${v(i)}`),'입니다.','','다음은 계문과 유무념 공부로',`- 보통급은 ${kc(0)} / 특신급은 ${kc(1)} / 상전급은 ${kc(2)}입니다.`,...(yu.length?yu:['- 유무념은 (  )로 (유념, 무념)이 많았습니다.']),`- 잘된 이유는 ${pe.ok||'(  )'}입니다.`,`- 잘 안된 이유는 ${pe.ng||'(  )'}입니다.`,'',`이 가운데 제가 오늘 함께 나눠보고 싶은 공부거리는 ${pe.pick||'(  )'}입니다.`].join('\n').replace(/\n입니다\./g,'입니다.');
 }
 function sheetPng(y,m){
  const st=SHEET(y,m),M=count(...mr(y,m)),c=M.c,cv=document.createElement('canvas'),W=760,H=1580;cv.width=W;cv.height=H;
@@ -1586,6 +1598,8 @@ document.addEventListener('click',e=>{
  if(t.dataset.yu){yu[day]=Math.max(0,yu[day]+ +t.dataset.yu);keepScroll();return}
  if(t.dataset.mu){mu[day]=Math.max(0,mu[day]+ +t.dataset.mu);keepScroll();return}
  if(t.dataset.m!=null){month.m=+t.dataset.m;keepScroll()}
+ if(t.id==='b-pe'){const x=peText(month.y,month.m);$('#pe-out').innerHTML=`<textarea readonly rows="18" style="width:100%;margin-top:8px">${esc(x)}</textarea><button type="button" class="btn" id="b-pe-copy">복사</button> <span class="small muted">괄호로 남은 칸은 직접 채워 발표하세요.</span>`;return}
+ if(t.id==='b-pe-copy'){const a=$('#pe-out textarea');navigator.clipboard?.writeText(a.value).catch(()=>{});a.select();t.textContent='복사했습니다';return}
  if(t.id==='b-sheet'){(async()=>{try{await document.fonts?.ready}catch(e){}LAST={url:sheetPng(month.y,month.m),name:[`상시일기점검표_원기${WK(2026+month.y)}년_${month.m+1}월`,...[PROFILE.hang&&suf(PROFILE.hang,'항단'),PROFILE.gak&&suf(PROFILE.gak,'각단'),PROFILE.name].filter(Boolean).map(v=>v.replace(/[^\p{L}\p{N} ._-]/gu,'').trim()).filter(Boolean)].join('_')+'.png'};$('#b-dl').hidden=false;$('#dl-msg').textContent=PROFILE.hang&&PROFILE.gak&&PROFILE.name?'':'내 정보에 소속(항단·각단)과 법명을 적어 주세요. 비어 있으면 이미지와 파일 이름에서 빠집니다.';$('#sheet-out').innerHTML=`<img class="sheet-img" src="${LAST.url}" alt="${month.m+1}월 상시일기 점검표"><div class="flag" style="border-color:var(--sun)"><b>제출 안내</b><br>내려받은 점검표 이미지를 출가교화단 활동보고서의 상시일기 칸에 첨부해 제출해 주세요. 단회 때 함께 보며 문답감정의 자료로 삼습니다.
  <ol class="small" style="margin:8px 0 0;padding-left:1.3em"><li>출가교화단 활동보고서 상시일기 칸에서 <b>자기 이름</b>을 고릅니다.</li><li><b>첨부파일 → 파일 선택</b>을 눌러 내려받은 이미지를 붙입니다.</li></ol>
  <div class="mock" aria-label="출가교화단 활동보고서 상시일기 칸 예시"><div class="mk-h">상시일기</div><div class="mk-tabs">${['단원1','단원2','내 이름','단원4','단원5','단원6','단원7','단원8','단원9','단원10'].map(n=>n==='내 이름'?`<span class="on"><i class="nb">1</i>${n}</span>`:`<span>${n}</span>`).join('')}</div><div class="mk-f"><span class="mk-b">첨부파일</span><i class="nb">2</i><span class="mk-i">파일 선택</span><span>선택된 파일 없음</span></div></div>
@@ -1605,6 +1619,7 @@ document.addEventListener('change',e=>{
  if(t.id==='mp-open'){OPEN=t.checked;try{localStorage.setItem('yeongye-open',OPEN?'1':'')}catch(e){}return}
  if(d.sg){const st=SHEET(month.y,month.m);if(t.value==='')delete st.g[d.sg];else st.g[d.sg]=+t.value;return}
  if(d.sv!=null){SHEET(month.y,month.m).v[d.sv]=t.value.replace(/\D/g,'');return}
+ if(d.pe){(SHEET(month.y,month.m).pe??={})[d.pe]=t.value;return}
  if(t.id==='tr-k'){TR=+t.value;rt();return}
  if(d.pf){PROFILE[d.pf]=t.value;saveP();document.querySelectorAll(`[data-pf="${d.pf}"]`).forEach(i=>{if(i!==t)i.value=t.value});return}
  if(d.op){OPIN=t.value;return}
