@@ -26,7 +26,7 @@ def open_(pg, hash_=''):
     pg.evaluate("render&&render()"); pg.wait_for_timeout(400)
     for b in pg.get_by_role('button', name='닫기').all():  # 일기법 안내 창 닫기
         if b.is_visible(): b.click(); pg.wait_for_timeout(300); break
-    pg.add_style_tag(content='#mlauth{visibility:hidden}')  # 서버 없이 띄워 생기는 로그인 단추는 감춤
+    pg.add_style_tag(content='#mlauth{visibility:hidden}#view::before{display:none}')  # 서버 없이 띄워 생기는 로그인 단추와, 긴 화면을 찍을 때 엉뚱한 자리에 걸리는 고정 워터마크는 감춤
 
 if __name__ == '__main__':
     when = dt.datetime(2028, 12, 20, 20) if sys.argv[1] == 'end' else dt.datetime(2028, 11, 16, 21)
