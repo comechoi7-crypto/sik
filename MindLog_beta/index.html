@@ -14,6 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
+<script src="install.js"></script>
 <meta name="theme-color" content="#2E6B57">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -571,6 +572,7 @@ body:not(.mladmin) .role,body:not(.mladmin) #b-rs,body:not(.mladmin) .ftt{displa
 .introbtn b,.ftq a,.svmini .lk{color:light-dark(var(--sun),var(--hdrk,#cfe3d8))}
 body[data-sec] .hero .mebtn{background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.12))}
 </style>
+<div class="wrap"><div id="mlinst" data-banner hidden></div></div><!-- 휴대폰 브라우저에서만 보이는 앱 설치 안내(install.js) -->
 <main class="wrap" id="view"></main>
 <button type="button" id="rq-fab" aria-expanded="false">연구 과제 점검</button>
 <aside id="rq" hidden aria-label="연구 과제 점검"></aside>
@@ -663,6 +665,7 @@ function dlg(){const d=document.createElement('dialog');d.id='mldlg';d.innerHTML
 <label>비밀번호(6자 이상)<input name="pw" type="password" required minlength="6" autocomplete="current-password"></label>
 <label>법명(처음 가입할 때만)<input name="nm" autocomplete="name"></label>
 <p class="mlnote">적은 일기는 서버에 저장되며, 수위단회사무처가 데이터 관리를 위해 열람합니다. 로그인하면 AI 감정도 쓸 수 있습니다.</p>
+<p class="mlnote">휴대폰과 컴퓨터에서 함께 쓸 수 있습니다. 다만 두 기기에서 같은 때에 적으면 어느 쪽 기록을 남길지 묻게 되니, 한쪽에서 다 적은 뒤 다른 기기를 여세요.</p>
 <p class="mlmsg" aria-live="polite"></p>
 <div><button value="in">로그인</button> <button value="up">가입</button> <button value="x" formnovalidate>닫기</button></div>
 <p class="mlnote"><button type="button" class="mlfg" data-mlforgot>비밀번호를 잊으셨나요?</button></p></form>`;

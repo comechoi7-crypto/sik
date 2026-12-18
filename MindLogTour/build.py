@@ -195,6 +195,16 @@ rest = '<section id="rest" class="sec"><p class="kick">로그인하면</p><h2>�
         '이달의 일기 함께 읽기', '가입한 단원 모두가 함께 읽는 화면입니다.', '이 안내를 찍은 뒤 일기는 바로 거두었습니다.'),
 ]) + '</section>'
 
+use = '''<section id="use" class="sec"><p class="kick">휴대폰에서</p><h2>앱으로 설치하고, 여러 기기에서 이어 쓰기</h2>
+<p>MindLog는 휴대폰 홈 화면에 앱처럼 두고 쓸 수 있습니다. <a href="../MindLog/">처음 화면</a> 아래쪽 <b>앱 설치</b> 칸에서 시작합니다.</p>
+<ul class="dl"><li><b>안드로이드</b>: <b>앱 설치</b>를 누르면 설치 창이 뜹니다. [설치]를 누르면 홈 화면에 MindLog 아이콘이 생깁니다.</li>
+<li><b>아이폰</b>: Safari에서 <b>앱 설치</b>를 누르면 순서가 나옵니다. 아래쪽 <b>공유</b> 버튼 → <b>홈 화면에 추가</b> → <b>추가</b>.</li>
+<li><b>카카오톡으로 받은 링크</b>: 카톡 안의 브라우저에서는 설치할 수 없어, 휴대폰 브라우저(크롬·Safari)로 넘어가 열립니다. 넘어가지 않으면 오른쪽 아래 ⋯에서 <b>다른 브라우저로 열기</b>를 고르세요.</li></ul>
+<p><b>여러 기기에서 쓸 때</b></p>
+<ul class="dl"><li>한 계정으로 휴대폰과 컴퓨터에서 함께 쓸 수 있습니다. 다른 기기를 열면 서버의 새 기록을 불러옵니다.</li>
+<li>두 기기에서 <b>같은 때에</b> 적으면 어느 쪽 기록을 남길지 묻습니다. 어느 쪽을 골라도 두 기록은 그 기기에 따로 보관해 둡니다.</li>
+<li>되도록 한쪽에서 다 적은 뒤 다른 기기를 여세요.</li></ul></section>'''
+
 start = '''<section id="start" class="sec end"><h2>이제 내 일기로 시작해 봅니다</h2><p>한결의 3년도 하루 한 줄에서 시작했습니다.</p>
 <a class="btn" href="https://comechoi7-crypto.github.io/sik/MindLog_beta/">가입하고 내 일기 적기 ›</a>
 <a class="lnk" href="../MindLog/">처음 화면으로 ›</a>
@@ -247,12 +257,14 @@ LOG = [
   '12. 19 새벽 · 수지대조에서 아직 적지 않은 칸이 빨간색으로 뜨던 것을 차분한 색으로, 코드 설명 주석 되살림, 이 활용 가이드의 그림과 설명을 새 화면으로',
   '12. 19 새벽 · 활용 가이드에 로그인 화면(AI 연습 감정·이달의 일기)을 시험 계정으로 찍어 넣음. 단장 화면은 아직 구상 전이라 가이드에서 빼고 다음 과제로',
   '12. 19 새벽 · 앱으로 설치(홈 화면 추가): 아이콘(초록 바탕 금빛 원 안의 밭고랑과 새싹), 앱 정보 파일, 인터넷이 끊겨도 마지막 화면이 열리게',
-  '12. 19 새벽 · 여러 기기에서 쓸 때 기록이 꼬이던 것: 화면으로 돌아올 때마다 서버를 다시 확인해 새 기록을 불러오고, 그사이 다른 기기가 고쳤으면 덮어쓰지 않고 물음(두 기록은 기기에 따로 보관), 새것·옛것을 기기 시계 대신 서버 저장 표시로 판단'], []),
+  '12. 19 새벽 · 여러 기기에서 쓸 때 기록이 꼬이던 것: 화면으로 돌아올 때마다 서버를 다시 확인해 새 기록을 불러오고, 그사이 다른 기기가 고쳤으면 덮어쓰지 않고 물음(두 기록은 기기에 따로 보관), 새것·옛것을 기기 시계 대신 서버 저장 표시로 판단',
+  '12. 19 새벽 · 앱 설치 안내: 처음 화면 아래에 앱 설치 칸(안드로이드는 버튼 한 번에 설치 창, 아이폰은 공유 → 홈 화면에 추가 그림 안내, 설치한 뒤에는 숨김), 앱 화면에도 휴대폰 브라우저에서만 보이는 설치 안내(× 닫으면 30일), 카카오톡 안에서 열리면 휴대폰 브라우저로 넘기기',
+  '12. 19 새벽 · 여러 기기 안내를 로그인 창과 이 가이드에, 링크 미리보기 그림을 다섯 단계와 새 아이콘으로'], []),
 ]
 log = '<section id="log" class="sec log"><h2>개발 로그</h2><p class="small" style="margin:-6px 0 8px">줄마다 누르면 고친 내용과 그때 화면이 펼쳐집니다.</p>' + ''.join(
     f'<details><summary><b>{t}</b> <small>{d}</small><span>{s}</span></summary><ul>{"".join(f"<li>{x}</li>" for x in l)}</ul>'
     + (f'<div class="lgi">{"".join(f"<a href=img/{g}.webp target=_blank><img src=img/{g}.webp alt=\"{t} 화면\" loading=lazy></a>" for g in im)}</div>' if im else '') + '</details>' for t, d, s, l, im in LOG) + \
-    '<p class="small">다음 작업: 단장 화면 구상 — 우리 단 단원 목록, 제출한 점검표·신분검사 받아 보기, 판정 저장과 돌려주기, 누가 어디까지 볼지(열람 범위·공개 동의)<br>근거 자료: 『정전』 일기법·상시 훈련법, 『계문 공부길』, 감정기준 연구(원기103), 이용선(2015), 정금희·전영국(2014) 외</p></section>'
+    '<p class="small">다음 작업: 단장 화면 구상 — 우리 단 단원 목록, 제출한 점검표·신분검사 받아 보기, 판정 저장과 돌려주기, 누가 어디까지 볼지(열람 범위·공개 동의)<br>숙제: 홈 화면 위젯 — 정식 앱(APK·플레이스토어)으로 감싸 안드로이드부터, 처음엔 보기만 하는 위젯<br>근거 자료: 『정전』 일기법·상시 훈련법, 『계문 공부길』, 감정기준 연구(원기103), 이용선(2015), 정금희·전영국(2014) 외</p></section>'
 
 CSS = '''
 :root{--paper:#F6F3EC;--ink:#1E2421;--sub:#5E625D;--line:#E4DFD3;--sun:#2E6B57}
@@ -304,7 +316,7 @@ html = f'''<!doctype html>
 <style>{CSS}</style></head><body>
 <header><p class="k">출가교화단 · 공부 일기</p><h1>MindLog <small>활용 가이드 (베타)</small></h1><p>가상 단원 한결의 3년을 실제 화면으로 따라가며<br>쓰는 법을 봅니다</p></header>
 <nav aria-label="단계"><div><a href="#daily">매일</a><a href="#weekly">매주</a><a href="#monthly">매월</a><a href="#yearly">매년</a><a href="#three">3년</a></div></nav>
-<main>{intro}{daily}{week}{month}{year}{three}{rest}{start}{log}</main>
+<main>{intro}{daily}{week}{month}{year}{three}{rest}{use}{start}{log}</main>
 <script>{JS}</script></body></html>'''
 open('index.html', 'w', encoding='utf-8').write(html)
 print('ok', len(html))

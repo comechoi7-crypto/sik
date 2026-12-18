@@ -13,6 +13,11 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<!-- 입구에서 바로 앱 설치: 앱(MindLog_beta)의 설치 정보를 함께 씀 -->
+<link rel="manifest" href="../MindLog_beta/manifest.webmanifest">
+<meta name="theme-color" content="#2E6B57">
+<link rel="apple-touch-icon" href="../MindLog_beta/apple-touch-icon.png">
+<script src="../MindLog_beta/install.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -36,6 +41,7 @@ h1 small{font-size:20px;font-weight:500;color:var(--sub);margin-left:6px;letter-
 .flow .t{background:light-dark(#E1D6E6,#33263b);color:light-dark(#432F4E,#e8dcef)}
 .flow .sym{display:block;height:22px;margin-bottom:4px}.flow b{display:block;font-size:17px}
 .flow span{display:block;font-size:12px;opacity:.85;line-height:1.4;margin-top:2px}
+.inst{margin-top:12px}
 .go{display:grid;gap:12px;margin-top:34px}
 .go a{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;transition:transform .15s,box-shadow .15s}
 .go a:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(20,40,30,.08)}
@@ -84,6 +90,7 @@ h1 small{font-size:20px;font-weight:500;color:var(--sub);margin-left:6px;letter-
     <a class="main" href="https://comechoi7-crypto.github.io/sik/MindLog_beta/">
       <span class="n">②</span><span><b>가입하고 내 일기 적기</b><small>이메일로 가입하면 바로 쓰고, 휴대폰·컴퓨터에서 이어 씁니다</small></span><span class="ar" aria-hidden="true">›</span></a>
   </nav>
+  <div id="mlinst" class="inst" hidden></div>
 
   <p class="note">①은 가상 단원의 기록으로 만든 안내입니다. ②에 적은 일기는 서버에 저장되며, 수위단회사무처가 데이터 관리를 위해 열람합니다.</p>
 
