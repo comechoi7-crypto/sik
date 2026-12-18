@@ -138,7 +138,7 @@ body:not(.rs) :is(.whyb,tr.why,#trace,#rq-fab,#rq,[data-cmp],.tagx,.tagd,.rsx){d
 
 <style>
 main{padding-block:26px 60px}
-main h2{font-size:clamp(26px,4vw,34px);margin-bottom:6px}
+main h2{font-size:clamp(26px,4vw,34px);margin-bottom:6px}#view>h2:first-child{margin-top:44px}@media(max-width:700px){#view>h2:first-child{margin-top:26px}} /* 매일 머리처럼 위 여유 */
 .lead{margin:0 0 18px;color:var(--sub);max-width:46em}
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
 .cnt{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 18px}
@@ -237,6 +237,9 @@ details.grp2{background:var(--bg);border:1.5px solid var(--line);border-radius:1
 @media(min-width:900px){.hubg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}.hubg .l1{margin-top:22px}.hubg .pick{grid-template-columns:1fr}}
 @media(min-width:1000px){body:not(.deco) #board .bd[data-g=s]:has(>details.grp2){display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:0 16px;align-items:start}body:not(.deco) #board .bd[data-g=s]>details.grp2[data-mo=g-au]{grid-row:1 / -1}}
 /* 매주 */.wkbar{justify-content:space-between;flex-wrap:nowrap}.wkbar b{flex:1;text-align:center}@media(max-width:560px){.wkbar b{font-size:14px}.wkbar .btn{padding:0 10px;min-height:40px;white-space:nowrap}}.wkh{margin:22px 0 8px;font-size:18px}.wkg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px}.wkc{display:block;text-align:center;cursor:pointer;position:relative}.wkc input{position:absolute;opacity:0;pointer-events:none}.wkc span{display:block;border:1.5px solid var(--line);border-radius:12px;padding:6px 0;font-size:14px}.wkc small{display:block;font-size:11px;color:var(--sub)}.wkc input:checked+span{background:var(--sun);border-color:var(--sun);color:#fff}.wkc input:checked+span small{color:#fff}.wkc input:focus-visible+span{outline:2px solid var(--sun);outline-offset:2px}.wkc input:disabled+span{opacity:.4;cursor:default}.wkc.td span{border-color:var(--sun)}.wks{white-space:pre-wrap;background:var(--soft);border-radius:14px;padding:14px 16px;font:inherit;font-size:14px;line-height:1.75;margin:0 0 10px}.wko{margin:6px 0 0;padding-left:18px}
+.bp{position:relative}.bp::after{content:'법회';position:absolute;top:-7px;right:-3px;font-size:10px;line-height:1;padding:3px 5px 2px;border-radius:9px;background:#fff;color:#2F6A78;border:1.5px solid #2F6A78;font-weight:700;letter-spacing:-.02em;pointer-events:none}.bp.bpo::after{content:'법회 ●';background:#2F6A78;color:#fff}.cd.bp::after{top:1px;right:1px}
+.bpday{display:flex;gap:10px;align-items:center;background:#E1EDF0;color:#1D4B57;border-radius:14px;padding:10px 14px;margin:16px 0 12px;font-size:15px}.bpday b{display:inline-grid;place-items:center;width:26px;height:26px;border:2.5px solid #2F6A78;border-radius:50%;flex:none;font-size:0}
+.wkn{margin:2px 0 0}.blk>.wkl{margin:0!important}.wkl{display:flex;gap:10px;align-items:flex-start;padding:8px 2px;border-bottom:1px dashed var(--line);cursor:pointer}.wkl:last-child{border-bottom:0}.wkl input{margin-top:4px;width:18px;height:18px;accent-color:var(--sun);flex:none}.wkl em{font-style:normal;color:var(--sub);font-size:13px;margin-right:6px}.wkl i{font-style:normal;font-size:12px;color:var(--sun);margin-left:6px;white-space:nowrap}.wky{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.wky .wkc{flex:1;min-width:140px}.wky .wkc span{padding:10px 8px}
 .cfg{background:var(--soft);border-radius:18px;padding:16px 18px;margin:12px 0 18px}.cfg h3{margin:0 0 4px;font-size:20px}.cfgl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:10px 0}.cfgi{text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;color:inherit;font:inherit}.cfgi[aria-pressed=true]{border-color:var(--sun);box-shadow:inset 0 0 0 1px var(--sun)}.cfgi[aria-pressed=false]{opacity:.7}.cfgi:disabled{cursor:default}.cfgi small{color:var(--sub);font-size:13px}.cfgi em{font-style:normal;font-size:12px;color:var(--sun)}.emp{border:1.5px dashed var(--line);border-radius:14px;padding:16px;text-align:center;color:var(--sub)}.emp p{margin:0 0 8px}.lvh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
 .jgm{margin-bottom:8px}
 b.jot{flex:1 1 12em;min-width:0;line-height:1.45;font-weight:600}b.jot small{display:block;font-weight:500;color:var(--sub);font-size:.85em;margin-top:2px}
@@ -489,6 +492,10 @@ const ko=m=>{const s=String(m||'');const w=s.match(/after (\d+) seconds/);return
 const orig=Storage.prototype.setItem;
 Storage.prototype.setItem=function(k,v){orig.call(this,k,v);if(this===localStorage&&KEYS.includes(k)&&mine()){clearTimeout(pushT);pushT=setTimeout(push,1500)}};
 async function pull(){const{data}=await sb.from('diaries').select('data').eq('user_id',ses.user.id).maybeSingle();
+  const lo=local()['yeongye-diary'];
+  if(data&&!mine()&&atOf(local())&&lo!==data.data?.['yeongye-diary']){ // 로그인 전에 이 기기에 적은 기록이 있음 → 묻고, 두 쪽 다 따로 보관
+    try{orig.call(localStorage,'yeongye-bak-device',JSON.stringify({at:Date.now(),d:local()}));orig.call(localStorage,'yeongye-bak-server',JSON.stringify({at:Date.now(),d:data.data}))}catch(e){}
+    if(!confirm('이 기기에 서버와 다른 일기 기록이 있습니다.\n\n[확인] 서버 기록을 불러옵니다.\n[취소] 이 기기 기록을 서버에 올립니다.\n\n어느 쪽을 골라도 두 기록은 이 기기에 따로 보관해 둡니다.')){orig.call(localStorage,OWN,ses.user.id);await push(true);bar();return}}
   if(data&&(!mine()||atOf(data.data)>atOf(local()))){KEYS.forEach(k=>{data.data[k]!=null?orig.call(localStorage,k,data.data[k]):localStorage.removeItem(k)});orig.call(localStorage,OWN,ses.user.id);sessionStorage.setItem('ml-pulled','1');location.reload();return}
   // 내 정보에 법명이 비어 있으면, 가입 때 적은 법명을 넣음(처음 로그인이 아니어도)
   const nm=ses.user.user_metadata?.name;if(nm){try{const pf=JSON.parse(localStorage.getItem('yeongye-profile')||'{}');if(!pf.name){pf.name=nm;orig.call(localStorage,'yeongye-profile',JSON.stringify(pf));await push(true);sessionStorage.setItem('ml-pulled','1');location.reload();return}}catch(e){}}
@@ -729,6 +736,7 @@ const suf=(v,s)=>{v=(v||'').trim();return !v?`○ ${s}`:/단$/.test(v)?v:`${v} $
 const PKEY='yeongye-profile',SHEETS={},PROFILE=(()=>{const p={hang:'',gak:'',name:'',ho:'',sex:'',birth:'',ip:'',chul:''};try{Object.assign(p,JSON.parse(localStorage.getItem(PKEY)||'{}'))}catch(e){}return p})();
 const PK=['hang','gak','name','ho','sex','birth','ip','chul'];
 const saveP=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PROFILE))}catch(e){}};
+const YD=()=>PROFILE.yd!=null&&PROFILE.yd!==''?+PROFILE.yd:0; // 예회(법회) 요일, 기본 일요일
 const LVD=()=>PROFILE.lv!=null&&PROFILE.lv!==''?+PROFILE.lv:null;if(LVD()!=null)LVL=LVD(); // 내 급 기본값은 내 정보 설정, 계문 탭에서 바꾼 것은 그 자리에서만
 
 const SHEET=(y,m)=>SHEETS[y+'-'+m]??={g:{},v:[]};
@@ -854,7 +862,7 @@ const rt=()=>{const e=$('#trace');if(e)e.innerHTML=traceHTML()};
 function vDaily(){
  if(document.body.classList.contains('dan')&&!OPEN)return `<h2>매일 · 상시일기</h2><div class="flag">본인이 매일 일기 내용 공개에 동의하지 않아 단장 화면에서는 볼 수 없습니다. 달마다 낸 점검표는 매월 화면에서 봅니다.</div>`;
  const i=day,c=bum[i];
- return `<div class="dhd"><div><p class="dhk">${md(i)} ${WD[dates[i].getDay()]}요일 · 원기 ${WK(dates[i].getFullYear())}년</p><h2 class="dht">오늘의 일기</h2><label class="dpick">다른 날 고르기<input type="date" id="dd" min="2026-01-01" max="2028-12-31" value="${ymd(dates[i])}"></label></div><button type="button" class="rqgo" data-cfg="1" aria-expanded="${CFG}">⚙ 내 일기장 설정</button></div> ${CFG?cfgHTML():''}${roHTML(i)}${introHTML()}<div class="${i<TD-1?'ro':''}">${l1HTML(i)}</div>${wkHTML(i)}${pickHTML(i)}<div class="lnk2 dsec"><a href="#hist">지난 일기 보기<span aria-hidden="true">›</span></a><a href="#share">이달의 일기 함께 읽기<span aria-hidden="true">›</span></a></div><p class="svmini"><span id="svmini">${SVAT?'✓ 저장됨 · '+svHM(SVAT):'아직 저장 전'}</span> · 적는 대로 저절로 저장됩니다 <button type="button" class="lk" data-savenow="1">지금 저장</button></p>${''/* 이전 배치(쓰지 않음)<h3 style="margin-top:26px;font-size:24px">상시일기</h3>
+ return `<div class="dhd"><div><p class="dhk">${md(i)} ${WD[dates[i].getDay()]}요일 · 원기 ${WK(dates[i].getFullYear())}년</p><h2 class="dht">오늘의 일기</h2><label class="dpick">다른 날 고르기<input type="date" id="dd" min="2026-01-01" max="2028-12-31" value="${ymd(dates[i])}"></label></div><button type="button" class="rqgo" data-cfg="1" aria-expanded="${CFG}">⚙ 내 일기장 설정</button></div> ${CFG?cfgHTML():''}${dates[i].getDay()===YD()?`<div class="bpday"><b>○</b><span>${i===TD?'오늘은':'이날은'} <strong>법회 가는 날</strong>이에요. 모든 일을 미리 처결해 두고, 교당에서는 공부에만 전심해요.</span></div>`:''}${roHTML(i)}${introHTML()}<div class="${i<TD-1?'ro':''}">${l1HTML(i)}</div>${wkHTML(i)}${pickHTML(i)}<div class="lnk2 dsec"><a href="#hist">지난 일기 보기<span aria-hidden="true">›</span></a><a href="#share">이달의 일기 함께 읽기<span aria-hidden="true">›</span></a></div><p class="svmini"><span id="svmini">${SVAT?'✓ 저장됨 · '+svHM(SVAT):'아직 저장 전'}</span> · 적는 대로 저절로 저장됩니다 <button type="button" class="lk" data-savenow="1">지금 저장</button></p>${''/* 이전 배치(쓰지 않음)<h3 style="margin-top:26px;font-size:24px">상시일기</h3>
  ${studyHTML(i)}${S('yumu')?`<p class="small muted">챙긴 순간(유념)·놓친 순간(무념) 번수를 숫자로 적습니다.</p>
  <div class="cnt"><div><label for="n-yu">챙긴 순간 <small class="muted">유념</small></label><input class="num" id="n-yu" type="number" min="0" inputmode="numeric" data-n="yu" value="${yu[i]}"><span class="small muted">번</span></div>
  <div><label for="n-mu">놓친 순간 <small class="muted">무념</small></label><input class="num" id="n-mu" type="number" min="0" inputmode="numeric" data-n="mu" value="${mu[i]}"><span class="small muted">번</span></div></div>`:''}
@@ -880,7 +888,7 @@ const roHTML=i=>i<TD-1?`<div class="flag" style="border-color:var(--line)"><b>${
 function vCal(){const L=lockD();if(L)return L;const d0=dates[day];CM??={y:d0.getFullYear(),m:d0.getMonth()};const{y,m}=CM,f0=new Date(y,m,1).getDay(),nd=new Date(y,m+1,0).getDate(),c=CSEL??day;let cells='',wd=0,jn=0;
  for(let k=0;k<f0;k++)cells+='<span></span>';
  for(let d=1;d<=nd;d++){const i=idx[`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`],has=i!=null&&i<=TD,g=has&&!!(L1[i]||'').trim(),s=has&&wrote(i),j=has&&!!JG[i]?.t;if(g||s||j)wd++;if(j)jn++;
-  cells+=`<button type="button" class="cd${has&&i===c?' sel':''}${i===TD?' td':''}" ${has?`data-cal="${i}"`:'disabled'} aria-label="${m+1}월 ${d}일${g||s||j?' 일기 있음':''}"><span style="${(f0+d-1)%7===0&&has?'color:var(--warn)':''}">${d}</span><span class="dots" aria-hidden="true"><i style="background:${g?'var(--honey)':'transparent'}"></i><i style="background:${s?'var(--sun)':'transparent'}"></i><i style="background:${j?'var(--navy)':'transparent'}"></i></span></button>`}
+  const bp=(f0+d-1)%7===YD();cells+=`<button type="button" class="cd${has&&i===c?' sel':''}${i===TD?' td':''}${bp?' bp'+(has&&ST[i]?.ye?' bpo':''):''}" ${has?`data-cal="${i}"`:'disabled'} aria-label="${m+1}월 ${d}일${g||s||j?' 일기 있음':''}"><span style="${(f0+d-1)%7===0&&has?'color:var(--warn)':''}">${d}</span><span class="dots" aria-hidden="true"><i style="background:${g?'var(--honey)':'transparent'}"></i><i style="background:${s?'var(--sun)':'transparent'}"></i><i style="background:${j?'var(--navy)':'transparent'}"></i></span></button>`}
  const inM=dates[c]&&dates[c].getFullYear()===y&&dates[c].getMonth()===m,l1=(L1[c]||'').trim(),jt=JG[c]?.t;
  return `<div class="hrow"><h2>일기 달력</h2><a class="rqgo" href="#hist" style="text-decoration:none">목록으로 보기</a></div>
  <div class="card2"><div class="hrow" style="margin-bottom:6px"><button type="button" class="bmv" data-calm="-1" aria-label="지난달">‹</button><div style="text-align:center"><b style="font-size:20px;font-family:'Gowun Batang',serif">원기 ${WK(y)}년 ${m+1}월</b><div class="small muted">적은 날 ${wd}일 · 정기일기 ${jn}편</div></div><button type="button" class="bmv" data-calm="1" aria-label="다음달">›</button></div>
@@ -1009,7 +1017,7 @@ function cfgHTML(){return `<section class="cfg" id="cfg"><h3>내 일기장 설�
 function boardHTML(i,g){return `<div class="bh2"><h3 style="margin:26px 0 4px;font-size:24px">내 일기장</h3><button type="button" class="btn ghost" data-deco="1" data-dtab="${g==='j'?'j':curTab()}">${DECO?'꾸미기 마치기':g==='j'?'✎ 정기일기 꾸미기':'✎ 이 탭 꾸미기'}</button></div>
  ${DECO?`<p class="small muted" style="margin:0 0 6px">⠿ 손잡이를 끌어 자리를 바꾸고, 아래 서랍의 항목을 끌어와 원하는 자리에 놓습니다. 서랍으로 끌어 내리면 뗍니다.</p><details class="ex"><summary>이 기능의 근거</summary><p>${GEUN}</p></details>`:''}
  <div id="board">${(ORD=normO(ORD),'')}${g!=='j'&&(DECO||ORD.some(k=>!JGK.has(k)))?`${g?'':'<h4 class="sub">상시일기 <small class="muted">날마다 · 누구나</small></h4>'}<div class="bd" data-g="s">${g==='s'?(DECO?dgrpHTML(i):tabHTML(i)):rowsHTML(ORD.filter(k=>!JGK.has(k)),i)}</div>`:''}${g!=='s'&&(DECO||ORD.some(k=>JGK.has(k)))?`${g?'':'<h4 class="sub">정기일기 <small class="muted">더 깊이 · 오늘 더 적고 싶을 때</small></h4>'}<div class="bd" data-g="j">${rowsHTML(ORD.filter(k=>JGK.has(k)),i)}</div>`:''}${ORD.some(k=>g==='j'?JGK.has(k):g==='s'?!JGK.has(k):1)?'':'<p class="muted">일기장이 비었습니다. 꾸미기를 눌러 항목을 끌어와 보세요.</p>'}</div>${DECO?trayHTML():''}`}
-function stkHTML(){const d=LVD();return `<label class="small" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">내 급 <select data-plv="1"><option value="" ${d==null?'selected':''}>고르기</option>${[[0,'보통급'],[1,'특신급'],[2,'법마상전급'],[9,'전부']].map(([v,n])=>`<option value="${v}" ${d===v?'selected':''}>${n}</option>`).join('')}</select><span class="muted">계문 탭은 이 급으로 시작합니다(탭에서 잠깐 바꿔 볼 수 있음)</span></label> <p class="small" style="margin:8px 0 0;color:#18211f">쓸 기능을 켜고 끄는 것은 오늘의 일기 화면의 <button type="button" class="rqgo" data-cfg="1">⚙ 내 일기장 설정</button>에서 합니다.</p>`} const rstk=()=>{const b=$('#stk-box');if(b)b.innerHTML=stkHTML()};
+function stkHTML(){const d=LVD();return `<label class="small" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">내 급 <select data-plv="1"><option value="" ${d==null?'selected':''}>고르기</option>${[[0,'보통급'],[1,'특신급'],[2,'법마상전급'],[9,'전부']].map(([v,n])=>`<option value="${v}" ${d===v?'selected':''}>${n}</option>`).join('')}</select><span class="muted">계문 탭은 이 급으로 시작합니다(탭에서 잠깐 바꿔 볼 수 있음)</span></label> <label class="small" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px">법회(예회) 요일 <select data-pyd="1">${[...'일월화수목금토'].map((w,k)=>`<option value="${k}" ${YD()===k?'selected':''}>${w}요일</option>`).join('')}</select><span class="muted">매주 화면과 달력에 법회 날로 표시됩니다</span></label> <p class="small" style="margin:8px 0 0;color:#18211f">쓸 기능을 켜고 끄는 것은 오늘의 일기 화면의 <button type="button" class="rqgo" data-cfg="1">⚙ 내 일기장 설정</button>에서 합니다.</p>`} const rstk=()=>{const b=$('#stk-box');if(b)b.innerHTML=stkHTML()};
 function stkOld(){return `<p class="small muted" style="margin:0 0 6px">내 공부에 맞는 항목만 붙여 씁니다. 묶음을 고르거나 항목을 하나씩 눌러 붙이고 뗅니다.</p>
  <div class="stk">${Object.keys(PRE).map(p=>`<button type="button" data-pre="${p}" aria-pressed="${PRE[p].length===ON.size&&PRE[p].every(S)}">${p} 묶음</button>`).join('')}</div>
  <div class="stk">${STK.map(([k,n])=>`<button type="button" data-stk="${k}" aria-pressed="${S(k)}">${S(k)?'✓ ':'+ '}${n}</button>`).join('')}</div>
@@ -1483,25 +1491,41 @@ function wkSum(a,b){const C=count(a,b),P=a>0?count(Math.max(0,a-7),a):null,L=[];
  L.push('계문 범과: '+(kb.length?kb.map(([n,c])=>`${n} ${c}번`).join(', '):'없음'));
  const sc=SIM.map(()=>0);for(let i=a;i<b;i++)sb[i].forEach(j=>sc[j]++);const sv=SIM.map((n,j)=>[n,sc[j]]).filter(x=>x[1]);
  if(sv.length)L.push('심계: '+sv.map(([n,c])=>`${n} ${c}번`).join(', '));
+ L.push(`교당내왕: 문답 ${dsum(a,b,i=>ST[i]?.mdA)}일 · 감정 받음 ${dsum(a,b,i=>ST[i]?.mdB)} · 해오 받음 ${dsum(a,b,i=>ST[i]?.mdC)} · 예회 ${dsum(a,b,i=>ST[i]?.ye)?'참석':'—'}`);
  L.push(`상시응용: 3조 경전 연습 ${dsum(a,b,i=>ST[i]?.gj>0)}일 · 4조 의두 ${dsum(a,b,i=>ST[i]?.ui>0)}일 · 5조 염불·좌선 ${dsum(a,b,i=>ST[i]?.jw>0)}일 · 심고 ${dsum(a,b,i=>ST[i]?.sgA||ST[i]?.sgP)}일`);
  const ls=(f,t)=>{const r=[];for(let i=a;i<b;i++){const x=f(i);if(x)r.push(`- ${mdd(i)} ${x}`)}if(r.length)L.push(t,...r)};
  ls(i=>{const j=JG[i],x=String((j?.m==='f'?j.fr:j?.gyeong||j?.al)||'').trim();return x&&`${j.t==='g'?'감각감상':'처리건'}: ${x.length>40?x.slice(0,40)+'…':x}`},'정기일기:');
+ ls(i=>String(ST[i]?.uiT||'').trim(),'붙든 의두:');
  ls(i=>String(ST[i]?.mdT||'').trim(),'여쭌 것·얻은 답:');
  ls(i=>String(L1[i]||'').trim(),'오늘 한 줄:');
  return L.join('\n')}
 function vWeekly(){const[a,b]=wkR(),f=d=>`${d.getMonth()+1}월 ${d.getDate()}일`,DW='일월화수목금토',days=[];for(let i=a;i<b;i++)days.push(i);
- const cell=(i,k)=>`<label class="wkc${i===day?' td':''}"><input type="checkbox" data-wst="${k}" data-wi="${i}" ${ST[i]?.[k]?'checked':''} ${i>TD?'disabled':''}><span>${DW[dates[i].getDay()]}<small>${dates[i].getDate()}</small></span></label>`;
- const row=(jn,t,k)=>tRow(jn,t,`<div class="wkg">${days.map(i=>cell(i,k)).join('')}</div>`,GQ[+jn[0]-1]);
- const ws=days.find(i=>ST[i]?.ye)??days.find(i=>dates[i].getDay()===0)??a; // 소득 반조는 예회 날(없으면 일요일)에 적음
+ const yi=days.find(i=>dates[i].getDay()===YD())??a; // 예회 날
+ const bpc=i=>i===yi?' bp'+(ST[i]?.ye?' bpo':''):'';
+ const cell=(i,k,lb)=>`<label class="wkc${i===day?' td':''}${lb?'':bpc(i)}"><input type="checkbox" data-wst="${k}" data-wi="${i}" ${ST[i]?.[k]?'checked':''} ${i>TD?'disabled':''}><span>${lb||`${DW[dates[i].getDay()]}<small>${dates[i].getDate()}</small>`}</span></label>`;
+ const note=t=>`<p class="small muted wkn">${t}</p>`;
+ const row=(jn,t,k,n)=>tRow(jn,t,note(n)+`<div class="wkg">${days.map(i=>cell(i,k)).join('')}</div>`,GQ[+jn[0]-1]);
+ const cut=x=>x.length>60?x.slice(0,60)+'…':x;
+ // 2·3조: 감정·해오 받을 것 목록 — 받음 표시는 그 글을 적은 날의 감정(mdB)·해오(mdC) 칸에 저장
+ const list=(k,items,empty)=>{const has=new Set(items.map(x=>x[0]));const old=days.filter(i=>ST[i]?.[k]&&!has.has(i)).map(i=>[i,'','그 밖에 받은 날']);const all=[...items,...old];
+  return all.length?all.map(([i,tag,x])=>`<label class="wkl"><input type="checkbox" data-wst="${k}" data-wi="${i}" ${ST[i]?.[k]?'checked':''} ${i>TD?'disabled':''}><span><em>${mdd(i)}${tag?' '+tag:''}</em>${esc(x)}${ST[i]?.[k]?'<i>받음</i>':''}</span></label>`).join(''):note(empty)};
+ const gam=days.map(i=>{const j=JG[i],x=String((j?.m==='f'?j.fr:j?.gyeong||j?.al)||'').trim();return x&&[i,j.t==='g'?'감각감상':'처리건',cut(x)]}).filter(Boolean);
+ const hae=days.flatMap(i=>[String(ST[i]?.uiT||'').trim()&&[i,'의두',cut(ST[i].uiT.trim())],String(ST[i]?.mdT||'').trim()&&[i,'여쭐 것',cut(ST[i].mdT.trim())]].filter(Boolean));
+ const ws=yi; // 소득 반조는 예회 날 일기에 적음
  const oth=days.filter(i=>i!==ws&&String(ST[i]?.sdT||'').trim()).map(i=>`<li>${mdd(i)} ${esc(ST[i].sdT)}</li>`).join('');
+ const yeOld=days.filter(i=>i!==yi&&ST[i]?.ye).map(i=>`${mdd(i)}(${DW[dates[i].getDay()]})`).join(', ');
  return `<h2 class="hS">매주 · 법회</h2><p class="lead">교당내왕시 주의사항 여섯 조를 한 주 단위로 챙기고, 교당에서 문답·감정할 때 꺼내 볼 한 주 정리를 만듭니다. 매일 화면에서 체크한 것도 여기에 함께 보입니다.</p>
  <div class="bar wkbar"><button type="button" class="btn ghost" data-wkm="-1">‹ 지난주</button><b>원기 ${WK(dates[a].getFullYear())}년 ${f(dates[a])} ~ ${f(dates[b-1])}</b><button type="button" class="btn ghost" data-wkm="1" ${WKO>=0?'disabled':''}>다음 주 ›</button></div>
- <h3 class="wkh">교당내왕시 주의사항</h3>
- <div id="board" class="wkw"><div class="bd">${row('1조','문답','mdA')}${row('2조','감정','mdB')}${row('3조','해오','mdC')}${row('4조','입선','ip')}${row('5조','예회','ye')}
- ${tRow('6조','소득 반조',`<textarea data-wsx="sdT" data-wi="${ws}" rows="2" class="stx" placeholder="이번 주 얻은 감각·밝아진 의심을 생활에 어떻게 쓸까요?">${esc(ST[ws]?.sdT||'')}</textarea><p class="small muted">${mdd(ws)}(${DW[dates[ws].getDay()]}) 일기에 함께 저장됩니다.</p>${oth?`<ul class="small wko">${oth}</ul>`:''}`,GQ[5])}</div></div>
  <h3 class="wkh">교당 문답·감정용 한 주 정리</h3>
  <p class="small muted">이번 주 상시일기와 일기 기재 상황을 모았습니다. 교당에서 문답·감정할 때 꺼내 보거나, 복사해 지도인께 보내 드립니다.</p>
- <pre class="wks" id="wks">${esc(wkSum(a,b))}</pre><button type="button" class="btn" data-wkcopy="1">정리 복사하기</button>`}
+ <pre class="wks" id="wks">${esc(wkSum(a,b))}</pre><button type="button" class="btn" data-wkcopy="1">정리 복사하기</button>
+ <h3 class="wkh">교당내왕시 주의사항</h3>
+ <div id="board" class="wkw"><div class="bd">${row('1조','문답','mdA','교당에서든 전화로든, 지낸 일을 문답한 날을 누릅니다.')}
+ ${tRow('2조','감정',note('이번 주 정기일기가 감정 받을 거리로 모입니다. 지도인께 감정 받았으면 표시합니다.')+list('mdB',gam,'이번 주 정기일기를 적으면 여기 모입니다.'),GQ[1])}
+ ${tRow('3조','해오',note('이번 주 붙든 의두와 여쭐 것이 모입니다. 해오 얻었으면 표시합니다.')+list('mdC',hae,'상시일기에 의두나 여쭐 것을 적으면 여기 모입니다.'),GQ[2])}
+ ${row('4조','입선','ip','선기(정기훈련)에 입선한 날을 누릅니다.')}
+ ${tRow('5조','예회',note(`${DW[dates[yi].getDay()]}요일 법회 날 하루를 챙깁니다. 요일은 내 정보 설정에서 바꿉니다.${yi>TD?' 법회 날이 되면 누를 수 있습니다.':''}`)+`<div class="wky">${cell(yi,'ycj',`모든 일을 미리 처결함<small>${mdd(yi)}(${DW[dates[yi].getDay()]})</small>`)}${cell(yi,'ye',`예회 참석<small>${mdd(yi)}(${DW[dates[yi].getDay()]})</small>`)}</div>${yeOld?note('그 밖에 예회 참석으로 표시한 날: '+yeOld):''}`,GQ[4])}
+ ${tRow('6조','소득 반조',`<textarea data-wsx="sdT" data-wi="${ws}" rows="2" class="stx" placeholder="어떤 감각이 되었는지, 어떤 의심이 밝아졌는지, 생활에 어떻게 쓸까요?">${esc(ST[ws]?.sdT||'')}</textarea><p class="small muted">${mdd(ws)}(${DW[dates[ws].getDay()]}) 일기에 함께 저장됩니다.</p>${oth?`<ul class="small wko">${oth}</ul>`:''}`,GQ[5])}</div></div>`}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-wkm],[data-wkcopy]');if(!t)return;
  if(t.dataset.wkm){WKO=Math.min(0,WKO+ +t.dataset.wkm);render();return}
  navigator.clipboard?.writeText($('#wks')?.textContent||'').then(()=>{t.textContent='복사했습니다'},()=>{t.textContent='복사하지 못했습니다'})});
@@ -1679,8 +1703,8 @@ document.addEventListener('change',e=>{
  const t=e.target,d=t.dataset;
  if(d.pa!=null||d.pb!=null){const x=PL[day+1]?.[+(d.pa??d.pb)];if(x){x[d.pa!=null?'a':'b']=+t.value;if(x.b<x.a)x.b=x.a;keepScroll()}return}
  if(d.xa!=null||d.xb!=null){const x=PL[day]?.[+(d.xa??d.xb)];if(x){x[d.xa!=null?'a':'b']=+t.value;if(x.b<x.a)x.b=x.a;tlSum(day);keepScroll()}return}
- if(d.lv){LVL=+t.value;keepScroll();return} if(d.plv){PROFILE.lv=t.value;saveP();if(LVD()!=null)LVL=LVD();rstk();keepScroll();return}
- if(d.wst){(ST[+d.wi]??={})[d.wst]=t.checked;keepScroll();return} if(d.st){(ST[day]??={})[d.st]=t.checked;return}
+ if(d.lv){LVL=+t.value;keepScroll();return} if(d.pyd){PROFILE.yd=t.value;saveP();rstk();render();return} if(d.plv){PROFILE.lv=t.value;saveP();if(LVD()!=null)LVL=LVD();rstk();keepScroll();return}
+ if(d.wst){(ST[+d.wi]??={})[d.wst]=t.checked;keepScroll();if(V[cur]===vWeekly)render();return} if(d.st){(ST[day]??={})[d.st]=t.checked;return}
  if(d.stn){(ST[day]??={})[d.stn]=Math.max(0,+t.value||0);return}
  if(d.jgc!=null){(JG[day]??={})['c'+d.jgc]=t.checked;return}
  if(t.id==='mp-open'){OPEN=t.checked;try{localStorage.setItem('yeongye-open',OPEN?'1':'')}catch(e){}return}

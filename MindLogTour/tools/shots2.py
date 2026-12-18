@@ -84,9 +84,10 @@ def day(pg):
 
 def week(pg):
     go(pg, 'weekly')
-    shot(pg, 'w1_week', 'h2', ('#board', 'bottom'), marks=['지난주', '1조', '2조', '5조', '6조'])
     tag(pg, "[...document.querySelectorAll('h3')].find(h=>h.textContent.includes('한 주 정리'))", 'wkh2')
-    shot(pg, 'w2_sum', '#wkh2', ('[data-wkcopy]', 'bottom'), marks=['일기 적은 날', '첨1', '계문 범과', '여쭌 것', '정리 복사하기'])
+    tag(pg, "[...document.querySelectorAll('h3')].find(h=>h.textContent.includes('주의사항'))", 'wkh1')
+    shot(pg, 'w2_sum', 'h2', ('[data-wkcopy]', 'bottom'), marks=['지난주', '일기 적은 날', '교당내왕:', '정기일기:', '정리 복사하기'])
+    shot(pg, 'w1_week', '#wkh1', ('#board', 'bottom'), marks=['1조', '2조', '3조', '5조', '6조'])
 
 def month(pg):
     go(pg, 'monthly')
