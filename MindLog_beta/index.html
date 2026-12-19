@@ -609,6 +609,23 @@ body:not(.mladmin) .role,body:not(.mladmin) #b-rs,body:not(.mladmin) .ftt{displa
 /* 어두운 화면: 흐리던 링크와 머리 단추 */
 .introbtn b,.ftq a,.svmini .lk{color:light-dark(var(--sun),var(--hdrk,#cfe3d8))}
 body[data-sec] .hero .mebtn{background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.12))}
+.wkcard{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px 10px;margin:14px 0 12px}
+.wkhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.wktit{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub);font-weight:500}
+.wkseed{padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--acc);font-weight:700;font-size:12.5px}
+.wkmore{font-size:13px;color:var(--acc);text-decoration:none;white-space:nowrap;font-weight:500}
+.wk{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0}
+.wk button{min-width:0;border:0;background:transparent;border-radius:12px;padding:7px 0 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:var(--ink);cursor:pointer}
+.wk button small{font-size:11.5px;color:var(--sub)}
+.wk button.sun small,.wk button.sun b{color:light-dark(#b4441e,#f0a088)}
+.wk button b{font-size:15.5px;font-weight:700;line-height:1.2}
+.wk button i{width:6px;height:6px;border-radius:50%;background:transparent;margin-top:2px}
+.wk button i.on{background:var(--sun)}
+.wk button.td{background:var(--soft)}
+.wk button[aria-current=true]{background:var(--sun);color:#fff}
+.wk button[aria-current=true] small,.wk button[aria-current=true] b{color:#fff}
+.wk button[aria-current=true] i.on{background:var(--gold)}
+.wk button:disabled{opacity:.35;cursor:default}
 </style>
 <div class="wrap"><div id="mlinst" data-banner hidden></div></div><!-- 휴대폰 브라우저에서만 보이는 앱 설치 안내(install.js) -->
 <main class="wrap" id="view"></main>
