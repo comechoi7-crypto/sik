@@ -1843,7 +1843,8 @@ function wkSum(a,b){const C=count(a,b),P=a>0?count(Math.max(0,a-7),a):null,L=[],
  // 문답·감정 받을 거리: 기록에서 규칙으로 뽑음
  for(let i=a;i<b;i++){const x=jgLine(i);if(x)Q.push(`${x} (${mdd(i)})`)}
  if(!wd)Q.push('이번 주 일기를 적지 못한 까닭 살피기');
- else{(kb.some(x=>x[1]>=2)?kb.filter(x=>x[1]>=2):kb.slice(0,1)).forEach(([n,c])=>{const ms=KM._s?kmBy(a,b).get(K.findIndex(x=>x[0]===n))||[]:[];Q.push(`${c>=2?'반복 ':''}범과 점검: ${n}(${c}회) — 어떤 경계에서 올라오는지${ms.map(x=>'\n   · '+x).join('')}`)});
+ else{{const mg=KM._s?kmBy(a,b):new Map(),mk=n=>mg.get(K.findIndex(x=>x[0]===n))||[],pk=kb.some(x=>x[1]>=2)?kb.filter(x=>x[1]>=2):kb.slice(0,1);// 메모 넣기를 켰으면 1번 범한 계문도 메모가 있으면 함께
+  kb.filter(x=>pk.includes(x)||mk(x[0]).length).forEach(([n,c])=>{const ms=mk(n);Q.push(`${c>=2?'반복 ':''}범과 점검: ${n}(${c}회) — 어떤 경계에서 올라오는지${ms.map(x=>'\n   · '+x).join('')}`)});}
   if(r!=null&&r<.5)Q.push(`놓친 공부 점검: 유념 비율 ${pct(r)} — 무념이 된 순간 함께 살피기`);
   const miss=AU.filter(x=>!x[1]).map(x=>x[0]);if(miss.length)Q.push(`놓친 공부 점검: ${miss.join(' · ')} 0일`);
   if(S('ui')){const ok=[];for(let i=a;i<b;i++){const t=String(ST[i]?.uiT||'').trim();if(t.length>=5&&!/^(안\s*했|안함|없|못\s*했|-|x)/i.test(t))ok.push(t)}if(!ok.length)Q.push('다음 주 챙길 의두 정하기')}}
