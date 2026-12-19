@@ -629,6 +629,9 @@ body[data-sec] .hero .mebtn{background:light-dark(rgba(255,255,255,.55),rgba(255
 .ymd{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--sub);font-size:14px;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;margin-right:2px;transition:.15s}
 .ymd:hover{border-color:var(--acc);color:var(--acc);background:var(--soft)}
 .ymb{display:flex;align-items:center;gap:4px}
+  /* 산출 근거 버튼 활성화 보라색 강조 */
+.bsb[aria-expanded="true"]{background:#6b4c9a!important;color:#fff!important;border-color:#6b4c9a!important;font-weight:700}
+.bsb[aria-expanded="true"]:hover{background:#5a3e85!important;border-color:#5a3e85!important}
 </style>
 <div class="wrap"><div id="mlinst" data-banner hidden></div></div><!-- 휴대폰 브라우저에서만 보이는 앱 설치 안내(install.js) -->
 <main class="wrap" id="view"></main>
