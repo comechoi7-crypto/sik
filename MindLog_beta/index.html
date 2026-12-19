@@ -555,14 +555,14 @@ body{--acc:light-dark(#2E6B57,#8fd3be);--accent:var(--acc);--accent-soft:var(--s
 .dhd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:22px 0 0}.dhk{margin:0;font-size:13px;letter-spacing:2px;color:var(--accent)}
 .dht{margin:10px 0 0!important;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:clamp(30px,5vw,36px)!important;line-height:1.2;letter-spacing:-.5px}
 .dpick{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--sub)}.dpick input{font:inherit;font-size:13px;color:var(--sub);border:0;border-bottom:1px dashed var(--sub);background:transparent;padding:2px 0;border-radius:0}
-.dhb{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.dhb .rqgo{white-space:nowrap}
-body[data-v=daily] .introbtn{margin:28px 0 0}body[data-v=daily] .l1{margin:20px 0 0}.wkl{margin:20px 0 4px;font-size:12px;color:var(--sub)}.wk{margin:0}
+.dhd{position:relative}.dhb{display:flex;gap:8px;flex-wrap:wrap}.dhb .rqgo{white-space:nowrap}
+body[data-v=daily] .introbtn{margin:22px 0 0}body[data-v=daily] .l1{margin:20px 0 0}.wkl{margin:20px 0 4px;font-size:12px;color:var(--sub)}.wk{margin:0}
 .dsec{margin-top:36px!important}
 .introbtn{flex-wrap:wrap}.introbtn span{white-space:nowrap;flex:1 1 auto;font-size:clamp(12px,3.3vw,15.5px)}.introbtn b{margin-left:auto}
 .lnk2{background:var(--bg);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}.lnk2 a{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;color:var(--ink);text-decoration:none;font-size:16px}.lnk2 a+a{border-top:1px solid var(--line)}.lnk2 a:hover{background:var(--soft)}
 .svmini{margin:14px 0 0;text-align:center;font-size:12.5px;color:var(--sub)}.svmini .lk{border:0;background:none;padding:0 2px;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
 body[data-v=daily] #svst{display:none}
-@media(max-width:700px){.dhd{margin-top:6px;display:block}.dhb{margin-top:14px}.dsec{margin-top:28px!important}body[data-v=daily] .introbtn{margin-top:24px}}
+@media(max-width:700px){.dhd{margin-top:6px;display:block}.dhb{position:absolute;top:-6px;right:0}.dhd .dhk{padding-right:132px}.dsec{margin-top:28px!important}body[data-v=daily] .introbtn{margin-top:24px}}
 #dnav{display:flex;gap:4px;position:sticky;top:0;z-index:30;margin:0 calc(-1*max(16px,4vw)) 14px;padding:8px max(16px,4vw);background:var(--paper);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}#dnav::-webkit-scrollbar{display:none}
 #dnav a{flex:1 0 auto;text-align:center;padding:7px 10px;border-radius:16px;font-size:13px;color:var(--sub);text-decoration:none;white-space:nowrap}#dnav a[aria-current]{background:var(--sun);color:#fff;font-weight:700}#dnav .dl{display:none}
 body[data-v=daily] #dnav{display:none}
@@ -585,8 +585,8 @@ body[data-sec=m] .months button{background:light-dark(#C3CEE6,#2c3a5c);opacity:1
 /* 로그인 정보는 머리 줄(내 정보 설정 옆)에 함께 */
 body:not(.mladmin) .role,body:not(.mladmin) #b-rs,body:not(.mladmin) .ftt{display:none!important}
 #mlauth{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-left:auto;font-size:13px;color:inherit}@media(max-width:600px){#mlauth .mls{display:none}}
-#mlauth button,#mldlg button,#mldlg2 button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid light-dark(rgba(0,0,0,.2),rgba(255,255,255,.25));background:light-dark(#fff,#24302d);color:light-dark(#1E2421,#e8efec);cursor:pointer}
-#mldlg,#mldlg2{background:light-dark(#fff,#18211f);color:light-dark(#1E2421,#e8efec)}#mldlg input,#mldlg2 input{background:light-dark(#fff,#0f1715)!important;color:inherit;border-color:light-dark(#ccc,#3a4744)!important}#mldlg .mlnote{color:light-dark(#666,#a9b7b2)!important}#mldlg .mlmsg,#mldlg2 .mlmsg{color:light-dark(#b04a3c,#f0a090)}#mldlg .mlfg{color:light-dark(#3D7C7E,#8fd0c8)!important;background:none!important;border:0!important;padding:0!important}
+#mlauth button,#mldlg button,#mldlg2 button,#mldlg3 button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid light-dark(rgba(0,0,0,.2),rgba(255,255,255,.25));background:light-dark(#fff,#24302d);color:light-dark(#1E2421,#e8efec);cursor:pointer}
+#mldlg3 .mlbl{padding-left:20px;margin:10px 0}#mldlg3 .mlbl li{margin:0 0 12px;line-height:1.6}#mldlg3 .mlbl button{margin-top:4px}#mldlg3{max-width:520px}#mldlg,#mldlg2,#mldlg3{background:light-dark(#fff,#18211f);color:light-dark(#1E2421,#e8efec)}#mldlg input,#mldlg2 input{background:light-dark(#fff,#0f1715)!important;color:inherit;border-color:light-dark(#ccc,#3a4744)!important}#mldlg .mlnote{color:light-dark(#666,#a9b7b2)!important}#mldlg .mlmsg,#mldlg2 .mlmsg{color:light-dark(#b04a3c,#f0a090)}#mldlg .mlfg{color:light-dark(#3D7C7E,#8fd0c8)!important;background:none!important;border:0!important;padding:0!important}
 #mldlg{border:0;border-radius:14px;padding:22px;max-width:360px;width:calc(100% - 32px);box-shadow:0 10px 40px rgba(0,0,0,.25)}
 #mldlg h3{margin:0 0 12px}#mldlg label{display:block;margin:8px 0;font-size:14px}
 #mldlg input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px;font:inherit;border:1px solid #ccc;border-radius:8px}
@@ -663,41 +663,47 @@ const hm=t=>new Date(t).toTimeString().slice(0,5);
 const adm=async()=>{let a=false;if(ses){const{data}=await sb.from('members').select('is_admin').eq('user_id',ses.user.id).maybeSingle();a=!!data?.is_admin}document.body.classList.toggle('mladmin',a)};
 const bar=()=>{document.documentElement.dataset.ml=ses?'in':'out';const b=$q('#mlauth');if(!b)return;
   if(ses){const nm=ses.user.user_metadata?.name||ses.user.email;b.innerHTML='<span></span> <span class="mls"></span> <button type="button" data-mlout>로그아웃</button>';b.firstChild.textContent=nm+'님';b.querySelector('.mls').textContent=lastAt?'· 서버 저장 '+lastAt:'· 서버에 연결됨'}
-  else b.innerHTML='<button type="button" data-mlin>로그인 · 가입</button>'};
+  else b.innerHTML='<button type="button" data-mlin>로그인 · 가입</button>';
+  if(bget().length)b.insertAdjacentHTML('beforeend','<button type="button" data-mlbak>예비 사본</button>')};
 // 기기의 일기가 누구 것인지 표시(로그아웃 뒤나 로그인 없이 쓴 빈 기록이 서버를 덮어쓰지 않게)
 const OWN='ml-owner',mine=()=>!!ses&&localStorage.getItem(OWN)===ses.user.id;
 // 여러 기기: 마지막으로 맞춘 서버 저장 표시(SYNC)와 아직 안 올린 변경(DIRTY)을 기억. 표시가 다르면 다른 기기가 고친 것(기기 시계는 비교하지 않음)
 const SYNC='ml-sync',DIRTY='ml-dirty',tok=()=>localStorage.getItem(SYNC),dirty=()=>localStorage.getItem(DIRTY)==='1';
+// 서버는 '+00:00', 기기는 'Z'로 적으므로 글자가 아니라 시각 값으로 비교
+const sameT=(a,b)=>!!a&&!!b&&new Date(a).getTime()===new Date(b).getTime();
 const row=async f=>{const{data,error}=await sb.from('diaries').select(f).eq('user_id',ses.user.id).maybeSingle();if(error)throw error;return data};
-const load=d=>{KEYS.forEach(k=>{d.data[k]!=null?orig.call(localStorage,k,d.data[k]):localStorage.removeItem(k)});orig.call(localStorage,OWN,ses.user.id);orig.call(localStorage,SYNC,d.updated_at||'');localStorage.removeItem(DIRTY);sessionStorage.setItem('ml-pulled','1');location.reload()};
-const bak=srv=>{try{orig.call(localStorage,'yeongye-bak-device',JSON.stringify({at:Date.now(),d:local()}));orig.call(localStorage,'yeongye-bak-server',JSON.stringify({at:Date.now(),d:srv}))}catch(e){}};
+const load=d=>{badd('device',local());KEYS.forEach(k=>{d.data[k]!=null?orig.call(localStorage,k,d.data[k]):localStorage.removeItem(k)});orig.call(localStorage,OWN,ses.user.id);orig.call(localStorage,SYNC,d.updated_at||'');localStorage.removeItem(DIRTY);sessionStorage.setItem('ml-pulled','1');location.reload()};
+const BL='yeongye-bak-list',bget=()=>{try{return JSON.parse(localStorage.getItem(BL)||'[]')}catch(e){return[]}};
+const badd=(k,d)=>{if(!d||!d['yeongye-diary'])return;const L=bget(),j=JSON.stringify(d);if(L.some(x=>JSON.stringify(x.d)===j))return;L.unshift({at:Date.now(),k,d});
+  while(L.length){try{orig.call(localStorage,BL,JSON.stringify(L.slice(0,10)));break}catch(e){L.pop()}}};  // 저장 공간이 모자라면 오래된 것부터 버림
+const bak=srv=>{badd('device',local());badd('server',srv)};
 // 기록이 엇갈리면 묻지 않고 더 최근에 적은 쪽(atOf)으로 맞춤. 다른 쪽은 bak()으로 이 기기에 따로 보관
 async function push(force,out){if(!ses||(!force&&!mine()))return false;
-  if(!force&&tok()!==null){let d=null;try{const h=await row('updated_at');if(h&&h.updated_at!==tok())d=await row('data,updated_at')}catch(e){}
+  if(!force&&tok()!==null){let d=null;try{const h=await row('updated_at');if(h&&!sameT(h.updated_at,tok()))d=await row('data,updated_at')}catch(e){}
     if(d){bak(d.data);if(atOf(d.data)>atOf(local())){if(!out)load(d);return true}}}  // 그사이 다른 기기가 더 최근에 적음 → 조용히 불러옴(로그아웃 중이면 서버 것을 그대로 둠)
   const at=new Date().toISOString();const{error}=await sb.from('diaries').upsert({user_id:ses.user.id,data:local(),updated_at:at});
   if(!error){orig.call(localStorage,OWN,ses.user.id);orig.call(localStorage,SYNC,at);localStorage.removeItem(DIRTY);lastAt=hm(Date.now());bar();return true}const s=$q('#mlauth .mls');if(s)s.textContent='· 서버 저장 실패(이 기기에는 저장됨)';return false}
 // 자주 나오는 오류를 한국어로
 const ko=m=>{const s=String(m||'');const w=s.match(/after (\d+) seconds/);return w?w[1]+'초 뒤에 다시 시도해 주세요.':/Invalid login/i.test(s)?'이메일이나 비밀번호가 맞지 않습니다.':/not confirmed|confirm/i.test(s)?'메일함의 확인 링크를 먼저 눌러 주세요.':/already registered|already been registered/i.test(s)?'이미 가입된 메일입니다. 로그인해 주세요.':/at least|weak/i.test(s)?'비밀번호를 6자 이상, 더 길게 정해 주세요.':/rate limit/i.test(s)?'메일을 너무 자주 보냈습니다. 잠시 뒤 다시 시도해 주세요.':/fetch|network/i.test(s)?'인터넷 연결을 확인해 주세요.':'다시 시도해 주세요. ('+s+')'};
 const orig=Storage.prototype.setItem;
-Storage.prototype.setItem=function(k,v){orig.call(this,k,v);if(this===localStorage&&KEYS.includes(k)&&mine()){orig.call(this,DIRTY,'1');clearTimeout(pushT);pushT=setTimeout(push,5000)}};
+Storage.prototype.setItem=function(k,v){const same=this.getItem(k)===String(v);orig.call(this,k,v);if(!same&&this===localStorage&&KEYS.includes(k)&&mine()){orig.call(this,DIRTY,'1');clearTimeout(pushT);pushT=setTimeout(push,5000)}};
 // 5초 기다리는 사이 앱을 닫거나 다른 앱으로 가면 바로 올림
 const flush=()=>{if(pushT&&dirty()&&mine()){clearTimeout(pushT);pushT=null;push()}};document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});addEventListener('pagehide',flush);
 async function pull(){const data=await row('data,updated_at');
   const lo=local()['yeongye-diary'];
   if(data&&!mine()&&atOf(local())&&lo!==data.data?.['yeongye-diary']){ // 로그인 전에 이 기기에 적은 기록이 있음 → 더 최근 쪽으로 맞추고, 두 쪽 다 따로 보관
-    try{orig.call(localStorage,'yeongye-bak-device',JSON.stringify({at:Date.now(),d:local()}));orig.call(localStorage,'yeongye-bak-server',JSON.stringify({at:Date.now(),d:data.data}))}catch(e){}
+    bak(data.data);
     if(atOf(local())>atOf(data.data)){orig.call(localStorage,OWN,ses.user.id);await push(true);bar();return}}
   if(data&&!mine()){load(data);return}
   if(data){const t=tok();
     if(t===null){if(atOf(data.data)>atOf(local())){load(data);return}}  // 이 판 이전 기기: 한 번만 예전 방식으로 견줌
-    else if(data.updated_at!==t){if(!dirty()){load(data);return}bak(data.data);if(atOf(data.data)>atOf(local())){load(data);return}}}
+    else if(!sameT(data.updated_at,t)){if(!dirty()){load(data);return}bak(data.data);if(atOf(data.data)>atOf(local())){load(data);return}}}
   // 내 정보에 법명이 비어 있으면, 가입 때 적은 법명을 넣음(처음 로그인이 아니어도)
   const nm=ses.user.user_metadata?.name;if(nm){try{const pf=JSON.parse(localStorage.getItem('yeongye-profile')||'{}');if(!pf.name){pf.name=nm;orig.call(localStorage,'yeongye-profile',JSON.stringify(pf));await push(true);sessionStorage.setItem('ml-pulled','1');location.reload();return}}catch(e){}}
   if(!data||dirty()||tok()===null)await push(true)}
 // 앱·탭으로 돌아올 때 서버를 다시 확인(열어 둔 기기가 옛 기록으로 덮지 않게)
 let chkAt=0;const recheck=async()=>{if(!sb||!ses||!mine()||tok()===null||document.hidden||Date.now()-chkAt<10000)return;chkAt=Date.now();
-  let h;try{h=await row('updated_at')}catch(e){return}if(!h||h.updated_at===tok())return;
+  let h;try{h=await row('updated_at')}catch(e){return}if(!h||sameT(h.updated_at,tok()))return;
   if(dirty()){clearTimeout(pushT);push()}else{try{const d=await row('data,updated_at');if(d)load(d)}catch(e){}}};
 document.addEventListener('visibilitychange',recheck);addEventListener('pageshow',recheck);addEventListener('online',recheck);
 function dlg(){const d=document.createElement('dialog');d.id='mldlg';d.innerHTML=`<form method="dialog"><h3>로그인 · 가입</h3>
@@ -722,10 +728,25 @@ function dlg(){const d=document.createElement('dialog');d.id='mldlg';d.innerHTML
 function resetDlg(){const d=document.createElement('dialog');d.id='mldlg2';d.innerHTML=`<form method="dialog"><h3>새 비밀번호 정하기</h3><label>새 비밀번호(6자 이상)<input name="pw" type="password" required minlength="6" autocomplete="new-password"></label><p class="mlmsg" aria-live="polite"></p><div><button value="ok">바꾸기</button></div></form>`;
   document.body.append(d);const f=d.querySelector('form'),msg=d.querySelector('.mlmsg');
   f.addEventListener('submit',async e=>{e.preventDefault();msg.textContent='잠시만요…';const{error}=await sb.auth.updateUser({password:f.pw.value});if(error){msg.textContent=ko(error.message);return}msg.style.color='#2e6b3a';msg.textContent='바꿨습니다. 이제 새 비밀번호로 로그인됩니다.';setTimeout(()=>d.close(),1500)});d.showModal()}
+// 예비 사본 되살리기: 사본마다 보관 시각·마지막으로 적은 시각·크기를 보여 주고 고른 것으로 되돌림(지금 기록도 사본으로 남김)
+function bakDlg(){const L=bget(),f=t=>t?new Date(t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
+  const nm=d=>{try{return JSON.parse(d['yeongye-profile']||'{}').name||''}catch(e){return''}};
+  const d=document.createElement('dialog');d.id='mldlg3';d.innerHTML=`<form method="dialog"><h3>예비 사본 되살리기</h3><p class="mlnote">기기와 서버 기록이 엇갈릴 때 이 기기에 따로 남겨 둔 사본입니다. <b>크기가 크고 마지막으로 적은 시각이 늦은 것</b>이 대개 가장 많이 적힌 기록입니다. 지금 기록은 ${Math.round(JSON.stringify(local()).length/1024)}KB, 마지막으로 적은 시각 ${f(atOf(local()))}입니다.</p>
+<ol class="mlbl">${L.map((x,i)=>`<li><b>${x.k==='server'?'서버에서 받은 것':'이 기기 것'}</b> · 보관 ${f(x.at)}<br>마지막으로 적은 시각 ${f(atOf(x.d))} · ${Math.round(JSON.stringify(x.d).length/1024)}KB${nm(x.d)?' · '+nm(x.d):''} <button type="button" data-bi="${i}">이것으로 되살리기</button></li>`).join('')}</ol>
+<p class="mlmsg" aria-live="polite"></p><div><button value="x">닫기</button></div></form>`;
+  d.addEventListener('click',async e=>{const b=e.target.closest('[data-bi]');if(!b)return;const x=L[+b.dataset.bi];if(!confirm('이 사본으로 되살릴까요? 지금 기록은 예비 사본으로 남겨 둡니다.'+(ses?' 서버에도 이 사본이 올라갑니다.':'')))return;
+    badd('device',local());clearTimeout(pushT);KEYS.forEach(k=>x.d[k]!=null?orig.call(localStorage,k,x.d[k]):localStorage.removeItem(k));
+    if(ses){orig.call(localStorage,OWN,ses.user.id);if(!await push(true)){d.querySelector('.mlmsg').textContent='이 기기에는 되살렸지만 서버에 올리지 못했습니다. 인터넷 연결을 확인해 주세요.';orig.call(localStorage,DIRTY,'1');return}}
+    sessionStorage.setItem('ml-pulled','1');location.reload()});
+  document.body.append(d);d.showModal()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-mlbak]'))bakDlg()});
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-mlin],[data-mlout]');if(!t)return;
   if(t.dataset.mlin!=null)($q('#mldlg')||dlg()).showModal();
   else{clearTimeout(pushT);if(mine()&&!await push(false,true)){alert('서버에 저장하지 못해 로그아웃을 멈췄습니다. 인터넷 연결을 확인한 뒤 다시 눌러 주세요. 일기는 이 기기에 그대로 있습니다.');return}await sb.auth.signOut();[...KEYS,OWN,SYNC,DIRTY].forEach(k=>localStorage.removeItem(k));location.reload()}});
-const boot=()=>{const b=document.createElement('div');b.id='mlauth';const me=document.getElementById('b-me');me?me.before(b):document.body.prepend(b);bar();
+const boot=()=>{
+  // 이 판 이전에 두 칸(yeongye-bak-device·server)에 남은 사본을 목록으로 옮김(옛 칸은 지우지 않음)
+  if(!localStorage.getItem(BL+'-mig')){['device','server'].forEach(k=>{try{const o=JSON.parse(localStorage.getItem('yeongye-bak-'+k)||'null');if(o?.d)badd(k,o.d)}catch(e){}});orig.call(localStorage,BL+'-mig','1')}
+const b=document.createElement('div');b.id='mlauth';const me=document.getElementById('b-me');me?me.before(b):document.body.prepend(b);bar();
   const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
   s.onload=async()=>{sb=supabase.createClient(SB_URL,SB_KEY);
     ses=(await sb.auth.getSession()).data.session;bar();adm();rdy();
@@ -1059,7 +1080,7 @@ const rt=()=>{const e=$('#trace');if(e)e.innerHTML=traceHTML()};
 function vDaily(){
  if(document.body.classList.contains('dan')&&!OPEN)return `<h2>매일 · 상시일기</h2><div class="flag">본인이 매일 일기 내용 공개에 동의하지 않아 단장 화면에서는 볼 수 없습니다. 달마다 낸 점검표는 매월 화면에서 봅니다.</div>`;
  const i=day,c=bum[i];
- return `<div class="dhd"><div><p class="dhk">${md(i)} ${WD[dates[i].getDay()]}요일 · 원기 ${WK(dates[i].getFullYear())}년</p><h2 class="dht">오늘의 일기</h2><p class="lead">${wrote(i)?`${i===TD?'오늘':'이날'} 마음밭에 씨앗 하나를 심었습니다.<span>날마다 남긴 한 줄이 모여 매월 점검표와 한 해 신분검사의 바탕이 됩니다.</span>`:`${i===TD?'아직 오늘 일기를 적기 전입니다.':'이날은 적은 일기가 없습니다.'}<span>${i===TD?'오늘':'이날'} 마음밭에 첫 씨앗을 심어 보세요.</span>`}</p><label class="dpick">다른 날 고르기<input type="date" id="dd" min="2026-01-01" max="2028-12-31" value="${ymd(dates[i])}"></label></div><span class="dhb"><button type="button" class="rqgo" data-cfg="1" aria-expanded="${CFG}">⚙ 내 일기장 설정</button><button type="button" class="rqgo" data-guide="1">📖 일기법 안내</button></span></div> ${CFG?cfgHTML():''}${(()=>{const d=dates[i],py=YRS.indexOf(d.getFullYear()-1),sd=py>=0&&d.getMonth()===0?SELF[py].hv?.seed:null,l=hvSeedTxt(sd);return l.length?`<div class="bpday sdy"><b aria-hidden="true">${symSvg('daily')}</b><span><strong>올해 심은 씨앗</strong> · ${l.map(esc).join(' · ')}</span></div>`:''})()}${dates[i].getDay()===YD()?`<div class="bpday"><b>○</b><span>${i===TD?'오늘은':'이날은'} <strong>법회 가는 날</strong>이에요. 모든 일을 미리 처결해 두고, 교당에서는 공부에만 전심해요.</span></div>`:''}${roHTML(i)}${wkHTML(i)}<div class="${i<TD-1?'ro':''}">${S('yumu')?ymHTML(i):''}${l1HTML(i)}</div>${introHTML()}${pickHTML(i)}<div class="lnk2 dsec"><a href="#hist">지난 일기 보기<span aria-hidden="true">›</span></a><a href="#share">이달의 일기 함께 읽기<span aria-hidden="true">›</span></a></div><p class="svmini"><span id="svmini">${SVAT?'✓ 저장됨 · '+svHM(SVAT):'아직 저장 전'}</span> · 적는 대로 저절로 저장됩니다 <button type="button" class="lk" data-savenow="1">지금 저장</button></p>
+ return `<div class="dhd"><div><p class="dhk">${md(i)} ${WD[dates[i].getDay()]}요일 · 원기 ${WK(dates[i].getFullYear())}년</p><h2 class="dht">오늘의 일기</h2><p class="lead">${wrote(i)?`${i===TD?'오늘':'이날'} 마음밭에 씨앗 하나를 심었습니다.<span>날마다 남긴 한 줄이 모여 매월 점검표와 한 해 신분검사의 바탕이 됩니다.</span>`:`${i===TD?'아직 오늘 일기를 적기 전입니다.':'이날은 적은 일기가 없습니다.'}<span>${i===TD?'오늘':'이날'} 마음밭에 첫 씨앗을 심어 보세요.</span>`}</p>${introHTML()}<label class="dpick">다른 날 고르기<input type="date" id="dd" min="2026-01-01" max="2028-12-31" value="${ymd(dates[i])}"></label></div><span class="dhb"><button type="button" class="rqgo" data-cfg="1" aria-expanded="${CFG}">⚙ 내 일기장 설정</button></span></div> ${CFG?cfgHTML():''}${(()=>{const d=dates[i],py=YRS.indexOf(d.getFullYear()-1),sd=py>=0&&d.getMonth()===0?SELF[py].hv?.seed:null,l=hvSeedTxt(sd);return l.length?`<div class="bpday sdy"><b aria-hidden="true">${symSvg('daily')}</b><span><strong>올해 심은 씨앗</strong> · ${l.map(esc).join(' · ')}</span></div>`:''})()}${dates[i].getDay()===YD()?`<div class="bpday"><b>○</b><span>${i===TD?'오늘은':'이날은'} <strong>법회 가는 날</strong>이에요. 모든 일을 미리 처결해 두고, 교당에서는 공부에만 전심해요.</span></div>`:''}${roHTML(i)}${wkHTML(i)}<div class="${i<TD-1?'ro':''}">${S('yumu')?ymHTML(i):''}${l1HTML(i)}</div>${pickHTML(i)}<div class="lnk2 dsec"><a href="#hist">지난 일기 보기<span aria-hidden="true">›</span></a><a href="#share">이달의 일기 함께 읽기<span aria-hidden="true">›</span></a></div><p class="svmini"><span id="svmini">${SVAT?'✓ 저장됨 · '+svHM(SVAT):'아직 저장 전'}</span> · 적는 대로 저절로 저장됩니다 <button type="button" class="lk" data-savenow="1">지금 저장</button></p>
  <div class="trace" id="trace" style="margin-top:28px">${traceHTML()}</div>`;
 }
 // 오늘의 일기(입구) → 상시일기 / 정기일기 화면
@@ -2003,7 +2024,7 @@ document.addEventListener('change',e=>{
 const DK='yeongye-diary',DA={yu,mu,bum,sb,cy,cm,CH,SIM,SIMK},DO={JG,L1,ST,AI,M1,TL,PL,ADD,SHEETS,KAI};let SVT=null,SVAT=null,svFade=null;
 const svHM=t=>{const d=new Date(t);return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 const svShow=(t,ok=true)=>{const e=document.getElementById('svst');if(e){e.textContent=t;e.dataset.ok=ok?'1':'';e.dataset.active='1';clearTimeout(svFade);svFade=setTimeout(()=>{e.dataset.active='0'},1800)}const m=document.getElementById('svmini');if(m)m.textContent=(ok&&t.startsWith('저장됨')?'✓ ':'')+t};
-function saveD(){clearTimeout(SVT);try{localStorage.setItem(DK,JSON.stringify({v:1,z:1,at:Date.now(),a:DA,o:DO,x:SELF.map(S=>({dq:S.dq,bu:S.bu,self:S.self,suji:S.suji,scene:[...S.scene],hv:S.hv})),op:OPIN}));SVAT=Date.now();svShow('저장됨 · '+svHM(SVAT));return true}catch(e){svShow('저장하지 못했습니다',false);return false}}
+function saveD(){clearTimeout(SVT);try{const B={v:1,z:1,a:DA,o:DO,x:SELF.map(S=>({dq:S.dq,bu:S.bu,self:S.self,suji:S.suji,scene:[...S.scene],hv:S.hv})),op:OPIN},old=(()=>{try{const o=JSON.parse(localStorage.getItem(DK)||'null');if(o)delete o.at;return JSON.stringify(o)}catch(e){return''}})();if(old!==JSON.stringify(B))localStorage.setItem(DK,JSON.stringify({...B,at:Date.now()}));SVAT=Date.now();svShow('저장됨 · '+svHM(SVAT));return true}catch(e){svShow('저장하지 못했습니다',false);return false}}
 const svSoon=()=>{clearTimeout(SVT);svShow('저장 중…');SVT=setTimeout(saveD,700)};
 function svBar(){return `<div class="svbar"><button type="button" class="btn" data-savenow="1">오늘 일기 저장</button><span class="small muted" id="svmsg">적는 대로 저절로 저장됩니다. 로그인하면 서버에도 저장됩니다.</span></div>`}
 try{const s=JSON.parse(localStorage.getItem(DK)||'null');if(s?.v===1){if(s.z)for(const[k,a]of Object.entries(DA)){const x=s.a?.[k];if(Array.isArray(x)&&(k==='CH'||k==='SIM'||k==='SIMK'||x.length===a.length))a.splice(0,a.length,...x)}for(const[k,o]of Object.entries(DO)){if(!s.z&&k==='ST')continue;const x=s.o?.[k];if(x&&typeof x==='object'){for(const q of Object.keys(o))delete o[q];Object.assign(o,x)}}if(typeof s.op==='string')OPIN=s.op;if(Array.isArray(s.x))s.x.forEach((v,y)=>{const S=SELF[y];if(S&&v){Object.assign(S,v);S.scene=new Set(v.scene||[])}});SVAT=s.at}}catch(e){}
