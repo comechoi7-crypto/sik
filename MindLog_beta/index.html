@@ -587,7 +587,7 @@ body[data-sec=m] .months button{background:light-dark(#C3CEE6,#2c3a5c);opacity:1
 body:not(.mladmin) .role,body:not(.mladmin) #b-rs,body:not(.mladmin) .ftt{display:none!important}
 #mlauth{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-left:auto;font-size:13px;color:inherit}@media(max-width:600px){#mlauth .mls{display:none}}
 #mlauth button,#mldlg button,#mldlg2 button,#mldlg3 button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid light-dark(rgba(0,0,0,.2),rgba(255,255,255,.25));background:light-dark(#fff,#24302d);color:light-dark(#1E2421,#e8efec);cursor:pointer}
-#mldlg3 .mlbl{padding-left:20px;margin:10px 0}#mldlg3 .mlbl li{margin:0 0 12px;line-height:1.6}#mldlg3 .mlbl button{margin-top:4px}#mldlg3{max-width:520px}.kmw{grid-column:1/-1;margin:-2px 0 4px}.kmw summary{font-size:13px;color:var(--sub);cursor:pointer;padding:2px 4px}.kmr{display:flex;align-items:center;gap:6px;margin-top:4px}.kmr>span{font-size:12px;color:var(--sub);width:1.2em;text-align:right}.kmr button{border:0;background:none;color:var(--sub);font-size:18px;padding:2px 8px;cursor:pointer}.kmi{flex:1;width:100%;box-sizing:border-box;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg);font-size:16px}#mldlg3 h4{margin:14px 0 2px;font-size:15px}#mldlg,#mldlg2,#mldlg3{background:light-dark(#fff,#18211f);color:light-dark(#1E2421,#e8efec)}#mldlg input,#mldlg2 input{background:light-dark(#fff,#0f1715)!important;color:inherit;border-color:light-dark(#ccc,#3a4744)!important}#mldlg .mlnote{color:light-dark(#666,#a9b7b2)!important}#mldlg .mlmsg,#mldlg2 .mlmsg{color:light-dark(#b04a3c,#f0a090)}#mldlg .mlfg{color:light-dark(#3D7C7E,#8fd0c8)!important;background:none!important;border:0!important;padding:0!important}
+#mldlg3 .mlbl{padding-left:20px;margin:10px 0}#mldlg3 .mlbl li{margin:0 0 12px;line-height:1.6}#mldlg3 .mlbl button{margin-top:4px}#mldlg3{max-width:520px}.kmbox{border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:10px 0}.kmbox ul{margin:4px 0 6px;padding-left:1.2em}.kmbox p{margin:0}.kmw{grid-column:1/-1;margin:-2px 0 4px}.kmw summary{font-size:13px;color:var(--sub);cursor:pointer;padding:2px 4px}.kmr{display:flex;align-items:center;gap:6px;margin-top:4px}.kmr>span{font-size:12px;color:var(--sub);width:1.2em;text-align:right}.kmr button{border:0;background:none;color:var(--sub);font-size:18px;padding:2px 8px;cursor:pointer}.kmi{flex:1;width:100%;box-sizing:border-box;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg);font-size:16px}#mldlg3 h4{margin:14px 0 2px;font-size:15px}#mldlg,#mldlg2,#mldlg3{background:light-dark(#fff,#18211f);color:light-dark(#1E2421,#e8efec)}#mldlg input,#mldlg2 input{background:light-dark(#fff,#0f1715)!important;color:inherit;border-color:light-dark(#ccc,#3a4744)!important}#mldlg .mlnote{color:light-dark(#666,#a9b7b2)!important}#mldlg .mlmsg,#mldlg2 .mlmsg{color:light-dark(#b04a3c,#f0a090)}#mldlg .mlfg{color:light-dark(#3D7C7E,#8fd0c8)!important;background:none!important;border:0!important;padding:0!important}
 #mldlg{border:0;border-radius:14px;padding:22px;max-width:360px;width:calc(100% - 32px);box-shadow:0 10px 40px rgba(0,0,0,.25)}
 #mldlg h3{margin:0 0 12px}#mldlg label{display:block;margin:8px 0;font-size:14px}
 #mldlg input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px;font:inherit;border:1px solid #ccc;border-radius:8px}
@@ -921,7 +921,12 @@ const setN=(arr,k,n)=>{for(let j=arr.length-1;j>=0;j--)if(arr[j]===k)arr.splice(
 const kmOf=(i,k)=>{const n=bum[i].filter(x=>x===k).length,a=(KM[i]??={})[k]??=[];while(a.length<n)a.push('');return a};
 // 건수가 줄면 메모 빈 건부터(가장 최근 것부터) 지우고, 다 차 있으면 가장 최근 건을 지움. 지운 메모를 돌려줌(되돌리기용)
 function kmFit(i,k){const n=bum[i].filter(x=>x===k).length,a=kmOf(i,k),gone=[];while(a.length>n){let j=a.map(x=>!String(x).trim()).lastIndexOf(true);if(j<0)j=a.length-1;gone.unshift([j,a.splice(j,1)[0]])}if(!a.length)delete KM[i][k];return gone.filter(([,t])=>String(t).trim())}
-let KMU=null;const KMC=new Set();// 지운 메모 되돌리기, 접어 둔 계문
+let KMU=null;const KMC=new Set();
+// 기간 안 계문 메모 [[날,계문,메모]…] 날짜순. KMS: 나눔 글(한 주 정리·단회 발표 예문)에 메모를 넣을지(기본 넣지 않음, 이 기기에만 기억)
+const kmIn=(a,b)=>{const r=[];for(let i=a;i<b;i++)for(const[k,x]of Object.entries(KM[i]||{}))x.forEach(t=>{t=String(t).trim();if(t)r.push([i,+k,t])});return r};
+let KMS=false;try{KMS=localStorage.getItem('ml-kmshare')==='1'}catch(e){}
+const kmBy=(a,b)=>{const g=new Map();kmIn(a,b).forEach(([i,k,t])=>{if(!g.has(k))g.set(k,[]);g.get(k).push(`${mdd(i)} ${t}`)});return g};
+function kmBox(a,b,what){const g=kmBy(a,b);if(!g.size)return '';return `<div class="kmbox"><p class="small"><b>${what} 계문 메모</b> <span class="muted">· 나만 보기</span></p><ul class="small">${[...g].map(([k,xs])=>`<li><b>${esc(K[k][0])}</b> ${xs.map(esc).join(' · ')}</li>`).join('')}</ul><label class="small"><input type="checkbox" data-kms="1"${KMS?' checked':''}> 한 주 정리 글·단회 발표 예문에 이 메모 넣기</label></div>`}// 지운 메모 되돌리기, 접어 둔 계문
 const kmUndo=(i,k,gone)=>{if(!gone.length)return;KMU={i,k,gone};vToast(`메모가 있는 범과 ${gone.length}건을 지웠습니다`,'<button type="button" data-kmundo="1">되돌리기</button>')};
 function kmHTML(i,k,v){if(!v)return'';const a=kmOf(i,k),n=K[k][0],row=(t,j)=>`<input class="kmi" data-km="${k}:${j}" value="${esc(t)}" placeholder="어떤 상황이었나요? (선택)" aria-label="${esc(n)} 범과 ${j+1}번째 메모">`;
  if(v===1)return `<div class="kmw">${row(a[0],0)}</div>`;
@@ -1073,7 +1078,7 @@ function peText(y,m){
  const g=k=>st.g[k]!=null?GR[st.g[k]]+(GSUB[st.g[k]]?`(${GSUB[st.g[k]]})`:''):E,v=i=>st.v[i]?st.v[i]+'일':E,kc=i=>{const n=kv(y,m,i);return n==null?E:n===0?'무범':n===5?'5계 이상 범':n+'계범'};
  const L=[['온전한 생각으로 취사하기는','j1'],['미리 준비하기는','j2'],['경전 법규 연습하기는','j3'],['의두 연마하기는','j4'],['염불 좌선은','j5'],['매사반성 공부는','j6'],['심고·기도는','pray']];
  const yu=[0,1].map(j=>[CH[j],...ynv(y,m,j)]).filter(([n,u,w])=>n||u!=null||w!=null).map(([n,u,w])=>`- 유무념 '${n||E}'은(는) 유념 ${u??E}번, 무념 ${w??E}번${u!=null&&w!=null?(u===0&&w===0?'으로 아직 기록이 없습니다.':u===w?'으로 유념과 무념이 같았습니다.':`으로 ${u>w?'유념':'무념'}이 많았습니다.`):'입니다.'}`);
- return ['저의 상시일기를 발표하겠습니다.','먼저 상시응용주의사항 공부로',...L.map(([t,k])=>`- ${t} ${g(k)}`),'입니다.','','다음은 교당내왕시주의사항 공부로',...['문답은','감정은','해오는','법회는','소득실행은'].map((t,i)=>`- ${t} ${v(i)}`),'입니다.','','다음은 계문과 유무념 공부로',`- 보통급은 ${kc(0)} / 특신급은 ${kc(1)} / 상전급은 ${kc(2)}입니다.`,...(yu.length?yu:['- 유무념은 (  )로 (유념, 무념)이 많았습니다.']),`- 잘된 이유는 ${pe.ok||E}입니다.`,`- 잘 안된 이유는 ${pe.ng||E}입니다.`,'',`이 가운데 제가 오늘 함께 나눠보고 싶은 공부거리는 ${pe.pick||E}입니다.`].join('\n').replace(/\n입니다\./g,'입니다.');
+ return ['저의 상시일기를 발표하겠습니다.','먼저 상시응용주의사항 공부로',...L.map(([t,k])=>`- ${t} ${g(k)}`),'입니다.','','다음은 교당내왕시주의사항 공부로',...['문답은','감정은','해오는','법회는','소득실행은'].map((t,i)=>`- ${t} ${v(i)}`),'입니다.','','다음은 계문과 유무념 공부로',`- 보통급은 ${kc(0)} / 특신급은 ${kc(1)} / 상전급은 ${kc(2)}입니다.`,...(KMS?[...kmBy(...mr(y,m))].map(([k,xs])=>`- ${K[k][0]} 범과 상황: ${xs.join(', ')}`):[]),...(yu.length?yu:['- 유무념은 (  )로 (유념, 무념)이 많았습니다.']),`- 잘된 이유는 ${pe.ok||E}입니다.`,`- 잘 안된 이유는 ${pe.ng||E}입니다.`,'',`이 가운데 제가 오늘 함께 나눠보고 싶은 공부거리는 ${pe.pick||E}입니다.`].join('\n').replace(/\n입니다\./g,'입니다.');
 }
 function sheetPng(y,m){
  const st=SHEET(y,m),M=count(...mr(y,m)),c=M.c,cv=document.createElement('canvas'),W=760,H=1580;cv.width=W;cv.height=H;
@@ -1413,7 +1418,7 @@ function vMonthly(){
  <div class="months-wrap"><div class="months">${rates.map((x,j)=>`<button type="button" data-m="${j}" aria-current="${j===m}" style="height:${Math.max(4,x*100)}%" aria-label="${j+1}월 ${pct(x)}"></button>`).join('')}</div>${rates.every(x=>x===0)?'<div class="months-empty">일기가 쌓이면 막대가 자라납니다.</div>':''}</div>
  <div class="ml">${rates.map((x,j)=>`<span>${j+1}월<br>${pct(x)}</span>`).join('')}</div>
  <div class="word mwd" style="margin-top:18px"><span class="y">${m+1}월 유념 ${M.u} · 무념 ${M.m} · 비율 ${pct(M.rate)}</span><span>범과 ${rows.reduce((a,x)=>a+x[1],0)}회</span></div>
- ${rows.length?rows.map(([n,v])=>`<div class="hb"><span>${n}</span><span><i style="width:${v/mx*100}%"></i></span><span>${v}회</span></div>`).join(''):'<p class="muted">이달은 범과가 없습니다.</p>'}${document.body.classList.contains('dan')?'':kbMonth(y,m,M)}${sheetForm(y,m)}`;
+ ${rows.length?rows.map(([n,v])=>`<div class="hb"><span>${n}</span><span><i style="width:${v/mx*100}%"></i></span><span>${v}회</span></div>`).join(''):'<p class="muted">이달은 범과가 없습니다.</p>'}${document.body.classList.contains('dan')?'':kmBox(a,b,'이달')+kbMonth(y,m,M)}${sheetForm(y,m)}`;
 }
 // 매년 (신분검사)
 // 당연등급 문항 ↔ 일기·월 점검표 (점수는 본인이, 일기는 근거와 견제)
@@ -1839,7 +1844,7 @@ function wkSum(a,b){const C=count(a,b),P=a>0?count(Math.max(0,a-7),a):null,L=[],
  // 문답·감정 받을 거리: 기록에서 규칙으로 뽑음
  for(let i=a;i<b;i++){const x=jgLine(i);if(x)Q.push(`${x} (${mdd(i)})`)}
  if(!wd)Q.push('이번 주 일기를 적지 못한 까닭 살피기');
- else{(kb.some(x=>x[1]>=2)?kb.filter(x=>x[1]>=2):kb.slice(0,1)).forEach(([n,c])=>Q.push(`${c>=2?'반복 ':''}범과 점검: ${n}(${c}회) — 어떤 경계에서 올라오는지`));
+ else{(kb.some(x=>x[1]>=2)?kb.filter(x=>x[1]>=2):kb.slice(0,1)).forEach(([n,c])=>{const ms=KMS?kmBy(a,b).get(K.findIndex(x=>x[0]===n))||[]:[];Q.push(`${c>=2?'반복 ':''}범과 점검: ${n}(${c}회) — 어떤 경계에서 올라오는지${ms.map(x=>'\n   · '+x).join('')}`)});
   if(r!=null&&r<.5)Q.push(`놓친 공부 점검: 유념 비율 ${pct(r)} — 무념이 된 순간 함께 살피기`);
   const miss=AU.filter(x=>!x[1]).map(x=>x[0]);if(miss.length)Q.push(`놓친 공부 점검: ${miss.join(' · ')} 0일`);
   if(S('ui')){const ok=[];for(let i=a;i<b;i++){const t=String(ST[i]?.uiT||'').trim();if(t.length>=5&&!/^(안\s*했|안함|없|못\s*했|-|x)/i.test(t))ok.push(t)}if(!ok.length)Q.push('다음 주 챙길 의두 정하기')}}
@@ -1881,7 +1886,7 @@ function vWeekly(){const[a,b]=wkR(),f=d=>`${d.getMonth()+1}월 ${d.getDate()}일
  ${tRow('5조','예회',note(`${DW[dates[yi].getDay()]}요일 법회 날 하루를 챙깁니다. 요일은 내 정보 설정에서 바꿉니다.${yi>TD?' 법회 날이 되면 누를 수 있습니다.':''}`)+`<div class="wky">${cell(yi,'ycj',`모든 일을 미리 처결함<small>${mdd(yi)}(${DW[dates[yi].getDay()]})</small>`)}${cell(yi,'ye',`예회 참석<small>${mdd(yi)}(${DW[dates[yi].getDay()]})</small>`)}</div>${yeOld?note('그 밖에 예회 참석으로 표시한 날: '+yeOld):''}`,GQ[4])}
  ${tRow('6조','소득 반조',`<textarea data-wsx="sdT" data-wi="${ws}" rows="2" class="stx" placeholder="어떤 감각이 되었는지, 어떤 의심이 밝아졌는지, 생활에 어떻게 쓸까요?">${esc(ST[ws]?.sdT||'')}</textarea><p class="small muted">예회일(${mdd(ws)} ${DW[dates[ws].getDay()]}) 일기에 함께 저장됩니다.</p>${oth?`<ul class="small wko">${oth}</ul>`:''}`,GQ[5])}</div></div>
  <details class="wkfold" data-mo="wkfold"><summary><span>교당 문답·감정용 한 주 정리 글 펼쳐보기</span><button type="button" class="wkcp" data-wkcopy="1">정리 복사하기</button></summary>
- <div class="wksw"><pre class="wks" id="wks">${esc(wkSum(a,b))}</pre></div></details>`}
+ ${kmBox(a,b,'이번 주')}<div class="wksw"><pre class="wks" id="wks">${esc(wkSum(a,b))}</pre></div></details>`}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-wkm],[data-wkcopy]');if(!t)return;
  if(t.dataset.wkm){WKO=Math.min(0,WKO+ +t.dataset.wkm);render();return}
  e.preventDefault(); // summary 안의 단추: 펼침/접힘 막고 복사만
@@ -2077,7 +2082,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{if(e.target.dataset?.hq){HQ=e.target.value.trim();const h=$('#hlist');if(h)h.innerHTML=histList();return}const sx=e.target.dataset?.stx;if(sx)(ST[day]??={})[sx]=e.target.value;const k=e.target.dataset?.jg;if(k)(JG[day]??={})[k]=e.target.value;if(e.target.dataset?.l1){L1D[day]=e.target.value;l1sync(day);l1g()}const km=e.target.dataset?.km;if(km){const[k,j]=km.split(':').map(Number);kmOf(day,k)[j]=e.target.value}const pp=e.target.dataset?.pp;if(pp!=null){const x=PL[day+1]?.[+pp];if(x)x.p=e.target.value}const ta=e.target.dataset?.ta;if(ta!=null){const x=PL[day]?.[+ta];if(x)x.t=e.target.value}const tp=e.target.dataset?.tlp;if(tp!=null&&day+1<N){const b=TL[day+1]??=[];(b[+tp]??={s:0,t:''}).p=e.target.value}const th=e.target.dataset?.tlt;if(th!=null){const a=TL[day]??=[];(a[+th]??={s:0,t:''}).t=e.target.value}});
 document.addEventListener('toggle',e=>{const c=e.target.dataset?.kmc;if(c!=null)e.target.open?KMC.delete(+c):KMC.add(+c);const k=e.target.dataset?.mo;if(k)e.target.open?MO.add(k):MO.delete(k)},true);
 document.addEventListener('input',e=>{const id=e.target.dataset?.rqm;if(!id)return;RQM[id]={t:e.target.value,at:Date.now()};rqSave();document.querySelectorAll(`[data-rqm="${id}"]`).forEach(x=>{if(x!==e.target)x.value=e.target.value});document.querySelectorAll(`[data-rqat="${id}"]`).forEach(s=>s.textContent='저장 '+rqAt(RQM[id].at));{const c=$('.rqh span');if(c){const n=Object.entries(RQM).filter(([k,x])=>!k.startsWith('b:')&&x.t&&x.t.trim()).length;c.textContent=`메모 ${n}/${RQ.reduce((a,[,l])=>a+l.length,0)}`}}});
-document.addEventListener('change',e=>{
+document.addEventListener('change',e=>{if(e.target.dataset?.kms){KMS=e.target.checked;try{KMS?localStorage.setItem('ml-kmshare','1'):localStorage.removeItem('ml-kmshare')}catch(_){}keepScroll();return}
  const t=e.target,d=t.dataset;
  if(d.pa!=null||d.pb!=null){const x=PL[day+1]?.[+(d.pa??d.pb)];if(x){x[d.pa!=null?'a':'b']=+t.value;if(x.b<x.a)x.b=x.a;keepScroll()}return}
  if(d.xa!=null||d.xb!=null){const x=PL[day]?.[+(d.xa??d.xb)];if(x){x[d.xa!=null?'a':'b']=+t.value;if(x.b<x.a)x.b=x.a;tlSum(day);keepScroll()}return}
