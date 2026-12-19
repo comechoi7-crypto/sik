@@ -444,7 +444,7 @@ body.deco .dgs[data-gs=au] .bmv[data-mv]{display:none}.tcards{display:grid;grid-
 .f11 :is(textarea,textarea.fo,input,select){background:#fff;color:#111;border-color:#555}
 .rbasis{border:1.5px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14px;line-height:1.6;color:var(--ink)}.rbasis ul{margin:4px 0 0;padding-left:1.2em}.rbasis li{margin:2px 0}
 .f-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:12px;flex-wrap:wrap}.f-sign{text-align:right;font-size:15px}
-@media (max-width:640px){.rcb{white-space:normal}.f-b{grid-template-columns:1fr}.fb-i:nth-child(odd){border-right:0}.f-m td.fg{width:auto}.f-h .ph{display:none}.f-h{font-size:13px}}
+@media (max-width:640px){.rcb{white-space:normal}.f-b{grid-template-columns:1fr}.fb-i:nth-child(odd){border-right:0}.f-m td.fg{width:auto}.f-h .ph{display:none}.f-h{font-size:12px;table-layout:fixed}.f-h th{width:3.2em}.f11 .f-h :is(th,td){padding:5px 3px;word-break:keep-all;overflow-wrap:anywhere}}
 .tagx{display:inline-block;font-size:12px;border:1px solid var(--sun);color:var(--accent);border-radius:999px;padding:0 8px;margin-top:4px}
 .mean{font-size:14px;color:var(--sub);margin:8px 2px 0}.mean b{color:var(--ink)}
 .ynav{display:flex;justify-content:space-between;gap:10px;padding:12px clamp(12px,3vw,22px) 16px}
@@ -525,7 +525,7 @@ html.gdo .hshs .sbx{flex-wrap:wrap!important}@media(max-width:760px){.hshs .sbx{
 /* 다크 모드: 첫 화면 날짜·설정 단추를 한 단계 밝게 */
 /* 다크 모드에서 읽히는 탭별 강조색(--acc): 날짜·탭 제목 아이콘·안내 상자 */
 body{--acc:light-dark(#2E6B57,#8fd3be);--accent:var(--acc);--accent-soft:var(--soft)}body[data-sec=w]{--acc:light-dark(#2F6A78,#8ccbd8)}body[data-sec=m]{--acc:light-dark(#3A5590,#aebfea)}body[data-sec=y]{--acc:light-dark(#8A6332,#e6c793)}body[data-sec=t]{--acc:light-dark(#5A4466,#d9c2ea)}
-.dhd .dhk,.wk a{color:var(--acc)}.dhd>[data-cfg]{color:light-dark(var(--sun),#e2f1ec);border-color:light-dark(var(--sun),#6aa894)}
+.dhd .dhk,.wk a{color:var(--acc)}.dhb .rqgo{color:light-dark(var(--sun),#e2f1ec);border-color:light-dark(var(--sun),#6aa894)}
 .symb{color:var(--acc)!important;background:light-dark(var(--soft),color-mix(in srgb,var(--acc) 16%,transparent))!important}
 .promo{border-color:light-dark(var(--sun),color-mix(in srgb,var(--acc) 70%,transparent))!important}.promo b{color:var(--acc)!important}.promo p{color:var(--ink)}
 .hvb .hvi{color:light-dark(#C9B48A,#d6bd88)!important}.hvb{border-color:light-dark(#D8C9A6,#7a6646)}
@@ -555,14 +555,14 @@ body{--acc:light-dark(#2E6B57,#8fd3be);--accent:var(--acc);--accent-soft:var(--s
 .dhd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:22px 0 0}.dhk{margin:0;font-size:13px;letter-spacing:2px;color:var(--accent)}
 .dht{margin:10px 0 0!important;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:clamp(30px,5vw,36px)!important;line-height:1.2;letter-spacing:-.5px}
 .dpick{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--sub)}.dpick input{font:inherit;font-size:13px;color:var(--sub);border:0;border-bottom:1px dashed var(--sub);background:transparent;padding:2px 0;border-radius:0}
-.dhd>.rqgo{margin-top:24px;white-space:nowrap}
+.dhb{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.dhb .rqgo{white-space:nowrap}
 body[data-v=daily] .introbtn{margin:28px 0 0}body[data-v=daily] .l1{margin:20px 0 0}.wkl{margin:20px 0 4px;font-size:12px;color:var(--sub)}.wk{margin:0}
 .dsec{margin-top:36px!important}
 .introbtn{flex-wrap:wrap}.introbtn span{white-space:nowrap;flex:1 1 auto;font-size:clamp(12px,3.3vw,15.5px)}.introbtn b{margin-left:auto}
 .lnk2{background:var(--bg);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}.lnk2 a{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;color:var(--ink);text-decoration:none;font-size:16px}.lnk2 a+a{border-top:1px solid var(--line)}.lnk2 a:hover{background:var(--soft)}
 .svmini{margin:14px 0 0;text-align:center;font-size:12.5px;color:var(--sub)}.svmini .lk{border:0;background:none;padding:0 2px;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
 body[data-v=daily] #svst{display:none}
-@media(max-width:700px){.dhd{margin-top:6px;display:block}.dhd>.rqgo{margin-top:14px}.dsec{margin-top:28px!important}body[data-v=daily] .introbtn{margin-top:24px}}
+@media(max-width:700px){.dhd{margin-top:6px;display:block}.dhb{margin-top:14px}.dsec{margin-top:28px!important}body[data-v=daily] .introbtn{margin-top:24px}}
 #dnav{display:flex;gap:4px;position:sticky;top:0;z-index:30;margin:0 calc(-1*max(16px,4vw)) 14px;padding:8px max(16px,4vw);background:var(--paper);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}#dnav::-webkit-scrollbar{display:none}
 #dnav a{flex:1 0 auto;text-align:center;padding:7px 10px;border-radius:16px;font-size:13px;color:var(--sub);text-decoration:none;white-space:nowrap}#dnav a[aria-current]{background:var(--sun);color:#fff;font-weight:700}#dnav .dl{display:none}
 body[data-v=daily] #dnav{display:none}
@@ -1059,7 +1059,7 @@ const rt=()=>{const e=$('#trace');if(e)e.innerHTML=traceHTML()};
 function vDaily(){
  if(document.body.classList.contains('dan')&&!OPEN)return `<h2>매일 · 상시일기</h2><div class="flag">본인이 매일 일기 내용 공개에 동의하지 않아 단장 화면에서는 볼 수 없습니다. 달마다 낸 점검표는 매월 화면에서 봅니다.</div>`;
  const i=day,c=bum[i];
- return `<div class="dhd"><div><p class="dhk">${md(i)} ${WD[dates[i].getDay()]}요일 · 원기 ${WK(dates[i].getFullYear())}년</p><h2 class="dht">오늘의 일기</h2><p class="lead">${wrote(i)?`${i===TD?'오늘':'이날'} 마음밭에 씨앗 하나를 심었습니다.<span>날마다 남긴 한 줄이 모여 매월 점검표와 한 해 신분검사의 바탕이 됩니다.</span>`:`${i===TD?'아직 오늘 일기를 적기 전입니다.':'이날은 적은 일기가 없습니다.'}<span>${i===TD?'오늘':'이날'} 마음밭에 첫 씨앗을 심어 보세요.</span>`}</p><label class="dpick">다른 날 고르기<input type="date" id="dd" min="2026-01-01" max="2028-12-31" value="${ymd(dates[i])}"></label></div><button type="button" class="rqgo" data-cfg="1" aria-expanded="${CFG}">⚙ 내 일기장 설정</button></div> ${CFG?cfgHTML():''}${(()=>{const d=dates[i],py=YRS.indexOf(d.getFullYear()-1),sd=py>=0&&d.getMonth()===0?SELF[py].hv?.seed:null,l=hvSeedTxt(sd);return l.length?`<div class="bpday sdy"><b aria-hidden="true">${symSvg('daily')}</b><span><strong>올해 심은 씨앗</strong> · ${l.map(esc).join(' · ')}</span></div>`:''})()}${dates[i].getDay()===YD()?`<div class="bpday"><b>○</b><span>${i===TD?'오늘은':'이날은'} <strong>법회 가는 날</strong>이에요. 모든 일을 미리 처결해 두고, 교당에서는 공부에만 전심해요.</span></div>`:''}${roHTML(i)}${wkHTML(i)}<div class="${i<TD-1?'ro':''}">${S('yumu')?ymHTML(i):''}${l1HTML(i)}</div>${introHTML()}${pickHTML(i)}<div class="lnk2 dsec"><a href="#hist">지난 일기 보기<span aria-hidden="true">›</span></a><a href="#share">이달의 일기 함께 읽기<span aria-hidden="true">›</span></a></div><p class="svmini"><span id="svmini">${SVAT?'✓ 저장됨 · '+svHM(SVAT):'아직 저장 전'}</span> · 적는 대로 저절로 저장됩니다 <button type="button" class="lk" data-savenow="1">지금 저장</button></p>
+ return `<div class="dhd"><div><p class="dhk">${md(i)} ${WD[dates[i].getDay()]}요일 · 원기 ${WK(dates[i].getFullYear())}년</p><h2 class="dht">오늘의 일기</h2><p class="lead">${wrote(i)?`${i===TD?'오늘':'이날'} 마음밭에 씨앗 하나를 심었습니다.<span>날마다 남긴 한 줄이 모여 매월 점검표와 한 해 신분검사의 바탕이 됩니다.</span>`:`${i===TD?'아직 오늘 일기를 적기 전입니다.':'이날은 적은 일기가 없습니다.'}<span>${i===TD?'오늘':'이날'} 마음밭에 첫 씨앗을 심어 보세요.</span>`}</p><label class="dpick">다른 날 고르기<input type="date" id="dd" min="2026-01-01" max="2028-12-31" value="${ymd(dates[i])}"></label></div><span class="dhb"><button type="button" class="rqgo" data-cfg="1" aria-expanded="${CFG}">⚙ 내 일기장 설정</button><button type="button" class="rqgo" data-guide="1">📖 일기법 안내</button></span></div> ${CFG?cfgHTML():''}${(()=>{const d=dates[i],py=YRS.indexOf(d.getFullYear()-1),sd=py>=0&&d.getMonth()===0?SELF[py].hv?.seed:null,l=hvSeedTxt(sd);return l.length?`<div class="bpday sdy"><b aria-hidden="true">${symSvg('daily')}</b><span><strong>올해 심은 씨앗</strong> · ${l.map(esc).join(' · ')}</span></div>`:''})()}${dates[i].getDay()===YD()?`<div class="bpday"><b>○</b><span>${i===TD?'오늘은':'이날은'} <strong>법회 가는 날</strong>이에요. 모든 일을 미리 처결해 두고, 교당에서는 공부에만 전심해요.</span></div>`:''}${roHTML(i)}${wkHTML(i)}<div class="${i<TD-1?'ro':''}">${S('yumu')?ymHTML(i):''}${l1HTML(i)}</div>${introHTML()}${pickHTML(i)}<div class="lnk2 dsec"><a href="#hist">지난 일기 보기<span aria-hidden="true">›</span></a><a href="#share">이달의 일기 함께 읽기<span aria-hidden="true">›</span></a></div><p class="svmini"><span id="svmini">${SVAT?'✓ 저장됨 · '+svHM(SVAT):'아직 저장 전'}</span> · 적는 대로 저절로 저장됩니다 <button type="button" class="lk" data-savenow="1">지금 저장</button></p>
  <div class="trace" id="trace" style="margin-top:28px">${traceHTML()}</div>`;
 }
 // 오늘의 일기(입구) → 상시일기 / 정기일기 화면
