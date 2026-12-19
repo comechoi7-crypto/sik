@@ -1,6 +1,6 @@
 {
-  "name": "MindLog · 공부 일기",
-  "short_name": "MindLog",
+  "name": "교화단 MindLog · 공부 일기",
+  "short_name": "교화단 MindLog",
   "description": "날마다 적는 일기가 신분검사와 기초조사서까지 이어지는 공부 일기",
   "id": "./",
   "start_url": "./",
