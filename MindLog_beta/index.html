@@ -173,6 +173,14 @@ body[data-sec=t]{--wm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .hrow+.f11{margin-top:22px}
 /* 6-3 문답할 거리 위 여백 */
 #t-flags{margin-top:26px!important}
+/* 휴대폰: 가로 넘침·긴 스크롤 줄이기 */
+@media(max-width:560px){
+  .mt th,.mt td{padding:4px 1px;font-size:11.5px}.mt .mo{display:none}
+  html:not(.gdo) #dnav a{flex:1 1 auto;padding:7px 4px}
+  .yq+.yq .mean:not(:has(b)){display:none}
+  .rcb .rcf{display:none}
+  .mt th:last-child{white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -857,7 +865,7 @@ function kbYear(y){const C=yearC(y).c,MC=Array.from({length:12},(_,m)=>count(...
  return `<section class="kbm"><h3>올해 계문 흐름 <small class="muted">본인만 봅니다</small></h3><p class="small muted">한 해 일기에 적힌 범과를 조목별로 모았습니다. 남과 견주는 자료가 아니라 스스로 돌아보는 자료입니다.</p>
  <div class="word">${[0,1,2].map(g=>`<span>${G[g]} ${K.reduce((s,[,gg],k)=>s+(gg===g&&k<30?C[k]:0),0)}번</span>`).join('')}</div>
  ${[0,1,2].map(g=>`<details class="kbd"><summary>${G[g]} 십계문의 정의 (대산종사)</summary><p>${esc(KBG[g][0])}</p><p class="kbsrc">『계문 공부길』</p></details>`).join('')}
- ${top.length?`<div class="scroll"><table class="mt"><thead><tr><th>많이 적힌 계문</th>${Array.from({length:12},(_,m)=>`<th>${m+1}월</th>`).join('')}<th>한 해</th><th>하반기</th></tr></thead><tbody>${top.map(k=>`<tr><td>${esc(kbHead(k))}</td>${MC.map(c=>`<td>${c[k]||''}</td>`).join('')}<td><b>${C[k]}</b></td><td>${h(k)}</td></tr>`).join('')}</tbody></table></div>
+ ${top.length?`<div class="scroll"><table class="mt"><thead><tr><th>많이 적힌 계문</th>${Array.from({length:12},(_,m)=>`<th>${m+1}<span class="mo">월</span></th>`).join('')}<th>한 해</th><th>하반기</th></tr></thead><tbody>${top.map(k=>`<tr><td>${esc(kbHead(k))}</td>${MC.map(c=>`<td>${c[k]||''}</td>`).join('')}<td><b>${C[k]}</b></td><td>${h(k)}</td></tr>`).join('')}</tbody></table></div>
  ${top.slice(0,3).map(k=>kbBody(k,false)).join('')}`:'<p class="muted">올해 적힌 범과가 없습니다.</p>'}
  ${kbStd()}${kbAI(key)}<p class="kbsrc">출처 : ${KBSRC}</p></section>`}
 const F=['따로 뗄 것 없다','거의 떼어 버렸다','반 정도 떼었다','떼기도 했다','못 떼었다','오히려 그 반대다'], FJ=['따로 뗄 것 없다','범함(중계)','오히려 그 반대다'];
@@ -1322,7 +1330,7 @@ setTimeout(()=>{let sk='';try{sk=localStorage.getItem(GVSK)||''}catch(_){}if(sk!
 const EX1=['버스에서 짜증이 올라올 때 한 호흡 쉬었다','회의에서 내 말이 끊겼는데 끝까지 들었다','아이에게 소리를 지르고 나서야 알아차렸다','설거지하며 내일 할 일을 미리 그려 보았다','점심 메뉴로 실랑이하다 먼저 양보했다','급한 마음에 확인 없이 보냈다가 다시 고쳤다','잠들기 전 오늘 고마운 사람 셋을 떠올렸다','새치기를 보고 일어난 마음을 내려놓았다','휴대폰을 보다 한 시간이 지난 걸 알아차렸다','부모님 전화에 건성으로 답하다 다시 걸었다','칭찬을 듣고 들뜨는 마음을 살폈다','미루던 일을 아침에 먼저 끝냈다','끼어든 차에 화가 나다 숨을 골랐다','동료의 실수를 말하기 전에 한 번 더 생각했다','밥 먹기 전 잠깐 감사한 마음을 챙겼다','피곤해서 대충 넘기려다 끝까지 마무리했다','남의 말을 옮기려다 입을 다물었다','아침 좌선 때 잡념이 많았지만 끝까지 앉았다','길에서 쓰레기를 지나쳤다가 돌아가 주웠다','가족에게 고맙다는 말을 소리 내어 했다','서운한 마음을 삭이다 솔직하게 말했다','늦을 것 같아 미리 연락했다','사고 싶던 물건 앞에서 꼭 필요한지 물었다','걱정이 꼬리를 물 때 지금 할 일로 돌아왔다','화가 난 채 쓴 답장을 내일 보내기로 했다','경전 한 구절을 하루 종일 떠올렸다','바쁘다는 핑계로 인사를 건너뛴 걸 알아차렸다','말투에 걸렸지만 뜻을 먼저 헤아렸다','실수를 숨기고 싶었지만 먼저 털어놓았다','오늘은 챙긴 순간이 없었다는 걸 알아차렸다'];
 const l1ex=i=>{const d=dates[i];return '예) '+EX1[Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)%EX1.length]};
 // 이번 주: 일기를 적은 날 초록 점, 오늘은 테두리, 누르면 그날로
-function wkHTML(i){const s=i-dates[i].getDay(),done=Array.from({length:7},(_,d)=>s+d).filter(k=>k>=0&&k<=TD&&wrote(k)).length;return `<section class="wkcard" aria-label="이번 주 달력"><div class="wkhd"><span class="wktit">이번 주 <span class="wkseed">🌱 심은 씨앗 ${done}/7</span></span><a class="wkmore" href="#cal">이달 달력 ›</a></div><nav class="wk" aria-label="이번 주">${Array.from({length:7},(_,d)=>{const k=s+d;if(k<0||k>=N)return '<button type="button" disabled></button>';return `<button type="button" data-wkd="${k}" class="${k===TD?'td':''}${d===0?' sun':''}" aria-current="${k===i}" ${k>TD?'disabled':''} aria-label="${md(k)}${k<=TD&&wrote(k)?' · 적음':''}"><small>${WD[d]}</small><b>${dates[k].getDate()}</b><i class="${k<=TD&&wrote(k)?'on':''}"></i></button>`}).join('')}</nav></section>`}
+function wkHTML(i){const s=i-(dates[i].getDay()+6)%7,done=Array.from({length:7},(_,d)=>s+d).filter(k=>k>=0&&k<=TD&&wrote(k)).length;return `<section class="wkcard" aria-label="이번 주 달력"><div class="wkhd"><span class="wktit">이번 주 <span class="wkseed">🌱 심은 씨앗 ${done}/7</span></span><a class="wkmore" href="#cal">이달 달력 ›</a></div><nav class="wk" aria-label="이번 주">${Array.from({length:7},(_,d)=>{const k=s+d;if(k<0||k>=N)return '<button type="button" disabled></button>';return `<button type="button" data-wkd="${k}" class="${k===TD?'td':''}${d===6?' sun':''}" aria-current="${k===i}" ${k>TD?'disabled':''} aria-label="${md(k)}${k<=TD&&wrote(k)?' · 적음':''}"><small>${WD[(d+1)%7]}</small><b>${dates[k].getDate()}</b><i class="${k<=TD&&wrote(k)?'on':''}"></i></button>`}).join('')}</nav></section>`}
 function l1HTML(i){const t=i===TD?'오늘 한 줄':'이날 한 줄';return `<section class="l1" id="l1"><h3 class="mj" style="font-size:24px;margin:0">${t}</h3><p style="margin:4px 0 8px;font-weight:700">오늘 마음을 챙긴 순간이 있었나요? <span class="small muted" style="font-weight:400;white-space:nowrap">한 줄이면 됩니다</span></p>
  <textarea id="l1-t" data-l1="1" rows="1" aria-label="${t}" placeholder="${esc(l1ex(i))}" style="width:100%;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)">${esc(L1D[i]||'')}</textarea><span class="l1u"><span class="small" style="color:var(--sub)">${L1E?.i===i?'고치는 중입니다. 씨앗 심기를 누르면 바뀝니다.':'흐린 글씨는 예시입니다. 씨앗 심기를 누르면 한 줄씩 쌓입니다.'}</span><button type="button" class="l1x" id="l1-x" data-l1x="1" hidden aria-controls="l1-t">펼치기 ▾</button></span>
  <div class="bar l1b" style="margin:10px 0 0"><button type="button" class="mic btn ghost" data-mic="l1-t">🎤 말로 적기</button><button type="button" class="btn" data-l1save="1">🌱 ${L1E?.i===i?'고친 줄 심기':'씨앗 심기'}</button>${L1E?.i===i?'<button type="button" class="btn ghost" data-l1edx="1">고치기 취소</button>':''}</div>${l1List(i)}<div id="l1-out" aria-live="polite">${l1Out(i)}</div></section>`}
@@ -1560,7 +1568,7 @@ function vYearly(){
  ${ystep(y,C,S)}
  ${document.body.classList.contains('dan')?'':kbYear(y)}
  <h3 style="margin-top:30px">월 점검표 12개월 요약</h3><p class="small muted">단회에 매달 제출한 상시일기 점검표가 모입니다. 따로 적을 것 없이 당연등급과 법위사정의 근거가 됩니다.</p>
- <div class="scroll mt12"><table class="mt"><thead><tr><th>조목</th>${Array.from({length:12},(_,m)=>`<th>${m+1}월</th>`).join('')}<th>한 해</th></tr></thead><tbody>
+ <div class="scroll mt12"><table class="mt"><thead><tr><th>조목</th>${Array.from({length:12},(_,m)=>`<th>${m+1}<span class="mo">월</span></th>`).join('')}<th>한 해</th></tr></thead><tbody>
  ${SROWS.slice(0,7).map(([k,t])=>`<tr><td>${t.length<4?'상시응용 '+t:t}</td>${Array.from({length:12},(_,m)=>`<td>${GR[SHEET(y,m).g[k]]??'·'}</td>`).join('')}<td><b>${GR[yAvg(y,k)]??'—'}</b></td></tr>`).join('')}
  ${VISIT.map(([t],i)=>`<tr><td>${t} (일)</td>${Array.from({length:12},(_,m)=>`<td>${esc(SHEET(y,m).v[i]??'·')}</td>`).join('')}<td><b>${vSum(y,i)}</b></td></tr>${i===3?`<tr><td>그중 헌공 (번)</td>${Array.from({length:12},(_,m)=>`<td>${esc(SHEET(y,m).hg??'·')}</td>`).join('')}<td><b>${hgN(y)}</b></td></tr>`:''}`).join('')}
  </tbody></table></div>
@@ -1821,7 +1829,8 @@ function vThree(){
 // 매주(법회): 교당내왕시 주의사항을 한 주로 모아 체크하고, 교당 문답·감정 때 꺼내 볼 한 주 정리를 만듦
 // 체크는 날마다 쓰는 교당내왕 칸(ST)에 그대로 저장 → 월 점검표 날수와 어긋나지 않음
 let WKO=0;
-const wkR=()=>{const c=Math.min(N-1,Math.max(0,day+WKO*7)),a=c-dates[c].getDay();return[Math.max(0,a),Math.min(N,a+7)]};
+const wkR=()=>{ // 한 주 = 월요일~일요일
+const c=Math.min(N-1,Math.max(0,day+WKO*7)),a=c-(dates[c].getDay()+6)%7;return[Math.max(0,a),Math.min(N,a+7)]};
 const mdd=i=>`${dates[i].getMonth()+1}/${dates[i].getDate()}`;
 // 정기일기 한 줄 제목: 적은 제목, 없으면 첫 문장(길면 끝 문장) 단위로
 const autoTitle=i=>{const j=JG[i];if(!j?.t)return '';const ti=String(j.title||'').trim();if(ti)return ti;
