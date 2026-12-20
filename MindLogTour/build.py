@@ -4,7 +4,7 @@ import json
 META = json.load(open('img/meta.json'))
 N = '①②③④⑤⑥⑦⑧⑨'
 
-def fig(img, items, title='', lead='', tip=''):
+def fig(img, items, title='', lead='', tip='', cls=''):
     """items: [(meta 번호 또는 None, 설명)] — 번호가 잡힌 것만 그림 위에 동그라미를 찍는다"""
     pts, lis, k = [], [], 0
     for mi, text in items:
@@ -18,7 +18,7 @@ def fig(img, items, title='', lead='', tip=''):
     h = f'<h3>{title}</h3>' if title else ''
     l = f'<p>{lead}</p>' if lead else ''
     t = f'<p class="tip">{tip}</p>' if tip else ''
-    return f'''<div class="fig">{h}{l}<figure><img src="img/{img}.webp" alt="{title or img} 화면" loading="lazy">{''.join(pts)}</figure>
+    return f'''<div class="fig{cls}">{h}{l}<figure><img src="img/{img}.webp" alt="{title or img} 화면" loading="lazy">{''.join(pts)}</figure>
 <ol class="ex">{''.join(lis)}</ol>{t}</div>'''
 
 sec = lambda id_, cls, kick, h2, lead, body: f'<section id="{id_}" class="sec {cls}"><p class="kick">{kick}</p><h2>{h2}</h2><p>{lead}</p>{body}</section>'
@@ -93,6 +93,16 @@ daily = sec('daily', 'c1', '1 · 매일 · 일기', '하루를 적습니다', '�
                    (1, '날짜 아래 점의 색으로 그날 적은 것(오늘 한 줄 · 상시일기 · 정기일기)을 구분합니다.'),
                    (2, '날짜를 누르면 그날 적은 것이 펼쳐집니다.')],
         '지난 일기 · 달력'),
+    fig('d4_ymfab', [(0, '<b>오늘의 유무념</b> 단추: 휴대폰의 매일 화면에서 오른쪽 아래에 떠 있습니다. 어느 칸을 보고 있어도 따라옵니다.'),
+                     (1, '<b>유념 · 무념</b>: 오늘 챙긴 순간(유념)과 놓친 순간(무념)을 센 숫자입니다. 둘은 같은 비중이라 색과 굵기를 같게 했습니다.'),
+                     (None, '아직 센 것이 없으면 "눌러서 유무념 체크"라고 보입니다. 글을 적으려고 칸을 누르면 단추가 잠시 사라집니다.')],
+        '오늘의 유무념 단추 (휴대폰)', '휴대폰 화면에서만 보입니다. 상시일기 칸까지 가지 않고도 하루 중에 바로 셀 수 있습니다.', cls=' ph'),
+    fig('d5_ymopen', [(0, '단추를 누르면 아래에서 <b>오늘의 유무념</b> 창이 올라옵니다.'),
+                      (1, '오늘 센 <b>총 유념 · 무념</b>입니다.'),
+                      (3, '조목마다 <b>유념 · 무념 단추</b>를 한 번 누를 때마다 하나씩 늘고, 옆의 <b>−</b>를 누르면 하나 줄어듭니다.'),
+                      (4, '<b>닫기</b>를 누르면 원래 화면으로 돌아갑니다.'),
+                      (5, '<b>상시일기에서 관리</b>: 조목 이름을 고치거나 더 자세히 적으려면 상시일기 칸으로 갑니다.')],
+        '유무념 창에서 바로 세기', '', cls=' ph'),
 ]))
 
 week = sec('weekly', 'c5', '2 · 매주 · 법회', '한 주를 교당에 들고 갑니다', '원기113년 11월 12~18일, 한결의 <b>매주</b> 화면입니다. 교당내왕시 주의사항을 한 주 단위로 챙기고, 교당에서 문답·감정할 때 꺼내 볼 한 주 정리를 만듭니다.', ''.join([
@@ -260,7 +270,8 @@ LOG = [
   '저녁 알림(웹 푸시): 밤 9시, 그날 일기를 적지 않았으면 한 줄 알림, 내일이 법회·단회 날이면 전날 저녁 알림(둘이 겹치면 한 번에). 한 줄·유무념·정기일기 무엇이든 적었으면 적은 것으로 봄. 내 정보 설정에서 밀어서 켜고 끔',
   '내 정보 설정 정리: 나·기초 조사서 칸·일기장·공개와 화면 네 묶음으로, 짧은 칸은 나란히, 열려 있는 동안 유무념 단추 숨김',
   '3년 화면의 조석심고·염불·좌선·기도·상시응용 평균: 월 점검표에 고르지 않은 달은 그달 일기에서 센 값으로 대신 계산(직접 고른 값이 먼저, 일기가 없는 달은 계산에서 뺌)',
-  '개발 로그 정리: 자체 가입판을 날짜별로 나누고 같은 기능의 줄을 묶음'], []),
+  '개발 로그 정리: 자체 가입판을 날짜별로 나누고 같은 기능의 줄을 묶음',
+  '활용 가이드: 맨 위에 찾기 칸과 #태그 단추 추가(말을 넣으면 그 화면으로 이동), 매일 단계 끝에 오늘의 유무념 단추 설명 추가'], []),
 ]
 log = '<section id="log" class="sec log"><h2>개발 로그</h2><p class="small" style="margin:-6px 0 8px">줄마다 누르면 고친 내용과 그때 화면이 펼쳐집니다.</p>' + ''.join(
     f'<details><summary><b>{t}</b> <small>{d}</small><span>{s}</span></summary><ul>{"".join(f"<li>{x}</li>" for x in l)}</ul>'
@@ -301,13 +312,72 @@ figure img{display:block;width:100%;height:auto}
 .log summary::before{content:'›';display:inline-block;width:1em;color:var(--sun);font-weight:800;transition:transform .15s}.log details[open]>summary::before{transform:rotate(90deg)}
 .log summary::after{content:'펼쳐 보기';position:absolute;right:0;top:2px;font-size:12px;color:var(--sun);border:1px solid var(--line);border-radius:999px;padding:0 9px;background:#fff}.log details[open]>summary::after{content:'접기'}.log summary:hover b{text-decoration:underline}
 .log summary b{color:var(--ink)}.log summary span{flex-basis:100%;padding-left:1.1em}.log ul{margin:6px 0 4px;padding-left:2.2em}.lgi{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 6px 1.1em;align-items:flex-start}.lgi a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}.lgi img{display:block;width:220px;height:auto;max-height:300px;object-fit:cover;object-position:top}.log li{margin:2px 0}
+.ph{max-width:760px;display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:0 28px;align-items:start}.ph>h3,.ph>p{grid-column:1/-1}.ph figure{grid-row:3}.ph .ex{grid-template-columns:1fr;grid-row:3;padding-top:8px}
+.srch{max-width:1100px;margin:0 auto;padding:10px 22px 0}.srch input{width:100%;font:inherit;font-size:16px;padding:11px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink)}.srch input:focus{outline:2px solid var(--sun);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.chips button,.rs button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--sun);border-radius:999px;padding:2px 12px;cursor:pointer}
+.rs{margin:8px 0 0;font-size:15px}.rs p{margin:4px 0;color:var(--sub)}.rs button{display:block;width:100%;text-align:left;border-radius:12px;margin:4px 0;padding:8px 14px;color:var(--ink)}.rs button small{color:var(--sub)}
+.hit{animation:hit 2.4s ease-out}@keyframes hit{0%,60%{background:#FFE9A8;box-shadow:0 0 0 8px #FFE9A8}100%{background:transparent;box-shadow:0 0 0 8px transparent}}
+@media(max-width:760px){.ph{display:block;max-width:360px}.ph .ex{padding-top:0}.srch{padding:8px 16px 0}}
 @media(max-width:760px){.ex{grid-template-columns:1fr}header h1{font-size:32px}h2{font-size:24px}nav a{font-size:14px}.pin{width:20px;height:20px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 '''
+TAGS = {
+ '오늘의 일기': '오늘한줄 일기쓰기 첫화면 잠들기전 씨앗심기 말로적기 음성',
+ '오늘 더 적어 볼까요': '더적기 이어쓰기 상시일기 정기일기',
+ '내 일기장 설정 (1층)': '설정 일기장설정 조목 이름바꾸기 1층 내정보',
+ '상시일기 ① 심고·기도': '심고 기도 조석심고 염불 좌선 상시일기 체크',
+ '상시일기 ② 상시응용 주의사항': '유념 무념 상시응용 1조 6조 번수 체크 취사',
+ '상시일기 ③ 계문': '계문 범과 심계 30계문 십계문 진심',
+ '이 탭 꾸미기 (2층)': '꾸미기 2층 탭 색 배치',
+ '정기일기 · 두 갈래': '정기일기 두갈래 길잡이 자유 선택',
+ '길잡이 따라 적기': '정기일기 길잡이 처리건 감각감상 수입지출 작업시간 감정기준',
+ '자유롭게 적기': '정기일기 자유 적는법 스스로점검',
+ '이달의 일기에 내기': '이달의일기 내기 법명 거두기 공유',
+ '지난 일기 · 달력': '달력 지난일기 날짜 점 이달달력',
+ '교당 문답·감정용 한 주 정리': '주간 한주 문답 감정 교당 정리',
+ '교당내왕시 주의사항': '교당내왕 주의사항 법회 한주',
+ '단회 점검 한눈에': '단회 점검 한눈에 한달점검 교화단회',
+ '이달 많이 적힌 계문': '계문 범과 이달 많이 단회',
+ '상시일기 점검표': '점검표 월점검표 甲乙丙 일기로채우기 심고 기도',
+ '단회 발표 예문': '단회발표 발표 예문 말로적기 한달점검 음성',
+ '제출용 점검표 이미지': '점검표 이미지 제출 내려받기 저장',
+ '당연등급': '신분검사 당연등급 법위 비율',
+ '부당등급': '신분검사 부당등급 법마상전급 일기로미리고른값',
+ '일기 기준과 어긋날 때': '신분검사 어긋날때 일기기준 부당등급',
+ '수지대조': '수지대조 신분검사 전년도 계',
+ '자기평가': '자기평가 신분검사 문항',
+ '월 점검표 12개월 요약': '12개월 요약 점검표 신분검사',
+ '한 해를 거두기 · 수확 증서': '수확 증서 거두기 한해 확인번호 씨앗',
+ '교도 법위 기초 조사서': '3년 법위사정 기초조사서 특갑을병 추천등급 기초조사',
+ '법마상전급 칸': '법마상전급 3년 추천등급 가중치 법위사정',
+ '문답할 거리': '문답 3년 기초조사서 기재일수 법위사정',
+ '제출용 기초조사서': '기초조사서 제출 이미지 내려받기 3년',
+ 'AI 연습 감정': 'AI 감정 연습 로그인 정기일기 공감',
+ '이달의 일기 함께 읽기': '이달의일기 함께읽기 거두기 법명 로그인',
+ '오늘의 유무념 단추 (휴대폰)': '유무념 단추 휴대폰 오른쪽아래 유념 무념 체크 떠있는',
+ '유무념 창에서 바로 세기': '유무념 창 세기 올라옵니다 마이너스 닫기 조목',
+ '앱으로 설치하고, 여러 기기에서 이어 쓰기': '설치 앱 홈화면 아이폰 안드로이드 카카오톡 여러기기 이어쓰기 동기화',
+ '개발 로그': '업데이트 개발로그 바뀐점 새기능 알림 저녁알림 푸시',
+}
 JS = '''const links=[...document.querySelectorAll('nav a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 ['daily','weekly','monthly','yearly','three'].forEach(id=>io.observe(document.getElementById(id)));'''
 
+import json as _j
+JS = 'const TAGS='+_j.dumps(TAGS,ensure_ascii=False)+';\n'+JS+'''
+const ID=[...document.querySelectorAll('main h3,#use h2,#log h2')].map(h=>({h,t:h.textContent.trim(),k:(TAGS[h.textContent.trim()]||'').split(' ').map(x=>x.toLowerCase()),b:(h.closest('.fig,section')||h).textContent.replace(/\\s+/g,'').toLowerCase()}));
+const q=document.getElementById('q'),rs=document.getElementById('rs'),nz=v=>v.replace(/^#+/,'').replace(/\\s+/g,'').toLowerCase();
+function go(h){rs.innerHTML='';const d=h.closest('details');if(d)d.open=true;h.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'));void h.offsetWidth;h.classList.add('hit')}
+function find(v,jump){const w=nz(v);if(!w){rs.innerHTML='';return}
+ let r=ID.filter(o=>o.k.some(x=>x===w)); if(!r.length)r=ID.filter(o=>o.k.some(x=>x.includes(w)||w.includes(x)&&x.length>1)||nz(o.t).includes(w));
+ let how='이 말이 붙은 화면';if(!r.length){r=ID.filter(o=>o.b.includes(w));how='본문에서 찾은 화면'}
+ if(!r.length){rs.innerHTML='<p>찾지 못했습니다. 다른 말로 찾아 보세요. (예: 유념, 점검표, 설치)</p>';return}
+ if(r.length===1&&jump){go(r[0].h);return}
+ rs.innerHTML='<p>'+how+' '+r.length+'곳</p>';r.slice(0,12).forEach(o=>{const b=document.createElement('button');b.innerHTML=o.t+' <small>'+(o.h.closest('section')?.querySelector('.kick')?.textContent||(o.h.closest('section')?.id==='log'?'개발 로그':''))+'</small>';b.onclick=()=>go(o.h);rs.appendChild(b)})}
+q.addEventListener('input',()=>find(q.value));q.addEventListener('keydown',e=>{if(e.key==='Enter')find(q.value,1)});
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{q.value=b.textContent;find(b.textContent,1)});'''
+
+CHIPS=''.join(f'<button type="button">#{c}</button>' for c in ['일기쓰기','유념','계문','정기일기','점검표','신분검사','3년','설치','여러기기','말로적기','업데이트'])
 html = f'''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MindLog · 활용 가이드 (베타)</title>
@@ -316,6 +386,7 @@ html = f'''<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
 <header><p class="k">출가교화단 · 공부 일기</p><h1>MindLog <small>활용 가이드 (베타)</small></h1><p>가상 단원 한결의 3년을 실제 화면으로 따라가며<br>쓰는 법을 봅니다</p></header>
+<div class="srch"><input id="q" type="search" placeholder="궁금한 말로 찾기 (예: 유념, 점검표, 설치)" aria-label="가이드 안에서 찾기" autocomplete="off"><div class="chips">{CHIPS}</div><div id="rs" class="rs" aria-live="polite"></div></div>
 <nav aria-label="단계"><div><a href="#daily">매일</a><a href="#weekly">매주</a><a href="#monthly">매월</a><a href="#yearly">매년</a><a href="#three">3년</a></div></nav>
 <main>{intro}{daily}{week}{month}{year}{three}{rest}{use}{start}{log}</main>
 <script>{JS}</script></body></html>'''
