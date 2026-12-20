@@ -3,8 +3,8 @@
 <h2>MindLog 알림 열쇠(VAPID) 만들기</h2>
 <p>열쇠는 이 화면 안에서만 만들어지고 어디로도 보내지 않습니다. 두 값을 Supabase <b>Edge Functions → Secrets</b>에 같은 이름으로 넣으세요. 창을 닫으면 사라지니 다 넣은 뒤에 닫으세요. 한 번만 만들면 됩니다(다시 만들면 켜 둔 알림을 모두 다시 켜야 함).</p>
 <button id="g" style="font-size:16px;padding:8px 16px">열쇠 만들기</button>
-<p><b>VAPID_PUBLIC_KEY</b><br><textarea id="pu" rows="3" style="width:100%" readonly></textarea></p>
-<p><b>VAPID_PRIVATE_KEY</b> (남에게 보이거나 채팅으로 보내지 마세요)<br><textarea id="pr" rows="2" style="width:100%" readonly></textarea></p>
+<p><b>VAPID_PUBLIC_KEY</b> (긴 값, 87자)<br><textarea id="pu" rows="3" style="width:100%" readonly></textarea></p>
+<p><b>VAPID_PRIVATE_KEY</b> (짧은 값, 43자 · 남에게 보이거나 채팅으로 보내지 마세요)<br><textarea id="pr" rows="2" style="width:100%" readonly></textarea></p>
 <script>
 const b=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 g.onclick=async()=>{const k=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign']);

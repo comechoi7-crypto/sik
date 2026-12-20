@@ -40,7 +40,8 @@ export function lines(data: any, idx: number, tmIso: string, tmDow: number): str
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
-  if (req.method === "GET") return out({ key: PUB });
+  // 공개 열쇠는 87자 안팎. 짧은 값(43자)은 비공개 열쇠를 잘못 넣은 것이라 내보내지 않음
+  if (req.method === "GET") return out({ key: PUB.length > 80 ? PUB : "" });
 
   // 누가 불러도 밤 9시대에, 기기마다 하루 한 번만 보냄(아래 last_day)
   const kst = Date.now() + 9 * 3600e3, now = new Date(kst);
