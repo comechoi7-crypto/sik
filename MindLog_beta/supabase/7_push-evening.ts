@@ -1,6 +1,6 @@
 // MindLog 베타 · 저녁 알림 보내기 (Supabase Edge Function, 이름: push-evening, "Verify JWT" 끔)
 // 매일 밤 9시에 6_push.sql의 예약이 부름. 기기마다 하루 한 번, 아래 경우에만 알림 한 건을 보냄:
-//   오늘 한 줄을 아직 안 적었을 때 / 다음 날이 법회 날(내 정보의 법회 요일)·단회 날(달력에서 정한 날)일 때
+//   오늘 일기(한 줄·유무념·정기일기 등)를 하나도 안 적었을 때 / 다음 날이 법회 날(내 정보의 법회 요일)·단회 날(달력에서 정한 날)일 때
 // 비밀 칸(Edge Function Secrets)에 VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY 를 넣어야 함(tools/vapid.html에서 만듦).
 // GET으로 부르면 공개 열쇠만 돌려줌(앱이 알림을 켤 때 씀).
 import webpush from "npm:web-push@3.6.7";
@@ -20,8 +20,14 @@ const parse = (s: unknown) => { try { return typeof s === "string" ? JSON.parse(
 
 // 한 사람의 알림 문구(없으면 빈 배열 → 보내지 않음)
 export function lines(data: any, idx: number, tmIso: string, tmDow: number): string[] {
-  const d = parse(data?.["yeongye-diary"]), p = parse(data?.["yeongye-profile"]), o = d.o || {};
-  const wrote = String(o.L1?.[idx] || "").trim() || (o.L1S?.[idx] || []).some((x: any) => String(x?.t || "").trim());
+  const d = parse(data?.["yeongye-diary"]), p = parse(data?.["yeongye-profile"]), o = d.o || {}, a = d.a || {};
+  // 오늘 적은 것이 하나라도 있으면 '적음'(앱의 wrote()와 같은 기준): 한 줄·정기일기·유무념·계문·심신작용 등
+  const j = o.JG?.[idx] || {}, n = (x: any) => +x || 0;
+  const wrote = !!String(j.gyeong || j.al || j.fr || o.L1?.[idx] || "").trim()
+    || (o.L1S?.[idx] || []).some((x: any) => String(x?.t || "").trim())
+    || Object.values(o.ST?.[idx] || {}).some(Boolean)
+    || n(a.yu?.[idx]) + n(a.mu?.[idx]) + (a.bum?.[idx]?.length || 0) + (a.sb?.[idx]?.length || 0)
+       + (a.cy?.[idx] || []).reduce((s: number, x: any) => s + n(x), 0) + (a.cm?.[idx] || []).reduce((s: number, x: any) => s + n(x), 0) > 0;
   const yd = p.yd != null && p.yd !== "" ? +p.yd : 0;   // 법회 요일, 기본 일요일(앱과 같음)
   const bh = tmDow === yd, dh = p.dh?.[tmIso.slice(0, 7)] === tmIso;
   const L: string[] = [];

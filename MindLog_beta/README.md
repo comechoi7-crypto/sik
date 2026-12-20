@@ -21,7 +21,7 @@ Supabase 설정 전에는 지금처럼 일기가 그 기기에만 저장됩니�
 9. **서버 보관본**: `SQL Editor` → `supabase/5_history.sql` 내용을 통째로 붙여 넣고 `Run`. 서버 일기를 덮어쓰기 직전 기록을 1시간에 한 벌(기록이 갑자기 10% 넘게 줄면 바로) 남기고, 한 사람당 최근 48벌을 둡니다. 페이지의 `예비 사본` 창 위쪽 '서버 보관본'에서 되살립니다.
 10. **저녁 알림 열쇠**: `https://comechoi7-crypto.github.io/sik/MindLog_beta/tools/vapid.html`을 열어 `열쇠 만들기`를 누르고, 나온 두 값을 Supabase `Edge Functions` → `Secrets`에 `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`라는 이름으로 넣습니다. 비공개 열쇠는 채팅으로 보내지 않습니다.
 11. **저녁 알림 함수 올리기**: `Edge Functions` → `Deploy a new function` → `Via Editor`. 이름은 `push-evening`, 내용은 `supabase/7_push-evening.ts`를 통째로 붙여 넣고 `Deploy function`. 올린 뒤 함수 설정에서 `Verify JWT`(JWT 확인)를 끕니다.
-12. **저녁 알림 예약**: `Database` → `Extensions`에서 `pg_cron`, `pg_net`을 켜고, `SQL Editor` → `supabase/6_push.sql`을 통째로 붙여 넣고 `Run`. 매일 밤 9시에 한 번, 오늘 한 줄을 아직 안 적었거나 다음 날이 법회·단회 날인 사람에게만 알림 한 건이 갑니다. 단원은 `내 정보 설정`의 `저녁 알림 → 알림 켜기`로 받습니다(아이폰은 홈 화면에 추가한 앱에서만).
+12. **저녁 알림 예약**: `Database` → `Extensions`에서 `pg_cron`, `pg_net`을 켜고, `SQL Editor` → `supabase/6_push.sql`을 통째로 붙여 넣고 `Run`. 매일 밤 9시에 한 번, 오늘 일기(한 줄·유무념·정기일기 등)를 아직 아무것도 안 적었거나 다음 날이 법회·단회 날인 사람에게만 알림 한 건이 갑니다. 단원은 `내 정보 설정`의 `저녁 알림 → 알림 켜기`로 받습니다(아이폰은 홈 화면에 추가한 앱에서만).
 
 ## 운영
 
