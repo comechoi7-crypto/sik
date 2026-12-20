@@ -181,6 +181,10 @@ body[data-sec=t]{--wm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .dhset{width:100%;margin-top:10px}.dhset[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px #3A5590;color:light-dark(#2B3F6B,#d9e1f2)}
 .dhm{margin:0 0 10px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,light-dark(#3A5590,#aebfea) 13%,transparent)}.dhm .lk{margin-left:8px}
 /* 오늘의 유무념: 오늘의 일기 화면에서 본문 밖에 뜬 상자. PC·태블릿은 오른쪽에 늘, 휴대폰은 단추로 열기 */
+/* 저녁 알림 스위치: 켜면 동그라미가 오른쪽으로 밀림 */
+.mlsw{position:relative;width:46px;height:26px;flex:none;border:0;border-radius:999px;padding:0;cursor:pointer;background:light-dark(#cfd6d3,#4a5552);transition:background .25s,opacity .2s}
+.mlsw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .25s}
+.mlsw.on{background:var(--acc,#2E6B57)}.mlsw.on i{transform:translateX(20px)}.mlsw:disabled{opacity:.55;cursor:default}
 #ymfab,.ymx{display:none}
 .ymh .ymq{display:block;white-space:normal;overflow-wrap:anywhere;word-break:keep-all;font-family:'Nanum Myeongjo',serif;font-size:13.5px;line-height:1.5;color:var(--sub);margin:2px 0 4px}
 body[data-v=daily] #ym{position:fixed;z-index:30;margin:0!important;overflow:auto;background:color-mix(in srgb,var(--bg) 62%,transparent)!important;backdrop-filter:blur(6px);box-shadow:0 4px 18px rgba(0,0,0,.06)}
@@ -859,13 +863,14 @@ async function pPaint(){const e=$q('#mlpush');if(!e)return;
   if(!pOK){e.textContent='이 브라우저에서는 받을 수 없습니다(아이폰은 홈 화면에 추가한 앱에서만 됩니다).';return}
   if(!ses){e.textContent='로그인하면 켤 수 있습니다.';return}
   if(Notification.permission==='denied'){e.textContent='휴대폰(브라우저) 설정에서 이 앱의 알림이 막혀 있습니다.';return}
-  e.innerHTML=await pSub()?'켜짐 <button type="button" class="lk" data-mlpush="off">끄기</button>':'<button type="button" class="rqgo" data-mlpush="on">알림 켜기</button>'}
+  const on=!!await pSub();let w=e.querySelector('.mlsw');if(!w){e.innerHTML='<button type="button" role="switch" class="mlsw" aria-label="저녁 알림"><i></i></button>';w=e.firstChild}
+  w.classList.toggle('on',on);w.setAttribute('aria-checked',on);w.dataset.mlpush=on?'off':'on';w.disabled=false}
 async function pOn(){if(await Notification.requestPermission()!=='granted')return;
   const k=(await (await fetch(PF)).json()).key;if(!k)throw 0;
   const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription()||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k)});
   const{error}=await sb.from('push_subs').upsert({endpoint:s.endpoint,user_id:ses.user.id,sub:s.toJSON()},{onConflict:'endpoint'});if(error)throw error}
 async function pOff(){const s=await pSub();if(s){await sb.from('push_subs').delete().eq('endpoint',s.endpoint);await s.unsubscribe()}}
-document.addEventListener('click',async e=>{const t=e.target.closest('[data-mlpush]');if(!t)return;t.disabled=true;
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-mlpush]');if(!t)return;t.disabled=true;t.classList.toggle('on',t.dataset.mlpush==='on');
   try{t.dataset.mlpush==='on'?await pOn():await pOff()}catch(x){alert('알림을 켜지 못했습니다. 잠시 뒤 다시 해 주세요.')}pPaint()});
 window.mlPushPaint=pPaint;
 })();
