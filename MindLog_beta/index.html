@@ -716,6 +716,20 @@ body.past-day .l1{border:1.5px solid var(--line)!important;background:color-mix(
 .btoday:hover{background:var(--soft)}
 .dbrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 0}.dbrow .dbadge{margin-left:0}
 /* 매주: 접기/펼치기 정리 글 */
+/* 매주: 교당 내왕 흐름(오기 전·교당에서·돌아와서), 아래 따라다니는 나눌 것 띠와 창 */
+.wkst{margin:14px 0 2px;font-size:15px;font-weight:700;color:var(--accent);display:flex;gap:8px;align-items:center}
+.wkseg{display:flex;flex-direction:column;gap:6px;border-left:2px dashed color-mix(in srgb,var(--accent) 40%,transparent);padding-left:10px;margin-left:10px}
+.wkhall .blk{border-color:var(--accent)!important}
+.wkc.wr span{box-shadow:inset 0 -4px 0 light-dark(#9FE1CB,#2e6b57)}
+details.wkip{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg);margin-top:8px}details.wkip>summary{cursor:pointer;font-size:14px}details.wkip .blk{border:0!important;padding:6px 0 0!important}
+.wkbtn{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:30;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;width:100%;margin:16px 0 0;border:0;border-radius:16px;padding:12px 16px;background:var(--accent);color:#fff;font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.wkd{width:min(640px,100vw);max-height:85vh;margin:auto auto 0;border:0;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink)}.wkd::backdrop{background:rgba(10,20,16,.45)}
+.wkdh{display:flex;justify-content:space-between;align-items:center;gap:8px}.wkdh b{font-size:17px}.wkdh form{margin:0}
+.wkd1{margin:6px 0 0;font-size:14px;color:var(--sub)}.wkd h4{margin:16px 0 6px;font-size:15px}
+.wkq{margin:0;padding-left:1.4em}.wkq li{background:var(--soft);border-radius:10px;padding:8px 10px;margin:0 0 6px;font-size:14px;line-height:1.6}
+.wkas{margin:4px 0;font-size:14px}.wkas em{font-style:normal;font-size:12px;color:var(--accent);background:var(--soft);border-radius:6px;padding:1px 6px;margin-right:6px}
+details.wkmore{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}details.wkmore>summary{cursor:pointer;font-size:13px;color:var(--sub);white-space:normal}.wkdl>span{white-space:normal;overflow-wrap:anywhere;min-width:0}
+.wkdl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;font-size:13px;line-height:1.7;padding:7px 0;border-bottom:1px dashed var(--line)}.wkdl:last-child{border-bottom:0}.wkdl>b{color:var(--sub);font-weight:400}.wkdl .hb{font-size:12px}
 details.wkfold{margin-top:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);padding:0 14px}
 details.wkfold>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;font-size:14px;font-weight:700;color:var(--accent);cursor:pointer;list-style:none}
 details.wkfold>summary::-webkit-details-marker{display:none}
@@ -1913,7 +1927,7 @@ const autoTitle=i=>{const j=JG[i];if(!j?.t)return '';const ti=String(j.title||''
  const ss=x.split(/(?<=[.!?…])\s+|(?<=[다요죠])\s+/).map(t=>t.trim()).filter(Boolean),ok=t=>t.length<=40,last=ss[ss.length-1];
  return (ok(ss[0])?ss[0]:ok(last)?last:ss[0].slice(0,40).replace(/\s\S*$/,'')+'…').replace(/\.$/,'')};
 function jgLine(i){const j=JG[i],t=autoTitle(i);return t&&`[${j.t==='g'?'감각감상':'처리건'}] ${t}`}
-function wkSum(a,b){const C=count(a,b),P=a>0?count(Math.max(0,a-7),a):null,L=[],Q=[],nb=x=>x.replace(/ /g,'\u00a0'),wd=dsum(a,b,wrote),r=C.u+C.m?C.rate:null;
+function wkSum(a,b,o={}){const C=count(a,b),P=a>0?count(Math.max(0,a-7),a):null,L=[],Q=[],nb=x=>x.replace(/ /g,'\u00a0'),wd=dsum(a,b,wrote),r=C.u+C.m?C.rate:null;
  const kb=K.map(([n],k)=>[n,C.c[k]]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]),bk=kb.reduce((t,x)=>t+x[1],0);
  const AU=[['gj','3조 경전·법규 연습',i=>ST[i]?.gj>0],['ui','4조 의두 연마',i=>ST[i]?.ui>0],['jw','5조 염불·좌선',i=>ST[i]?.jw>0],['sg','심고·기도',i=>ST[i]?.sgA||ST[i]?.sgP]].filter(([k])=>S(k)).map(([,n,f])=>[n,dsum(a,b,f)]);
  const good=[...CH.map((c,j)=>c&&[`'${c}'`,chDays(a,b,j)]).filter(Boolean),...AU].filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]).slice(0,3);
@@ -1933,7 +1947,9 @@ function wkSum(a,b){const C=count(a,b),P=a>0?count(Math.max(0,a-7),a):null,L=[],
   const miss=AU.filter(x=>!x[1]).map(x=>x[0]);if(miss.length)Q.push(`놓친 공부 점검: ${miss.join(' · ')} 0일`);
   if(S('ui')){const ok=[];for(let i=a;i<b;i++){const t=String(ST[i]?.uiT||'').trim();if(t.length>=5&&!/^(안\s*했|안함|없|못\s*했|-|x)/i.test(t))ok.push(t)}if(!ok.length)Q.push('다음 주 챙길 의두 정하기')}}
  L.push('','◆ 문답·감정 받을 거리',...(Q.length?Q.map((x,k)=>`${k+1}. ${x}`):['이번 주는 따로 뽑힌 거리가 없습니다. 오늘 한 줄을 함께 나눠 보세요.']));
- const ls=(f,t,max)=>{let r=[];for(let i=a;i<b;i++){const x=f(i);if(x)r.push(`- ${mdd(i)} ${x}`)}if(max)r=r.slice(-max);if(r.length)L.push('',t,...r)};
+ // 나눌 것 화면(wkPanel)이 같은 값을 쓰도록 o에 담음
+ Object.assign(o,{Q,ln:L.slice(2,L.indexOf(''))});
+ const ls=(f,t,max)=>{let r=[];for(let i=a;i<b;i++){const x=f(i);if(x)r.push(`- ${mdd(i)} ${x}`)}if(max)r=r.slice(-max);o[t]=r;if(r.length)L.push('',t,...r)};
  ls(i=>String(ST[i]?.mdT||'').trim().replace(/\s+/g,' '),'◆ 여쭌 것·얻은 답');
  ls(i=>{const t=String(ST[i]?.uiT||'').trim().replace(/\s+/g,' ');return t.length>=5?t:''},'◆ 붙든 의두');
  ls(i=>{const t=String(L1[i]||'').replace(/\s+/g,' ').trim();return t.length>35?t.slice(0,35)+'…':t},'◆ 오늘 한 줄 (최근)',3);
@@ -1941,7 +1957,7 @@ function wkSum(a,b){const C=count(a,b),P=a>0?count(Math.max(0,a-7),a):null,L=[],
 function vWeekly(){const[a,b]=wkR(),f=d=>`${d.getMonth()+1}월 ${d.getDate()}일`,DW='일월화수목금토',days=[];for(let i=a;i<b;i++)days.push(i);
  const yi=days.find(i=>dates[i].getDay()===YD())??a; // 예회 날
  const bpc=i=>i===yi?' bp'+(ST[i]?.ye?' bpo':''):'';
- const cell=(i,k,lb)=>`<label class="wkc${i===day?' td':''}${lb?'':bpc(i)}"><input type="checkbox" data-wst="${k}" data-wi="${i}" ${ST[i]?.[k]?'checked':''} ${i>TD?'disabled':''}><span>${lb||`${DW[dates[i].getDay()]}<small>${dates[i].getDate()}</small>`}</span></label>`;
+ const cell=(i,k,lb)=>`<label class="wkc${i===day?' td':''}${lb?'':bpc(i)}${k==='mdA'&&wrote(i)?' wr':''}"><input type="checkbox" data-wst="${k}" data-wi="${i}" ${ST[i]?.[k]?'checked':''} ${i>TD?'disabled':''}><span>${lb||`${DW[dates[i].getDay()]}<small>${dates[i].getDate()}</small>`}</span></label>`;
  const note=t=>`<p class="small muted wkn">${t}</p>`;
  const row=(jn,t,k,n)=>tRow(jn,t,note(n)+`<div class="wkg">${days.map(i=>cell(i,k)).join('')}</div>`,GQ[+jn[0]-1]);
  const cut=x=>x.length>60?x.slice(0,60)+'…':x;
@@ -1956,22 +1972,34 @@ function vWeekly(){const[a,b]=wkR(),f=d=>`${d.getMonth()+1}월 ${d.getDate()}일
  const wdW=dsum(a,b,wrote),C=count(a,b),P=a>0?count(Math.max(0,a-7),a):null,has=C.u+C.m>0;
  const rows=K.map(([n],k)=>[n,C.c[k]]).filter(x=>x[1]).sort((p,q)=>q[1]-p[1]),mx=Math.max(1,...rows.map(x=>x[1])),top=rows[0],bk=rows.reduce((s,x)=>s+x[1],0);
  const pr=P&&P.u+P.m?P.rate:null;
+ // 법회에서 나눌 것: 아래 띠를 누르면 여는 창. 숫자·받을 거리·자세히·정리 글을 한곳에
+ const o={},sum=wkSum(a,b,o),yd=`${mdd(yi)}(${DW[dates[yi].getDay()]})`,ipn=dsum(a,b,i=>ST[i]?.ip);
+ const st=(ic,t)=>`<p class="wkst"><span aria-hidden="true">${ic}</span>${t}</p>`;
+ const dl=o.ln.map(x=>{const[k,...v]=x.slice(2).split(': ');return `<div class="wkdl"><b>${k}</b><span>${esc(v.join(': '))}${k==='살필 점'?rows.map(([n,v])=>`<span class="hb"><span>${n}</span><span><i style="width:${v/mx*100}%"></i></span><span>${v}회</span></span>`).join('')+kmBox(a,b,'이번 주'):''}</span></div>`}).join('')
+  +(o['◆ 오늘 한 줄 (최근)'].length?`<div class="wkdl"><b>오늘 한 줄</b><span>${o['◆ 오늘 한 줄 (최근)'].map(x=>esc(x.slice(2))).join('<br>')}</span></div>`:'');
+ const asked=[...o['◆ 붙든 의두'].map(x=>['의두',x]),...o['◆ 여쭌 것·얻은 답'].map(x=>['여쭌 것',x])];
  return `<h2>매주 · 법회</h2><p class="lead">${wdW?`이번 주 마음밭에 ${wdW}/${b-a}일 물을 주었습니다.`:'이번 주에 물을 준 날이 아직 없습니다.'}<span>교당내왕시 주의사항 여섯 조를 한 주 단위로 챙기고, 교당에서 문답·감정할 때 꺼내 볼 한 주 정리를 만듭니다.</span></p>
  <div class="bar wkbar"><button type="button" class="btn ghost" data-wkm="-1">‹ 지난주</button><b>원기 ${WK(dates[a].getFullYear())}년 ${f(dates[a])} ~ ${f(dates[b-1])}</b><button type="button" class="btn ghost" data-wkm="1" ${WKO>=0?'disabled':''}>다음 주 ›</button></div>
- <div class="flag" style="border-color:var(--accent)"><b>이번 주 법회에서 나눌 것</b><br>
- 유념 비율 <b class="hv">${has?pct(C.rate):'—'}</b>${has&&pr!=null?` (지난주 ${pct(pr)}, <b class="hv">${C.rate>pr?'올라감':C.rate<pr?'내려감':'지난주와 같음'}</b>)`:''} · 가장 잦은 계문 <b class="hv">${top?`${top[0]} ${top[1]}회`:'없음'}</b></div>
- <div class="word mwd" style="margin:10px 0"><span class="y">일기 ${wdW}/${b-a}일 · 유념 ${C.u} · 무념 ${C.m}</span><span>범과 ${bk}회</span></div>
- ${rows.map(([n,v])=>`<div class="hb"><span>${n}</span><span><i style="width:${v/mx*100}%"></i></span><span>${v}회</span></div>`).join('')}
  <h3 class="wkh">교당내왕시 주의사항</h3>
- <div id="board" class="wkw"><div class="bd">${row('1조','문답','mdA','교당에서든 전화로든, 지낸 일을 문답한 날을 누릅니다.')}
+ <div id="board" class="wkw"><div class="bd">${row('1조','문답','mdA','교당에서든 전화로든, 지낸 일을 문답한 날을 누릅니다. 날짜 밑 초록 줄은 일기를 적은 날입니다.')}
+ ${st('🎒','오기 전 · 가져갈 것')}<div class="wkseg">
  ${tRow('2조','감정',note('이번 주 정기일기가 감정 받을 거리로 모입니다. 지도인께 감정 받았으면 표시합니다.')+list('mdB',gam,'이번 주 정기일기를 적으면 여기 모입니다. <a href="#jeonggi" style="color:var(--accent);font-weight:700">정기일기 적으러 가기 →</a>'),GQ[1])}
- ${tRow('3조','해오',note('이번 주 붙든 의두와 여쭐 것이 모입니다. 해오 얻었으면 표시합니다.')+list('mdC',hae,'상시응용 4조에 의두를 적거나, 아래에 여쭐 것을 적으면 여기 모입니다.')+`<input data-wsx="mdT" data-wi="${Math.min(TD,b-1)}" aria-label="여쭐 것" placeholder="여쭐 것이나 얻은 답을 한 줄로 (${mdd(Math.min(TD,b-1))} 일기에 저장)" value="${esc(ST[Math.min(TD,b-1)]?.mdT||'')}" class="stx" style="margin-top:8px">`,GQ[2])}
- ${row('4조','입선','ip','선기(정기훈련)에 입선한 날을 누릅니다.')}
- ${tRow('5조','예회',note(`${DW[dates[yi].getDay()]}요일 법회 날 하루를 챙깁니다. 요일은 내 정보 설정에서 바꿉니다.${yi>TD?' 법회 날이 되면 누를 수 있습니다.':''}`)+`<div class="wky">${cell(yi,'ycj',`모든 일을 미리 처결함<small>${mdd(yi)}(${DW[dates[yi].getDay()]})</small>`)}${cell(yi,'ye',`예회 참석<small>${mdd(yi)}(${DW[dates[yi].getDay()]})</small>`)}</div>${yeOld?note('그 밖에 예회 참석으로 표시한 날: '+yeOld):''}`,GQ[4])}
- ${tRow('6조','소득 반조',`<textarea data-wsx="sdT" data-wi="${ws}" rows="2" class="stx" placeholder="어떤 감각이 되었는지, 어떤 의심이 밝아졌는지, 생활에 어떻게 쓸까요?">${esc(ST[ws]?.sdT||'')}</textarea><p class="small muted">예회일(${mdd(ws)} ${DW[dates[ws].getDay()]}) 일기에 함께 저장됩니다.</p>${oth?`<ul class="small wko">${oth}</ul>`:''}`,GQ[5])}</div></div>
- <details class="wkfold" data-mo="wkfold"><summary><span>교당 문답·감정용 한 주 정리 글 펼쳐보기</span><button type="button" class="wkcp" data-wkcopy="1">정리 복사하기</button></summary>
- ${kmBox(a,b,'이번 주')}<div class="wksw"><pre class="wks" id="wks">${esc(wkSum(a,b))}</pre></div></details>`}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-wkm],[data-wkcopy]');if(!t)return;
+ ${tRow('3조','해오',note('이번 주 붙든 의두와 여쭐 것이 모입니다. 해오 얻었으면 표시합니다.')+list('mdC',hae,'상시응용 4조에 의두를 적거나, 아래에 여쭐 것을 적으면 여기 모입니다.')+`<input data-wsx="mdT" data-wi="${Math.min(TD,b-1)}" aria-label="여쭐 것" placeholder="여쭐 것이나 얻은 답을 한 줄로 (${mdd(Math.min(TD,b-1))} 일기에 저장)" value="${esc(ST[Math.min(TD,b-1)]?.mdT||'')}" class="stx" style="margin-top:8px">`,GQ[2])}</div>
+ ${st('⛪',`교당에서 · ${yd} 법회`)}<div class="wkseg wkhall">
+ ${tRow('5조','예회',note(`${DW[dates[yi].getDay()]}요일 법회 날 하루를 챙깁니다. 요일은 내 정보 설정에서 바꿉니다.${yi>TD?' 법회 날이 되면 누를 수 있습니다.':''}`)+`<div class="wky">${cell(yi,'ycj',`모든 일을 미리 처결함<small>${mdd(yi)}(${DW[dates[yi].getDay()]})</small>`)}${cell(yi,'ye',`예회 참석<small>${mdd(yi)}(${DW[dates[yi].getDay()]})</small>`)}</div>${yeOld?note('그 밖에 예회 참석으로 표시한 날: '+yeOld):''}`,GQ[4])}</div>
+ ${st('🌱','돌아와서 · 가지고 갈 것')}<div class="wkseg">
+ ${tRow('6조','소득 반조',`<textarea data-wsx="sdT" data-wi="${ws}" rows="2" class="stx" placeholder="어떤 감각이 되었는지, 어떤 의심이 밝아졌는지, 생활에 어떻게 쓸까요?">${esc(ST[ws]?.sdT||'')}</textarea><p class="small muted">예회일(${mdd(ws)} ${DW[dates[ws].getDay()]}) 일기에 함께 저장됩니다.</p>${oth?`<ul class="small wko">${oth}</ul>`:''}`,GQ[5])}</div>
+ <details class="wkip" data-mo="wkip"><summary><span class="jn">4조</span> 입선 <span class="small muted">· 선기 때 펼쳐서 누릅니다${ipn?` · 이번 주 ${ipn}일`:''}</span></summary>${row('4조','입선','ip','선기(정기훈련)에 입선한 날을 누릅니다.')}</details></div></div>
+ <button type="button" class="wkbtn" data-wkopen="1"><span>💬 법회에서 나눌 것 · 받을 거리 ${o.Q.length}</span><span>유념 ${has?pct(C.rate):'—'} · 범과 ${bk}회 ▴</span></button>
+ <dialog id="wkd" class="wkd" aria-labelledby="wkdt"><div class="wkdh"><b id="wkdt">이번 주 법회에서 나눌 것</b><form method="dialog"><button class="btn ghost">닫기</button></form></div>
+ <p class="wkd1">일기 ${wdW}/${b-a}일 · 유념 ${has?pct(C.rate):'—'}${has&&pr!=null?` (지난주 ${pct(pr)}, ${C.rate>pr?'올라감':C.rate<pr?'내려감':'지난주와 같음'})`:''} · 범과 ${bk}회${top?` · 가장 잦은 계문 ${top[0]} ${top[1]}회`:''}</p>
+ <h4>문답·감정 받을 거리</h4>${o.Q.length?`<ol class="wkq">${o.Q.map(x=>`<li>${esc(x).replace(/\n/g,'<br>')}</li>`).join('')}</ol>`:note('이번 주는 따로 뽑힌 거리가 없습니다. 오늘 한 줄을 함께 나눠 보세요.')}
+ ${asked.length?`<h4>의두 · 여쭌 것</h4>${asked.map(([t,x])=>`<p class="wkas"><em>${t}</em>${esc(x.slice(2))}</p>`).join('')}`:''}
+ <details class="wkmore" data-mo="wkmore"><summary>한 주 자세히 · 잘 챙긴 것 · 살필 점 · 교당내왕 · 오늘 한 줄</summary>${dl}</details>
+ <details class="wkfold" data-mo="wkfold"><summary><span>복사할 글 미리보기</span><button type="button" class="wkcp" data-wkcopy="1">정리 복사하기</button></summary>
+ <div class="wksw"><pre class="wks" id="wks">${esc(sum)}</pre></div></details></dialog>`}
+let WKD=0;document.addEventListener('close',e=>{if(e.target.id==='wkd')WKD=0},true);
+document.addEventListener('click',e=>{if(e.target.id==='wkd'){e.target.close();return}if(e.target.closest('[data-wkopen]')){WKD=1;$('#wkd').showModal();return}const t=e.target.closest('[data-wkm],[data-wkcopy]');if(!t)return;
  if(t.dataset.wkm){WKO=Math.min(0,WKO+ +t.dataset.wkm);render();return}
  e.preventDefault(); // summary 안의 단추: 펼침/접힘 막고 복사만
  navigator.clipboard?.writeText($('#wks')?.textContent||'').then(()=>{t.textContent='복사했습니다'},()=>{t.textContent='복사하지 못했습니다'})});
@@ -2031,12 +2059,12 @@ let L1X=false;const l1g=()=>{const e=document.getElementById('l1-t');if(!e)retur
 const SEC=h=>({weekly:'w',monthly:'m',yearly:'y',three:'t'})[h]||'d';
 const DNAV=[['daily','오늘의 일기','오늘'],['sangsi','상시일기','상시'],['jeonggi','정기일기','정기'],['cal','달력','달력'],['hist','지난 일기','지난 일기'],['share','이달의 일기','이달의 일기']];
 const dnavHTML=h=>`<nav id="dnav" aria-label="매일 화면 이동">${DNAV.map(([k,l,s])=>`<a href="#${k}"${k===h?' aria-current="page"':''}><span class="dl">${l}</span><span class="ds">${s}</span></a>`).join('')}</nav>`;
-function render(){const h=V[location.hash.slice(1)]?location.hash.slice(1):'daily';if(h!=='jeonggi'&&document.getElementById('gdrw'))gdOpen(false);document.body.dataset.v=h;document.body.classList.toggle('past-day',h==='daily'&&day!==TD);document.body.dataset.sec=SEC(h);$('#view').innerHTML=(SEC(h)==='d'?dnavHTML(h):'')+V[h]();{const t=$('#view h2');if(t&&!t.querySelector('.symb'))t.insertAdjacentHTML('afterbegin',`<span class="symb" aria-hidden="true">${symSvg({d:'daily',w:'weekly',m:'monthly',y:'yearly',t:'three'}[SEC(h)])}</span>`)}steppers();l1g();{const c=$('.ychips'),b=c&&c.querySelector('[aria-current=true]');if(b)c.scrollLeft=b.offsetLeft-(c.clientWidth-b.offsetWidth)/2}document.querySelectorAll('#flow a').forEach(a=>{if(a.hash==='#'+(['sangsi','jeonggi','cal','hist','share'].includes(h)?'daily':h))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+function render(){const h=V[location.hash.slice(1)]?location.hash.slice(1):'daily';if(h!=='jeonggi'&&document.getElementById('gdrw'))gdOpen(false);document.body.dataset.v=h;document.body.classList.toggle('past-day',h==='daily'&&day!==TD);document.body.dataset.sec=SEC(h);$('#view').innerHTML=(SEC(h)==='d'?dnavHTML(h):'')+V[h]();if(h==='weekly'&&WKD)$('#wkd')?.showModal();{const t=$('#view h2');if(t&&!t.querySelector('.symb'))t.insertAdjacentHTML('afterbegin',`<span class="symb" aria-hidden="true">${symSvg({d:'daily',w:'weekly',m:'monthly',y:'yearly',t:'three'}[SEC(h)])}</span>`)}steppers();l1g();{const c=$('.ychips'),b=c&&c.querySelector('[aria-current=true]');if(b)c.scrollLeft=b.offsetLeft-(c.clientWidth-b.offsetWidth)/2}document.querySelectorAll('#flow a').forEach(a=>{if(a.hash==='#'+(['sangsi','jeonggi','cal','hist','share'].includes(h)?'daily':h))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 // 접기·펴기: 모두 펼친 채로 시작하고, 접은 것만 이 브라우저에 기억해 다음에도 접어 둠
 const FK='yeongye-fold';let FOLD=new Set();try{FOLD=new Set(JSON.parse(localStorage.getItem(FK)||'[]'))}catch(e){}
 const fkey=d=>(location.hash||'#daily')+'|'+(d.dataset.mo||(d.querySelector(':scope>summary')?.textContent||'').replace(/[\d,.·]+/g,'').replace(/\s+/g,' ').trim().slice(0,40));
 // 아침·밤 심고문 끝선 맞춤
-const fdc=d=>d.matches('.kbin .kbd, .jgw5, .kbm .kbd, .sjf details.ex, details.sjcalc, .yq details.ex, details.sgd, #sheet-out .kbd+.kbd, details.wkfold'),fapply=r=>{r.querySelectorAll?.('details:not(.tpane)').forEach(d=>{const k=fkey(d),o=fdc(d)?FOLD.has('o:'+k):!FOLD.has(k);if(d.open!==o)d.open=o});eqSg();ysync()};
+const fdc=d=>d.matches('.kbin .kbd, .jgw5, .kbm .kbd, .sjf details.ex, details.sjcalc, .yq details.ex, details.sgd, #sheet-out .kbd+.kbd, details.wkfold, details.wkip, details.wkmore'),fapply=r=>{r.querySelectorAll?.('details:not(.tpane)').forEach(d=>{const k=fkey(d),o=fdc(d)?FOLD.has('o:'+k):!FOLD.has(k);if(d.open!==o)d.open=o});eqSg();ysync()};
 function ysync(){const b=document.getElementById('b-yex');if(!b)return;const ds=[...document.querySelectorAll('.ypage details.ex')];if(ds.length){YEX=ds.some(d=>d.open);b.textContent=YEX?'설명 접기':'설명 펼치기'}}
 function eqSg(){const t=[...document.querySelectorAll('.sg2 .sgt')];t.forEach(x=>x.style.minHeight='');const v=t.filter(x=>x.offsetParent);if(v.length===2){const h=Math.max(...v.map(x=>x.offsetHeight));v.forEach(x=>x.style.minHeight=h+'px')}}
 addEventListener('resize',()=>eqSg());
