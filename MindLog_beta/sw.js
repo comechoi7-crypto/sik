@@ -5,3 +5,8 @@ self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
   e.respondWith(fetch(r).then(res=>{if(res.ok&&r.mode==='navigate')caches.open(C).then(c=>c.put('./',res.clone()));return res}).catch(()=>caches.match(r.mode==='navigate'?'./':r)))});
+// 저녁 알림: 서버 함수(push-evening)가 보낸 것을 띄우고, 누르면 앱을 엶
+self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(x){}
+  e.waitUntil(self.registration.showNotification(d.title||'교화단 MindLog',{body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',tag:'mindlog-evening'}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();
+  e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>l.length?l[0].focus():self.clients.openWindow('./')))});
