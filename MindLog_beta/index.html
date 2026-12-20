@@ -1101,7 +1101,9 @@ const YD=()=>PROFILE.yd!=null&&PROFILE.yd!==''?+PROFILE.yd:0; // 예회(법회) 
 const LVD=()=>PROFILE.lv!=null&&PROFILE.lv!==''?+PROFILE.lv:null;if(LVD()!=null)LVL=LVD(); // 내 급 기본값은 내 정보 설정, 계문 탭에서 바꾼 것은 그 자리에서만
 
 const SHEET=(y,m)=>SHEETS[y+'-'+m]??={g:{},v:[]};
-const yAvg=(y,k)=>{const a=[];for(let m=0;m<12;m++){const v=SHEET(y,m).g[k];if(v!=null)a.push(v)}return a.length?Math.round(a.reduce((p,q)=>p+q,0)/a.length):null};
+// 점검표에 고른 값이 먼저, 없는 달은 일기 기록이 있을 때 일기에서 센 값으로 대신함(로그인 안 한 예시 상태는 제외)
+const mg=(y,m,k)=>{const v=SHEET(y,m).g[k];if(v!=null)return v;if(document.documentElement.dataset.ml==='out'||!mHas(y,m))return null;const n=sug(y,m)[k];return n==null?null:dGrade(n)};
+const yAvg=(y,k)=>{const a=[];for(let m=0;m<12;m++){const v=mg(y,m,k);if(v!=null)a.push(v)}return a.length?Math.round(a.reduce((p,q)=>p+q,0)/a.length):null};
 const vSum=(y,i)=>{let s=0;for(let m=0;m<12;m++)s+=+(SHEET(y,m).v[i]||0);return s};
 const gG=i=>i==null?'—':['특','갑','을','병','병','병'][i];
 const KL={j1:'1조',j2:'2조',j3:'3조',j4:'4조',j5:'5조',j6:'6조',pray:'심고·기도'};
@@ -1730,8 +1732,8 @@ const yunghwa=y=>{const C=yearC(y),ks=YH.map(n=>K.findIndex(x=>x[0]===n)).filter
 const g2=x=>`<span class="g ${gR(x)}">${gR(x)}</span> <span class="small muted">${pc(x)}</span>`;
 const BASE=[
  ['법규준수','개발 과제: 무엇을 법규준수로 볼지 정한 뒤 연결',()=>'—',()=>`아직 매기지 않습니다.<br><span class="muted">후보: 단회 출석(MIS 결석현황), 월 점검표 제출 달수, 신분검사 제출 여부처럼 이미 있는 의무 이행 기록. 범위와 기준을 정한 뒤 연결합니다.</span>`,'개발 과제'],
- ['조석심고','월 점검표 심고·기도 평균',y=>`<span class="g ${gG(yAvg(y,'pray'))}">${gG(yAvg(y,'pray'))}</span>`,y=>`12달 심고·기도 평균 ${GR[yAvg(y,'pray')]??'—'} (甲→특 · 乙→갑 · 丙→을 · 그 아래 병)`],
- ['염불·좌선·기도','월 점검표 상시응용 5조 평균',y=>`<span class="g ${gG(yAvg(y,'j5'))}">${gG(yAvg(y,'j5'))}</span>`,y=>`12달 5조 평균 ${GR[yAvg(y,'j5')]??'—'} (甲→특 · 乙→갑 · 丙→을 · 그 아래 병)`],
+ ['조석심고','월 점검표 심고·기도 평균 (고르지 않은 달은 일기에서 센 값)',y=>`<span class="g ${gG(yAvg(y,'pray'))}">${gG(yAvg(y,'pray'))}</span>`,y=>`12달 심고·기도 평균 ${GR[yAvg(y,'pray')]??'—'} (甲→특 · 乙→갑 · 丙→을 · 그 아래 병)`],
+ ['염불·좌선·기도','월 점검표 상시응용 5조 평균 (고르지 않은 달은 일기에서 센 값)',y=>`<span class="g ${gG(yAvg(y,'j5'))}">${gG(yAvg(y,'j5'))}</span>`,y=>`12달 5조 평균 ${GR[yAvg(y,'j5')]??'—'} (甲→특 · 乙→갑 · 丙→을 · 그 아래 병)`],
  ['보은헌공','월 점검표: 법회 출석 중 헌공한 번수',y=>g2(hgR(y)),y=>`법회 출석 ${vSum(y,3)}번 중 헌공 ${hgN(y)}번 → <b>${pc(hgR(y))}</b><br><span class="muted">금액으로 견주지 않고, 법회 때마다 마음을 챙겼는지를 봅니다.</span>`,'검토안'],
  ['상시일기','상시일기 기재 일수',y=>{const[a,b]=span(y);return g2(wdays(a,b)/(b-a))},y=>{const[a,b]=span(y),w=wdays(a,b);return `${b-a}일 중 일기를 적은 날 ${w}일 → <b>${pc(w/(b-a))}</b><br><span class="muted">유념·무념·범과·첨·심계 가운데 하나라도 적은 날을 셉니다.</span>`}],
  ['연원지도','개발 과제: 연원이 되어 이끌고 지도한 교화',()=>'—',null,'개발 과제'],
