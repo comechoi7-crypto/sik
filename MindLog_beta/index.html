@@ -1381,7 +1381,7 @@ function ymHTML(i){gvFont();const s=yx(i),t=i===TD?'오늘의 유무념':i===TD-
  const row=(k,n,u,m,x)=>`<div class="ymr${x?' x':''}"><span class="ymn">${esc(n)}</span><span class="ymb">${pill(k,n,'u',+u||0,esc(n))}${pill(k,n,'m',+m||0,esc(n))}</span></div>`;
  return `<section class="ym" id="ym" aria-label="${t}"><div class="ymh"><b>${t}</b><span class="ymq">응용하는 데 온전한 생각으로 취사하기를 주의할 것이요</span><span>총 유념 <em>${yu[i]}</em> · 무념 <em>${mu[i]}</em></span><button type="button" class="ymx">닫기</button></div>${CH.map((n,j)=>row('c'+j,n||`조목 ${j+1}`,cy[i][j],cm[i][j])).join('')}${row('x','그 밖에 챙긴 순간',s.yuX,s.muX,1)}<div class="ymf"><button type="button" class="ymgo" data-ymgo="1">상시일기에서 관리 ›</button></div></section>`}
 // 유념·무념 모두 '챙긴 순간'이라 같은 색·같은 굵기로 나란히 보임
-const ymFab=i=>{const n=yu[i]+mu[i];return `<button type="button" id="ymfab">${i===TD?'오늘의':'이날의'} 유무념<small>${n?`챙긴 순간 <b>${n}</b> · 유념 <b>${yu[i]}</b> · 무념 <b>${mu[i]}</b>`:'눌러서 챙긴 순간 체크'}</small></button>`};
+const ymFab=i=>{const n=yu[i]+mu[i];return `<button type="button" id="ymfab">${i===TD?'오늘의':'이날의'} 유무념<small>${n?`유념 <b>${yu[i]}</b> · 무념 <b>${mu[i]}</b>`:'눌러서 유무념 체크'}</small></button>`};
 const micB=id=>`<button type="button" class="mic rqgo" data-mic="${id}" style="align-self:flex-start">🎤 말로 적기</button>`;
 // 매일의 회고 거울: 점수·연속 일수 없이, 지난주 같은 날과 처음 생긴 변화만 비춤
 const RQQ=['오늘 챙긴 순간에서 얻은 것은 무엇이었나요?','놓친 순간을 다시 만난다면 어떻게 해 보고 싶나요?','오늘 나를 돌아보며 새로 알게 된 것이 있나요?'];
