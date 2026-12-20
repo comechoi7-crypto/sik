@@ -238,7 +238,14 @@ body[data-v=daily] #ym .ymn{flex:1 0 100%;font-size:13px}
 .flow a:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:var(--gold);font-weight:700;z-index:1}
 @media(max-width:620px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow a:nth-child(2)::after{content:""}}
 .mebtn{border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:8px 16px;min-height:40px;font-weight:700;cursor:pointer}
-.mepanel{color-scheme:light;background:#fff;color:#18211f;border-radius:16px;padding:14px 16px;margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;align-items:end}.mepanel[hidden]{display:none}.hero .mepanel p,.hero .mepanel details{max-width:none}
+.mepanel{color-scheme:light;background:#fff;color:#18211f;border-radius:16px;padding:14px 16px;margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.mp2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mp2 .w{grid-column:1/-1}
+.mpdet summary{cursor:pointer;list-style:none}.mpdet summary::-webkit-details-marker{display:none}.mpdet summary::after{content:' ▾';color:#5b6765}.mpdet[open] summary::after{content:' ▴'}.mpdet summary span{font-weight:400;font-size:13px;color:#5b6765;margin-left:4px}.mpdet[open] .mp2{margin-top:10px}
+.mplk{display:block;margin-top:10px;border:0;background:none;padding:0;font:inherit;font-size:14px;color:#2E6B57;text-decoration:underline;cursor:pointer}
+.mpsave{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.mpsave .small{color:#5b6765}
+.mprow{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:15px}
+.mpchk{display:flex!important;gap:8px;align-items:center;font-size:15px!important;color:#18211f!important;margin:0!important}.mpchk input{width:22px!important;height:22px}.mpn{display:block;color:#5b6765;margin-top:2px}
+body:has(#me-panel:not([hidden])) #ymfab{display:none!important}.mepanel[hidden]{display:none}.hero .mepanel p,.hero .mepanel details{max-width:none}
 .mpsub{grid-column:1/-1;margin:6px 0 -4px;font-weight:700;color:#18211f;border-top:1.5px solid #e3ebe9;padding-top:10px}.mepanel select{width:100%;font-size:16px;border:1.5px solid #e3ebe9;border-radius:10px;padding:8px 10px;background:#fff;color:#18211f}
 .mepanel label{display:block;font-size:14px;color:#5b6765;margin-bottom:3px}.mepanel input{width:100%;font-size:16px;border:1.5px solid #e3ebe9;border-radius:10px;padding:8px 10px;background:#fff;color:#18211f}
 .sample{font-size:13px;opacity:.8;margin-top:12px}
@@ -293,23 +300,26 @@ body:not(.rs) :is(.whyb,tr.why,#trace,#rq-fab,#rq,[data-cmp],.tagx,.tagd,.rsx){d
   <div class="top"><span class="small">교화단 MindLog · 공부 일기 (베타)</span>
     <div class="role" role="group" aria-label="보는 사람"><button type="button" data-role="me" aria-pressed="true">본인</button><button type="button" data-role="dan" aria-pressed="false">단장</button></div><button type="button" class="mebtn" id="b-me" aria-expanded="false" aria-controls="me-panel">내 정보 설정</button><button type="button" class="mebtn" id="b-rs" aria-pressed="false" title="반영 근거·조항별 대조표·연구 과제 점검·연동 확인을 함께 보입니다">연구용 보기</button></div>
   <div class="mepanel" id="me-panel" hidden>
-    <div><label for="mp-hang">항단</label><input id="mp-hang" data-pf="hang" placeholder="예: 진항2단"></div>
-    <div><label for="mp-gak">각단</label><input id="mp-gak" data-pf="gak" placeholder="예: 10각단"></div>
-    <div><label for="mp-name">법명</label><input id="mp-name" data-pf="name" placeholder="법명"></div>
-    <p class="mpsub">교도 법위 기초 조사서에 들어갈 내용</p>
-    <div><label for="mp-ho">법호</label><input id="mp-ho" data-pf="ho" placeholder="법호가 있으면"></div>
-    <div><label for="mp-sex">성별</label><select id="mp-sex" data-pf="sex"><option value="">고르기</option><option>남</option><option>여</option></select></div>
-    <div><label for="mp-birth">출생 연도 (서기)</label><input id="mp-birth" data-pf="birth" inputmode="numeric" placeholder="예: 1985"></div>
-    <div><label for="mp-ip">입교 (원기)</label><input id="mp-ip" data-pf="ip" inputmode="numeric" placeholder="예: 70"></div>
-    <div><label for="mp-chul">출가 (원기)</label><input id="mp-chul" data-pf="chul" inputmode="numeric" placeholder="예: 88"></div>
-    <p class="mpsub">내 급 · 내 일기장</p>
-    <div id="stk-box" style="grid-column:1/-1;color:#18211f"></div>
-    <p class="mpsub">동의</p>
-    <div style="grid-column:1/-1"><label style="display:flex;gap:8px;align-items:center;font-size:15px;color:#18211f"><input type="checkbox" id="mp-open" style="width:22px;height:22px"> 단장에게 매일 일기 내용 공개</label><span class="small" style="color:#5b6765">끄면 단장 화면에서는 매일 일기를 볼 수 없고, 달마다 낸 점검표부터 봅니다.</span></div>
-    <p class="mpsub">화면 테마</p>
-    <div style="grid-column:1/-1"><div class="thm" role="group" aria-label="화면 테마"><button type="button" data-thm="light" aria-pressed="true">라이트 (기본)</button><button type="button" data-thm="dark" aria-pressed="false">다크</button></div><span class="small" style="display:block;margin-top:6px;color:#5b6765">기본은 눈에 편한 밝은 화면입니다. 밤에 쓰실 때는 다크 모드로 바꿀 수 있어요.</span></div>
-    <div><button type="button" class="btn" id="b-me-close">저장</button></div>
-    <p class="small" style="grid-column:1/-1;margin:0;color:#5b6765">처음 한 번 적어 두면 이 브라우저에 저장되어, 다음에 열 때도 상시일기 점검표의 제출자 칸과 이미지, 3년 화면의 기초 조사서 머리 칸에 저절로 들어갑니다. 연령은 출생 연도로 올해 나이를 셉니다.</p>
+    <p class="mpsub" style="border-top:0;padding-top:0">나</p>
+    <div class="mp2">
+      <div><label for="mp-hang">항단</label><input id="mp-hang" data-pf="hang" placeholder="예: 진항2단"></div>
+      <div><label for="mp-gak">각단</label><input id="mp-gak" data-pf="gak" placeholder="예: 10각단"></div>
+      <div class="w"><label for="mp-name">법명</label><input id="mp-name" data-pf="name" placeholder="법명"></div>
+    </div>
+    <details class="mpdet"><summary class="mpsub">기초 조사서 칸 <span>법호·성별·출생·입교·출가</span></summary>
+    <div class="mp2">
+      <div class="w"><label for="mp-ho">법호</label><input id="mp-ho" data-pf="ho" placeholder="법호가 있으면"></div>
+      <div><label for="mp-sex">성별</label><select id="mp-sex" data-pf="sex"><option value="">고르기</option><option>남</option><option>여</option></select></div>
+      <div><label for="mp-birth">출생 연도 (서기)</label><input id="mp-birth" data-pf="birth" inputmode="numeric" placeholder="예: 1985"></div>
+      <div><label for="mp-ip">입교 (원기)</label><input id="mp-ip" data-pf="ip" inputmode="numeric" placeholder="예: 70"></div>
+      <div><label for="mp-chul">출가 (원기)</label><input id="mp-chul" data-pf="chul" inputmode="numeric" placeholder="예: 88"></div>
+    </div></details>
+    <div class="mpsave"><button type="button" class="btn" id="b-me-close">저장</button><span class="small">점검표·조사서 머리 칸에 저절로 들어갑니다</span></div>
+    <p class="mpsub">일기장</p>
+    <div id="stk-box"></div>
+    <p class="mpsub">공개 · 화면</p>
+    <div><label class="mpchk"><input type="checkbox" id="mp-open"> 단장에게 매일 일기 내용 공개</label><span class="small mpn">끄면 단장은 달마다 낸 점검표부터 봅니다.</span></div>
+    <div class="mprow"><span>화면 테마</span><div class="thm" role="group" aria-label="화면 테마"><button type="button" data-thm="light" aria-pressed="true">라이트 (기본)</button><button type="button" data-thm="dark" aria-pressed="false">다크</button></div></div>
   </div>
   <h1>매일 적은 일기가 3년 법위사정까지 이어집니다</h1>
   <p>날마다 적는 일기가 신분검사와 기초조사서의 등급을 추천해 줍니다. 최종 등급은 본인이 고릅니다.</p>
@@ -861,7 +871,7 @@ const pSub=async()=>pOK?(await navigator.serviceWorker.ready).pushManager.getSub
 const b64=s=>Uint8Array.from(atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 async function pPaint(){const e=$q('#mlpush');if(!e)return;
   if(!pOK){e.textContent='이 브라우저에서는 받을 수 없습니다(아이폰은 홈 화면에 추가한 앱에서만 됩니다).';return}
-  if(!ses){e.textContent='로그인하면 켤 수 있습니다.';return}
+  if(!ses){e.innerHTML='<span class="small" style="color:#5b6765">로그인하면 켤 수 있습니다</span>';return}
   if(Notification.permission==='denied'){e.textContent='휴대폰(브라우저) 설정에서 이 앱의 알림이 막혀 있습니다.';return}
   const on=!!await pSub();let w=e.querySelector('.mlsw');if(!w){e.innerHTML='<button type="button" role="switch" class="mlsw" aria-label="저녁 알림"><i></i></button>';w=e.firstChild}
   w.classList.toggle('on',on);w.setAttribute('aria-checked',on);w.dataset.mlpush=on?'off':'on';w.disabled=false}
@@ -1353,7 +1363,7 @@ function cfgHTML(){return `<section class="cfg" id="cfg"><h3>내 일기장 설�
 function boardHTML(i,g){return `<div class="bh2"><h3 style="margin:26px 0 4px;font-size:24px">내 일기장</h3><button type="button" class="btn ghost" data-deco="1" data-dtab="${g==='j'?'j':curTab()}">${DECO?'꾸미기 마치기':g==='j'?'✎ 정기일기 꾸미기':'✎ 이 탭 꾸미기'}</button></div>
  ${DECO?`<p class="small muted" style="margin:0 0 6px">⠿ 손잡이를 끌어 자리를 바꾸고, 아래 서랍의 항목을 끌어와 원하는 자리에 놓습니다. 서랍으로 끌어 내리면 뗍니다.</p><details class="ex"><summary>이 기능의 근거</summary><p>${GEUN}</p></details>`:''}
  <div id="board">${(ORD=normO(ORD),'')}${g!=='j'&&(DECO||ORD.some(k=>!JGK.has(k)))?`${g?'':'<h4 class="sub">상시일기 <small class="muted">날마다 · 누구나</small></h4>'}<div class="bd" data-g="s">${g==='s'?(DECO?dgrpHTML(i):tabHTML(i)):rowsHTML(ORD.filter(k=>!JGK.has(k)),i)}</div>`:''}${g!=='s'&&(DECO||ORD.some(k=>JGK.has(k)))?`${g?'':'<h4 class="sub">정기일기 <small class="muted">더 깊이 · 오늘 더 적고 싶을 때</small></h4>'}<div class="bd" data-g="j">${rowsHTML(ORD.filter(k=>JGK.has(k)),i)}</div>`:''}${ORD.some(k=>g==='j'?JGK.has(k):g==='s'?!JGK.has(k):1)?'':'<p class="muted">일기장이 비었습니다. 꾸미기를 눌러 항목을 끌어와 보세요.</p>'}</div>${DECO?trayHTML():''}`}
-function stkHTML(){const d=LVD();return `<label class="small" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">내 급 <select data-plv="1"><option value="" ${d==null?'selected':''}>고르기</option>${[[0,'보통급'],[1,'특신급'],[2,'법마상전급'],[9,'전부']].map(([v,n])=>`<option value="${v}" ${d===v?'selected':''}>${n}</option>`).join('')}</select><span class="muted">계문 탭은 이 급으로 시작합니다(탭에서 잠깐 바꿔 볼 수 있음)</span></label> <label class="small" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px">법회(예회) 요일 <select data-pyd="1">${[...'일월화수목금토'].map((w,k)=>`<option value="${k}" ${YD()===k?'selected':''}>${w}요일</option>`).join('')}</select><span class="muted">매주 화면과 달력에 법회 날로 표시됩니다</span></label> <p class="small" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 0">저녁 알림 <span id="mlpush"></span><span class="muted">밤 9시에 한 번 · 아직 일기를 적지 않은 날이나 다음 날이 법회·단회 날일 때 옵니다</span></p> <p class="small" style="margin:8px 0 0;color:#18211f">쓸 기능을 켜고 끄는 것은 오늘의 일기 화면의 <button type="button" class="rqgo" data-cfg="1">⚙ 내 일기장 설정</button>에서 합니다.</p>`} const rstk=()=>{const b=$('#stk-box');if(b)b.innerHTML=stkHTML();window.mlPushPaint?.()};
+function stkHTML(){const d=LVD();return `<div class="mp2"><div><label>내 급</label><select data-plv="1"><option value="" ${d==null?'selected':''}>고르기</option>${[[0,'보통급'],[1,'특신급'],[2,'법마상전급'],[9,'전부']].map(([v,n])=>`<option value="${v}" ${d===v?'selected':''}>${n}</option>`).join('')}</select></div><div><label>법회 요일</label><select data-pyd="1">${[...'일월화수목금토'].map((w,k)=>`<option value="${k}" ${YD()===k?'selected':''}>${w}요일</option>`).join('')}</select></div></div><div class="mprow" style="margin-top:12px"><span>저녁 알림</span><span id="mlpush"></span></div><span class="small mpn">밤 9시 · 아직 일기를 적지 않은 날, 법회·단회 전날</span><button type="button" class="mplk" data-cfg="1">⚙ 쓸 기능 켜고 끄기 ›</button>`} const rstk=()=>{const b=$('#stk-box');if(b)b.innerHTML=stkHTML();window.mlPushPaint?.()};
 function introHTML(){return `<button type="button" class="introbtn" data-guide="1"><span>“챙기지 아니하고 어찌 그 마음을 닦을 수 있으리요”</span><b>일기법 안내 ›</b></button>`}
 // 일기법 안내 카드 창: 열릴 때만 효과(움직임 줄이기 설정이면 효과 없음)
 const GVBODY=`<button type="button" class="gvx" data-gvx="1">닫기</button>
