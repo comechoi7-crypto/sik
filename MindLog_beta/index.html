@@ -1825,7 +1825,7 @@ function hvHTML(y){const S=SELF[y],h=S.hv,Y=WK(YRS[y]);
  ${hvIn()?'':'<p class="small muted">로그인하지 않고 쓰는 기록입니다. 증서에 "이 기기에만 저장된 기록"이 함께 적힙니다.</p>'}</section>`}
 const VY=()=>YRS.map((_,y)=>y); // 매년 탭: 111~125년 전부, 옆으로 밀어서 봄
 const hvBarn=(cur,L)=>`${L?'':'<div class="hvw"><button type="button" class="hva" data-hva="-1" aria-label="이전 해">‹</button>'}<div class="hvbarn${L?' fit':''}">${(L||VY()).map(y=>{const Y=YRS[y],h=SELF[y].hv;return `<button type="button" class="hvb${h?' on':''}${y===cur?' cur':''}" data-hvgo="${y}"${cur>=0?` aria-pressed="${y===cur}"`:''}><span class="hvi" aria-hidden="true">${symSvg('yearly')}</span><b>원기 ${WK(Y)}년</b><small>${h?'거둠 · '+h.code:'아직'}</small></button>`}).join('')}</div>${L?'':'<button type="button" class="hva" data-hva="1" aria-label="다음 해">›</button></div>'}`;
-function hvRefresh(y){const S=SELF[y],h=S.hv;if(!h)return;const c=hvCode(y);S.hv={...h,sm:hvSum(y)};if(c!==h.code)S.hv={...S.hv,at:Date.now(),code:c,first:h.first||{at:h.at,code:h.code}};HVIMG=null;saveD()}
+function hvRefresh(y){const S=SELF[y],h=S.hv;if(!h)return;const c=hvCode(y),sm=hvSum(y);S.hv={...h,sm};if(h.seed?.auto)S.hv.seed={a:CH[0]||'',b:CH[1]||'',k:sm.top[0]?.[0]||'',auto:true};if(c!==h.code)S.hv={...S.hv,at:Date.now(),code:c,first:h.first||{at:h.at,code:h.code}};HVIMG=null;saveD()}
 function hvPng(y){const S=SELF[y],h=S.hv,sm=h.sm||hvSum(y),Y=WK(YRS[y]),cv=document.createElement('canvas'),W=720,H=1040;cv.width=W;cv.height=H;const g=cv.getContext('2d');
  const F=(z,w=400,s='"Noto Sans KR",sans-serif')=>g.font=`${w} ${z}px ${s}`,T=(t,x,yy,c='#1E2421',al='left')=>{g.fillStyle=c;g.textAlign=al;g.textBaseline='alphabetic';g.fillText(t,x,yy)};
  g.fillStyle='#FBF8F1';g.fillRect(0,0,W,H);g.strokeStyle='#D8C9A6';g.lineWidth=2;g.strokeRect(18,18,W-36,H-36);
@@ -1854,10 +1854,10 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-hv],[data-
  if(t.dataset.hvimg!=null){const y=+t.dataset.hvimg;(async()=>{try{await document.fonts?.ready}catch(e){}HVIMG={y,url:hvPng(y),name:[`수확증서_원기${WK(YRS[y])}년`,PROFILE.name].filter(Boolean).map(v=>v.replace(/[^\p{L}\p{N} ._-]/gu,'').trim()).join('_')+'.png'};keepScroll()})();return}
  const y=+t.dataset.hv,S=SELF[y],old=S.hv;
  if(!confirm(old?'지금 값으로 다시 거둘까요? 확인 번호가 새로 바뀌고, 처음 거둔 날과 번호는 증서에 작게 남습니다.':`원기 ${WK(YRS[y])}년 수확 증서를 만들까요? 거둔 날짜·시각과 확인 번호가 찍힙니다. 만든 뒤에도 고칠 수 있지만, 고치면 번호가 바뀝니다.`))return;
- DLG='hvd';S.hv={at:Date.now(),code:hvCode(y),sm:hvSum(y),seed:old?.seed||{a:CH[0]||'',b:CH[1]||'',k:hvSum(y).top[0]?.[0]||''},...(old?{first:old.first||{at:old.at,code:old.code}}:{})};HVIMG=null;saveD();keepScroll()});
+ DLG='hvd';S.hv={at:Date.now(),code:hvCode(y),sm:hvSum(y),seed:old?.seed||{a:CH[0]||'',b:CH[1]||'',k:hvSum(y).top[0]?.[0]||'',auto:true},...(old?{first:old.first||{at:old.at,code:old.code}}:{})};HVIMG=null;saveD();keepScroll()});
 document.querySelectorAll('#flow a').forEach(a=>a.insertAdjacentHTML('afterbegin',`<i class="sym" aria-hidden="true">${symSvg(a.hash.slice(1))}</i>`));
 // 3년 (법위사정)
-document.addEventListener('change',e=>{const d=e.target.dataset;if(d?.hvs==null)return;const S=SELF[+d.hy];if(!S.hv)return;(S.hv.seed??={})[d.hvs]=e.target.value;if(HVIMG?.y===+d.hy){HVIMG.url=hvPng(+d.hy);keepScroll()}saveD()});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d?.hvs==null)return;const S=SELF[+d.hy];if(!S.hv)return;(S.hv.seed??={})[d.hvs]=e.target.value;delete S.hv.seed.auto;if(HVIMG?.y===+d.hy){HVIMG.url=hvPng(+d.hy);keepScroll()}saveD()});
 function flags(){
  const out=[];
  CYS().forEach(y=>{
