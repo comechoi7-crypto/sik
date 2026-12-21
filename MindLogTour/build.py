@@ -273,7 +273,7 @@ LOG = [
   '개발 로그 정리: 자체 가입판을 날짜별로 나누고 같은 기능의 줄을 묶음',
   '활용 가이드: 맨 위에 찾기 칸과 #태그 단추 추가(말을 넣으면 그 화면으로 이동), 매일 단계 끝에 오늘의 유무념 단추 설명 추가'], []),
 ]
-log = '<section id="log" class="sec log"><h2>개발 로그</h2><p class="small" style="margin:-6px 0 8px">줄마다 누르면 고친 내용과 그때 화면이 펼쳐집니다.</p>' + ''.join(
+log = '<section id="log" class="sec log"><h2>개발 로그</h2><p class="small" style="margin:-6px 0 8px">줄마다 누르면 고친 내용과 그때 화면이 펼쳐집니다.</p><p class="small" style="margin:0 0 10px"><a href="../MindLogGrowth/"><b>마음밭 성장 요소 구상 보기 ›</b></a> 매일·매주·매월·매년·3년을 마음밭 농사로 그린 방법과 성장 규칙</p>' + ''.join(
     f'<details><summary><b>{t}</b> <small>{d}</small><span>{s}</span></summary><ul>{"".join(f"<li>{x}</li>" for x in l)}</ul>'
     + (f'<div class="lgi">{"".join(f"<a href=img/{g}.webp target=_blank><img src=img/{g}.webp alt=\"{t} 화면\" loading=lazy></a>" for g in im)}</div>' if im else '') + '</details>' for t, d, s, l, im in LOG) + \
     '<p class="small">다음 작업: 3년 법위사정 추천 개선(일기를 적은 날이 없는 해는 계산에서 빼고, 기재 일수가 적은 해는 추천 보류) · 단장 화면 구상 — 우리 단 단원 목록, 제출한 점검표·신분검사 받아 보기, 판정 저장과 돌려주기, 누가 어디까지 볼지(열람 범위·공개 동의)<br>숙제: 홈 화면 위젯 — 정식 앱(APK·플레이스토어)으로 감싸 안드로이드부터, 처음엔 보기만 하는 위젯<br>근거 자료: 『정전』 일기법·상시 훈련법, 『계문 공부길』, 감정기준 연구(원기103), 이용선(2015), 정금희·전영국(2014) 외</p><h2 style="margin-top:22px">연구 기록</h2><ul class="small"><li><a href="../MindLogBeobwi/">3년 법위사정 추천 연구 정리</a> · 원기111. 12. 20 · 데이터가 쌓이는 길, 추천 계산, 추천하지 못하는 칸과 교서 근거</li></ul></section>'
