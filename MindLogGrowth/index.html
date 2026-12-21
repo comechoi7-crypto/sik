@@ -24,7 +24,6 @@ h2{font-size:25px;margin:.4em 0 .3em}p{margin:.4em 0 .8em}.sub{color:var(--sub)}
 .chip b{position:absolute;right:-2px;bottom:-2px;min-width:18px;height:18px;border-radius:9px;background:#2E6B57;color:#fff;font:600 11px/18px sans-serif;padding:0 4px}
 ul.pl,ol.pl{margin:.3em 0 .8em;padding-left:1.3em}.pl li{margin:.2em 0}
 .tip{background:#ffffffa0;border-left:4px solid var(--sun);padding:10px 14px;border-radius:0 10px 10px 0;font-size:15px;color:var(--sub);margin:14px 0}
-.gr{display:flex;gap:8px;align-items:flex-end;max-width:520px;margin:12px 0}.gr div{min-width:0;text-align:center;font-size:13px}.gr i{display:block;height:64px;border:1.5px solid #B57A2C;border-radius:6px 6px 10px 10px;background:linear-gradient(to top,#E8C873 var(--f),transparent var(--f));margin-bottom:2px}
 .q li{margin:.5em 0}a{color:var(--sun)}footer{max-width:860px;margin:0 auto;padding:10px 22px 50px;color:var(--sub);font-size:14px}
 </style></head><body>
 <header><a class="back" href="../MindLogTour/#log">‹ 활용 가이드 · 개발 로그로</a><p class="k">출가교화단 · 공부 일기</p><h1>MindLog <small>마음밭 성장 요소 구상 (베타)</small></h1><p class="l">매일부터 3년까지, 마음밭 농사 한 해를 화면에 입힌 방법</p></header>
@@ -40,7 +39,7 @@ ul.pl,ol.pl{margin:.3em 0 .8em;padding-left:1.3em}.pl li{margin:.2em 0}
 <tr><td>매주</td><td>물 주기</td><td>일곱 날의 작물, 물방울 여섯 점</td><td>교당내왕 여섯 조 중 한 가지라도 하면 물을 줌</td></tr>
 <tr><td>매월</td><td>김매기</td><td>잡초, 다 채우면 열매</td><td>월 점검표의 빈 칸 수</td></tr>
 <tr><td>매년</td><td>수확</td><td>열두 달 열매 칸, 볏단, 수확 증서</td><td>점검표를 다 채운 달 수, 농사 거두기</td></tr>
-<tr><td>3년</td><td>곳간 갈무리</td><td>곳간 세 칸</td><td>거둔 해와 맺은 열매</td></tr></table></div>
+<tr><td>3년</td><td>갈무리</td><td>해마다 거둔 수확 증서</td><td>거둔 해와 맺은 열매</td></tr></table></div>
 <p class="small sub">비유는 『대종경』 수행품 59·60의 심전 계발을 따랐고, 활용 가이드의 설명과 같습니다.</p></section>
 
 <section class="sec"><p class="kick">2 · 매일</p><h2>하루 기록이 작물을 키웁니다</h2>
@@ -60,13 +59,12 @@ ul.pl,ol.pl{margin:.3em 0 .8em;padding-left:1.3em}.pl li{margin:.2em 0}
 <div class="row" id="r-fruit"></div>
 <p class="small sub">열매의 크기는 그달에 꽃이 핀 날 수로 나눕니다. 지금은 8일 미만이면 작은 열매, 16일 미만이면 보통, 그 이상이면 큰 열매입니다. 이 기준은 정한 것이 아니라 아래 의견을 받으려는 값입니다. 날수 칸에 해당이 없으면 0을 적으면 채운 것으로 셉니다.</p></section>
 
-<section class="sec"><p class="kick">5 · 매년 · 3년</p><h2>열매를 거두고 곳간에 갈무리합니다</h2>
-<p>매년 화면에는 열두 달의 열매 칸이 있어서 어느 달에 열매가 맺혔는지 한눈에 보입니다. 열매는 거두는 조건이 아니라 기록입니다. 수확 증서에도 <b>열매 N알</b>로 남습니다. 3년 화면의 곳간은 세 칸이고, 폭은 법위사정의 반영 비율(20·30·50)과 같습니다. 거둔 해의 칸에는 맺은 열매만큼 곡식이 차고, 세 해를 모두 거두면 갈무리를 마쳤다고 알립니다.</p>
-<div class="gr"><div style="flex:2"><i style="--f:100%"></i>1년차 20%</div><div style="flex:3"><i style="--f:70%"></i>2년차 30%</div><div style="flex:5"><i style="--f:0%"></i>3년차 50%</div></div>
-<p class="small sub">그림의 높이는 모양을 보이려는 예시입니다. 맨 오른쪽처럼 아직 거두지 않은 해는 비어 있습니다.</p></section>
+<section class="sec"><p class="kick">5 · 매년 · 3년</p><h2>열매를 거두고 갈무리합니다</h2>
+<p>매년 화면에는 열두 달의 열매 칸이 있어서 어느 달에 열매가 맺혔는지 한눈에 보입니다. 열매는 거두는 조건이 아니라 기록입니다. 수확 증서에도 <b>열매 N알</b>로 남습니다. 3년 화면에는 해마다 거둔 수확 증서가 나란히 모이고, 거둔 해는 맺은 열매만큼 곡식이 찹니다. 이 증서가 법위사정의 바탕이 됩니다.</p>
+</section>
 
-<section class="sec"><p class="kick">6 · 늘 보이는 아이콘</p><h2>탭마다 하단 왼쪽에 작물 하나</h2>
-<p>각 화면의 하단 내비게이션 위 왼쪽에 작은 둥근 아이콘이 하나 떠 있습니다. 누르는 단추가 아니라 지금 단계의 상태를 보여 주는 표시입니다. 칸을 채우거나 체크하면 이 아이콘이 변해서, 화면 어디에 있어도 변화가 눈에 들어옵니다.</p>
+<section class="sec"><p class="kick">6 · 늘 보이는 아이콘</p><h2>아래 탭 줄 안에 작물 하나</h2>
+<p>화면 맨 아래 탭 줄(매일·매주·매월·매년·3년)에서, 지금 보고 있는 탭의 작은 그림 자리가 그 단계의 작물로 바뀝니다. 따로 떠 있는 그림이 없어서 내용을 가리지 않고, 모든 화면에서 같은 자리에 있습니다. 누르는 단추가 아니라 지금 단계의 상태를 보여 주는 표시입니다. 칸을 채우거나 체크하면 이 그림이 변해서, 화면 어디에 있어도 변화가 눈에 들어옵니다.</p>
 <div class="row" id="r-fab"></div></section>
 
 <section class="sec"><p class="kick">7 · 설계 원칙</p><h2>이렇게 정했습니다</h2>
@@ -74,14 +72,14 @@ ul.pl,ol.pl{margin:.3em 0 .8em;padding-left:1.3em}.pl li{margin:.2em 0}
 <li><b>새로 저장하는 값이 없습니다.</b> 작물·꽃·잡초·열매는 이미 있는 기록(일기, 교당내왕 체크, 월 점검표)에서 그때그때 계산합니다. 그래서 기록을 고치면 그림도 따라 바뀌고, 기기를 바꿔도 같게 보입니다.</li>
 <li><b>점수나 등수가 아닙니다.</b> 숫자를 앞세우지 않고 모양으로 보여 줍니다. 남과 견주는 그림은 없습니다.</li>
 <li><b>못 적은 날을 벌하지 않습니다.</b> 시든 그림 없이, 적지 않은 날은 빈 흙일 뿐입니다.</li>
-<li><b>조용하게 눈에 띄게.</b> 화면을 가리지 않는 작은 아이콘 하나와 짧은 효과(잡초를 뽑을 때 −1)만 씁니다. 기기에서 움직임 줄이기를 켜 두면 효과 없이 그림만 바뀝니다.</li>
+<li><b>조용하게 눈에 띄게.</b> 화면을 가리지 않는 탭 줄 안의 작은 그림 하나와 짧은 효과(잡초를 뽑을 때 −1)만 씁니다. 기기에서 움직임 줄이기를 켜 두면 효과 없이 그림만 바뀝니다.</li>
 <li><b>설명을 덜어내지 않았습니다.</b> 그림은 바로가기이고, 기존 화면의 설명 글과 원문은 그대로 있습니다.</li></ul></section>
 
 <section class="sec"><p class="kick">8 · 의견 받는 곳</p><h2>보시고 말씀해 주실 것</h2>
-<ol class="pl q"><li>하단 아이콘이 입력 칸이나 글을 가리지는 않는지, 크기와 자리가 알맞은지.</li>
+<ol class="pl q"><li>탭 줄 안의 작은 작물 그림이 알아보기 쉬운 크기인지.</li>
 <li>잡초와 열매라는 비유가 점검표를 채우는 일에 어색하지 않은지.</li>
 <li>열매 크기를 가르는 기준(꽃핀 날 8일·16일)이 알맞은지.</li>
-<li>열매 수가 증서나 곳간에 보이는 것이 평가처럼 느껴지지는 않는지.</li>
+<li>열매 수가 증서에 보이는 것이 평가처럼 느껴지지는 않는지.</li>
 <li>덜어내거나 더했으면 하는 그림이 있는지.</li></ol>
 <p class="tip"><b>다음에 더할 것</b> 이달 점검을 마쳤다고 누르는 <b>이달 점검 저장</b> 단추와, 저장했을 때 한 달을 한눈에 정리해 보여 주는 이달 갈무리 카드를 준비하고 있습니다. 그때는 열매가 저장한 달에만 맺히게 바뀝니다.</p>
 <p class="small sub">원기111. 12. 21 현재 베타판 기준입니다. 화면은 앞으로 조금 달라질 수 있습니다.<br>문의 : 수위단회사무처 출가교화단과 최광식</p></section>
@@ -109,5 +107,5 @@ cells('r-flower',[[plant(2,1),'꽃봉오리<br>1~2가지 적은 날'],[plant(3,1
 const dr=n=>'<span class="dr">'+[0,1,2,3,4,5].map(i=>`<i${i<n?' class="on"':''}></i>`).join('')+'</span>';
 cells('r-drop',[[`<div class="chip">${plant(3,1)}${dr(0)}</div>`,'물방울 0'],[`<div class="chip">${plant(3,1)}${dr(2)}</div>`,'물방울 2'],[`<div class="chip">${plant(3,1)}${dr(6)}</div>`,'물방울 6']]);
 cells('r-fruit',[[weed,'잡초 한 포기<br>= 빈 칸 하나'],[fruit(0),'작은 열매'],[fruit(1),'열매'],[fruit(2),'큰 열매']]);
-cells('r-fab',[[`<div class="chip">${plant(3,0)}</div>`,'매일<br>오늘 작물'],[`<div class="chip">${plant(3,1)}${dr(2)}</div>`,'매주<br>꽃과 물방울'],[`<div class="chip">${weed}<b>3</b></div>`,'매월<br>잡초와 남은 수'],[`<div class="chip">${ic(wheat,'#B57A2C')}</div>`,'매년<br>볏단'],[`<div class="chip">${ic(barn,'#B57A2C')}</div>`,'3년<br>곳간']]);
+cells('r-fab',[[`<div class="chip">${plant(3,0)}</div>`,'매일<br>오늘 작물'],[`<div class="chip">${plant(3,1)}${dr(2)}</div>`,'매주<br>꽃과 물방울'],[`<div class="chip">${weed}<b>3</b></div>`,'매월<br>잡초와 남은 수'],[`<div class="chip">${ic(wheat,'#B57A2C')}</div>`,'매년<br>볏단'],[`<div class="chip">${ic(barn,'#B57A2C')}</div>`,'3년<br>거둔 해']]);
 </script></body></html>
