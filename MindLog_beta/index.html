@@ -1804,13 +1804,13 @@ const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=
 function hvSum(y){const[a,b]=span(y),C=yearC(y),e=Math.min(b,TD+1),m0=count(a,Math.min(e,a+31)),m1=count(Math.max(a,e-31),e);
  const top=K.map(([n],k)=>[n,C.c[k]]).filter(x=>x[1]>0).sort((p,q)=>q[1]-p[1]).slice(0,2);
  const sh=Array.from({length:12},(_,m)=>SHEETS[y+'-'+m]).filter(x=>x&&(Object.keys(x.g||{}).length||(x.v||[]).some(v=>v!==''&&v!=null))).length;
- return{w:wdays(a,b),n:b-a,r0:m0.u+m0.m?m0.rate:null,r1:m1.u+m1.m?m1.rate:null,jg:dsum(a,b,i=>!!JG[i]?.t),top,beop:dsum(a,b,i=>ST[i]?.ye),md:dsum(a,b,i=>ST[i]?.mdA),sh}}
+ return{w:wdays(a,b),n:b-a,rt:C.u+C.m?C.rate:null,r0:m0.u+m0.m?m0.rate:null,r1:m1.u+m1.m?m1.rate:null,jg:dsum(a,b,i=>!!JG[i]?.t),top,beop:dsum(a,b,i=>ST[i]?.ye),md:dsum(a,b,i=>ST[i]?.mdA),sh}}
 // 확인 번호는 신분검사 값으로만 만듦(거둔 뒤 일기를 더 적어도 번호는 그대로). 한 해 숫자는 거둘 때 그대로 담아 둠
 const hvCode=y=>{const S=SELF[y],x=JSON.stringify([YRS[y],PROFILE.name||'',S.dq,S.bu,S.suji,S.self]),h=fnv(x).toString(16).toUpperCase().padStart(8,'0');return h.slice(0,4)+'-'+h.slice(4)};
 const hvAt=t=>{const d=new Date(t);return `원기 ${WK(d.getFullYear())}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 const hvDang=y=>D.slice(0,3).map((n,gi)=>`${n} ${Math.round(dv(y,gi)*10)/10}`).join(' · ');
 const hvBu=y=>G.slice(0,3).map((g,gi)=>`${g} ${bsum(y,gi)}점`).join(' · ');
-const hvSuji=y=>{const s=SELF[y].suji||{},t=k=>Math.round(+s[k]||0);return `혜시 ${t('hyesi')} · 혜수 ${t('hyesu')} (만 원)`};
+const hvSuji=y=>{const s=SELF[y].suji||{},t=k=>Math.round(+s[k]||0),L=t('hyesiPrev')+t('hyesi'),R=t('hyesuPrev')+t('hyesu'),bu=L+t('income')+t('lend'),bin=R+t('expense')+t('borrow'),d=bu-bin;return [`혜시 계 ${L} · 혜수 계 ${R} (만 원)`,`대 ${bu} − 차 ${bin} = ${Math.abs(d)}만 원 ${d>=0?'부(富)':'빈(貧)'}`]};
 const hvSeedTxt=sd=>[sd?.a&&`조목 · ${sd.a}`,sd?.b&&`조목 · ${sd.b}`,sd?.k&&`고쳐 갈 계문 · ${sd.k}`].filter(Boolean);
 let HVIMG=null;const hvIn=()=>document.documentElement.dataset.ml==='in'; // 로그인해서 서버에 저장되는 기록인가
 function hvHTML(y){const S=SELF[y],h=S.hv,Y=WK(YRS[y]);
@@ -1837,11 +1837,12 @@ function hvPng(y){const S=SELF[y],h=S.hv,sm=h.sm||hvSum(y),Y=WK(YRS[y]),cv=docum
  let Y0=214;const H3=t=>{F(16,700);T(t,48,Y0,'#8A5A1C');Y0+=14;g.fillStyle='#E7DCC4';g.fillRect(48,Y0,W-96,1.5);Y0+=34};
  H3('한 해 농사');
  const box=(i,lb,v)=>{const bw=(W-96-24)/3,x=48+i*(bw+12);g.fillStyle='#F2ECDF';g.fillRect(x,Y0-26,bw,82);F(14);T(lb,x+14,Y0-2,'#6B675F');F(28,700);T(v,x+14,Y0+40)};
- box(0,'일기 적은 날',`${sm.w}일`);box(1,'유념 비율',sm.r0!=null&&sm.r1!=null?`${pct(sm.r0)}→${pct(sm.r1)}`:'—');box(2,'정기일기',`${sm.jg}편`);Y0+=96;
+ box(0,'일기 적은 날',`${sm.w}일`);box(1,'유념 비율',sm.rt!=null?pct(sm.rt):'기록 없음');box(2,'정기일기',`${sm.jg}편`);Y0+=96;
+ if(sm.r0!=null&&sm.r1!=null){F(14);T(`유념 비율 첫 달 ${pct(sm.r0)} → 마지막 달 ${pct(sm.r1)}`,48,Y0,'#6B675F');Y0+=28}
  F(17);T(`많이 맨 잡초 · ${sm.top.length?sm.top.map(([n,c])=>`${n} ${c}번`).join(', '):'없음'}`,48,Y0);Y0+=32;
  T(`법회 참석 ${sm.beop}번 · 문답 ${sm.md}일 · 단회 점검표 ${sm.sh}달 · 열매 ${mFrN(y)}알`,48,Y0);Y0+=56;
  H3('신분검사');
- [['당연등급',hvDang(y)],['부당등급',hvBu(y)],['수지대조',hvSuji(y)]].forEach(([a,b])=>{F(16);T(a,48,Y0,'#6B675F');F(17);T(b,W-48,Y0,'#1E2421','right');Y0+=38});Y0+=22;
+ [['당연등급',hvDang(y)],['부당등급',hvBu(y)],['수지대조',hvSuji(y)[0]],['부빈 결과',hvSuji(y)[1]]].forEach(([a,b])=>{F(16);T(a,48,Y0,'#6B675F');F(17);T(b,W-48,Y0,'#1E2421','right');Y0+=38});Y0+=22;
  H3('내년에 심을 씨앗');
  const sl=hvSeedTxt(h.seed);(sl.length?sl:['(고르지 않음)']).forEach(t=>{F(17);T(t,48,Y0,'#3B6E33');Y0+=32});
  Y0+=30;const H2=Y0+150;g.setLineDash([6,6]);g.strokeStyle='#CDBF9F';g.beginPath();g.moveTo(48,Y0);g.lineTo(W-48,Y0);g.stroke();g.setLineDash([]);Y0+=34;
