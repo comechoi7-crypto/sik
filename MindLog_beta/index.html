@@ -433,6 +433,7 @@ details.grp2{background:var(--bg);border:1.5px solid var(--line);border-radius:1
 @media(min-width:900px){.hubg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}.hubg .l1{margin-top:22px}.hubg .pick{grid-template-columns:1fr}}
 @media(min-width:1000px){body:not(.deco) #board .bd[data-g=s]:has(>details.grp2){display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:0 16px;align-items:start}body:not(.deco) #board .bd[data-g=s]>details.grp2[data-mo=g-au]{grid-row:1 / -1}}
 .mdays .hb{grid-template-columns:5.5em 1fr}.pnav{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px;margin:14px 0}.pnav>button{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--accent);font-size:22px;line-height:1;cursor:pointer}.pnav>button:disabled{opacity:.35;cursor:default}.pnav>b{flex:1;text-align:center;font-family:"Gowun Batang",serif;font-size:20px}.pnav small{display:block;font-family:"Noto Sans KR",sans-serif;font-weight:400;font-size:12px;line-height:1.4;color:var(--sub);margin-top:2px}.wkh{margin:22px 0 8px;font-size:18px}.wkg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px}.wkc{display:block;text-align:center;cursor:pointer;position:relative}.wkc input{position:absolute;opacity:0;pointer-events:none}.wkc span{display:block;border:1.5px solid var(--line);border-radius:12px;padding:6px 0;font-size:14px}.wkc small{display:block;font-size:11px;color:var(--sub)}.wkc input:checked+span{background:var(--sun);border-color:var(--accent);color:#fff}.wkc input:checked+span small{color:#fff}.wkc input:focus-visible+span{outline:2px solid var(--sun);outline-offset:2px}.wkc input:disabled+span{opacity:.4;cursor:default}.wkc.td span{border-color:var(--accent)}.wks{white-space:pre-wrap;background:var(--soft);border-radius:14px;padding:14px 16px;font:inherit;font-size:14px;line-height:1.75;margin:0 0 10px}.wko{margin:6px 0 0;padding-left:18px}
+.cyg{margin:8px 0 10px;padding:10px 12px;border:1px solid var(--line);background:var(--card);border-radius:12px;line-height:1.6}.cyg .cyc{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}.cyg .cyc button{border:1px solid var(--line);background:none;border-radius:999px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer}.cyg .cyc button[aria-pressed=true]{background:#1f6f5c;border-color:#1f6f5c;color:#fff}.cyr{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line);font-size:.9rem}.cyr input[type=number]{width:4.4em;padding:5px 6px;border:1px solid var(--line);border-radius:8px;font:inherit}
 .symb{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;border-radius:50%;background:var(--soft);color:var(--accent);margin-right:.32em;vertical-align:-.16em;flex:none}.symb svg{width:68%;height:68%}
 .sym{display:inline-flex;width:20px;height:20px;flex:none}.sym svg{width:100%;height:100%}#flow.bnav a .sym{margin-right:5px}#flow:not(.bnav) a .sym{display:block;margin-bottom:4px}
 .bpday b svg{width:16px;height:16px}.sdy{background:#EAF3E6;color:#2F5E27}.sdy b{border-color:#5C9A4E!important;font-size:inherit!important;color:#3B6E33}
@@ -917,7 +918,7 @@ window.mlPushPaint=pPaint;
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const WK=y=>y-1915, YRS=[2026,2027,2028];
+const WK=y=>y-1915, YRS=Array.from({length:15},(_,i)=>2026+i); // 원기 111~125
 const G=['보통급','특신급','법마상전급','그 밖에'];
 const K=[['연고살생',0],['도둑질',0],['간음',0],['연고음주',0],['잡기',0],['악한 말',0],['연고쟁투',0],['공금범용',0],['금전여수',0],['연고흡연',0],
  ['공사단독',1],['타인의 과실',1],['금은보패',1],['의복사치',1],['삿된 벗',1],['아울러 말함',1],['신용 없음',1],['꾸미는 말',1],['때 아닌 잠',1],['노래·춤',1],
@@ -1006,10 +1007,10 @@ const DQ=[];DD.forEach(([s,subs],gi)=>subs.forEach(([sub,q,max],si)=>DQ.push({id
 const qp=(q,v)=>q.s==='seowon'?v:Math.round(v*q.max/10*10)/10;
 // 가상 기록 만들기 (seed 고정)
 let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;
-const dates=[];for(const d=new Date(2026,0,1);d.getFullYear()<2029;d.setDate(d.getDate()+1))dates.push(new Date(d));
+const dates=[];for(const d=new Date(2026,0,1);d.getFullYear()<2041;d.setDate(d.getDate()+1))dates.push(new Date(d));
 const N=dates.length, ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const idx=Object.fromEntries(dates.map((d,i)=>[ymd(d),i]));
-const yr=i=>dates[i].getFullYear()-2026, span=y=>[idx[`${2026+y}-01-01`],y<2?idx[`${2027+y}-01-01`]:N];
+const yr=i=>dates[i].getFullYear()-2026, span=y=>[idx[`${2026+y}-01-01`],y<YRS.length-1?idx[`${2027+y}-01-01`]:N];
 const bum=dates.map(()=>[]), yu=new Array(N), mu=new Array(N);
 const RATE={};// 제로 베이스: 예시 범과 없음
 K.forEach(([n],k)=>(RATE[n]||[0,0,0]).forEach((c,y)=>{const[a,b]=span(y);for(let j=0;j<c;j++)bum[a+Math.floor(r()*(b-a))].push(k)}));
@@ -1066,10 +1067,9 @@ const simCnt=(a,b)=>{const c=SIM.map(()=>0);for(let i=a;i<b;i++)sb[i].forEach(j=
 const chDays=(a,b,j)=>{let n=0;for(let i=a;i<b;i++)if(cy[i][j]>0)n++;return n};
 const dGrade=n=>n>=25?0:n>=20?1:n>=15?2:n>=10?3:n>=5?4:5;
 // 본인 신분검사 기록 (당연등급은 갈래 단위로 단순화)
-const SELF=[
- {d:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],scene:new Set(),bu:{}},{d:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],scene:new Set(),bu:{}},{d:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],scene:new Set(),bu:{}}];
+const SELF=YRS.map(()=>({d:new Array(23).fill(0),scene:new Set(),bu:{}}));
 // 수지대조(만 원)와 자기평가: 처음엔 비움
-const SUJI=[0,1,2].map(()=>({hyesiPrev:0,hyesi:0,income:0,lend:0,hyesuPrev:0,hyesu:0,expense:0,borrow:0,hg:null}));
+const SUJI=YRS.map(()=>({hyesiPrev:0,hyesi:0,income:0,lend:0,hyesuPrev:0,hyesu:0,expense:0,borrow:0,hg:null}));
 SELF.forEach((S,y)=>S.suji=SUJI[y]);
 SELF.forEach(S=>S.self={});
 // 수지대조 작성 방법 (수위단회사무처 초안 그대로)
@@ -1091,7 +1091,7 @@ const dv=(y,gi)=>{const qs=DQ.filter(q=>q.gi===gi),mx=qs.reduce((a,q)=>a+(q.s===
 
 // 누계
 const count=(a,b)=>{const c=new Array(K.length).fill(0);let u=0,m=0;for(let i=a;i<b;i++){bum[i].forEach(k=>c[k]++);u+=yu[i];m+=mu[i]}return{c,u,m,rate:u+m?u/(u+m):0}};
-const yearC=y=>count(...span(y));
+const yearC=y=>count(...wspan(y));
 const fin=(y,k,n)=>SELF[y].bu[k]??fsug(k,n);
 const keep=(y,g)=>{const c=yearC(y).c;return K.filter(([,gg])=>gg===g).length&&K.map((x,k)=>[x,k]).filter(([[,gg]])=>gg===g).filter(([,k])=>kept(k,fin(y,k,c[k]))).length};
 const avg=(y,names)=>names.reduce((a,n)=>a+dv(y,D.indexOf(n)),0)/names.length;
@@ -1104,7 +1104,7 @@ const GR=['甲','乙','丙','丁','戊','否'],GSUB=['25일 이상','20일 이�
 const KH=['無犯','一戒犯','二戒犯','三戒犯','四戒犯','五戒以上犯'];
 // 기초조사서 기준: 특 90%·갑 70%·을 50% 이상 실행
 const pc=x=>Math.round(x*100)+'%';
-const mRates=y=>Array.from({length:12},(_,m)=>count(...mr(y,m)).rate);
+const mRates=y=>Array.from({length:12},(_,m)=>count(...mr(y,m)).rate).filter((_,m)=>mIn(y,m));
 const DAYR=[.9,.7,.5,.35,.2,0]; // 월 점검표 甲乙丙丁戊否 → 실행 정도(甲=특 기준 90%에 맞춤)
 const jr=(y,k)=>{const v=yAvg(y,k);return v==null?0:DAYR[v]};
 const jh=y=>(SELF[y].dq['9_0']+SELF[y].dq['9_1'])/2; // 지혜(사명·이명) 10점 척도
@@ -1125,14 +1125,26 @@ const PKEY='yeongye-profile',SHEETS={},PROFILE=(()=>{const p={hang:'',gak:'',nam
 const PK=['hang','gak','name','ho','sex','birth','ip','chul'];
 const saveP=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PROFILE))}catch(e){}};
 const ymk=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`,isoD=d=>`${ymk(d)}-${String(d.getDate()).padStart(2,'0')}`,DH=i=>!!dates[i]&&(PROFILE.dh||{})[ymk(dates[i])]===isoD(dates[i]); // 단회 날: 한 달에 하루, 내 정보와 함께 서버 저장
+// 법위사정 주기: 사정 연도(원기)의 앞 세 해가 대상, 행정 기간(시작·마감 연월)이 그 해들을 자름. 기간 밖 기록은 3년 탭 계산에서만 뺌. 내 정보(PROFILE.cy)와 함께 서버 저장
+const CYD=[{sa:115,f:[112,4],t:[114,7]},{sa:118,g:1,f:[115,4],t:[117,7]}];
+const CYC=()=>Array.isArray(PROFILE.cy)&&PROFILE.cy.length?PROFILE.cy:CYD;
+let CYI=null;
+const CYX=()=>{const L=CYC();if(CYI!=null&&L[CYI])return CYI;const n=new Date(),now=(n.getFullYear()-1915)*12+n.getMonth(),i=L.findIndex(c=>c.t[0]*12+c.t[1]-1>=now);return i<0?L.length-1:i}; // 마감이 안 지난 첫 주기
+const CYA=()=>CYC()[CYX()];
+const CYS=()=>[0,1,2].map(j=>CYA().sa-3+j-111).filter(y=>y>=0&&y<YRS.length); // 대상 세 해(YRS 번호)
+const CLIP=()=>location.hash==='#three';
+const mIn=(y,m)=>{if(!CLIP())return true;const c=CYA(),n=(111+y)*12+m;return n>=c.f[0]*12+c.f[1]-1&&n<=c.t[0]*12+c.t[1]-1};
+const mN=y=>CLIP()?Math.max(1,[...Array(12).keys()].filter(m=>mIn(y,m)).length):12;
+const SJY=y=>mIn(y,11); // 그 해 12월이 기간 안이어야 그 해 신분검사를 셈
+const wspan=y=>{const s=span(y);if(!CLIP())return s;const ms=[...Array(12).keys()].filter(m=>mIn(y,m));return ms.length?[mr(y,ms[0])[0],mr(y,ms[ms.length-1])[1]]:[s[0],s[0]]};
 const YD=()=>PROFILE.yd!=null&&PROFILE.yd!==''?+PROFILE.yd:0; // 예회(법회) 요일, 기본 일요일
 const LVD=()=>PROFILE.lv!=null&&PROFILE.lv!==''?+PROFILE.lv:null;if(LVD()!=null)LVL=LVD(); // 내 급 기본값은 내 정보 설정, 계문 탭에서 바꾼 것은 그 자리에서만
 
 const SHEET=(y,m)=>SHEETS[y+'-'+m]??={g:{},v:[]};
 // 점검표에 고른 값이 먼저, 없는 달은 일기 기록이 있을 때 일기에서 센 값으로 대신함(로그인 안 한 예시 상태는 제외)
 const mg=(y,m,k)=>{const v=SHEET(y,m).g[k];if(v!=null)return v;if(document.documentElement.dataset.ml==='out'||!mHas(y,m))return null;const n=sug(y,m)[k];return n==null?null:dGrade(n)};
-const yAvg=(y,k)=>{const a=[];for(let m=0;m<12;m++){const v=mg(y,m,k);if(v!=null)a.push(v)}return a.length?Math.round(a.reduce((p,q)=>p+q,0)/a.length):null};
-const vSum=(y,i)=>{let s=0;for(let m=0;m<12;m++)s+=+(SHEET(y,m).v[i]||0);return s};
+const yAvg=(y,k)=>{const a=[];for(let m=0;m<12;m++){if(!mIn(y,m))continue;const v=mg(y,m,k);if(v!=null)a.push(v)}return a.length?Math.round(a.reduce((p,q)=>p+q,0)/a.length):null};
+const vSum=(y,i)=>{let s=0;for(let m=0;m<12;m++)if(mIn(y,m))s+=+(SHEET(y,m).v[i]||0);return s};
 const gG=i=>i==null?'—':['특','갑','을','병','병','병'][i];
 const KL={j1:'1조',j2:'2조',j3:'3조',j4:'4조',j5:'5조',j6:'6조',pray:'심고·기도'};
 const MAPR={2:['j3'],6:['j3','j4'],10:['j4']};
@@ -1144,7 +1156,7 @@ function sug(y,m){const[a,b]=mr(y,m);return{j1:dsum(a,b,i=>yu[i]>0),j2:dsum(a,b,
 // 일기장 → 수지대조: 한 해 합계(원)를 만 원으로
 const fmin=n=>n>=60?`${Math.floor(n/60)}시간${n%60?` ${n%60}분`:''}`:`${n}분`;
 const stSum=(a,b,k)=>{let s=0;for(let i=a;i<b;i++)s+=+(ST[i]?.[k]||0);return s};
-function sjSum(y){const[a,b]=span(y),m={income:'inc',expense:'exp',hyesu:'hs',hyesi:'hc'},o={};for(const[k,s]of Object.entries(m)){let t=0;for(let i=a;i<b;i++)t+=+(ST[i]?.[s]||0);if(t)o[k]=Math.round(t/10000)}return o}
+function sjSum(y){const[a,b]=wspan(y),m={income:'inc',expense:'exp',hyesu:'hs',hyesi:'hc'},o={};for(const[k,s]of Object.entries(m)){let t=0;for(let i=a;i<b;i++)t+=+(ST[i]?.[s]||0);if(t)o[k]=Math.round(t/10000)}return o}
 // 매월 화면 방식: 이달 일기 기록이 있으면 '일기로 채우기', 없으면 '한 달 점검으로 적기'(버튼으로 바꿀 수 있음)
 let MMODE=null;
 const mHas=(y,m)=>{const[a,b]=mr(y,m);return dsum(a,b,i=>bum[i].length||yu[i]||mu[i]||(ST[i]&&Object.values(ST[i]).some(Boolean))||String(L1[i]||'').trim()||(PL[i]||[]).length)>0};
@@ -1219,8 +1231,8 @@ const ROWS=[
  ['예법','보통급·특신급 10계를 일일이 실행','부당등급 보통급+특신급',y=>gK((keep(y,0)+keep(y,1))/2)],
  ['법마상전급 1','법마상전급 10계를 받아 지킴','부당등급 법마상전급 10계',y=>gK(keep(y,2))],
  ['법마상전급 2','법과 마를 분석, 경전 해석에 착오 없음','당연등급 지혜(거의 안다)·학문(도학)·상시응용주의사항 3·4조',y=>gR(know(y,6)),y=>knowWhy(y,6)],
- ['법마상전급 3','사심 제거, 반수 이상 법의 승','상시일기: 유념이 반수를 넘은 달의 비율',y=>gR(won(y)/12),y=>`달마다 유념 비율 ${mRates(y).map(pc).join(' · ')}<br>반수(50%)를 넘은 달 ${won(y)}/12 = <b>${pc(won(y)/12)}</b><br><span class="muted">조항이 '반수 이상 법의 승'이므로 반수를 넘기는 것이 기준이고, 그것을 얼마나 꾸준히 했는지로 특갑을병을 매깁니다.</span>`],
- ['예항','법마상전급 승급 조항을 일일이 실행','법마상전급 1~3 중 가장 낮은 것',y=>worst(gK(keep(y,2)),gR(know(y,6)),gR(won(y)/12)),y=>`법마상전급 1 ${gK(keep(y,2))} · 2 ${gR(know(y,6))} · 3 ${gR(won(y)/12)} 가운데 가장 낮은 것`],
+ ['법마상전급 3','사심 제거, 반수 이상 법의 승','상시일기: 유념이 반수를 넘은 달의 비율',y=>gR(won(y)/mN(y)),y=>`달마다 유념 비율 ${mRates(y).map(pc).join(' · ')}<br>반수(50%)를 넘은 달 ${won(y)}/${mN(y)} = <b>${pc(won(y)/mN(y))}</b><br><span class="muted">조항이 '반수 이상 법의 승'이므로 반수를 넘기는 것이 기준이고, 그것을 얼마나 꾸준히 했는지로 특갑을병을 매깁니다.</span>`],
+ ['예항','법마상전급 승급 조항을 일일이 실행','법마상전급 1~3 중 가장 낮은 것',y=>worst(gK(keep(y,2)),gR(know(y,6)),gR(won(y)/mN(y))),y=>`법마상전급 1 ${gK(keep(y,2))} · 2 ${gR(know(y,6))} · 3 ${gR(won(y)/mN(y))} 가운데 가장 낮은 것`],
  ['법강항마위 1','법이 백전백승','상시일기: 유념 ÷ (유념 + 무념 + 계문 범과)',y=>gR(win(y)),y=>{const C=yearC(y),b=bsumN(y);return `한 해 유념 ${C.u}번 · 무념 ${C.m}번 · 계문 범과 ${b}번 → ${C.u} ÷ ${C.u+C.m+b} = <b>${pc(win(y))}</b><br><span class="muted">조항이 '백전백승'이므로 이긴 비율 자체가 실행 정도입니다. 계문을 범한 것은 마가 이긴 것이므로 진 번수에 더합니다(30계문 + 허위·편심·아상).</span>`}],
  ['법강항마위 2','경전 해석, 대소유무에 걸림 없음','당연등급 지혜(걸림 없이 안다)·상시응용주의사항 4조',y=>gR(know(y,10)),y=>knowWhy(y,10)],
  ['법강항마위 3','생로병사에 해탈','상시일기·교화단 보고·신분검사로 판단할 수 없음',()=>'—'],
@@ -1259,7 +1271,7 @@ function vDaily(){
 return `<div class="dhd"><div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button type="button" class="dhk" data-cpopen="1" style="margin:0;padding:4px 8px 4px 0;background:none;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px" title="다른 날 고르기">원기 ${WK(dates[i].getFullYear())}년 ${md(i)} ${WD[dates[i].getDay()]}요일 <span style="font-size:12px;opacity:.6">▾</span></button></div><h2 class="dht">${title}</h2>${isTd?'':`<div class="dbrow">${badge}${goTd}</div>`}<p class="lead">${wrote(i)?`${i===TD?'오늘':'이날'} 마음밭에 씨앗 하나를 심었습니다.<span>날마다 남긴 한 줄이 모여 매월 점검표와 한 해 신분검사의 바탕이 됩니다.</span>`:`${i===TD?'아직 오늘 일기를 적기 전입니다.':'이날은 적은 일기가 없습니다.'}<span>${i===TD?'오늘':'이날'} 마음밭에 첫 씨앗을 심어 보세요.</span>`}</p>${introHTML()}</div><span class="dhb"><button type="button" class="rqgo" data-cfg="1" aria-expanded="${CFG}">⚙ 내 일기장 설정</button></span></div> ${CFG?cfgHTML():''}${(()=>{const d=dates[i],py=YRS.indexOf(d.getFullYear()-1),sd=py>=0&&d.getMonth()===0?SELF[py].hv?.seed:null,l=hvSeedTxt(sd);return l.length?`<div class="bpday sdy"><b aria-hidden="true">${symSvg('daily')}</b><span><strong>올해 심은 씨앗</strong> · ${l.map(esc).join(' · ')}</span></div>`:''})()}${DH(i)?`<div class="bpday dhday"><b>○</b><span>${i===TD?'오늘은':'이날은'} <strong>단회 날</strong>이에요. 이달 점검표와 한 달 일기를 챙겨 가요.</span></div>`:''}${dates[i].getDay()===YD()?`<div class="bpday"><b>○</b><span>${i===TD?'오늘은':'이날은'} <strong>법회 가는 날</strong>이에요. 모든 일을 미리 처결해 두고, 교당에서는 공부에만 전심해요.</span></div>`:''}${roHTML(i)}<div class="${i<TD-1?'ro':''}">${S('yumu')?ymHTML(i)+ymFab(i):''}${l1HTML(i)}</div>${pickHTML(i)}${wkHTML(i)}<div class="lnk2 dsec"><a href="#hist">지난 일기 보기<span aria-hidden="true">›</span></a><a href="#share">이달의 일기 함께 읽기<span aria-hidden="true">›</span></a></div><p class="svmini"><span id="svmini">${SVAT?'✓ 저장됨 · '+svHM(SVAT):'아직 저장 전'}</span> · 적는 대로 자동으로 저장됩니다 <button type="button" class="lk" data-savenow="1">지금 저장</button></p> <div class="trace" id="trace" style="margin-top:28px">${traceHTML()}</div>`;}
   // 오늘의 일기(입구) → 상시일기 / 정기일기 화면
 const lockD=()=>document.body.classList.contains('dan')&&!OPEN?`<h2>매일 · 상시일기</h2><div class="flag">본인이 매일 일기 내용 공개에 동의하지 않아 단장 화면에서는 볼 수 없습니다. 달마다 낸 점검표는 매월 화면에서 봅니다.</div>`:'';
-const dbar=i=>`<div class="bar"><label for="dd">날짜</label><input type="date" id="dd" min="2026-01-01" max="2028-12-31" value="${ymd(dates[i])}"><span class="muted small">원기 ${WK(dates[i].getFullYear())}년</span><a class="rqgo" href="#cal" style="margin-left:auto;text-decoration:none">달력 보기</a></div>${roHTML(i)}`;
+const dbar=i=>`<div class="bar"><label for="dd">날짜</label><input type="date" id="dd" min="2026-01-01" max="2040-12-31" value="${ymd(dates[i])}"><span class="muted small">원기 ${WK(dates[i].getFullYear())}년</span><a class="rqgo" href="#cal" style="margin-left:auto;text-decoration:none">달력 보기</a></div>${roHTML(i)}`;
 const pickC=(h,m,t,d,s,c)=>`<a class="pc ${c}" href="#${h}"><span class="hd"><span class="pcm" aria-hidden="true">${m}</span><span style="flex:1"><b>${t}</b><small>${d}</small></span><span aria-hidden="true" style="font-size:22px">›</span></span><span class="pcs">${s}</span></a>`;
 // 지난 날: 어제까지는 고침, 그 전은 보기만 하고 덫붙이기만(덫붙인 날짜 표시)
 const pickHTML=i=>`<h3 class="mj dsec" style="font-size:22px;margin-bottom:2px">${i===TD?'오늘 더 적어 볼까요':'이날 더 살펴보기'}</h3><p class="small muted" style="margin:0">더 깊이 마음밭을 돌보고 싶다면 이어서 적어 보세요.</p><div class="pick">${pickC('sangsi','常','상시일기','날마다 · 유무념, 학습 상황, 계문',`유념 ${yu[i]} · 무념 ${mu[i]}`,'s')}${pickC('jeonggi','定','정기일기','더 깊이 · 작업 시간, 수입·지출, 처리건, 감각감상',JG[i]?.t?'오늘 적음':'아직 안 적음','j')}</div>`;
@@ -1637,7 +1649,7 @@ function ystep(y,C,S){
 }
 const how=k=>{const l=(LEDGER.find(x=>x[0]===LN[k])?.[3]||[]).filter(x=>k.endsWith('Prev')===x.includes('전년도'));return l.length?`<details class="ex"><summary>작성 방법</summary><ol>${l.map(x=>`<li>${x}</li>`).join('')}</ol></details>`:''};
 const hgR=y=>Math.min(1,hgN(y)/(vSum(y,3)||1));
-const hgN=y=>{let s=0;for(let m=0;m<12;m++)s+=+(SHEET(y,m).hg||0);return s};
+const hgN=y=>{let s=0;for(let m=0;m<12;m++)if(mIn(y,m))s+=+(SHEET(y,m).hg||0);return s};
 // 표1(최종 학력별 누계)·표2(졸업 후 1년) · 현행 사업성적 사정기준액(1갑=15만 원) 기준, 만 원
 const T1=[['취학 전',900,0],['초등',3060,360],['중학',4680,360],['고등',6840,540],['대학',10440,720],['석사',12600,900],['박사',18000,1080]];
 const SCV={};
@@ -1714,7 +1726,8 @@ function hvHTML(y){const S=SELF[y],h=S.hv,Y=WK(YRS[y]);
  <div class="bar"><button type="button" class="btn" data-hvimg="${y}">증서 이미지 만들기</button>${HVIMG?.y===y?`<a class="btn ghost" style="text-decoration:none" href="${HVIMG.url}" download="${HVIMG.name}">이미지 내려받기</a>`:''}</div>
  ${HVIMG?.y===y?`<img class="sheet-img hvimg" src="${HVIMG.url}" alt="원기 ${Y}년 수확 증서"><p class="small muted">내려받기가 안 되면 이미지를 길게 눌러 저장하세요. 단장께는 이 이미지를 보내 드리고, 확인 번호가 지금 앱의 번호와 같은지 견주어 보시면 됩니다.</p>`:''}
  ${hvIn()?'':'<p class="small muted">로그인하지 않고 쓰는 기록입니다. 증서에 "이 기기에만 저장된 기록"이 함께 적힙니다.</p>'}</section>`}
-const hvBarn=(cur)=>`<div class="hvbarn">${YRS.map((Y,y)=>{const h=SELF[y].hv;return `<button type="button" class="hvb${h?' on':''}${y===cur?' cur':''}" data-hvgo="${y}"${cur>=0?` aria-pressed="${y===cur}"`:''}><span class="hvi" aria-hidden="true">${symSvg('yearly')}</span><b>원기 ${WK(Y)}년</b><small>${h?'거둠 · '+h.code:'아직'}</small></button>`}).join('')}</div>`;
+const VY=()=>Array.from({length:Math.min(YRS.length,Math.max(3,yr(TD)+2))},(_,y)=>y); // 매년 탭에 보일 해: 올해와 다음 해까지
+const hvBarn=(cur,L)=>`<div class="hvbarn">${(L||VY()).map(y=>{const Y=YRS[y],h=SELF[y].hv;return `<button type="button" class="hvb${h?' on':''}${y===cur?' cur':''}" data-hvgo="${y}"${cur>=0?` aria-pressed="${y===cur}"`:''}><span class="hvi" aria-hidden="true">${symSvg('yearly')}</span><b>원기 ${WK(Y)}년</b><small>${h?'거둠 · '+h.code:'아직'}</small></button>`}).join('')}</div>`;
 function hvPng(y){const S=SELF[y],h=S.hv,sm=h.sm||hvSum(y),Y=WK(YRS[y]),cv=document.createElement('canvas'),W=720,H=1040;cv.width=W;cv.height=H;const g=cv.getContext('2d');
  const F=(z,w=400,s='"Noto Sans KR",sans-serif')=>g.font=`${w} ${z}px ${s}`,T=(t,x,yy,c='#1E2421',al='left')=>{g.fillStyle=c;g.textAlign=al;g.textBaseline='alphabetic';g.fillText(t,x,yy)};
  g.fillStyle='#FBF8F1';g.fillRect(0,0,W,H);g.strokeStyle='#D8C9A6';g.lineWidth=2;g.strokeRect(18,18,W-36,H-36);
@@ -1749,11 +1762,11 @@ document.querySelectorAll('#flow a').forEach(a=>a.insertAdjacentHTML('afterbegin
 document.addEventListener('change',e=>{const d=e.target.dataset;if(d?.hvs==null)return;const S=SELF[+d.hy];if(!S.hv)return;(S.hv.seed??={})[d.hvs]=e.target.value;if(HVIMG?.y===+d.hy){HVIMG.url=hvPng(+d.hy);keepScroll()}saveD()});
 function flags(){
  const out=[];
- YRS.forEach((Y,y)=>{
-  const C=yearC(y);
+ CYS().forEach(y=>{
+  const Y=YRS[y],C=yearC(y);
   K.forEach(([n],k)=>{const sg=fsug(k,C.c[k]),v=fin(y,k,C.c[k]);if(under(k,v,sg))out.push(`<b>일기 기록보다 적게 매김</b> — ${n} (원기 ${WK(Y)}년): 일기 ${C.c[k]}회, 일기 기준 '${(JUNG.has(k)?FJ:F)[sg]}'인데 본인은 '${(JUNG.has(k)?FJ:F)[v]}'`)});
-  DQ.forEach(q=>{const r=lk(y,q);if(r&&r.bad)out.push(`<b>당연등급이 기록과 어긋남</b> — 원기 ${WK(Y)}년: ${D[q.gi]}·${q.sub} ${SELF[y].dq[q.id]}점 / ${r.txt}`)});
-  {const[a0,b0]=span(y),w=wdays(a0,b0);if(w/(b0-a0)<.9)out.push(`<b>일기 기재 일수</b> — 원기 ${WK(Y)}년: ${w}일 / ${b0-a0}일 (${pc(w/(b0-a0))}). 범과가 적은 것이 실제인지, 적지 않아서인지 확인`)}
+  if(SJY(y))DQ.forEach(q=>{const r=lk(y,q);if(r&&r.bad)out.push(`<b>당연등급이 기록과 어긋남</b> — 원기 ${WK(Y)}년: ${D[q.gi]}·${q.sub} ${SELF[y].dq[q.id]}점 / ${r.txt}`)});
+  {const[a0,b0]=wspan(y),w=wdays(a0,b0);if(b0>a0&&w/(b0-a0)<.9)out.push(`<b>일기 기재 일수</b> — 원기 ${WK(Y)}년: ${w}일 / ${b0-a0}일 (${pc(w/(b0-a0))}). 범과가 적은 것이 실제인지, 적지 않아서인지 확인`)}
   const a=ROWS[5][3](y),b=ROWS[7][3](y),d='특갑을병'.indexOf(a)-'특갑을병'.indexOf(b);
   if(Math.abs(d)>=2)out.push(`<b>계문 칸과 법의 승 칸이 어긋남</b> — 원기 ${WK(Y)}년: 법마상전급 10계 ${a}, 반수 넘게 이긴 달 ${b}`);
  });
@@ -1761,7 +1774,7 @@ function flags(){
 }
 const WHY=new Set();
 const wbtn=id=>`<button type="button" class="whyb" data-why="${id}" aria-expanded="${WHY.has(id)}">반영 근거 ${WHY.has(id)?'▴':'▾'}</button>`;
-const wrow=(id,fn,cols)=>{if(!fn||!WHY.has(id))return '';const rx=/<br><span class="muted">([\s\S]*?)<\/span>$/;let note='';const ps=YRS.map((Y,y)=>{let t=fn(y);const m=t.match(rx);if(m){note=m[1];t=t.replace(rx,'')}return `<p><b>원기 ${WK(Y)}년</b> ${t}</p>`});return `<tr class="why"><td colspan="${cols}">${ps.join('')}${note?`<p class="muted">${note}</p>`:''}</td></tr>`};
+const wrow=(id,fn,cols)=>{if(!fn||!WHY.has(id))return '';const rx=/<br><span class="muted">([\s\S]*?)<\/span>$/;let note='';const ps=CYS().map(y=>{const Y=YRS[y];let t=fn(y);const m=t.match(rx);if(m){note=m[1];t=t.replace(rx,'')}return `<p><b>원기 ${WK(Y)}년</b> ${t}</p>`});return `<tr class="why"><td colspan="${cols}">${ps.join('')}${note?`<p class="muted">${note}</p>`:''}</td></tr>`};
 const iY=(y,n)=>D.indexOf(n), yi=(y,id)=>SELF[y].dq[id]/10;
 const DAEUI=[['신의·대사','7_1'],['심사결단·대사','16_1'],['수시변역·대사','18_1'],['공심·전체','2_1']], YH=['편심','아상','연고쟁투','한 입 두말'];
 const daeui=y=>DAEUI.reduce((a,[,id])=>a+yi(y,id),0)/DAEUI.length;
@@ -1769,13 +1782,16 @@ const yunghwa=y=>{const C=yearC(y),ks=YH.map(n=>K.findIndex(x=>x[0]===n)).filter
 const g2=x=>`<span class="g ${gR(x)}">${gR(x)}</span> <span class="small muted">${pc(x)}</span>`;
 const BASE=[
  ['법규준수','개발 과제: 무엇을 법규준수로 볼지 정한 뒤 연결',()=>'—',()=>`아직 매기지 않습니다.<br><span class="muted">후보: 단회 출석(MIS 결석현황), 월 점검표 제출 달수, 신분검사 제출 여부처럼 이미 있는 의무 이행 기록. 범위와 기준을 정한 뒤 연결합니다.</span>`,'개발 과제'],
- ['조석심고','월 점검표 심고·기도 평균 (고르지 않은 달은 일기에서 센 값)',y=>`<span class="g ${gG(yAvg(y,'pray'))}">${gG(yAvg(y,'pray'))}</span>`,y=>`12달 심고·기도 평균 ${GR[yAvg(y,'pray')]??'—'} (甲→특 · 乙→갑 · 丙→을 · 그 아래 병)`],
- ['염불·좌선·기도','월 점검표 상시응용 5조 평균 (고르지 않은 달은 일기에서 센 값)',y=>`<span class="g ${gG(yAvg(y,'j5'))}">${gG(yAvg(y,'j5'))}</span>`,y=>`12달 5조 평균 ${GR[yAvg(y,'j5')]??'—'} (甲→특 · 乙→갑 · 丙→을 · 그 아래 병)`],
+ ['조석심고','월 점검표 심고·기도 평균 (고르지 않은 달은 일기에서 센 값)',y=>`<span class="g ${gG(yAvg(y,'pray'))}">${gG(yAvg(y,'pray'))}</span>`,y=>`${mN(y)}달 심고·기도 평균 ${GR[yAvg(y,'pray')]??'—'} (甲→특 · 乙→갑 · 丙→을 · 그 아래 병)`],
+ ['염불·좌선·기도','월 점검표 상시응용 5조 평균 (고르지 않은 달은 일기에서 센 값)',y=>`<span class="g ${gG(yAvg(y,'j5'))}">${gG(yAvg(y,'j5'))}</span>`,y=>`${mN(y)}달 5조 평균 ${GR[yAvg(y,'j5')]??'—'} (甲→특 · 乙→갑 · 丙→을 · 그 아래 병)`],
  ['보은헌공','월 점검표: 법회 출석 중 헌공한 번수',y=>g2(hgR(y)),y=>`법회 출석 ${vSum(y,3)}번 중 헌공 ${hgN(y)}번 → <b>${pc(hgR(y))}</b><br><span class="muted">금액으로 견주지 않고, 법회 때마다 마음을 챙겼는지를 봅니다.</span>`,'검토안'],
- ['상시일기','상시일기 기재 일수',y=>{const[a,b]=span(y);return g2(wdays(a,b)/(b-a))},y=>{const[a,b]=span(y),w=wdays(a,b);return `${b-a}일 중 일기를 적은 날 ${w}일 → <b>${pc(w/(b-a))}</b><br><span class="muted">유념·무념·범과·첨·심계 가운데 하나라도 적은 날을 셉니다.</span>`}],
+ ['상시일기','상시일기 기재 일수',y=>{const[a,b]=wspan(y);return g2(wdays(a,b)/(b-a))},y=>{const[a,b]=wspan(y),w=wdays(a,b);return `${b-a}일 중 일기를 적은 날 ${w}일 → <b>${pc(w/(b-a))}</b><br><span class="muted">유념·무념·범과·첨·심계 가운데 하나라도 적은 날을 셉니다.</span>`}],
  ['연원지도','개발 과제: 연원이 되어 이끌고 지도한 교화',()=>'—',null,'개발 과제'],
  ['대의·융화','당연등급 대사 문항 + 부당등급 편심·아상·연고쟁투·한 입 두말',y=>g2((daeui(y)+yunghwa(y))/2),y=>`대의: ${DAEUI.map(([n,id])=>`${n} ${SELF[y].dq[id]}`).join(' · ')} → ${pc(daeui(y))}<br>융화: ${YH.map(n=>{const k=K.findIndex(x=>x[0]===n),C=yearC(y);return `${n} ${PT(k,fin(y,k,C.c[k]))}점`}).join(' · ')} → ${pc(yunghwa(y))} <span class="muted">(부당 점수: 따로 뗄 것 없다 2점=100%, 4점=75%, 6점=50%, 8점=25%, 못 떼었다 10점=0%)</span><br>둘의 평균 <b>${pc((daeui(y)+yunghwa(y))/2)}</b><br><span class="muted">대의는 '대의명분'이 원문 설명에 든 문항, 융화는 원문 해설에 대인관계·파당·다툼이 든 계문입니다.</span>`,'검토안'],
- ['법회 출석','월 점검표 교당내왕 법회 일수',y=>vSum(y,3)+'일',y=>`12달 법회 칸 합계 ${vSum(y,3)}일. 특갑을병 기준(연간 몇 번을 100%로 볼지)은 정해야 합니다.`]];
+ ['법회 출석','월 점검표 교당내왕 법회 일수',y=>vSum(y,3)+'일',y=>`${mN(y)}달 법회 칸 합계 ${vSum(y,3)}일. 특갑을병 기준(연간 몇 번을 100%로 볼지)은 정해야 합니다.`]];
+// 신분검사(당연등급 문항)에 기대는 칸은, 그 해 12월이 행정 기간 밖이면 그 해를 '—'로 두어 추천에서 뺌
+{const NEED=/know\(|daeui\(|avg\(|\bdv\(|\bjh\(|\bdoh\(|\byi\(|SELF\[|suji/,wr=(r,d,f)=>{if(typeof r[f]==='function'&&(/당연등급/.test(r[d])||NEED.test(r[f].toString())))[f,f+1].forEach(i=>{const g=r[i];if(typeof g==='function')r[i]=y=>SJY(y)?g(y):'—'})};
+ ROWS.forEach(r=>wr(r,2,3));BASE.forEach(r=>wr(r,1,2))}
 let CMP=false;
 // 조항 대조: 옆 창 대신 양식 칸 아래 말풍선로 엶니다
 const CO=new Set(),C1='예특 · 특신급 1 · 법마상전급 1',CX='예출 · 출가위 1~3',CKEY={0:C1,1:C1,5:C1,2:'특신급 2',3:'특신급 3',6:'법마상전급 2',7:'법마상전급 3',9:'법강항마위 1',10:'법강항마위 2',11:'법강항마위 3',12:CX,13:CX,14:CX,15:CX};
@@ -1822,27 +1838,27 @@ const GL=['특','갑','을','병'];
 // 추천 등급: 최근 해를 무겁게(111:112:113 = 20:30:50) 가중 평균한 점수(특40·갑30·을20·병10)에 가장 가까운 등급, 한가운데면 낮은 쪽
 const gOf=v=>{const m=String(v).match(/^(특|갑|을|병)$/)||String(v).match(/class="g (특|갑|을|병)"/);return m?m[1]:null};
 const RW=[.2,.3,.5];
-const recA=f=>{let s=0,w=0;YRS.forEach((_,y)=>{const g=gOf(f(y));if(g){s+=PTS[g]*RW[y];w+=RW[y]}});return w?s/w:null};
+const recA=f=>{let s=0,w=0;CYS().forEach((y,j)=>{const g=gOf(f(y));if(g){s+=PTS[g]*RW[j];w+=RW[j]}});return w?s/w:null};
 const recG=f=>{const a=recA(f);if(a==null)return null;let b='병';for(const g of ['을','갑','특'])if(PTS[g]-a<a-PTS[b]-1e-9||Math.abs(PTS[g]-a)<Math.abs(PTS[b]-a)-1e-9)b=g;return b}; // 가장 가까운 등급, 한가운데면 낮은 쪽
-const recTx=f=>{const r=recG(f);if(!r)return '';const parts=[];YRS.forEach((Y,y)=>{const g=gOf(f(y));if(g)parts.push(`${PTS[g]}×${RW[y]}`)});const a=Math.round(recA(f)*10)/10;return `<span class="rcb"><span class="rcx">추천 <b>${r}</b> · ${a}점</span><span class="rcf">${parts.join('+')}</span></span>`};
+const recTx=f=>{const r=recG(f);if(!r)return '';const parts=[];CYS().forEach((y,j)=>{const g=gOf(f(y));if(g)parts.push(`${PTS[g]}×${RW[j]}`)});const a=Math.round(recA(f)*10)/10;return `<span class="rcb"><span class="rcx">추천 <b>${r}</b> · ${a}점</span><span class="rcf">${parts.join('+')}</span></span>`};
 const SELFG={};
 // 기초조사서 칸마다 '산출 근거': 연동 기록 · 해마다 값과 실제 반영 비중 · 등급 구간
 const BSO=new Set(),BAND={특:'35점 초과',갑:'25점 초과 35점 이하',을:'15점 초과 25점 이하',병:'15점 이하'};
 const bsBtn=id=>`<button type="button" class="bsb" data-bs="${id}" aria-expanded="${BSO.has(id)}">산출 근거 ${BSO.has(id)?'▴':'▾'}</button>`;
-const bsBox=(id,src,f,w)=>{if(!BSO.has(id))return '';const ys=YRS.map((Y,y)=>({Y,y,g:gOf(f(y))})),use=ys.filter(x=>x.g),W=use.reduce((t,x)=>t+RW[x.y],0),tx=t=>String(t).replace(/<br>/g,' · ').replace(/<[^>]+>/g,'');
+const bsBox=(id,src,f,w)=>{if(!BSO.has(id))return '';const ys=CYS().map((y,j)=>({Y:YRS[y],y,j,g:gOf(f(y))})),use=ys.filter(x=>x.g),W=use.reduce((t,x)=>t+RW[x.j],0),tx=t=>String(t).replace(/<br>/g,' · ').replace(/<[^>]+>/g,'');
  const nt='<p class="bsn">이 값은 기록 기반의 참고용 추천이며, 최종 등급은 문답·감정을 거쳐 확정합니다.</p>';
  if(!use.length)return `<div class="bsx"><p class="bsh">① 연동된 기록</p><p>${src}</p><p>아직 값이 들어온 해가 없어 추천 등급을 내지 않았습니다.</p>${nt}</div>`;
- const a=Math.round(recA(f)*10)/10,r=recG(f),pw=y=>Math.round(RW[y]/W*100);
+ const a=Math.round(recA(f)*10)/10,r=recG(f),pw=j=>Math.round(RW[j]/W*100);
  return `<div class="bsx"><p class="bsh">① 연동된 기록</p><p>${src} · 해마다 1년차 20% · 2년차 30% · 3년차 50%로 반영(값이 없는 해는 빼고 나머지 비중을 다시 맞춤)</p>
- <p class="bsh">② 내 실제 수치</p><ul>${ys.map(({Y,y,g})=>`<li><b>${y+1}년차 · 원기 ${WK(Y)}년</b> ${g?`${g}(${PTS[g]}점) · 실제 반영 ${pw(y)}%`:'값 없음 · 반영 안 함'}${g&&typeof w==='function'?`<span class="bsw">${tx(w(y))}</span>`:''}</li>`).join('')}</ul>
- <p class="bsh">③ 추천한 까닭</p><p>${use.map(x=>`${PTS[x.g]}점×${pw(x.y)}%`).join(' + ')} = <b>${a}점</b> → ${BAND[r]} 구간이라 <b>${r}</b>을(를) 추천합니다.<span class="bsw">구간: 특 35점 초과 · 갑 25~35점 · 을 15~25점 · 병 15점 이하(경계값은 낮은 등급). 해마다의 등급은 실행 정도 특 90% · 갑 70% · 을 50% 이상 기준입니다.</span></p>${nt}</div>`};
+ <p class="bsh">② 내 실제 수치</p><ul>${ys.map(({Y,y,j,g})=>`<li><b>${j+1}년차 · 원기 ${WK(Y)}년</b> ${g?`${g}(${PTS[g]}점) · 실제 반영 ${pw(j)}%`:'값 없음 · 반영 안 함'}${g&&typeof w==='function'?`<span class="bsw">${tx(w(y))}</span>`:''}</li>`).join('')}</ul>
+ <p class="bsh">③ 추천한 까닭</p><p>${use.map(x=>`${PTS[x.g]}점×${pw(x.j)}%`).join(' + ')} = <b>${a}점</b> → ${BAND[r]} 구간이라 <b>${r}</b>을(를) 추천합니다.<span class="bsw">구간: 특 35점 초과 · 갑 25~35점 · 을 15~25점 · 병 15점 이하(경계값은 낮은 등급). 해마다의 등급은 실행 정도 특 90% · 갑 70% · 을 50% 이상 기준입니다.</span></p>${nt}</div>`};
 const kName=k=>typeof k==='number'?ROWS[k][0]:k.slice(1);
 const kRec=k=>{if(typeof k==='number')return NOX(k)?null:recG(y=>ROWS[k][3](y));const b=BASE.find(x=>x[0]===k.slice(1));return b&&b[2](0)!=='—'?recG(b[2]):null};
 const selfDiff=k=>SELFG[k]&&SELFG[k]!==kRec(k);
 const selfNote=k=>{const r=kRec(k),s=SELFG[k];return r?`추천 ${r} → 본인 ${s}${PTS[s]>PTS[r]?' (추천보다 높게)':' (추천보다 낮게)'}`:`${typeof k==='number'?'기록으로 판단할 수 없는 칸':'아직 연동하지 않은 칸(개발 과제)'} → 본인 ${s}`};
 const selfFlags=()=>Object.keys(SELFG).map(k=>/^\d+$/.test(k)?+k:k).filter(selfDiff).map(k=>`<b>단장과 문답·감정 필요</b> — ${kName(k)}: ${selfNote(k)}`);
 const marks=(k,r)=>`<span class="mk">${GL.map(g=>`<button type="button" class="jm${JUDGE[k]===g?' on':''}${r===g?' rec':''}${SELFG[k]===g?' mine':''}" data-jm="${k}" data-g="${g}" aria-pressed="${JUDGE[k]===g}" aria-label="${g}">${g}</button>`).join('<i>.</i>')}</span>`;
-const refY=f=>`<span class="rfb"><span class="rfh">참고</span>${YRS.map((Y,y)=>`<span class="rfc">${WK(Y)} ${f(y)}</span>`).join('')}${recTx(f)}</span>`;
+const refY=f=>`<span class="rfb"><span class="rfh">참고</span>${CYS().map(y=>`<span class="rfc">${WK(YRS[y])} ${f(y)}</span>`).join('')}${recTx(f)}</span>`;
 const gg=g=>g==='—'?'—':`<span class="g ${g}">${g}</span>`;
 const TAGO=new Set();
 const TAGR={'법규준수':['t5'],'연원지도':['t6'],'대의·융화':['t7','n4'],'보은헌공':['n6','o4']};
@@ -1910,15 +1926,31 @@ function formPng(){
   const d=new Date();F(15);T(`원기 ${WK(d.getFullYear())}년 ${d.getMonth()+1}월 ${d.getDate()}일`,R,Y+10,'right');T('각 단장                    (인)',R,Y+56,'right');Y+=100;
   F(12);g.fillStyle='#555';T('＊본 사항은 원불교종합정보시스템의 공부성적관리에 적용됩니다.',W/2,Y);return Y+30};
  const H=draw(2400);draw(H);return cv.toDataURL('image/png')}
+// 3년 탭 맨 위: 이번 사정의 대상 해와 행정 기간, 설정(사정 연도·기간은 내 정보에 저장)
+const CYN=(i,f,v)=>{const L=CYC().map(c=>({...c,f:[...c.f],t:[...c.t]})),c=L[i];if(!c)return;const n=Math.round(+v);if(f==='g')c.g=v?1:0;else if(f==='sa'){if(n<114||n>126)return;c.sa=n}else{const[k,j]=f==='fy'?['f',0]:f==='fm'?['f',1]:f==='ty'?['t',0]:['t',1];if(j?n<1||n>12:n<111||n>125)return;c[k][j]=n}if(c.f[0]*12+c.f[1]>c.t[0]*12+c.t[1])return;PROFILE.cy=L;saveP()};
+document.addEventListener('change',e=>{const t=e.target,f=t.dataset?.cyf;if(!f)return;const[i,k]=f.split(':');CYN(+i,k,k==='g'?t.checked:t.value);keepScroll()});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-cyi],[data-cyadd],[data-cydel]');if(!t)return;const d=t.dataset;if(d.cyi!=null)CYI=+d.cyi;else if(d.cyadd!=null){const L=CYC().map(c=>({...c,f:[...c.f],t:[...c.t]})),sa=Math.min(126,L[L.length-1].sa+3);L.push({sa,g:1,f:[sa-3,4],t:[sa-1,7]});PROFILE.cy=L;saveP();CYI=null}else{const L=CYC().filter((_,i)=>i!==+d.cydel);PROFILE.cy=L;saveP();CYI=null}keepScroll()});
+function cyHTML(){
+ const L=CYC(),i=CYX(),c=L[i],ys=CYS(),yn=ys.map(y=>WK(YRS[y])),nt=[];
+ if(c.f[1]>1)nt.push(`${c.f[0]}년은 ${c.f[1]}월부터`);if(c.t[1]<12)nt.push(`${c.t[0]}년은 ${c.t[1]}월까지`);
+ const sj=ys.filter(SJY).map(y=>WK(YRS[y])),out=ys.filter(y=>!SJY(y)).map(y=>WK(YRS[y]));
+ const inp=(k,v,mn,mx)=>`<input type="number" inputmode="numeric" min="${mn}" max="${mx}" value="${v}" data-cyf="${'IDX'}:${k}">`;
+ return `<div class="cyg" id="t-cy"><b>원기 ${c.sa}년 법위사정${c.g?' (가안)':''}</b> · 원기 ${yn[0]}~${yn[2]}년${nt.length?` <span class="small muted">(${nt.join(' · ')})</span>`:''}
+ <div class="small muted">행정 기간 원기 ${c.f[0]}년 ${c.f[1]}월 ~ ${c.t[0]}년 ${c.t[1]}월 · 이 기간 밖의 기록은 일기·월·연 탭에는 그대로 있고, 이 탭의 계산에서만 뺍니다. 신분검사는 ${sj.length?`원기 ${sj.join('·')}년 것`:'해당 없음'}만 셉니다${out.length?` (원기 ${out.join('·')}년 12월은 기간 밖)`:''}.</div>
+ ${L.length>1?`<div class="cyc">${L.map((x,j)=>`<button type="button" data-cyi="${j}" aria-pressed="${j===i}">${x.sa}년 사정${x.g?' · 가안':''}</button>`).join('')}</div>`:''}
+ <details class="more" data-mo="cyset" ${MO.has('cyset')?'open':''}><summary>사정 설정 · 연도와 행정 기간 바꾸기</summary>
+ <p class="small muted" style="margin:6px 0">사정 연도를 정하면 그 앞 세 해가 대상이 되고(예: 115년 사정 → 112·113·114년, 반영 20·30·50%), 행정 기간이 그 해들의 시작과 끝을 자릅니다. 내 정보와 함께 저장되어 다른 기기에서도 이어집니다.</p>
+ ${L.map((x,j)=>`<div class="cyr"><b>${x.sa}년 사정</b>사정 연도 원기 ${inp('sa',x.sa,114,126).replace('IDX',j)}년 · 행정 기간 ${inp('fy',x.f[0],111,125).replace('IDX',j)}년 ${inp('fm',x.f[1],1,12).replace('IDX',j)}월 ~ ${inp('ty',x.t[0],111,125).replace('IDX',j)}년 ${inp('tm',x.t[1],1,12).replace('IDX',j)}월 <label><input type="checkbox" data-cyf="${j}:g" ${x.g?'checked':''}> 가안</label>${L.length>1?`<button type="button" class="btn ghost" data-cydel="${j}">지우기</button>`:''}</div>`).join('')}
+ <div class="cyr"><button type="button" class="btn ghost" data-cyadd="1">다음 사정 주기 추가</button></div></details></div>`}
 function vThree(){
  const fl=selfFlags().concat(flags()),grade=g=>g==='—'?'—':`<span class="g ${g}">${g}</span>`;
  const sum=(ids)=>ids.reduce((a,i)=>a+(PTS[JUDGE[i]]||0),0), all=ids=>ids.every(i=>JUDGE[i]);
  const groups=[['특신급',[1,2,3],0],['법마상전급',[5,6,7],4],['법강항마위',[9,10,11],8]];
- return `<h2>3년 · 법위사정</h2><p class="lead" id="t-lead">세 해 동안 거둔 것을 곳간에 갈무리하는 자리입니다.<span>신분검사 세 번과 3년치 일기가 기초조사서 칸 순서로 모이고, 특·갑·을·병은 단장이 문답 뒤에 매깁니다.</span></p><p class="small muted" style="margin:4px 0 6px">해마다 거둔 수확 증서가 법위사정의 바탕이 됩니다. 누르면 그해 증서로 갑니다.</p>${hvBarn(-1)}<div class="promo"><b>교도 법위 기초 조사서, 여기서 작성하세요</b><p>아래 양식에 참고값과 추천 등급이 미리 채워져 있습니다. 칸마다 등급을 누르고 의견을 적은 뒤 <b>기초조사서 이미지로 만들기</b>를 누르면, 등급만 남긴 제출용 이미지를 내려받을 수 있습니다. 연동되지 않는 칸은 출력해서 손으로 적으면 됩니다.</p><button type="button" class="btn" data-goform="1">기초조사서 작성하러 가기 ↓</button></div>
+ return `<h2>3년 · 법위사정</h2><p class="lead" id="t-lead">세 해 동안 거둔 것을 곳간에 갈무리하는 자리입니다.<span>신분검사 세 번과 3년치 일기가 기초조사서 칸 순서로 모이고, 특·갑·을·병은 단장이 문답 뒤에 매깁니다.</span></p>${cyHTML()}<p class="small muted" style="margin:4px 0 6px">해마다 거둔 수확 증서가 법위사정의 바탕이 됩니다. 누르면 그해 증서로 갑니다.</p>${hvBarn(-1,CYS())}<div class="promo"><b>교도 법위 기초 조사서, 여기서 작성하세요</b><p>아래 양식에 참고값과 추천 등급이 미리 채워져 있습니다. 칸마다 등급을 누르고 의견을 적은 뒤 <b>기초조사서 이미지로 만들기</b>를 누르면, 등급만 남긴 제출용 이미지를 내려받을 수 있습니다. 연동되지 않는 칸은 출력해서 손으로 적으면 됩니다.</p><button type="button" class="btn" data-goform="1">기초조사서 작성하러 가기 ↓</button></div>
  <div class="hrow" style="align-items:flex-start"><p class="small muted" style="margin:0;flex:1;min-width:240px"><b style="color:#1f6f5c">초록</b> 추천 등급 · <b style="color:#1d3a8a">진한 파랑</b> 본인이 고른 등급(추천과 다르면 '문답·감정 필요') · <b style="color:#b3261e">빨간 동그라미</b> 단장 판정(단장 화면에서 누름)<span class="rsx"><br>평균이 두 등급 한가운데면 낮은 쪽을 추천합니다. '반영 근거'를 누르면 계산 과정이 펼쳐집니다.</span></p><button type="button" class="btn ghost" data-cmp="1">${CO.size?'조항 대조 모두 접기':'조항 대조 모두 펼치기'}</button></div>
  <div class="rbasis" role="note"><b>추천 등급은 이렇게 계산합니다</b><ul>
  <li><b>쓰는 자료</b> 3년간의 상시일기(유념·무념·계문 범과), 월 점검표, 신분검사(당연등급·부당등급) 기록</li>
- <li><b>연도별 반영 비율</b> ${YRS.map((Y,y)=>`${y+1}년차(원기 ${WK(Y)}년) ${Math.round(RW[y]*100)}%`).join(' · ')}. 최근 해를 무겁게 가중 평균(특 40 · 갑 30 · 을 20 · 병 10점)해 가장 가까운 등급을 추천합니다.</li>
+ <li><b>연도별 반영 비율</b> ${CYS().map((y,j)=>`${j+1}년차(원기 ${WK(YRS[y])}년) ${Math.round(RW[j]*100)}%`).join(' · ')}. 최근 해를 무겁게 가중 평균(특 40 · 갑 30 · 을 20 · 병 10점)해 가장 가까운 등급을 추천합니다.</li>
  <li><b>참고용입니다</b> 추천 값은 정확한 판정이 아닙니다. 기초조사서를 작성할 때와 단장 문답 때 <b>참고 데이터로만</b> 활용하세요. 등급은 본인이 고르고, 단장이 문답 뒤에 매깁니다.</li></ul></div>
  ${formHTML()}
  <div class="bar" style="margin-top:6px"><button type="button" class="btn" id="b-form">기초조사서 이미지로 만들기</button><button type="button" class="btn" id="b-fdl" hidden>이미지 내려받기</button><button type="button" class="btn ghost" onclick="window.print()">PDF로 저장 / 인쇄</button><span class="small" id="fdl-msg" role="status"></span></div>
@@ -2262,7 +2294,7 @@ const svShow=(t,ok=true)=>{const e=document.getElementById('svst');if(e){e.textC
 function saveD(){clearTimeout(SVT);try{const B={v:1,z:1,a:DA,o:DO,x:SELF.map(S=>({dq:S.dq,bu:S.bu,self:S.self,suji:S.suji,scene:[...S.scene],hv:S.hv})),op:OPIN},old=(()=>{try{const o=JSON.parse(localStorage.getItem(DK)||'null');if(o)delete o.at;return JSON.stringify(o)}catch(e){return''}})();if(old!==JSON.stringify(B))localStorage.setItem(DK,JSON.stringify({...B,at:Date.now()}));SVAT=Date.now();svShow('저장됨 · '+svHM(SVAT));return true}catch(e){svShow('저장하지 못했습니다',false);return false}}
 const svSoon=()=>{clearTimeout(SVT);svShow('저장 중…');SVT=setTimeout(saveD,700)};
 function svBar(){return `<div class="svbar"><button type="button" class="btn" data-savenow="1">오늘 일기 저장</button><span class="small muted" id="svmsg">적는 대로 자동으로 저장됩니다. 로그인하면 서버에도 저장됩니다.</span></div>`}
-try{const s=JSON.parse(localStorage.getItem(DK)||'null');if(s?.v===1){if(s.z)for(const[k,a]of Object.entries(DA)){const x=s.a?.[k];if(Array.isArray(x)&&(k==='CH'||k==='SIM'||k==='SIMK'||x.length===a.length))a.splice(0,a.length,...x)}for(const[k,o]of Object.entries(DO)){if(!s.z&&k==='ST')continue;const x=s.o?.[k];if(x&&typeof x==='object'){for(const q of Object.keys(o))delete o[q];Object.assign(o,x)}}if(typeof s.op==='string')OPIN=s.op;if(Array.isArray(s.x))s.x.forEach((v,y)=>{const S=SELF[y];if(S&&v){Object.assign(S,v);S.scene=new Set(v.scene||[])}});SVAT=s.at}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(DK)||'null');if(s?.v===1){if(s.z)for(const[k,a]of Object.entries(DA)){const x=s.a?.[k];if(Array.isArray(x)&&(k==='CH'||k==='SIM'||k==='SIMK'||x.length<=a.length))a.splice(0,k==='CH'||k==='SIM'||k==='SIMK'?a.length:x.length,...x)}for(const[k,o]of Object.entries(DO)){if(!s.z&&k==='ST')continue;const x=s.o?.[k];if(x&&typeof x==='object'){for(const q of Object.keys(o))delete o[q];Object.assign(o,x)}}if(typeof s.op==='string')OPIN=s.op;if(Array.isArray(s.x))s.x.forEach((v,y)=>{const S=SELF[y];if(S&&v){Object.assign(S,v);S.scene=new Set(v.scene||[])}});SVAT=s.at}}catch(e){}
 // 오늘 한 줄 여러 건: 예전 한 칸(L1)을 첫 줄로 옮김(한 번만). L1은 대표 줄 사본으로 계속 둠(예전 화면·집계용)
 try{if(localStorage.getItem('ml-kmshare')==='1'){KM._s=1;localStorage.removeItem('ml-kmshare')}}catch(e){}// 잠깐 기기에만 두었던 설정을 옮김
 if(!L1S._m){for(const[i,t]of Object.entries(L1))if(String(t||'').trim()&&!L1S[i])L1S[i]=[{t:String(t).trim()}];L1S._m=1}
