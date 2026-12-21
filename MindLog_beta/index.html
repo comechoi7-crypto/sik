@@ -352,7 +352,7 @@ main h2{font-size:clamp(26px,4vw,34px);margin-bottom:6px}#view>h2:first-child{ma
 .stp{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;padding:0}
 .mt th,.mt td{text-align:center;padding:5px 4px;font-size:14px}.mt td:first-child,.mt th:first-child{text-align:left;white-space:nowrap}
 .ybox{border:1.5px solid var(--line);border-radius:20px;overflow:hidden;margin-top:8px}
-.ytab{display:flex;gap:6px;padding:10px 12px 0;background:var(--sun)}
+.ybox{scroll-margin-top:72px}.ytab{display:flex;gap:6px;padding:10px 12px 0;background:var(--sun)}
 .ytab button{flex:1 1 0;min-width:0;white-space:nowrap;font-size:15px;border:0;border-radius:12px 12px 0 0;padding:10px 4px;min-height:44px;background:rgba(255,255,255,.18);color:#fff;font-weight:700;cursor:pointer}
 .ytab button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
 .ychips{position:relative;scroll-behavior:smooth;display:flex;gap:6px;overflow-x:auto;padding:12px;border-bottom:1px solid var(--line)}
@@ -1515,7 +1515,7 @@ const rateChart=y=>{const r=Array.from({length:12},(_,j)=>count(...mr(y,j)).rate
 const hvBand=y=>{const h=SELF[y].hv,Y=WK(YRS[y]),sv=ysv(y),n=DQ.filter(q=>SELF[y].dq[q.id]==null).length,[at,t,sm]=h?['data-hvshow="1"',`원기 ${Y}년 수확 증서`,`거둠 · 확인 번호 ${h.code} · 누르면 증서 이미지가 열립니다`]:sv?[`data-hv="${y}"`,`원기 ${Y}년 수확 증서 만들기`,'신분검사 저장됨 · 누르면 증서를 만듭니다']:['data-ysave="1"','신분검사 저장',n?`빈 문항 ${n}곳 · 나중에 채워 다시 저장해도 됩니다`:'저장하면 흩어진 볏단이 묶입니다'];return `<button type="button" class="wkbtn soft" ${at}><span><b>${t}</b><small>${sm} · 열매 ${mFrN(y)}알</small></span><span aria-hidden="true">›</span></button>`};
 const hvNm=y=>[`수확증서_원기${WK(YRS[y])}년`,PROFILE.name].filter(Boolean).map(v=>v.replace(/[^\p{L}\p{N} ._-]/gu,'').trim()).join('_')+'.png';
 async function hvDlg(y){try{await document.fonts?.ready}catch(e){}if(!SELF[y].hv)return;HVIMG={y,url:hvPng(y),name:hvNm(y)};$('#hvdb').innerHTML=`<div class="bar"><a class="btn" style="text-decoration:none" href="${HVIMG.url}" download="${HVIMG.name}">증서 이미지 내려받기</a></div><img class="sheet-img hvimg" src="${HVIMG.url}" alt="원기 ${WK(YRS[y])}년 수확 증서"><p class="small muted">내려받기가 안 되면 이미지를 길게 눌러 저장하세요. 단장께는 이 이미지를 보내 드리고, 확인 번호가 지금 앱의 번호와 같은지 견주어 보시면 됩니다.</p>`}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-ysave],[data-gsave],[data-gshow],[data-hvshow]');if(!a)return;if(a.dataset.ysave!=null)SHEETS['sv'+year]={at:Date.now()};else if(a.dataset.gsave!=null){SHEETS.gicho={at:Date.now()};DLG='gcd'}else DLG=a.dataset.gshow!=null?'gcd':'hvd';saveD();keepScroll()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ysave],[data-gsave],[data-gshow],[data-hvshow]');if(!a)return;if(a.dataset.ysave!=null)SHEETS['sv'+year]={at:Date.now()};else if(a.dataset.gsave!=null){SHEETS.gicho={at:Date.now()};DLG='gcd'}else{DLG=a.dataset.gshow!=null?'gcd':'hvd';if(DLG==='hvd')hvRefresh(year)}saveD();keepScroll()});
 document.addEventListener('change',e=>{if(e.target.dataset?.mseed==null)return;const{y,m}=month;SHEET(y,m).seed=e.target.value.trim();svSoon()});
 document.addEventListener('click',e=>{const k=e.target.closest('[data-mkye]');if(k){const d=document.querySelector('details[data-mo="mkye"]');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}return}const gf=e.target.closest('[data-mgofirst]');if(gf){const id=mBlank(month.y,month.m)[0]?.[1],el=id&&document.getElementById(id);if(el){el.closest('details')?.setAttribute('open','');el.scrollIntoView({block:'center'});el.focus({preventScroll:true})}return}const sv=e.target.closest('[data-msave]');if(sv){const{y,m}=month;SHEET(y,m).done=Date.now();saveD();keepScroll();setTimeout(()=>{document.getElementById('mcard')?.scrollIntoView({behavior:'smooth',block:'start'});const b=document.querySelector('.wkbtn.soft');b?.classList.add('fruit');setTimeout(()=>b?.classList.remove('fruit'),2000)},80);return}
 const g=e.target.closest('[data-mgo]');if(g){month.y=year;month.m=+g.dataset.mgo;location.hash='monthly';return}});
@@ -1814,16 +1814,17 @@ const hvSeedTxt=sd=>[sd?.a&&`조목 · ${sd.a}`,sd?.b&&`조목 · ${sd.b}`,sd?.k
 let HVIMG=null;const hvIn=()=>document.documentElement.dataset.ml==='in'; // 로그인해서 서버에 저장되는 기록인가
 function hvHTML(y){const S=SELF[y],h=S.hv,Y=WK(YRS[y]);
  if(!h)return `<section class="hvz" id="hvz"><div class="hvbg" aria-hidden="true">${symSvg('yearly')}</div><h3>원기 ${Y}년 농사 거두기</h3>${TD>=idx[`${YRS[y]}-12-01`]?'<p class="small" style="font-weight:700;margin:0 0 4px">수확할 때가 되었지만, 아직 갈무리 전입니다.</p>':''}<p class="small">신분검사(당연등급·부당등급·수지대조·자기평가)를 마치고 화면 아래 띠로 저장하면, 같은 띠에서 수확 증서를 만듭니다. 거둔 날짜·시각과 <b>확인 번호</b>가 찍힌 증서 이미지가 창으로 열리고, 이 이미지를 단장께 보내 드려 확인받습니다.</p></section>`;
- const cur=hvCode(y),ch=cur!==h.code,sd=h.seed||{},sm=hvSum(y);
+ const sd=h.seed||{},sm=hvSum(y);
  return `<section class="hvz" id="hvz"><div class="hvbg" aria-hidden="true">${symSvg('yearly')}</div><h3>원기 ${Y}년 수확 증서</h3>
  <p class="small">거둔 날 <b>${hvAt(h.at)}</b> · 확인 번호 <b class="hvc">${h.code}</b>${h.first?` <span class="muted">(처음 거둔 날 ${hvAt(h.first.at)}, 번호 ${h.first.code})</span>`:''}</p>
- <p class="small">마음밭에서 맺은 열매 <b>${mFrN(y)}알</b> <span class="muted">점검표를 다 채운 달의 수입니다. 기록일 뿐, 거두는 조건은 아닙니다.</span></p> ${ch?`<div class="flag">거둔 뒤에 신분검사 값이 바뀌었습니다. 지금 값으로는 확인 번호가 <b class="hvc">${cur}</b>입니다. 증서를 새로 내려면 다시 거두세요. <button type="button" class="btn ghost" data-hv="${y}">다시 거두기</button></div>`:''}
+ <p class="small">마음밭에서 맺은 열매 <b>${mFrN(y)}알</b> <span class="muted">점검표를 다 채운 달의 수입니다. 기록일 뿐, 거두는 조건은 아닙니다.</span></p>
  <div class="hvsd"><p class="small" style="margin:0 0 6px"><b>내년에 심을 씨앗</b> <span class="muted">증서에 들어가고, 새해 첫 달 오늘의 일기 맨 위에 뜹니다</span></p>
  <div class="hvsg"><label class="small">조목 하나<input class="stx" data-hvs="a" data-hy="${y}" value="${esc(sd.a??(CH[0]||''))}" placeholder="예: 말하기 전에 한 번 멈추기"></label><label class="small">조목 둘<input class="stx" data-hvs="b" data-hy="${y}" value="${esc(sd.b??(CH[1]||''))}" placeholder="예: 아침 좌선"></label><label class="small">고쳐 갈 계문<select data-hvs="k" data-hy="${y}"><option value="">고르기</option>${K.map(([n])=>`<option ${(sd.k??sm.top[0]?.[0])===n?'selected':''}>${n}</option>`).join('')}</select></label></div></div>
- <p class="small muted">증서 이미지는 아래 띠 '수확 증서'를 누르면 창으로 열립니다. 씨앗을 고치면 이미지에도 바로 담깁니다.</p>
+ <p class="small muted">증서 이미지는 아래 띠 '수확 증서'를 누르면 창으로 열립니다. 누를 때마다 지금 값(신분검사·일기 요약·씨앗)으로 다시 그립니다.</p>
  ${hvIn()?'':'<p class="small muted">로그인하지 않고 쓰는 기록입니다. 증서에 "이 기기에만 저장된 기록"이 함께 적힙니다.</p>'}</section>`}
 const VY=()=>YRS.map((_,y)=>y); // 매년 탭: 111~125년 전부, 옆으로 밀어서 봄
 const hvBarn=(cur,L)=>`${L?'':'<div class="hvw"><button type="button" class="hva" data-hva="-1" aria-label="이전 해">‹</button>'}<div class="hvbarn${L?' fit':''}">${(L||VY()).map(y=>{const Y=YRS[y],h=SELF[y].hv;return `<button type="button" class="hvb${h?' on':''}${y===cur?' cur':''}" data-hvgo="${y}"${cur>=0?` aria-pressed="${y===cur}"`:''}><span class="hvi" aria-hidden="true">${symSvg('yearly')}</span><b>원기 ${WK(Y)}년</b><small>${h?'거둠 · '+h.code:'아직'}</small></button>`}).join('')}</div>${L?'':'<button type="button" class="hva" data-hva="1" aria-label="다음 해">›</button></div>'}`;
+function hvRefresh(y){const S=SELF[y],h=S.hv;if(!h)return;const c=hvCode(y);S.hv={...h,sm:hvSum(y)};if(c!==h.code)S.hv={...S.hv,at:Date.now(),code:c,first:h.first||{at:h.at,code:h.code}};HVIMG=null;saveD()}
 function hvPng(y){const S=SELF[y],h=S.hv,sm=h.sm||hvSum(y),Y=WK(YRS[y]),cv=document.createElement('canvas'),W=720,H=1040;cv.width=W;cv.height=H;const g=cv.getContext('2d');
  const F=(z,w=400,s='"Noto Sans KR",sans-serif')=>g.font=`${w} ${z}px ${s}`,T=(t,x,yy,c='#1E2421',al='left')=>{g.fillStyle=c;g.textAlign=al;g.textBaseline='alphabetic';g.fillText(t,x,yy)};
  g.fillStyle='#FBF8F1';g.fillRect(0,0,W,H);g.strokeStyle='#D8C9A6';g.lineWidth=2;g.strokeRect(18,18,W-36,H-36);
@@ -2318,8 +2319,8 @@ document.addEventListener('click',e=>{
  if(t.dataset.jm!=null){const k=/^\d+$/.test(t.dataset.jm)?+t.dataset.jm:t.dataset.jm,M=document.body.classList.contains('dan')?JUDGE:SELFG;M[k]===t.dataset.g?delete M[k]:M[k]=t.dataset.g;keepScroll();return}
  if(t.dataset.tagx){const c=t.dataset.tagx;TAGO.has(c)?TAGO.delete(c):TAGO.add(c);keepScroll();return}
    if(t.dataset.why){const k=t.dataset.why;WHY.has(k)?WHY.delete(k):WHY.add(k);keepScroll();return}
- if(t.dataset.yk){YS.k=t.dataset.yk;keepScroll();return}
- if(t.dataset.yp!=null){YS.pos[YS.k]=+t.dataset.yp;keepScroll();return}
+ if(t.dataset.yk){YS.k=t.dataset.yk;render();document.querySelector('.ybox')?.scrollIntoView();return}
+ if(t.dataset.yp!=null){YS.pos[YS.k]=+t.dataset.yp;render();document.querySelector('.ybox')?.scrollIntoView();return}
  if(t.dataset.yq!=null){SELF[year].dq[t.dataset.yq]=+t.dataset.v;keepScroll();return}
  if(t.dataset.yb!=null){SELF[year].bu[t.dataset.yb]=+t.dataset.v;keepScroll();return}
  if(t.dataset.skdel!=null){const j=SIMK.indexOf(+t.dataset.skdel);if(j>=0)SIMK.splice(j,1);keepScroll();return}  if(t.dataset.sdel!=null){const j=+t.dataset.sdel;SIM.splice(j,1);sb.forEach((a,i)=>sb[i]=a.filter(x=>x!==j).map(x=>x>j?x-1:x));keepScroll();return}
