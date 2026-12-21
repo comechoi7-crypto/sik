@@ -738,7 +738,7 @@ details.wkmore{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
 #svst{left:auto!important;right:12px}body[data-v=weekly] #svst{bottom:136px!important}
 @media(max-width:700px){#flow.bnav a{padding:0!important}#flow.bnav a .sym{width:16px;height:16px;margin-right:3px!important}#flow.bnav a b{font-size:14px!important;white-space:nowrap}}
 @media(max-width:360px){#flow.bnav a b{font-size:13px!important}}
-.wkbtn>span{white-space:nowrap}.wkbtn{flex-wrap:nowrap!important}
+.wkbtn>span{white-space:nowrap}.wkbtn{flex-wrap:nowrap!important}.wkbtn.soft{position:static;align-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none;text-align:left}.wkbtn.soft>span:first-child{display:flex;flex-direction:column;gap:2px;white-space:normal}.wkbtn.soft b{font-size:15px}.wkbtn.soft small{font-size:12px;opacity:.7}.wkbtn.soft>span:last-child{font-size:22px;opacity:.5}
 .wkl span{white-space:pre-line}.wkask{display:flex;gap:8px;margin-top:8px}.wkask .stx{margin:0;flex:1;min-width:0}.wkask .btn{flex:none}
 .hgx{position:relative}.hgxx{position:absolute;top:8px;right:8px;z-index:1;border:1px solid var(--line);background:var(--bg);color:var(--sub);border-radius:999px;font:inherit;font-size:12px;padding:3px 10px;cursor:pointer}
 details.wkfold{margin-top:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);padding:0 14px}
@@ -1540,7 +1540,7 @@ function vMonthly(){
  const share=D?`<p class="wkd1">유념 비율 <b class="hv">${pct(M.rate)}</b>${pm!=null?` (지난달 ${pct(pm)}, <b class="hv">${M.rate>pm?'올라감':M.rate<pm?'내려감':'지난달과 같음'}</b>)`:''} · 가장 잦은 계문 <b class="hv">${top?`${top[0]} ${top[1]}회`:'없음'}</b><br><span class="small muted">단장은 이 한 줄을 보고 문답감정의 실마리로 삼습니다.</span></p>`:'';
  return `<h2>매월 · 교화단회 점검</h2><p class="lead">${D?'이번 달 마음밭을 돌아보고, 함께 김을 매어 갑니다.<span>한 달 일기가 저절로 모이고, 교화단회에서 이 누계를 함께 보며 점검합니다.</span>':'이번 달 마음밭에 김을 맬 때입니다.<span>한 달을 돌아보며 점검표를 적으면, 제출용 점검표 이미지와 단회 발표 예문을 만들 수 있습니다.</span>'}</p>${nav}${dhP}
  ${sheetForm(y,m)}${flow}${kye}
- <button type="button" class="wkbtn" data-mdopen="1"><span>💬 나눌 것 · 이미지 · 예문</span><span>${D?`유념 ${pct(M.rate)} · 범과 ${bk} `:''}▴</span></button>
+ <button type="button" class="wkbtn soft" data-mdopen="1"><span><b>단회 제출·발표 준비</b><small>점검표 이미지 · 나눌 말 · 예문</small></span><span aria-hidden="true">›</span></button>
  <dialog id="mdd" class="wkd" aria-labelledby="mddt"><div class="wkdh"><b id="mddt">이달 단회에서 나눌 것</b><form method="dialog"><button class="btn ghost">닫기</button></form></div>
  ${share}<div class="bar"><button type="button" class="btn" id="b-sheet">제출용 점검표 이미지</button><button type="button" class="btn" id="b-dl" hidden>이미지 내려받기</button><button type="button" class="btn" id="b-pe">단회 발표 예문</button><span class="small muted" id="dl-msg"></span></div><div id="sheet-out"></div><div id="pe-out"></div></dialog>`;
 }
