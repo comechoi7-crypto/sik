@@ -2336,7 +2336,7 @@ document.addEventListener('click',e=>{
  if(t.id==='b-dl'){(async()=>{const msg=$('#dl-msg'),dl=await window.claude?.use?.('downloads');if(!dl){msg.textContent='이 화면에서는 내려받기를 쓸 수 없습니다. 아래 이미지를 길게 눌러 저장하세요.';return}
   const b=atob(LAST.url.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);
   try{await dl.save({filename:LAST.name,data:a});msg.textContent='저장했습니다.'}catch(err){msg.textContent=err?.code==='declined'?'저장을 취소했습니다.':'저장하지 못했습니다. 이미지를 길게 눌러 저장하세요.'}})();return}
- if(t.classList.contains('stp')){const i=t.parentNode.querySelector('input');i.value=Math.max(0,(+i.value||0)+ +t.dataset.d);i.dispatchEvent(new Event('change',{bubbles:true}));return}
+ if(t.classList.contains('stp')){const i=t.parentNode.querySelector('input');i.value=Math.max(0,(+i.value||0)+t.dataset.d*(/^(inc|exp|hc|hs)$/.test(i.dataset.stn)?1000:1));i.dispatchEvent(new Event('change',{bubbles:true}));return}
  if(t.dataset.role){document.body.classList.toggle('dan',t.dataset.role==='dan');document.querySelectorAll('[data-role]').forEach(b=>b.setAttribute('aria-pressed',b===t));const h=t.dataset.role==='dan'?'monthly':'daily';if(location.hash==='#'+h)render();else location.hash=h;return}
  if(t.dataset.k!=null){bum[day].push(+t.dataset.k);keepScroll();return}
  if(t.dataset.sm!=null){sb[day].push(+t.dataset.sm);keepScroll();return}
