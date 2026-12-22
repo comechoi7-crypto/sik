@@ -751,7 +751,7 @@ details.wkmore{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
 @media(max-width:360px){#flow.bnav a b{font-size:13px!important}}
 .wkbtn>span{white-space:nowrap}.wkbtn{flex-wrap:nowrap!important}.wkbtn.soft{align-items:center;background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--ink);border:1.5px solid color-mix(in srgb,var(--acc) 45%,transparent);box-shadow:0 4px 14px rgba(0,0,0,.15);text-align:left}.wkbtn.soft b{color:var(--acc)}.wkbtn.soft>span:first-child{display:flex;flex-direction:column;gap:2px;white-space:normal}.wkbtn.soft b{font-size:15px}.wkbtn.soft small{font-size:12px;opacity:.7}.wkbtn.soft>span:last-child{font-size:22px;opacity:.5}
 .mdbl{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 10%,var(--card))}.mdbc{display:flex;flex-wrap:wrap;gap:6px}.mdbc button{border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}.mdnote{margin:6px 0 4px;color:var(--acc)}
-.wkl span{white-space:pre-line}.wkask{display:flex;gap:8px;margin-top:8px}.wkask .stx{margin:0;flex:1;min-width:0}.wkask .btn{flex:none}
+.wkl span{white-space:pre-line}.wkl .wkdel{margin-left:auto;flex:none;width:36px;height:36px;border:0;background:none;color:var(--sub);font-size:20px;line-height:1;cursor:pointer}.wkask{display:flex;gap:8px;margin-top:8px}.wkask .stx{margin:0;flex:1;min-width:0}.wkask .btn{flex:none}
 .hgx{position:relative}.hgxx{position:absolute;top:8px;right:8px;z-index:1;border:1px solid var(--line);background:var(--bg);color:var(--sub);border-radius:999px;font:inherit;font-size:12px;padding:3px 10px;cursor:pointer}
 details.wkfold{margin-top:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);padding:0 14px}
 details.wkfold>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;font-size:14px;font-weight:700;color:var(--accent);cursor:pointer;list-style:none}
@@ -2116,9 +2116,9 @@ function vWeekly(){const[a,b]=wkR(),f=d=>`${d.getMonth()+1}월 ${d.getDate()}일
  const cut=x=>x.length>60?x.slice(0,60)+'…':x;
  // 2·3조: 감정·해오 받을 것 목록 — 받음 표시는 그 글을 적은 날의 감정(mdB)·해오(mdC) 칸에 저장
  const list=(k,items,empty)=>{const has=new Set(items.map(x=>x[0]));const old=days.filter(i=>ST[i]?.[k]&&!has.has(i)).map(i=>[i,'','그 밖에 받은 날']);const all=[...items,...old];
-  return all.length?all.map(([i,tag,x])=>`<label class="wkl"><input type="checkbox" data-wst="${k}" data-wi="${i}" ${ST[i]?.[k]?'checked':''} ${i>TD?'disabled':''}><span><em>${mdd(i)}${tag?' '+tag:''}</em>${esc(x)}${ST[i]?.[k]?'<i>받음</i>':''}</span></label>`).join(''):note(empty)};
+  return all.length?all.map(([i,tag,x,j])=>`<label class="wkl"><input type="checkbox" data-wst="${k}" data-wi="${i}" ${ST[i]?.[k]?'checked':''} ${i>TD?'disabled':''}><span><em>${mdd(i)}${tag?' '+tag:''}</em>${esc(x)}${ST[i]?.[k]?'<i>받음</i>':''}</span>${j===undefined?'':`<button type="button" class="wkdel" data-wkdel="${i}" data-j="${j}" aria-label="${mdd(i)} 여쭐 것 삭제">×</button>`}</label>`).join(''):note(empty)};
  const gam=days.map(i=>{const x=jgLine(i);return x&&[i,'',x]}).filter(Boolean);
- const hae=days.flatMap(i=>[String(ST[i]?.uiT||'').trim()&&[i,'의두',cut(ST[i].uiT.trim())],String(ST[i]?.mdT||'').trim()&&[i,'여쭐 것',ST[i].mdT.split('\n').map(x=>x.trim()).filter(Boolean).map(cut).join('\n')]].filter(Boolean));
+ const hae=days.flatMap(i=>[String(ST[i]?.uiT||'').trim()&&[i,'의두',cut(ST[i].uiT.trim())],...qLines(i).map((x,j)=>[i,'여쭐 것',cut(x),j])].filter(Boolean));
  const ws=yi; // 소득 반조는 예회 날 일기에 적음
  const oth=days.filter(i=>i!==ws&&String(ST[i]?.sdT||'').trim()).map(i=>`<li>${mdd(i)} ${esc(ST[i].sdT)}</li>`).join('');
  const yeOld=days.filter(i=>i!==yi&&ST[i]?.ye).map(i=>`${mdd(i)}(${DW[dates[i].getDay()]})`).join(', ');
@@ -2137,7 +2137,7 @@ function vWeekly(){const[a,b]=wkR(),f=d=>`${d.getMonth()+1}월 ${d.getDate()}일
  <div id="board" class="wkw"><div class="bd">${row('1조','문답','mdA','교당에서든 전화로든, 지낸 일을 문답한 날을 누릅니다. 날짜 밑 초록 줄은 일기를 적은 날입니다.')}
  ${st('🎒','오기 전 · 가져갈 것')}<div class="wkseg">
  ${tRow('2조','감정',note('이번 주 정기일기가 감정 받을 거리로 모입니다. 지도인께 감정 받았으면 표시합니다.')+list('mdB',gam,'이번 주 정기일기를 적으면 여기 모입니다.<br><a href="#jeonggi" style="color:var(--accent);font-weight:700">정기일기 적으러 가기 →</a>'),GQ[1])}
- ${tRow('3조','해오',note('이번 주 붙든 의두와 여쭐 것이 모입니다. 해오 얻었으면 표시합니다.')+list('mdC',hae,'상시응용 4조에 의두를 적거나, 아래에 여쭐 것을 적으면 여기 모입니다.')+`<div class="wkask"><input id="wkask" aria-label="여쭐 것" placeholder="여쭐 것이나 얻은 답을 한 줄로" class="stx"><button type="button" class="btn" data-wkask="${Math.min(TD,b-1)}">적기</button></div>${note(`${mdd(Math.min(TD,b-1))} 일기에 한 줄씩 쌓입니다. 고치거나 지우는 것은 그날 상시일기에서 합니다.`)}`,GQ[2])}</div>
+ ${tRow('3조','해오',note('이번 주 붙든 의두와 여쭐 것이 모입니다. 해오 얻었으면 표시합니다.')+list('mdC',hae,'상시응용 4조에 의두를 적거나, 아래에 여쭐 것을 적으면 여기 모입니다.')+`<div class="wkask"><input id="wkask" aria-label="여쭐 것" placeholder="여쭐 것이나 얻은 답을 한 줄로" class="stx"><button type="button" class="btn" data-wkask="${Math.min(TD,b-1)}">적기</button></div>${note(`${mdd(Math.min(TD,b-1))} 일기에 한 줄씩 쌓입니다. 여쭐 것은 ×로 지우면 상시일기에서도 지워집니다. 고치는 것과 의두는 그날 상시일기에서 합니다.`)}`,GQ[2])}</div>
  ${st('⛪',`교당에서 · ${yd} 법회`)}<div class="wkseg wkhall">
  ${tRow('5조','예회',note(`${DW[dates[yi].getDay()]}요일 법회 날 하루를 챙깁니다. 요일은 내 정보 설정에서 바꿉니다.${yi>TD?' 법회 날이 되면 누를 수 있습니다.':''}`)+`<div class="wky">${cell(yi,'ycj',`모든 일을 미리 처결함<small>${mdd(yi)}(${DW[dates[yi].getDay()]})</small>`)}${cell(yi,'ye',`예회 참석<small>${mdd(yi)}(${DW[dates[yi].getDay()]})</small>`)}</div>${yeOld?note('그 밖에 예회 참석으로 표시한 날: '+yeOld):''}`,GQ[4])}</div>
  ${st('🌱','돌아와서 · 가지고 갈 것')}<div class="wkseg">
@@ -2151,6 +2151,9 @@ function vWeekly(){const[a,b]=wkR(),f=d=>`${d.getMonth()+1}월 ${d.getDate()}일
  <details class="wkmore" data-mo="wkmore"><summary>한 주 자세히 · 잘 챙긴 것 · 살필 점 · 교당내왕 · 오늘 한 줄</summary>${dl}</details>
  <details class="wkfold" data-mo="wkfold"><summary><span>복사할 글 미리보기</span><button type="button" class="wkcp" data-wkcopy="1">정리 복사하기</button></summary>
  <div class="wksw"><pre class="wks" id="wks">${esc(sum)}</pre></div></details></dialog>`}
+const qLines=i=>String(ST[i]?.mdT||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const wkDel=(i,j)=>{const L=qLines(i);if(L[j]===undefined||!confirm(`이 여쭐 것을 지울까요?\n\n${L[j]}`))return;L.splice(j,1);ST[i].mdT=L.join('\n');saveD();keepScroll()};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-wkdel]');if(!t)return;e.preventDefault();wkDel(+t.dataset.wkdel,+t.dataset.j)});
 let WKD=0;const wkAsk=i=>{const x=$('#wkask'),v=x?.value.trim();if(!v)return;const t=ST[i]??={};t.mdT=(t.mdT?.trim()?t.mdT.trim()+'\n':'')+v;saveD();keepScroll()};
 document.addEventListener('keydown',e=>{if(e.target.id==='wkask'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();wkAsk(+$('[data-wkask]').dataset.wkask)}});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-wkask],[data-m1x]');if(!t)return;if(t.dataset.wkask)wkAsk(+t.dataset.wkask);else{delete M1[+t.dataset.m1x];keepScroll()}});
