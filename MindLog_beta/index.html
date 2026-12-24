@@ -1070,7 +1070,7 @@ const SIM=[];
 const SIMK=[30,31,32];
 const sb=dates.map(()=>[]);
 
-const JG={},L1={},L1S={},L1D={},KM={},ST={},AI={},M1={},TL={},MO=new Set();
+const SPT={},SWT={},JG={},L1={},L1S={},L1D={},KM={},ST={},AI={},M1={},TL={},MO=new Set();
 const AIP=`당신은 원불교 정기일기를 읽고 첫 감정을 돕는 연습 상대입니다. 단장의 감정을 대신하지 않습니다.
 아래 네 제목과 순서로, 모두 합쳐 400자 안팎의 따뜻하고 쉬운 한국어로 답하세요. 마크다운 기호는 쓰지 마세요.
 【공감】 쓴 사람의 마음과 상황을 먼저 알아주는 한두 문장.
@@ -1170,6 +1170,11 @@ const mN=y=>CLIP()?Math.max(1,[...Array(12).keys()].filter(m=>mIn(y,m)).length):
 const SJY=y=>mIn(y,11); // 그 해 12월이 기간 안이어야 그 해 신분검사를 셈
 const wspan=y=>{const s=span(y);if(!CLIP())return s;const ms=[...Array(12).keys()].filter(m=>mIn(y,m));return ms.length?[mr(y,ms[0])[0],mr(y,ms[ms.length-1])[1]]:[s[0],s[0]]};
 const YD=()=>PROFILE.yd!=null&&PROFILE.yd!==''?+PROFILE.yd:0; // 예회(법회) 요일, 기본 일요일
+// 요일을 바꿔도 지난 법회는 그대로: PROFILE.ydh=[[적용 시작 주 월요일, 요일]], 참석 기록이 있는 주는 기록한 날이 법회 날
+const ydAt=a=>{const w=isoD(dates[Math.max(0,a)]);let v=YD();for(const[f,y]of PROFILE.ydh||[])if(f<=w)v=y;return v};
+const bpRec=i=>!!(ST[i]?.ye||ST[i]?.ycj||String(ST[i]?.sdT||'').trim());
+const bpDay=a=>{const d=Array.from({length:7},(_,j)=>a+j).filter(k=>k>=0&&k<N),s=d.find(k=>dates[k].getDay()===ydAt(a));return s!=null&&bpRec(s)?s:d.find(bpRec)??s??d[0]};
+const ydSet=v=>{const old=YD(),a=TD-(dates[TD].getDay()+6)%7,i=bpDay(a),done=bpRec(i)||i<TD,from=isoD(dates[Math.max(0,a)+(done?7:0)]),h=(PROFILE.ydh||[['',old]]).filter(x=>x[0]<from);h.push([from,+v]);PROFILE.ydh=h;PROFILE.yd=v}
 const LVD=()=>PROFILE.lv!=null&&PROFILE.lv!==''?+PROFILE.lv:null;if(LVD()!=null)LVL=LVD(); // 내 급 기본값은 내 정보 설정, 계문 탭에서 바꾼 것은 그 자리에서만
 
 const SHEET=(y,m)=>SHEETS[y+'-'+m]??={g:{},v:[]};
@@ -1317,7 +1322,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('[data-cpopen],
   function vCal(){const L=lockD();if(L)return L;const d0=dates[day];CM??={y:d0.getFullYear(),m:d0.getMonth()};const{y,m}=CM,f0=new Date(y,m,1).getDay(),nd=new Date(y,m+1,0).getDate(),c=CSEL??day;let cells='',wd=0,jn=0;
  for(let k=0;k<f0;k++)cells+='<span></span>';
  for(let d=1;d<=nd;d++){const i=idx[`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`],has=i!=null&&i<=TD,g=has&&!!(L1[i]||'').trim(),s=has&&wrote(i),j=has&&!!JG[i]?.t;if(g||s||j)wd++;if(j)jn++;
-  const bp=(f0+d-1)%7===YD();cells+=`<button type="button" class="cd${i!=null&&i===c?' sel':''}${i===TD?' td':''}${bp?' bp'+(has&&ST[i]?.ye?' bpo':''):''}${i!=null&&DH(i)?' dh':''}" ${i!=null?`data-cal="${i}"`:'disabled'} aria-label="${m+1}월 ${d}일${g||s||j?' 일기 있음':''}"><span style="${(f0+d-1)%7===0&&has?'color:var(--warn)':''}">${d}</span>${has?plantSvg(i):'<span class="pl"></span>'}</button>`}
+  const bp=i!=null&&bpDay(wk0(i))===i;cells+=`<button type="button" class="cd${i!=null&&i===c?' sel':''}${i===TD?' td':''}${bp?' bp'+(has&&ST[i]?.ye?' bpo':''):''}${i!=null&&DH(i)?' dh':''}" ${i!=null?`data-cal="${i}"`:'disabled'} aria-label="${m+1}월 ${d}일${g||s||j?' 일기 있음':''}"><span style="${(f0+d-1)%7===0&&has?'color:var(--warn)':''}">${d}</span>${has?plantSvg(i):'<span class="pl"></span>'}</button>`}
   const inM=dates[c]&&dates[c].getFullYear()===y&&dates[c].getMonth()===m,l1=(L1[c]||'').trim(),j=JG[c],jt=j?.t,jtxt=j?.t?((j.m==='f'?j.fr:j.t==='c'?j.gyeong:j.al)||'').trim():'';
  return `<div class="hrow"><h2>일기 달력</h2><a class="rqgo" href="#hist" style="text-decoration:none">목록으로 보기</a></div>
  <div class="card2"><div class="hrow calnav" style="margin-bottom:6px"><button type="button" class="bmv" data-calm="-1" aria-label="지난달">‹</button><div style="text-align:center"><b style="font-size:20px;font-family:'Gowun Batang',serif">원기 ${WK(y)}년 ${m+1}월</b><div class="small muted">이번 달 씨앗 심은 날 ${wd}일 · 정기일기 ${jn}편</div></div><button type="button" class="bmv" data-calm="1" aria-label="다음달">›</button></div>
@@ -1474,9 +1479,13 @@ const l1ex=i=>{const d=dates[i];return '예) '+EX1[Math.floor((d-new Date(d.getF
 // 하루 식물: 그날 한 일 가짓수(한 줄·상시일기·정기일기·유무념·계문)로 자람, 교당내왕을 한 주면 꽃
 const KWET=['mdA','mdB','mdC','ip','ye','ycj'],wk0=i=>i-(dates[i].getDay()+6)%7;
 const wkWet=i=>{const a=wk0(i);for(let k=Math.max(0,a);k<Math.min(N,a+7);k++){const t=ST[k];if(t&&(KWET.some(x=>t[x])||String(t.sdT||'').trim()))return true}return false};
+// 물 준 시점까지 적은 날만 꽃: SPT=그 날을 처음 적은 때, SWT=교당내왕 항목을 새로 챙긴 때
+const wtMask=i=>KWET.reduce((m,x,j)=>m|(ST[i]?.[x]?1<<j:0),String(ST[i]?.sdT||'').trim()?64:0);
+const stamp=()=>{const first=!SPT._v,now=Date.now();for(let i=0;i<=TD&&i<N;i++){if(SPT[i]==null&&dayN(i)>0)SPT[i]=first?0:now;const m=wtMask(i),w=SWT[i];if(!m){if(w)delete SWT[i]}else if(!w||m&~w.m)SWT[i]={m,t:first?1:now};else w.m=m}SPT._v=1};
+const bloomed=i=>{if(!(dayN(i)>0))return false;const a=wk0(i);for(let k=Math.max(0,a);k<Math.min(N,a+7);k++)if(wtMask(k)&&(SPT[i]??0)<=(SWT[k]?.t??1))return true;return false};
 const dayN=i=>{const t=ST[i]||{},j=JG[i]||{};return (String(L1[i]||'').trim()?1:0)+(Object.entries(t).some(([k,v])=>v&&k!=='kyeOk'&&k!=='yuX'&&k!=='muX')?1:0)+((j.gyeong||j.al||j.fr||'').trim()?1:0)+((yu[i]||0)+(mu[i]||0)+cy[i][0]+cy[i][1]+cm[i][0]+cm[i][1]>0?1:0)+(bum[i].length>0||t.kyeOk?1:0)};
 const stageNm=(n,b)=>!n?'':b?(n<3?'꽃봉오리':n<4?'들꽃':'활짝 핀 꽃'):['','씨앗','싹','작은 잎','큰 잎','큰 잎'][n];
-const plantSvg=(i,x='')=>{const n=dayN(i),b=n>0&&wkWet(i),G='light-dark(#4F8A4A,#7FB77A)',S='light-dark(#C9B48A,#6a5a3a)',P='light-dark(#D4537E,#ED93B1)',A='light-dark(#E2A92B,#D9A93A)',lf=(x,y,r,a)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.5}" transform="rotate(${a} ${x} ${y})" fill="${G}"/>`,st=y=>`<rect x="11.2" y="${y}" width="1.6" height="${21-y}" fill="${G}"/>`;let g=`<ellipse cx="12" cy="21.5" rx="7" ry="1.8" fill="${S}"/>`;
+const plantSvg=(i,x='')=>{const n=dayN(i),b=bloomed(i),G='light-dark(#4F8A4A,#7FB77A)',S='light-dark(#C9B48A,#6a5a3a)',P='light-dark(#D4537E,#ED93B1)',A='light-dark(#E2A92B,#D9A93A)',lf=(x,y,r,a)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.5}" transform="rotate(${a} ${x} ${y})" fill="${G}"/>`,st=y=>`<rect x="11.2" y="${y}" width="1.6" height="${21-y}" fill="${G}"/>`;let g=`<ellipse cx="12" cy="21.5" rx="7" ry="1.8" fill="${S}"/>`;
 if(!n)g+='';else if(b){if(n<3)g+=st(n<2?14:11)+lf(8.5,18,3,-25)+lf(15.5,18,3,25)+`<ellipse cx="12" cy="${n<2?12:9}" rx="2.6" ry="3.6" fill="${P}"/>`;else if(n<4)g+=st(10)+lf(8,17,3.4,-25)+lf(16,17,3.4,25)+[0,72,144,216,288].map(a=>`<circle cx="${12+3.2*Math.sin(a*Math.PI/180)}" cy="${8-3.2*Math.cos(a*Math.PI/180)}" r="2.3" fill="${A}"/>`).join('')+`<circle cx="12" cy="8" r="1.5" fill="${P}"/>`;else g+=st(12)+lf(8,18,3.6,-25)+lf(16,18,3.6,25)+[0,45,90,135,180,225,270,315].map(a=>`<circle cx="${12+4.4*Math.sin(a*Math.PI/180)}" cy="${8-4.4*Math.cos(a*Math.PI/180)}" r="2.5" fill="${P}"/>`).join('')+`<circle cx="12" cy="8" r="2.4" fill="${A}"/>`}
 else if(n<2)g+=`<ellipse cx="12" cy="19.4" rx="2.6" ry="1.8" fill="${A}"/>`;else if(n<3)g+=st(14)+lf(9,14.5,3,-25)+lf(15,14.5,3,25);else if(n<4)g+=st(9)+lf(8.5,16,3.6,-25)+lf(15.5,16,3.6,25)+lf(9,11,3,-25)+lf(15,11,3,25);else g+=st(5)+lf(7.5,17,4.8,-25)+lf(16.5,17,4.8,25)+lf(8,11.5,4.2,-25)+lf(16,11.5,4.2,25)+lf(12,5.5,3.2,0);
 return `<svg class="pl${x?' '+x:''}" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${g}</svg>`};
@@ -1490,7 +1499,7 @@ const wkgRe=()=>{const e=document.querySelector('.wkgd');if(!e)return;const t=do
 // 2차 · 매월 김매기(점검표 빈 칸=잡초, 다 채우면 열매) · 매년 열매 열두 칸 · 3년 곳간. 새로 저장하는 값 없이 있는 점검표로 셈
 const wdSvg='<svg class="wd" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c-.6-5-3-9.5-8-12.5 4.6.3 7.4 2.3 8.3 5.8C11.8 11 11 6.5 12 2c1 4.5.2 9-.3 13.3.9-3.5 3.7-5.5 8.3-5.8-5 3-7.4 7.5-8 12.5z" fill="light-dark(#8C8A4A,#A9A66A)"/></svg>';
 const frSvg=z=>{const r=[5.2,6.6,8][z]||5.2;return `<svg class="fr" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="${21-r*.9}" rx="${r}" ry="${r*.9}" fill="light-dark(#E8833A,#F0A064)"/><path d="M12 ${21-r*1.8}l-3.2 1.2 3.2.8 3.2-.8z" fill="light-dark(#4F8A4A,#7FB77A)"/></svg>`};
-const mBloomN=(y,m)=>{const[a,b]=mr(y,m);let n=0;for(let i=a;i<b&&i<=TD;i++)if(dayN(i)>0&&wkWet(i))n++;return n};
+const mBloomN=(y,m)=>{const[a,b]=mr(y,m);let n=0;for(let i=a;i<b&&i<=TD;i++)if(bloomed(i))n++;return n};
 const mFz=(y,m)=>{const n=mBloomN(y,m);return n<8?0:n<16?1:2}; // 열매 크기: 꽃핀 날 8일 미만 작은 · 16일 미만 보통 · 그 이상 큰 열매
 const ysv=y=>SHEETS['sv'+y]?.at,gsv=()=>SHEETS.gicho?.at; // 신분검사 저장(해마다)·기초조사서 저장 시각
 const mDone=(y,m)=>SHEETS[y+'-'+m]?.done; // '이달 점검 저장'을 누른 시각(점검표 기록 안에 함께 저장됨)
@@ -1520,7 +1529,7 @@ const fabRe0=()=>{const v=document.body.dataset.v,ta=document.querySelector(`#fl
   const mc=document.getElementById('mcard');if(mc)mc.hidden=!!n;
   if(n<o&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const d=document.createElement('span');d.className='fbm';d.textContent='−'+(o-n);fab.appendChild(d);setTimeout(()=>d.remove(),800)}
   return}
- if(v==='daily'){const n=dayN(day),w=wkWet(day);return fabPut('d'+day+n+w,plantSvg(day),(day===TD?'오늘':'이날')+' 작물 · '+(stageNm(n,n>0&&w)||'빈 흙'))}
+ if(v==='daily'){const n=dayN(day),w=bloomed(day);return fabPut('d'+day+n+w,plantSvg(day),(day===TD?'오늘':'이날')+' 작물 · '+(stageNm(n,n>0&&w)||'빈 흙'))}
  if(v==='weekly'){const[a,b]=wkR(),on=wkDrops(a);let bi=a,bn=-1;for(let i=a;i<b;i++){const n=dayN(i);if(i<=TD&&n>bn){bn=n;bi=i}}
   return fabPut('w'+bi+bn+on.join(''),`<span class="fbw">${plantSvg(bi)}<span class="fbdr">${on.map(x=>`<i${x?' class="on"':''}></i>`).join('')}</span></span>`,`이번 주 작물 · 물방울 ${on.filter(Boolean).length}/6`)}
  if(v==='yearly'){const y=year,h=SELF[y].hv,sv=!!ysv(y);return fabPut('y'+y+sv+!!h,bdSvg(sv,h),`원기 ${WK(YRS[y])}년 · ${sv?'볏단이 묶였습니다':'신분검사 저장 전'}${h?' · 거둠':''}`)}
@@ -1639,7 +1648,7 @@ function vMonthly(){
  // 이달 단회에서 나눌 것 · 제출 이미지 · 발표 예문: 아래 띠를 누르면 여는 창(매주 화면과 같은 방식)
  const bl=mBlank(y,m);setTimeout(fabRe,0);
  const dn=mDone(y,m),dl=Math.max(0,Math.min(b,TD+1)-a),sd=Array.from({length:dl},(_,k)=>a+k).filter(wrote).length,wk=new Map();
- for(let i=a;i<a+dl;i++){const w0=i-(dates[i].getDay()+6)%7;wk.set(w0,wk.get(w0)||(dayN(i)>0&&!!wkWet(i)))}
+ for(let i=a;i<a+dl;i++){const w0=i-(dates[i].getDay()+6)%7;wk.set(w0,wk.get(w0)||bloomed(i))}
  const fz=mFz(y,m),lead=(dates[a].getDay()+6)%7,seedIn=(SHEETS[y+'-'+m]?.seed)||'',pk=m?y+'-'+(m-1):(y?(y-1)+'-11':''),ps=pk?SHEETS[pk]?.seed:'';
  const card=D&&dn&&!document.body.classList.contains('dan')?`<section class="mcard" id="mcard"${bl.length?' hidden':''}><h3>${m+1}월을 갈무리했습니다</h3><div class="mcf">${frSvg(fz)}<span><b>${['작은','보통','큰'][fz]} 열매가 맺혔습니다</b><small>꽃 핀 날 ${mBloomN(y,m)}일 · 점검표 칸을 모두 채웠습니다</small></span></div>
  <div class="mcal">${['월','화','수','목','금','토','일'].map(d=>`<b>${d}</b>`).join('')}${'<i></i>'.repeat(lead)}${Array.from({length:b-a},(_,k)=>{const i=a+k;return i<=TD?`<span>${plantSvg(i)}<small>${dates[i].getDate()}</small></span>`:`<span class="f"><i></i><small>${dates[i].getDate()}</small></span>`}).join('')}</div>
@@ -2147,7 +2156,7 @@ function wkSum(a,b,o={}){const C=count(a,b),P=a>0?count(Math.max(0,a-7),a):null,
  ls(i=>{const t=String(L1[i]||'').replace(/\s+/g,' ').trim();return t.length>35?t.slice(0,35)+'…':t},'◆ 오늘 한 줄 (최근)',3);
  return L.join('\n')}
 function vWeekly(){const[a,b]=wkR(),f=d=>`${d.getMonth()+1}월 ${d.getDate()}일`,DW='일월화수목금토',days=[];for(let i=a;i<b;i++)days.push(i);
- const yi=days.find(i=>dates[i].getDay()===YD())??a; // 예회 날
+ const yi=bpDay(a); // 예회 날
  const bpc=i=>i===yi?' bp'+(ST[i]?.ye?' bpo':''):'';
  const cell=(i,k,lb)=>`<label class="wkc${i===day?' td':''}${lb?'':bpc(i)}${k==='mdA'&&wrote(i)?' wr':''}"><input type="checkbox" data-wst="${k}" data-wi="${i}" ${ST[i]?.[k]?'checked':''} ${i>TD?'disabled':''}><span>${lb||`${DW[dates[i].getDay()]}<small>${dates[i].getDate()}</small>`}</span></label>`;
  const note=t=>`<p class="small muted wkn">${t}</p>`;
@@ -2266,7 +2275,7 @@ function ymYield(){const f=$('#ymfab'),b=$('#view [data-l1save]');if(!f)return;c
 addEventListener('scroll',ymYield,{passive:true});addEventListener('resize',ymYield);
 document.addEventListener('click',e=>{const m=$('#setm');if(m&&!e.target.closest('#setm summary'))m.open=false;
  const t=e.target.closest('[data-lf]');if(!t)return;const h=t.dataset.lf;LF[h]=!LF[h];$('#view').classList.toggle('lfold',!LF[h]);t.textContent=LF[h]?'설명 접기':'설명 보기';t.setAttribute('aria-expanded',LF[h])});
-function render(){const h=V[location.hash.slice(1)]?location.hash.slice(1):'daily';if(h!=='jeonggi'&&document.getElementById('gdrw'))gdOpen(false);document.body.dataset.v=h;document.body.classList.toggle('past-day',h==='daily'&&day!==TD);document.body.dataset.sec=SEC(h);$('#view').innerHTML=(SEC(h)==='d'?dnavHTML(h):'')+V[h]();if(h==='monthly')mAcc();if(h==='weekly'&&WKD)$('#wkd')?.showModal();if(h==='monthly'&&MDD){$('#mdd')?.showModal();buildSheet()};if(DLG&&$('#'+DLG)){$('#'+DLG).showModal();DLG==='hvd'?hvDlg(year):gcMake()};{const t=$('#view h2');if(t&&!t.querySelector('.symb'))t.insertAdjacentHTML('afterbegin',`<span class="symb" aria-hidden="true">${symSvg({d:'daily',w:'weekly',m:'monthly',y:'yearly',t:'three'}[SEC(h)])}</span>`)}steppers();leadFold(h);ymYield();l1g();{const c=$('.ychips'),b=c&&c.querySelector('[aria-current=true]');if(b)c.scrollLeft=b.offsetLeft-(c.clientWidth-b.offsetWidth)/2}document.querySelectorAll('#flow a').forEach(a=>{if(a.hash==='#'+(['sangsi','jeonggi','cal','hist','share'].includes(h)?'daily':h))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+function render(){stamp();const h=V[location.hash.slice(1)]?location.hash.slice(1):'daily';if(h!=='jeonggi'&&document.getElementById('gdrw'))gdOpen(false);document.body.dataset.v=h;document.body.classList.toggle('past-day',h==='daily'&&day!==TD);document.body.dataset.sec=SEC(h);$('#view').innerHTML=(SEC(h)==='d'?dnavHTML(h):'')+V[h]();if(h==='monthly')mAcc();if(h==='weekly'&&WKD)$('#wkd')?.showModal();if(h==='monthly'&&MDD){$('#mdd')?.showModal();buildSheet()};if(DLG&&$('#'+DLG)){$('#'+DLG).showModal();DLG==='hvd'?hvDlg(year):gcMake()};{const t=$('#view h2');if(t&&!t.querySelector('.symb'))t.insertAdjacentHTML('afterbegin',`<span class="symb" aria-hidden="true">${symSvg({d:'daily',w:'weekly',m:'monthly',y:'yearly',t:'three'}[SEC(h)])}</span>`)}steppers();leadFold(h);ymYield();l1g();{const c=$('.ychips'),b=c&&c.querySelector('[aria-current=true]');if(b)c.scrollLeft=b.offsetLeft-(c.clientWidth-b.offsetWidth)/2}document.querySelectorAll('#flow a').forEach(a=>{if(a.hash==='#'+(['sangsi','jeonggi','cal','hist','share'].includes(h)?'daily':h))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 // 접기·펴기: 모두 펼친 채로 시작하고, 접은 것만 이 브라우저에 기억해 다음에도 접어 둠
 const FK='yeongye-fold';let FOLD=new Set();try{FOLD=new Set(JSON.parse(localStorage.getItem(FK)||'[]'))}catch(e){}
 const fkey=d=>(location.hash||'#daily')+'|'+(d.dataset.mo||(d.querySelector(':scope>summary')?.textContent||'').replace(/[\d,.·]+/g,'').replace(/\s+/g,' ').trim().slice(0,40));
@@ -2407,8 +2416,8 @@ document.addEventListener('change',e=>{if(e.target.dataset?.kms){if(e.target.che
  const t=e.target,d=t.dataset;
  if(d.pa!=null||d.pb!=null){const x=PL[day+1]?.[+(d.pa??d.pb)];if(x){x[d.pa!=null?'a':'b']=+t.value;if(x.b<x.a)x.b=x.a;keepScroll()}return}
  if(d.xa!=null||d.xb!=null){const x=PL[day]?.[+(d.xa??d.xb)];if(x){x[d.xa!=null?'a':'b']=+t.value;if(x.b<x.a)x.b=x.a;tlSum(day);keepScroll()}return}
- if(d.lv){LVL=+t.value;keepScroll();return} if(d.pyd){PROFILE.yd=t.value;saveP();rstk();render();return} if(d.plv){PROFILE.lv=t.value;saveP();if(LVD()!=null)LVL=LVD();rstk();keepScroll();return}
- if(d.wst){const was=wkWet(+d.wi);(ST[+d.wi]??={})[d.wst]=t.checked;WPOUR=t.checked?{bloom:!was,j:{mdA:0,mdB:1,mdC:2,ip:3,ye:4,ycj:4}[d.wst]}:null;keepScroll();return} if(d.st){(ST[day]??={})[d.st]=t.checked;return}
+ if(d.lv){LVL=+t.value;keepScroll();return} if(d.pyd){ydSet(t.value);saveP();rstk();render();return} if(d.plv){PROFILE.lv=t.value;saveP();if(LVD()!=null)LVL=LVD();rstk();keepScroll();return}
+ if(d.wst){stamp();const a0=wk0(+d.wi),was=!Array.from({length:7},(_,j)=>a0+j).some(k=>k>=0&&k<=TD&&dayN(k)>0&&!bloomed(k))&&wkWet(+d.wi);(ST[+d.wi]??={})[d.wst]=t.checked;stamp();WPOUR=t.checked?{bloom:!was,j:{mdA:0,mdB:1,mdC:2,ip:3,ye:4,ycj:4}[d.wst]}:null;keepScroll();return} if(d.st){(ST[day]??={})[d.st]=t.checked;return}
  if(d.stn){(ST[day]??={})[d.stn]=Math.max(0,+t.value||0);return}
  if(d.jgc!=null){(JG[day]??={})['c'+d.jgc]=t.checked;return}
  if(t.id==='mp-open'){OPEN=t.checked;try{localStorage.setItem('yeongye-open',OPEN?'1':'')}catch(e){}return}
@@ -2441,11 +2450,11 @@ document.addEventListener('change',e=>{if(e.target.dataset?.kms){if(e.target.che
  else if(d.j!=null){t.value?JUDGE[d.j]=t.value:delete JUDGE[d.j];keepScroll()}
 });
 // 저장: 이 브라우저에 자동 저장(바꾸면 잠시 뒤), 저장 시각을 늘 보여 줌. 서버 저장은 정보전산실 몫
-const DK='yeongye-diary',DA={yu,mu,bum,sb,cy,cm,CH,SIM,SIMK},DO={JG,L1,L1S,L1D,KM,ST,AI,M1,TL,PL,ADD,SHEETS,KAI};let SVT=null,SVAT=null,svFade=null;
+const DK='yeongye-diary',DA={yu,mu,bum,sb,cy,cm,CH,SIM,SIMK},DO={JG,L1,L1S,L1D,KM,ST,AI,M1,TL,PL,ADD,SHEETS,KAI,SPT,SWT};let SVT=null,SVAT=null,svFade=null;
 const svHM=t=>{const d=new Date(t);return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 const svShow=(t,ok=true)=>{const e=document.getElementById('svst');if(e){e.textContent=t;e.dataset.ok=ok?'1':'';e.dataset.active='1';clearTimeout(svFade);svFade=setTimeout(()=>{e.dataset.active='0'},1800)}const m=document.getElementById('svmini');if(m)m.textContent=(ok&&t.startsWith('저장됨')?'✓ ':'')+t};
 function saveD(){clearTimeout(SVT);try{const B={v:1,z:1,a:DA,o:DO,x:SELF.map(S=>({dq:S.dq,bu:S.bu,self:S.self,suji:S.suji,scene:[...S.scene],hv:S.hv})),op:OPIN,sg:SELFG},old=(()=>{try{const o=JSON.parse(localStorage.getItem(DK)||'null');if(o)delete o.at;return JSON.stringify(o)}catch(e){return''}})();if(old!==JSON.stringify(B))localStorage.setItem(DK,JSON.stringify({...B,at:Date.now()}));SVAT=Date.now();svShow('저장됨 · '+svHM(SVAT));return true}catch(e){svShow('저장하지 못했습니다',false);return false}}
-const svSoon=()=>{setTimeout(()=>{wkRe();wkgRe()},0);clearTimeout(SVT);svShow('저장 중…');SVT=setTimeout(saveD,700)};
+const svSoon=()=>{setTimeout(()=>{stamp();wkRe();wkgRe()},0);clearTimeout(SVT);svShow('저장 중…');SVT=setTimeout(saveD,700)};
 function svBar(){return `<div class="svbar"><button type="button" class="btn" data-savenow="1">오늘 일기 저장</button><span class="small muted" id="svmsg">적는 대로 자동으로 저장됩니다. 로그인하면 서버에도 저장됩니다.</span></div>`}
 try{const s=JSON.parse(localStorage.getItem(DK)||'null');if(s?.v===1){if(s.z)for(const[k,a]of Object.entries(DA)){const x=s.a?.[k];if(Array.isArray(x)&&(k==='CH'||k==='SIM'||k==='SIMK'||x.length<=a.length))a.splice(0,k==='CH'||k==='SIM'||k==='SIMK'?a.length:x.length,...x)}for(const[k,o]of Object.entries(DO)){if(!s.z&&k==='ST')continue;const x=s.o?.[k];if(x&&typeof x==='object'){for(const q of Object.keys(o))delete o[q];Object.assign(o,x)}}if(typeof s.op==='string')OPIN=s.op;if(s.sg&&typeof s.sg==='object')Object.assign(SELFG,s.sg);if(Array.isArray(s.x))s.x.forEach((v,y)=>{const S=SELF[y];if(S&&v){Object.assign(S,v);S.scene=new Set(v.scene||[])}});SVAT=s.at}}catch(e){}
 // 오늘 한 줄 여러 건: 예전 한 칸(L1)을 첫 줄로 옮김(한 번만). L1은 대표 줄 사본으로 계속 둠(예전 화면·집계용)
