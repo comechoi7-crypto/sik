@@ -91,6 +91,12 @@ def dlg(pg, name, marks=()):  # 열린 창만 찍는다
 
 def band(pg, attr): pg.locator(f'.wkbtn[{attr}]').first.click(); pg.wait_for_timeout(900)
 
+def seonjin(pg):  # 이달의 선진님 일기(seonjin.json은 file://에서 못 읽어 응답을 직접 넣음)
+    J = open('/home/claude/sik/MindLog_beta/seonjin.json', encoding='utf-8').read()
+    pg.add_init_script("(()=>{const f=window.fetch;window.fetch=(u,o)=>String(u).endsWith('seonjin.json')?Promise.resolve(new Response(" + json.dumps(J) + ")):f(u,o)})()"); cap.open_(pg)
+    go(pg, 'share'); pg.wait_for_timeout(1500)
+    shot(pg, 'r3_sj', '.sjn', ('.sjn', 'bottom'), marks=['이달의 선진님 일기', '청타원 박길선'])
+
 def week(pg):
     go(pg, 'weekly')
     tag(pg, "[...document.querySelectorAll('h3')].find(h=>h.textContent.includes('주의사항'))", 'wkh1')
@@ -151,6 +157,7 @@ def three(pg):
 if __name__ == '__main__':
     a = sys.argv[1:]
     if 'day' in a: run(dt.datetime(2028, 11, 16, 21), day)
+    if 'sj' in a: run(dt.datetime(2028, 11, 16, 21), seonjin)
     if 'week' in a: run(dt.datetime(2028, 11, 18, 22), week)
     if 'month' in a: run(dt.datetime(2028, 11, 30, 21), month)
     if 'year' in a: run(dt.datetime(2028, 12, 31, 12), year)
