@@ -1171,7 +1171,7 @@ const SJY=y=>mIn(y,11); // 그 해 12월이 기간 안이어야 그 해 신분�
 const wspan=y=>{const s=span(y);if(!CLIP())return s;const ms=[...Array(12).keys()].filter(m=>mIn(y,m));return ms.length?[mr(y,ms[0])[0],mr(y,ms[ms.length-1])[1]]:[s[0],s[0]]};
 const YD=()=>PROFILE.yd!=null&&PROFILE.yd!==''?+PROFILE.yd:0; // 예회(법회) 요일, 기본 일요일
 // 요일을 바꿔도 지난 법회는 그대로: PROFILE.ydh=[[적용 시작 주 월요일, 요일]], 참석 기록이 있는 주는 기록한 날이 법회 날
-const ydAt=a=>{const w=isoD(dates[Math.max(0,a)]);let v=YD();for(const[f,y]of PROFILE.ydh||[])if(f<=w)v=y;return v};
+const ydAt=a=>{if(a>=TD-(dates[TD].getDay()+6)%7)return YD();/* 이번 주부터는 늘 지금 설정 */const w=isoD(dates[Math.max(0,a)]);let v=YD();for(const[f,y]of PROFILE.ydh||[])if(f<=w)v=y;return v};
 const bpRec=i=>!!(ST[i]?.ye||ST[i]?.ycj||String(ST[i]?.sdT||'').trim());
 const bpDay=a=>{const d=Array.from({length:7},(_,j)=>a+j).filter(k=>k>=0&&k<N),s=d.find(k=>dates[k].getDay()===ydAt(a));return s!=null&&bpRec(s)?s:d.find(bpRec)??s??d[0]};
 const ydSet=v=>{const old=YD(),a=TD-(dates[TD].getDay()+6)%7,from=isoD(dates[Math.max(0,a)]),h=(PROFILE.ydh||[['',old]]).filter(x=>x[0]<from);h.push([from,+v]);PROFILE.ydh=h;PROFILE.yd=v}
