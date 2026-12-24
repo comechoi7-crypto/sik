@@ -1174,7 +1174,7 @@ const YD=()=>PROFILE.yd!=null&&PROFILE.yd!==''?+PROFILE.yd:0; // 예회(법회) 
 const ydAt=a=>{const w=isoD(dates[Math.max(0,a)]);let v=YD();for(const[f,y]of PROFILE.ydh||[])if(f<=w)v=y;return v};
 const bpRec=i=>!!(ST[i]?.ye||ST[i]?.ycj||String(ST[i]?.sdT||'').trim());
 const bpDay=a=>{const d=Array.from({length:7},(_,j)=>a+j).filter(k=>k>=0&&k<N),s=d.find(k=>dates[k].getDay()===ydAt(a));return s!=null&&bpRec(s)?s:d.find(bpRec)??s??d[0]};
-const ydSet=v=>{const old=YD(),a=TD-(dates[TD].getDay()+6)%7,i=bpDay(a),done=bpRec(i)||i<TD,from=isoD(dates[Math.max(0,a)+(done?7:0)]),h=(PROFILE.ydh||[['',old]]).filter(x=>x[0]<from);h.push([from,+v]);PROFILE.ydh=h;PROFILE.yd=v}
+const ydSet=v=>{const old=YD(),a=TD-(dates[TD].getDay()+6)%7,from=isoD(dates[Math.max(0,a)]),h=(PROFILE.ydh||[['',old]]).filter(x=>x[0]<from);h.push([from,+v]);PROFILE.ydh=h;PROFILE.yd=v}
 const LVD=()=>PROFILE.lv!=null&&PROFILE.lv!==''?+PROFILE.lv:null;if(LVD()!=null)LVL=LVD(); // 내 급 기본값은 내 정보 설정, 계문 탭에서 바꾼 것은 그 자리에서만
 
 const SHEET=(y,m)=>SHEETS[y+'-'+m]??={g:{},v:[]};
