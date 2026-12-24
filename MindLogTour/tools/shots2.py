@@ -55,9 +55,9 @@ def run(when, fn):
 def go(pg, h): pg.evaluate(f"location.hash='{h}'"); pg.wait_for_timeout(450)
 
 def day(pg):
-    go(pg, 'daily'); vp(pg, 'd1_today', ['11월 16일', '내 일기장 설정', '오늘 한 줄', '씨앗 심기', '이번 주', '매주'])
+    go(pg, 'daily'); vp(pg, 'd1_today', ['11월 16일', '설정', '오늘 한 줄', '씨앗 심기', '이번 주', '매주'])
     shot(pg, 'd2_more', 'h3.dsec', height=330, marks=['상시일기', '정기일기', '지난 일기 보기', '이달의 일기 함께'])
-    pg.get_by_role('button', name='⚙ 내 일기장 설정').first.click(); pg.wait_for_timeout(500)
+    pg.locator('#setm summary').click(); pg.locator('#setm [data-cfg]').click(); pg.wait_for_timeout(500)
     shot(pg, 'd3_cfg', '#cfg', ('#cfg', 'bottom'), marks=['한 번에 고르기', '아침·밤 교법', '1~6조', '급별 계문', '작업 시간 수'])
     pg.get_by_role('button', name='설정 닫기').first.click(); pg.wait_for_timeout(300)
     go(pg, 'sangsi'); pg.evaluate("document.querySelectorAll('details.sgd').forEach(d=>d.open=false)")
