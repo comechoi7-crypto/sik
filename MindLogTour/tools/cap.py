@@ -9,9 +9,10 @@ FILL = """F=>{const M=window.__ML;
   M.cy[i]=x.cy; M.cm[i]=x.cm; M.sb[i].splice(0,M.sb[i].length,...x.sb); M.ST[i]=x.st;
   if(x.l1)M.L1[i]=x.l1; if(x.jg)M.JG[i]=Object.assign({c0:1,c1:1,c2:1,c3:1,c4:1},x.jg); if(x.pl)M.PL[i]=x.pl;}
  for(let y=0;y<3;y++)for(let m=0;m<12;m++){const[a,b]=M.mr(y,m);let n=0;for(let i=a;i<b;i++)if((M.yu[i]||0)>(M.mu[i]||0))n++;if(!n)continue;const st=M.SHEET(y,m),SG=M.sug(y,m);['j1','j2','j3','j4','j5','j6','pray'].forEach(k=>st.g[k]=M.dGrade(SG[k]));st.v[3]=String(SG.beop);[0,1,2,4].forEach(q=>st.v[q]=String(SG['v'+q]))} // 단원이 달마다 '일기 값으로 채우기'를 누른 것처럼
- M.SELF.forEach((S,y)=>{S.d=F.selfd[y];S.dq={};M.DQ.forEach(q=>{const v=S.d[q.gi];S.dq[q.id]=q.s==='seowon'?(v>=10?20:v>=8?15:v>=6?10:5):M.qp(q,v)});Object.assign(S.suji,F.suji[y])});
+ M.SELF.slice(0,3).forEach((S,y)=>{S.d=F.selfd[y];S.dq={};M.DQ.forEach(q=>{const v=S.d[q.gi];S.dq[q.id]=q.s==='seowon'?(v>=10?20:v>=8?15:v>=6?10:5):M.qp(q,v)});Object.assign(S.suji,F.suji[y])});
  localStorage.setItem('yeongye-stk',JSON.stringify({on:['ye','jw','gj','ui','sg','mdh','sd','kye','yumu','sim','pre','wt','mn','jg'],lv:2,br:['ye','jw','ui','sg','mdh','sd','yumu','pre','wt','tl','mn','ch','kye','sim','jg'],v2:1,v3:1})); // 내 급: 법마상전급
- Object.assign(M.PROFILE,F.profile); M.saveP(); return M.saveD()}"""
+ Object.assign(M.PROFILE,F.profile,{cy:[{sa:114,f:[111,1],t:[113,12]}]}); // 가상 단원 기간(원기111~113)에 맞춘 사정 주기
+  M.saveP(); return M.saveD()}"""
 
 def page(p, when):
     c = p.chromium.launch().new_context(viewport={'width': 400, 'height': 860}, device_scale_factor=2, locale='ko-KR')

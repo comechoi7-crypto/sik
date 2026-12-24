@@ -7,7 +7,7 @@ import cap
 OUT = '/home/claude/sik/MindLogTour/img'; os.makedirs(OUT, exist_ok=True)
 W, H = 1280, 860
 META = {}
-HIDE = """()=>{for(const e of document.querySelectorAll('body *')){const p=getComputedStyle(e).position;if(p==='fixed'){e.dataset.hid=e.style.visibility;e.style.visibility='hidden'}}}"""
+HIDE = """()=>{for(const e of document.querySelectorAll('body *')){const p=getComputedStyle(e).position;if(p==='fixed'||e.classList.contains('wkbtn')){e.dataset.hid=e.style.visibility;e.style.visibility='hidden'}}}"""
 SHOW = """()=>{for(const e of document.querySelectorAll('[data-hid]')){e.style.visibility=e.dataset.hid;delete e.dataset.hid}}"""
 # 글자 위치(그림 안의 % 자리): [가로%, 세로%]
 FIND = """([texts,x0,y0,w,h,vp])=>texts.map(t=>{const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
@@ -55,7 +55,7 @@ def run(when, fn):
 def go(pg, h): pg.evaluate(f"location.hash='{h}'"); pg.wait_for_timeout(450)
 
 def day(pg):
-    go(pg, 'daily'); vp(pg, 'd1_today', ['다른 날 고르기', '내 일기장 설정', '오늘 한 줄', '회고 거울', '이번 주', '매주'])
+    go(pg, 'daily'); vp(pg, 'd1_today', ['11월 16일', '내 일기장 설정', '오늘 한 줄', '씨앗 심기', '이번 주', '매주'])
     shot(pg, 'd2_more', 'h3.dsec', height=330, marks=['상시일기', '정기일기', '지난 일기 보기', '이달의 일기 함께'])
     pg.get_by_role('button', name='⚙ 내 일기장 설정').first.click(); pg.wait_for_timeout(500)
     shot(pg, 'd3_cfg', '#cfg', ('#cfg', 'bottom'), marks=['한 번에 고르기', '아침·밤 교법', '1~6조', '급별 계문', '작업 시간 수'])
@@ -81,61 +81,72 @@ def day(pg):
     pg.locator('[data-jgm="g"]').click(); pg.wait_for_timeout(300)
     go(pg, 'cal'); vp(pg, 'c1_cal', ['씨앗 심은 날', '오늘 한 줄', '11월 16일'])
 
+def dlg(pg, name, marks=()):  # 열린 창만 찍는다
+    pg.wait_for_timeout(700); d = pg.locator('dialog[open]')
+    d.evaluate("d=>{d.style.maxHeight='none';d.style.height='max-content';d.scrollTop=0;for(const e of d.querySelectorAll('*')){if(getComputedStyle(e).overflowY==='auto'&&e.tagName!=='TEXTAREA'){e.style.maxHeight='none'}}}")
+    h = d.evaluate('d=>d.scrollHeight'); pg.set_viewport_size({'width': W, 'height': max(H, int(h) + 80)}); pg.wait_for_timeout(300)
+    r = d.bounding_box(); pg.screenshot(path=f'{OUT}/{name}.png', clip=r)
+    META[name] = pg.evaluate(FIND, [list(marks), r['x'], r['y'], r['width'], r['height'], True]); print(name, round(r['width']), round(r['height']), META[name])
+    d.evaluate('d=>d.close()'); pg.set_viewport_size({'width': W, 'height': H}); pg.wait_for_timeout(300)
+
+def band(pg, attr): pg.locator(f'.wkbtn[{attr}]').first.click(); pg.wait_for_timeout(900)
+
 def week(pg):
     go(pg, 'weekly')
-    tag(pg, "[...document.querySelectorAll('h3')].find(h=>h.textContent.includes('한 주 정리'))", 'wkh2')
     tag(pg, "[...document.querySelectorAll('h3')].find(h=>h.textContent.includes('주의사항'))", 'wkh1')
-    shot(pg, 'w2_sum', 'h2', ('.wksw', 'bottom'), marks=['지난주', '일기 적은 날', '교당내왕:', '정기일기:', '정리 복사하기'])
-    shot(pg, 'w1_week', '#wkh1', ('#board', 'bottom'), marks=['1조', '2조', '3조', '5조', '6조'])
+    shot(pg, 'w1_week', 'h2', height=1330, marks=['1조', '2조', '3조', '5조', '6조'])
+    band(pg, 'data-wkopen'); dlg(pg, 'w2_sum', ['이번 주 법회에서', '유념', '교당내왕', '정기일기', '복사'])
 
 def month(pg):
     go(pg, 'monthly')
-    shot(pg, 'm1_top', 'h2', ('.months', 'bottom') if pg.locator('.months').count() else None, height=None if pg.locator('.months').count() else 760, marks=['매일 쓴 일기로 채우기', '이달 단회에서 나눌 것', '달마다 유념 비율'])
-    tag(pg, "document.querySelector('section.kbm')", 'kbm'); shot(pg, 'm2_kye', '#kbm', height=520, marks=['이달 많이 적힌 계문', '범계의 원인 · 대치방법'])
+    shot(pg, 'm1_top', 'h2', height=560, marks=['일기로 채움', '이달 단회 날', '점검 · 제출과 발표'])
+    pg.evaluate("document.querySelectorAll('#view details').forEach(d=>{if(d.querySelector('summary')?.textContent.includes('내 계문 보기'))d.open=true})")
+    tag(pg, "[...document.querySelectorAll('#view details')].find(d=>d.querySelector('summary')?.textContent.includes('내 계문 보기'))", 'kbm')
+    shot(pg, 'm2_kye', '#kbm', height=520, marks=['이달 많이 적힌 계문', '범계의 원인 · 대치방법'])
     pg.evaluate("[...document.querySelectorAll('section.sheet fieldset')].forEach((f,k)=>f.id='fs'+k)")
     tag(pg, "document.querySelector('section.sheet')", 'sheet')
     shot(pg, 'm3_sheet', '#sheet', ('#fs3', 'bottom'), marks=['금색 테두리', '일기 값으로 채우기', '1조', '2. 교당내왕시', '3. 계문', '4. 유무념'])
-    pg.get_by_role('button', name='단회 발표 예문').first.click(); pg.wait_for_timeout(600)
-    tag(pg, "document.getElementById('b-pe').closest('.bar')", 'pebar'); shot(pg, 'm5_say', '#pebar', ('.pet', 'bottom'), marks=['단회 발표 예문', '괄호로 남은 칸', '복사'])
-    pg.get_by_role('button', name='제출용 점검표 이미지').first.click(); pg.wait_for_timeout(900)
-    pg.evaluate("[...document.querySelectorAll('summary')].find(s=>s.textContent.includes('점검표 미리보기'))?.scrollIntoView({block:'center'})"); vpnow(pg, 'm6_img', ['이미지 내려받기', '점검표 미리보기'])
+    band(pg, 'data-msave'); pg.wait_for_timeout(1500); band(pg, 'data-mdopen')
+    pg.locator('#b-pe').click(); pg.wait_for_timeout(600)
+    dlg(pg, 'm5_say', ['이달 단회에서 나눌 것', '이미지 내려받기', '단회 발표 예문', '괄호로 남은 칸', '복사'])
 
 def year(pg):
+    pg.on('dialog', lambda d: d.accept())
     go(pg, 'yearly')
-    shot(pg, 'y1_top', 'h2', height=1060, marks=['원기 111년', '법위 말로 보면', '유념 비율', '당연등급', '원문 설명', '진리를 믿고'])
+    shot(pg, 'y1_top', 'h2', height=1330, marks=['원기 113년', '법위 말로 보면', '유념 비율', '당연등급', '원문 설명', '진리를 믿고'])
     for t, k, mk in [('부당등급', 'bu', ['일기로 미리 고른 값', '일기 기준']), ('수지대조', 'suji', ['전년도까지 계를', '혜시 전년도까지 계', '혜시 본년분']), ('자기평가', 'self', ['해 보면서', '내년에 날마다', '가장 키우고', '종합 평가'])]:
         go(pg, 'yearly'); pg.get_by_role('button', name=t).first.click(); pg.wait_for_timeout(500)
         pg.evaluate("t=>{[...document.querySelectorAll('button')].find(b=>b.textContent.trim()===t).id='ytab'}", t)
         shot(pg, 'y_' + k, '#ytab', height=900, marks=mk)
     tag(pg, "[...document.querySelectorAll('h3')].find(h=>h.textContent.includes('12개월 요약'))", 'y12')
     shot(pg, 'y5_12', '#y12', height=520, marks=['월 점검표 12개월', '상시응용 1조'])
-    go(pg, 'yearly'); pg.locator('[data-hvgo="0"]').click(); pg.wait_for_timeout(500)
-    pg.get_by_role('button', name='부당등급').first.click(); pg.wait_for_timeout(400)
+    go(pg, 'yearly'); pg.get_by_role('button', name='부당등급').first.click(); pg.wait_for_timeout(400)
     pg.locator('button', has_text='법마상전급').first.click(); pg.wait_for_timeout(400)
     pg.locator('[data-yb="28"][data-v="1"]').click(); pg.wait_for_timeout(500)
     pg.evaluate("document.querySelector('[data-yb=\"28\"]').closest('div').parentElement.id='jin'")
     shot(pg, 'y_diff', '#jin', ('#jin', 'bottom'), marks=['일기 기준', '일기보다'])
-    pg.locator('[data-yb="28"][data-v="3"]').click(); pg.wait_for_timeout(300); pg.locator('[data-hvgo="2"]').click(); pg.wait_for_timeout(300)
-    hv_all(pg); pg.locator('[data-hvimg]').click(); pg.wait_for_timeout(1500)
-    shot(pg, 'y6_hv', '#hvz', ('#hvz', 'bottom'), marks=['수확 증서', '확인 번호', '내년에 심을 씨앗', '증서 이미지 만들기', '거둠'])
+    pg.locator('[data-yb="28"][data-v="3"]').click(); pg.wait_for_timeout(300)
+    harvest(pg); dlg(pg, 'y6_hv', ['증서 이미지 내려받기', '내려받기가 안 되면'])
 
-def hv_all(pg):  # 세 해를 모두 거둠(확인 창은 승인)
+def harvest(pg):  # 지금 보는 해: 저장 → 수확 증서 만들기
+    band(pg, 'data-ysave'); band(pg, 'data-hv'); pg.wait_for_timeout(1500)
+
+def hv_all(pg):  # 세 해를 모두 거둠
     pg.on('dialog', lambda d: d.accept())
     for y in ['0', '1', '2']:
-        go(pg, 'yearly'); pg.locator(f'[data-hvgo="{y}"]').click(); pg.wait_for_timeout(400)
-        if pg.locator('#hvz > button[data-hv]').count(): pg.locator('#hvz > button[data-hv]').click(); pg.wait_for_timeout(400)
+        go(pg, 'yearly'); pg.evaluate(f"document.querySelector('[data-hvgo=\"{y}\"]').click()"); pg.wait_for_timeout(500)
+        harvest(pg); pg.evaluate("document.querySelectorAll('dialog[open]').forEach(d=>d.close())"); pg.wait_for_timeout(300)
 
 def three(pg):
     hv_all(pg)
     go(pg, 'three')
-    shot(pg, 't1_top', 'h2', height=560, marks=['기초조사서 작성하러', '초록', '해마다 거둔'])
+    shot(pg, 't1_top', 'h2', height=640, marks=['원기 114년 법위사정', '사정 설정', '교도 법위 기초 조사서'])
     tag(pg, "[...document.querySelectorAll('#view *')].find(e=>e.children.length===0&&e.textContent.trim()==='양식 1')", 'form1')
     shot(pg, 't1_form', '#form1', height=820, marks=['양식 1', '참고', '추천'])
     tag(pg, "[...document.querySelectorAll('td,th')].find(e=>e.textContent.trim().startsWith('1. 법마상전급'))", 'bm1')
     shot(pg, 't2_bm', '#bm1', height=820, marks=['천만 경계', '10×0.2+20×0.3+40×0.5'])
     shot(pg, 't3_flags', '#t-flags', height=640, marks=['문답할 거리', '일기 기재 일수', '당연등급이 기록과'])
-    pg.get_by_role('button', name='기초조사서 이미지로 만들기').first.click(); pg.wait_for_timeout(1200)
-    pg.evaluate("[...document.querySelectorAll('button')].find(b=>b.textContent.includes('이미지 내려받기'))?.scrollIntoView({block:'center'})"); vpnow(pg, 't4_img', ['이미지 내려받기'])
+    band(pg, 'data-gsave'); pg.wait_for_timeout(1200); dlg(pg, 't4_img', ['이미지 내려받기', 'PDF로 저장'])
 
 if __name__ == '__main__':
     a = sys.argv[1:]
