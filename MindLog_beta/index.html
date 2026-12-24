@@ -479,6 +479,9 @@ body.deco .dgs[data-gs=au] .bmv[data-mv]{display:none}.tcards{display:grid;grid-
 .tri .cyg{border:0;padding:0;margin-top:0;background:none;box-shadow:none}.tri .cyc button[aria-pressed=true]{background:light-dark(#5a4468,#776088);border-color:light-dark(#5a4468,#776088);color:#fff}
 fieldset.ju.macc{padding:0 12px;overflow:hidden;min-width:0}fieldset.ju.macc.op{padding-bottom:8px}.macc>legend{float:left;width:calc(100% + 24px);margin:0 -12px;padding:0}.macc>legend+*{clear:both}
 .acch{display:flex;width:100%;align-items:center;gap:8px;min-height:52px;padding:8px 12px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.acch::before{content:'▸'}.op .acch::before{content:'▾'}.op .acch{border-bottom:1px solid var(--line);margin-bottom:8px}.acch>span:first-of-type{flex:1;word-break:keep-all}.accn{white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:99px;background:light-dark(#fff4e0,#4a3a14);color:light-dark(#7a5000,#f0cf8a)}.accn.opt{background:var(--soft);color:var(--muted)}.accn.ok{background:light-dark(#e4efe9,#1f3b31);color:light-dark(#2e6a55,#a8d5c4)}
+.yrvh{margin:24px 4px 8px}details.yrv{border:1.5px solid var(--line);border-radius:14px;background:var(--card);margin:0 0 8px;padding:0 12px}details.yrv[open]{padding-bottom:12px}
+details.yrv>summary{display:flex;align-items:center;gap:8px;min-height:52px;list-style:none;cursor:pointer;font-weight:700;color:var(--ink);text-decoration:none}details.yrv>summary::-webkit-details-marker{display:none}details.yrv>summary::before{content:'▸'}details.yrv[open]>summary::before{content:'▾'}
+details.yrv .kbm{border:0;margin:0;padding:0}details.yrv .kbm>h3:first-child{display:none}details.yrv .kbm>h3:first-child+*{margin-top:0}
 #board details.tpane{border-top-left-radius:0;border-top-right-radius:0;border-top:0;margin-top:0}.stbar button[aria-selected=true]{margin-bottom:-1px;padding-bottom:9px}.sg2{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}#board .sg2>.row,#board .sg2>.row>.blk,#board details.tpane>.bd>.row:first-child,#board details.tpane>.bd>.row:first-child>.blk{border-top:0!important;box-shadow:none!important}@media(max-width:700px){.sg2{grid-template-columns:1fr}}#board details.tpane>summary{display:none}#board details.tpane>.bd{padding-top:12px}
 .tnav{display:flex;justify-content:space-between;gap:8px;padding:14px 16px 16px}
 .sgd>summary{cursor:pointer;color:var(--accent);font-size:14px;padding:4px 0}.sgt{font-family:"Gowun Batang",serif;font-size:15px;line-height:1.9;background:light-dark(#FBFAF6,#1b1f1d);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:4px 0}.sgt p{margin:0 0 8px}
@@ -1793,19 +1796,24 @@ function selfP(y,C){const S=SELF[y].self,P=y?SELF[y-1].self:null,top=K.map((x,k)
  <div class="sjf"><label for="se-dpick">가장 키우고 싶은 당연등급 하나</label><select id="se-dpick" data-se="dpick"><option value="">고르기</option>${D.map(g=>`<option ${S.dpick===g?'selected':''}>${g}</option>`).join('')}</select></div>
  ${ta('plan','그것을 위해 매일 해 볼 작은 실천 한 가지','예: 아침 좌선 뒤 오늘 지킬 계문 한 번 새기기')}${ta('total','종합 평가','올 한 해 나는…')}
  <p class="small muted">여기서 고른 계문과 실천은 내년 상시일기의 첨(유무념)·심계로 이어 적고, 내년 이 쪽에서 일기 횟수로 견주어 봅니다.</p>`}
+// 돌아보기 자료: 접힌 채로 시작(신분검사가 먼저 보이게), 펼친 것은 기억
+const yFold=(k,t,body)=>`<details class="yrv" data-mo="${k}"><summary>${t}</summary>${body}</details>`;
 function vYearly(){
  const y=year,C=yearC(y),S=SELF[y];
  return `<h2>매년 · 신분검사</h2><p class="lead">${S.hv?`원기 ${WK(YRS[y])}년 농사를 거두었습니다.`:'한 해 동안 가꾼 마음밭을 거두어들이는 때입니다.'}<span>신분검사 초안의 문항·척도를 그대로 쓰고, 부당등급은 한 해 일기 범과 횟수로 미리 골라 둔 값을 본인이 눌러 확정합니다.</span></p>
- <p class="hvpick">신분검사할 해를 고르세요</p>${hvBarn(y)}${frRow(y)}
+ <p class="hvpick">신분검사할 해를 고르세요</p>${hvBarn(y)}
+ ${ystep(y,C,S)}
+ <p class="small yrvh"><b>올해 돌아보기</b></p>
+ ${yFold('yfr','열매 · 유념 비율',`${frRow(y)}
  <p class="small"><b>법위 말로 보면</b> (기초조사서와 같은 말)</p>
  <div class="word wgrid">${G.slice(0,3).map((g,gi)=>`<span><b>${g}</b>부당 ${bsum(y,gi)}점 · 따로 뗄 것 없음 ${keep(y,gi)}/10</span>`).join('')}<span class="y"><b>유념 비율</b>${pct(C.rate)}</span></div>
- ${rateChart(y)} ${ystep(y,C,S)}
- ${document.body.classList.contains('dan')?'':kbYear(y)}
- <h3 style="margin-top:30px">월 점검표 12개월 요약</h3><p class="small muted">단회에 매달 제출한 상시일기 점검표가 모입니다. 따로 적을 것 없이 당연등급과 법위사정의 근거가 됩니다.</p>
+ ${rateChart(y)}`)}
+ ${document.body.classList.contains('dan')?'':yFold('ykb','올해 계문 흐름 · 본인만',kbYear(y))}
+ ${yFold('ym12','월 점검표 12개월 요약',`<p class="small muted">단회에 매달 제출한 상시일기 점검표가 모입니다. 따로 적을 것 없이 당연등급과 법위사정의 근거가 됩니다.</p>
  <div class="scroll mt12"><table class="mt"><thead><tr><th>조목</th>${Array.from({length:12},(_,m)=>`<th>${m+1}<span class="mo">월</span></th>`).join('')}<th>한 해</th></tr></thead><tbody>
  ${SROWS.slice(0,7).map(([k,t])=>`<tr><td>${t.length<4?'상시응용 '+t:t}</td>${Array.from({length:12},(_,m)=>`<td>${GR[SHEET(y,m).g[k]]??'·'}</td>`).join('')}<td><b>${GR[yAvg(y,k)]??'—'}</b></td></tr>`).join('')}
  ${VISIT.map(([t],i)=>`<tr><td>${t} (일)</td>${Array.from({length:12},(_,m)=>`<td>${esc(SHEET(y,m).v[i]??'·')}</td>`).join('')}<td><b>${vSum(y,i)}</b></td></tr>${i===3?`<tr><td>그중 헌공 (번)</td>${Array.from({length:12},(_,m)=>`<td>${esc(SHEET(y,m).hg??'·')}</td>`).join('')}<td><b>${hgN(y)}</b></td></tr>`:''}`).join('')}
- </tbody></table></div>
+ </tbody></table></div>`)}
  ${document.body.classList.contains('dan')?'':hvHTML(y)+hvBand(y)+`<dialog id="hvd" class="wkd" aria-labelledby="hvdt"><div class="wkdh"><b id="hvdt">원기 ${WK(YRS[y])}년 수확 증서</b><form method="dialog"><button class="btn ghost">닫기</button></form></div><div id="hvdb"></div></dialog>`}`;
 }
 // 단계 상징(마음밭 농사의 한 해): 매일 새싹 · 매주 물방울 · 매월 달 · 매년 볏단 · 3년 곳간
@@ -2263,7 +2271,7 @@ function render(){const h=V[location.hash.slice(1)]?location.hash.slice(1):'dail
 const FK='yeongye-fold';let FOLD=new Set();try{FOLD=new Set(JSON.parse(localStorage.getItem(FK)||'[]'))}catch(e){}
 const fkey=d=>(location.hash||'#daily')+'|'+(d.dataset.mo||(d.querySelector(':scope>summary')?.textContent||'').replace(/[\d,.·]+/g,'').replace(/\s+/g,' ').trim().slice(0,40));
 // 아침·밤 심고문 끝선 맞춤
-const fdc=d=>d.matches('.kbin .kbd, .jgw5, .kbm .kbd, .sjf details.ex, details.sjcalc, .yq details.ex, details.sgd, #sheet-out .kbd+.kbd, details.wkfold, details.wkip, details.wkmore, details.sk'),fapply=r=>{r.querySelectorAll?.('details:not(.tpane)').forEach(d=>{const k=fkey(d),o=fdc(d)?FOLD.has('o:'+k):!FOLD.has(k);if(d.open!==o)d.open=o});eqSg();ysync();hvScroll()};
+const fdc=d=>d.matches('.kbin .kbd, .jgw5, .kbm .kbd, .sjf details.ex, details.sjcalc, .yq details.ex, details.sgd, #sheet-out .kbd+.kbd, details.wkfold, details.wkip, details.wkmore, details.sk, details.yrv'),fapply=r=>{r.querySelectorAll?.('details:not(.tpane)').forEach(d=>{const k=fkey(d),o=fdc(d)?FOLD.has('o:'+k):!FOLD.has(k);if(d.open!==o)d.open=o});eqSg();ysync();hvScroll()};
 const hvArr=b=>{const w=b.parentElement,a=w.querySelectorAll('.hva');if(a.length<2)return;a[0].disabled=b.scrollLeft<4;a[1].disabled=b.scrollLeft+b.clientWidth>=b.scrollWidth-4};
 const hvScroll=()=>document.querySelectorAll('.hvbarn:not(.fit)').forEach(b=>{const c=b.querySelector('.cur');if(c)b.scrollLeft=c.offsetLeft-8;hvArr(b)});
 document.addEventListener('scroll',e=>{if(e.target.classList?.contains('hvbarn')&&!e.target.classList.contains('fit'))hvArr(e.target)},true);
