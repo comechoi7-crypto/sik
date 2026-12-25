@@ -1650,7 +1650,7 @@ new MutationObserver(fabRe).observe(document.body,{attributes:true,attributeFilt
 const rateChart=y=>{const r=Array.from({length:12},(_,j)=>count(...mr(y,j)).rate);return `<p class="small" style="margin-top:18px"><b>달마다 유념 비율</b> (법의 승 비율) <span class="muted small">막대를 누르면 그 달 점검으로 갑니다</span></p><div class="months-wrap"><div class="months">${r.map((x,j)=>`<button type="button" data-mgo="${j}" style="height:${Math.max(4,x*100)}%" aria-label="${j+1}월 ${pct(x)}"></button>`).join('')}</div>${r.every(x=>x===0)?'<div class="months-empty">일기가 쌓이면 막대가 자라납니다.</div>':''}</div><div class="ml">${r.map((x,j)=>`<span>${j+1}월<br>${pct(x)}</span>`).join('')}</div>`};
 const hvBand=y=>{const h=SELF[y].hv,Y=WK(YRS[y]),sv=ysv(y),n=DQ.filter(q=>SELF[y].dq[q.id]==null).length,[at,t,sm]=h?['data-hvshow="1"',`원기 ${Y}년 수확 증서`,`거둠 · 확인 번호 ${h.code} · 누르면 증서 이미지가 열립니다`]:sv?[`data-hv="${y}"`,`원기 ${Y}년 수확 증서 만들기`,'신분검사 저장됨 · 누르면 증서를 만듭니다']:['data-ysave="1"','신분검사 저장',n?`빈 문항 ${n}곳 · 나중에 채워 다시 저장해도 됩니다`:'저장하면 흩어진 볏단이 묶입니다'];return `<button type="button" class="wkbtn soft" ${at}><span><b>${t}</b><small>${sm} · 열매 ${mFrN(y)}알</small></span><span aria-hidden="true">›</span></button>`};
 const hvNm=y=>[`수확증서_원기${WK(YRS[y])}년`,PROFILE.name].filter(Boolean).map(v=>v.replace(/[^\p{L}\p{N} ._-]/gu,'').trim()).join('_')+'.png';
-async function hvDlg(y){try{await document.fonts?.ready}catch(e){}if(!SELF[y].hv)return;HVIMG={y,url:hvPng(y),name:hvNm(y)};$('#hvdb').innerHTML=`<div class="bar"><a class="btn" style="text-decoration:none" href="${HVIMG.url}" download="${HVIMG.name}">증서 이미지 내려받기</a></div><img class="sheet-img hvimg" src="${HVIMG.url}" alt="원기 ${WK(YRS[y])}년 수확 증서"><p class="small muted">내려받기가 안 되면 이미지를 길게 눌러 저장하세요. 단장께는 이 이미지를 보내 드리고, 확인 번호가 지금 앱의 번호와 같은지 견주어 보시면 됩니다.</p>`}
+async function hvDlg(y){try{await document.fonts?.ready}catch(e){}if(!SELF[y].hv)return;HVIMG={y,url:hvPng(y),name:hvNm(y)};$('#hvdb').innerHTML=`<div class="bar"><a class="btn" style="text-decoration:none" href="${HVIMG.url}" download="${HVIMG.name}">증서 이미지 내려받기</a></div>${window.mlSentBox?.('hv',y)||''}<img class="sheet-img hvimg" src="${HVIMG.url}" alt="원기 ${WK(YRS[y])}년 수확 증서"><p class="small muted">내려받기가 안 되면 이미지를 길게 눌러 저장하세요. ${window.mlSentOn?.()?'‘단장님께 보내기’를 누르면 분석·문답받을 거리도 확인 번호와 함께 갑니다.':'단장께는 이 이미지를 보내 드리고, 확인 번호가 지금 앱의 번호와 같은지 견주어 보시면 됩니다.'}</p>`}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-ysave],[data-gsave],[data-gshow],[data-hvshow]');if(!a)return;if(a.dataset.ysave!=null)SHEETS['sv'+year]={at:Date.now()};else if(a.dataset.gsave!=null){SHEETS.gicho={at:Date.now()};DLG='gcd'}else{DLG=a.dataset.gshow!=null?'gcd':'hvd';if(DLG==='hvd')hvRefresh(year)}saveD();keepScroll()});
 document.addEventListener('change',e=>{if(e.target.dataset?.mseed==null)return;const{y,m}=month;SHEET(y,m).seed=e.target.value.trim();svSoon()});
 document.addEventListener('click',e=>{const k=e.target.closest('[data-mkye]');if(k){const d=document.querySelector('details[data-mo="mkye"]');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}return}const gf=e.target.closest('[data-mgofirst]');if(gf){const id=mBlank(month.y,month.m)[0]?.[1],el=id&&document.getElementById(id);if(el){mShow(el);el.closest('details')?.setAttribute('open','');el.scrollIntoView({block:'center'});el.focus({preventScroll:true})}return}const sv=e.target.closest('[data-msave]');if(sv){const{y,m}=month;SHEET(y,m).done=Date.now();saveD();keepScroll();setTimeout(()=>{document.getElementById('mcard')?.scrollIntoView({behavior:'smooth',block:'start'});const b=document.querySelector('.wkbtn.soft');b?.classList.add('fruit');setTimeout(()=>b?.classList.remove('fruit'),2000)},80);return}
@@ -1997,6 +1997,23 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-hv],[data-
  const y=+t.dataset.hv,S=SELF[y],old=S.hv;
  if(!confirm(old?'지금 값으로 다시 거둘까요? 확인 번호가 새로 바뀌고, 처음 거둔 날과 번호는 증서에 작게 남습니다.':`원기 ${WK(YRS[y])}년 수확 증서를 만들까요? 거둔 날짜·시각과 확인 번호가 찍힙니다. 만든 뒤에도 고칠 수 있지만, 고치면 번호가 바뀝니다.`))return;
  DLG='hvd';S.hv={at:Date.now(),code:hvCode(y),sm:hvSum(y),seed:old?.seed||{a:CH[0]||'',b:CH[1]||'',k:hvSum(y).top[0]?.[0]||'',auto:true},...(old?{first:old.first||{at:old.at,code:old.code}}:{})};HVIMG=null;saveD();keepScroll()});
+// 단장님께 보내기: 지금 화면의 값과 '문답할 거리'를 그대로 담음. 계문에서 나온 것은 gye 칸·걸러냄(계문을 나누지 않으면 보내지 않음)
+const plain=h=>String(h??'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim(),GYE=/계문|범과|부당|일기 기록보다/;
+window.mlHvData=(y,sc)=>{const h=SELF[y].hv;if(!h)return null;const sm=hvSum(y),s=SELF[y].suji||{},t=k=>Math.round(+s[k]||0),Y=WK(YRS[y]);
+ const dang=D.slice(0,3).map((n,gi)=>[n,Math.round(dv(y,gi)*10)/10]),low=[...dang].sort((a,b)=>a[1]-b[1])[0],sd=h.seed||{};
+ let ask=[...(low[1]>0?[`${low[0]} ${low[1]} — 세 가지 가운데 가장 낮음. 어떤 공부가 밀렸는지`]:[]),...flags().map(plain).filter(x=>x.includes(`원기 ${Y}년`)).slice(0,5),...(sd.a?[`씨앗 ‘${sd.a}’ — 어떤 경계가 어려운지`]:[])];
+ if(sc!==2)ask=ask.filter(x=>!GYE.test(x));
+ return{year:YRS[y],code:h.code,at:h.at,w:sm.w,n:sm.n,rt:sm.rt,r0:sm.r0,r1:sm.r1,jg:sm.jg,dang,suji:hvSuji(y),diff:t('hyesiPrev')+t('hyesi')-t('hyesuPrev')-t('hyesu'),seed:[sd.a,sd.b].filter(Boolean),ask,
+  ...(sc===2?{gye:{bu:hvBu(y),top:sm.top,k:sd.k||''}}:{})}};
+const GCN=['예특','특신급 1','특신급 2','특신급 3','예법','법마상전급 1','법마상전급 2','법마상전급 3','예항','법강항마위 1','법강항마위 2','법강항마위 3','예출','출가위 1','출가위 2','출가위 3'];
+window.mlGcY=()=>{const L=CYS();return L.length?YRS[L[L.length-1]]:0};
+window.mlGcData=sc=>{const ys=CYS(),ref=f=>ys.map(y=>`${WK(YRS[y])} ${plain(f(y))||'—'}`).join(' · '),P=PROFILE;
+ const row=(k,n,d,f,hide)=>({k,n,d,s:SELFG[k]||'',r:kRec(typeof k==='number'?k:String(k))||'',...(hide||!f?{}:{y:ref(f)})});
+ let ask=selfFlags().concat(flags()).map(plain);if(sc!==2)ask=ask.filter(x=>!GYE.test(x));
+ return{name:P.name||'',sub:[P.hang&&suf(P.hang,'항단'),P.gak&&suf(P.gak,'각단')].filter(Boolean).join(' '),
+  rows:[...BASE.slice(0,8).map(([c,,f])=>row('b'+c,c,'',f(0)==='—'?null:f,sc!==2&&c==='대의·융화')),...ROWS.map((r,i)=>row(i,GCN[i],FULL[i],NOX(i)?null:y=>r[3](y),sc!==2&&[0,1,4,5,8,9,10].includes(i)))],ask:ask.slice(0,20)}};
+// 알림에서: 단장 답이 온 자리로
+window.mlGoBack=(k,Y)=>{$('#dn')?.close();if(k==='hv'){const y=YRS.indexOf(+Y);if(y<0||!SELF[y].hv)return;year=y;DLG='hvd';hvRefresh(y);if(location.hash==='#yearly')render();else location.hash='yearly'}else{T3=1;if(location.hash==='#three')render();else location.hash='three';scrollTo(0,0)}};
 document.querySelectorAll('#flow a').forEach(a=>a.insertAdjacentHTML('afterbegin',`<i class="sym" aria-hidden="true">${symSvg(a.hash.slice(1))}</i>`));
 // 3년 (법위사정)
 document.addEventListener('change',e=>{const d=e.target.dataset;if(d?.hvs==null)return;const S=SELF[+d.hy];if(!S.hv)return;(S.hv.seed??={})[d.hvs]=e.target.value;delete S.hv.seed.auto;if(HVIMG?.y===+d.hy){HVIMG.url=hvPng(+d.hy);keepScroll()}saveD()});
@@ -2097,7 +2114,7 @@ const kRec=k=>{if(typeof k==='number')return NOX(k)?null:recG(y=>ROWS[k][3](y));
 const selfDiff=k=>SELFG[k]&&SELFG[k]!==kRec(k);
 const selfNote=k=>{const r=kRec(k),s=SELFG[k];return r?`추천 ${r} → 본인 ${s}${PTS[s]>PTS[r]?' (추천보다 높게)':' (추천보다 낮게)'}`:`${typeof k==='number'?'기록으로 판단할 수 없는 칸':'아직 연동하지 않은 칸(개발 과제)'} → 본인 ${s}`};
 const selfFlags=()=>Object.keys(SELFG).map(k=>/^\d+$/.test(k)?+k:k).filter(selfDiff).map(k=>`<b>단장과 문답·감정 필요</b> — ${kName(k)}: ${selfNote(k)}`);
-const marks=(k,r)=>`<span class="mk">${GL.map(g=>`<button type="button" class="jm${JUDGE[k]===g?' on':''}${r===g?' rec':''}${SELFG[k]===g?' mine':''}" data-jm="${k}" data-g="${g}" aria-pressed="${JUDGE[k]===g}" aria-label="${g}">${g}</button>`).join('<i>.</i>')}</span>`;
+const marks=(k,r)=>`<span class="mk">${GL.map(g=>`<button type="button" class="jm${JUDGE[k]===g||window.mlLeadJ?.[k]===g?' on':''}${r===g?' rec':''}${SELFG[k]===g?' mine':''}" data-jm="${k}" data-g="${g}" aria-pressed="${JUDGE[k]===g}" aria-label="${g}">${g}</button>`).join('<i>.</i>')}</span>`;
 const refY=f=>`<span class="rfb"><span class="rfh">참고</span>${CYS().map(y=>`<span class="rfc">${WK(YRS[y])} ${f(y)}</span>`).join('')}${recTx(f)}</span>`;
 const gg=g=>g==='—'?'—':`<span class="g ${g}">${g}</span>`;
 const TAGO=new Set();
@@ -2226,11 +2243,12 @@ function vThree(){
  const sum=(ids)=>ids.reduce((a,i)=>a+(PTS[JUDGE[i]]||0),0), all=ids=>ids.every(i=>JUDGE[i]);
  const groups=[['특신급',[1,2,3],0],['법마상전급',[5,6,7],4],['법강항마위',[9,10,11],8]];
  return `<h2>3년 · 법위사정</h2><p class="lead" id="t-lead">세 해 동안 거둔 것을 곳간에 갈무리하는 자리입니다.<span>신분검사 세 번과 3년치 일기가 기초조사서 칸 순서로 모이고, 특·갑·을·병은 단장이 문답 뒤에 매깁니다.</span></p><div class="stw tri"><div class="stbar" role="tablist" style="--n:3">${['곳간·안내','기초조사서','문답할 거리'].map((t,j)=>`<button type="button" role="tab" data-t3="${j}" aria-selected="${j===T3}"><b>${t}</b></button>`).join('')}</div><div class="t3p${T3===0?' on':''}" data-p="0">${cyHTML()}<p class="small muted" style="margin:4px 0 6px">해마다 거둔 수확 증서가 법위사정의 바탕이 됩니다. 누르면 그해 증서로 갑니다. 거둔 해는 맺은 열매만큼 곡식이 찹니다.</p>${hvBarn(-1,CYS())}</div><div class="t3p${T3===1?' on':''}" data-p="1"><div class="promo"><b>교도 법위 기초 조사서, 여기서 작성하세요</b><p>아래 양식에 참고값과 추천 등급이 미리 채워져 있습니다. 칸마다 등급을 누르고 의견을 적으면 자동으로 저장됩니다. 다 적은 뒤 화면 아래 띠의 <b>기초조사서 저장</b>을 누르면, 등급만 남긴 제출용 이미지와 PDF 저장 창이 열립니다. 연동되지 않는 칸은 출력해서 손으로 적으면 됩니다.</p></div>
- <div class="hrow" style="align-items:flex-start"><p class="small muted" style="margin:0;flex:1;min-width:240px"><b style="color:#1f6f5c">초록</b> 추천 등급 · <b style="color:#1d3a8a">진한 파랑</b> 본인이 고른 등급(추천과 다르면 '문답·감정 필요') · <b style="color:#b3261e">빨간 동그라미</b> 단장 판정(단장 화면에서 누름)<span class="rsx"><br>평균이 두 등급 한가운데면 낮은 쪽을 추천합니다. '반영 근거'를 누르면 계산 과정이 펼쳐집니다.</span></p><button type="button" class="btn ghost" data-cmp="1">${CO.size?'조항 대조 모두 접기':'조항 대조 모두 펼치기'}</button></div>
+ <div class="hrow" style="align-items:flex-start"><p class="small muted" style="margin:0;flex:1;min-width:240px"><b style="color:#1f6f5c">초록</b> 추천 등급 · <b style="color:#1d3a8a">진한 파랑</b> 본인이 고른 등급(추천과 다르면 '문답·감정 필요') · <b style="color:#b3261e">빨간 동그라미</b> 단장 의견<span class="rsx"><br>평균이 두 등급 한가운데면 낮은 쪽을 추천합니다. '반영 근거'를 누르면 계산 과정이 펼쳐집니다.</span></p><button type="button" class="btn ghost" data-cmp="1">${CO.size?'조항 대조 모두 접기':'조항 대조 모두 펼치기'}</button></div>
  <div class="rbasis" role="note"><b>추천 등급은 이렇게 계산합니다</b><ul>
  <li><b>쓰는 자료</b> 3년간의 상시일기(유념·무념·계문 범과), 월 점검표, 신분검사(당연등급·부당등급) 기록</li>
  <li><b>연도별 반영 비율</b> ${CYS().map((y,j)=>`${j+1}년차(원기 ${WK(YRS[y])}년) ${Math.round(RW[j]*100)}%`).join(' · ')}. 최근 해를 무겁게 가중 평균(특 40 · 갑 30 · 을 20 · 병 10점)해 가장 가까운 등급을 추천합니다.</li>
  <li><b>참고용입니다</b> 추천 값은 정확한 판정이 아닙니다. 기초조사서를 작성할 때와 단장 문답 때 <b>참고 데이터로만</b> 활용하세요. 등급은 본인이 고르고, 단장이 문답 뒤에 매깁니다.</li></ul></div>
+ ${window.mlSentNote?.('gc')||''}
  ${formHTML()}
  
  </div><div class="t3p${T3===2?' on':''}" data-p="2"><p class="small muted" style="margin:6px 0 4px">세 해의 기록이 모여 나의 공부 역사가 되고, 다시 새로운 씨앗의 밑거름이 됩니다.</p>
@@ -2241,6 +2259,7 @@ function vThree(){
  <div class="calc">${groups.map(([g,ids,pre])=>`<div><span class="small">예비 ${g} (${ROWS[pre][0]})</span><b>${JUDGE[pre]||'—'}</b>${JUDGE[pre]?(JUDGE[pre]==='특'?'<span class="ok">요건 충족</span>':'<span class="no">미달</span>'):''}<br><span class="small">정식 ${g}</span><b>${all(ids)?sum(ids)+'점':'—'}</b>${all(ids)?(sum(ids)>=75?'<span class="ok">75점 이상</span>':'<span class="no">75점 미만</span>'):'<span class="small muted">세 칸을 모두 고르면 계산합니다</span>'}</div>`).join('')}</div></div> ${(()=>{const hn=`거둔 해 ${CYS().filter(y=>SELF[y].hv).length}/${CYS().length}`,g=gsv();return `<button type="button" class="wkbtn soft" ${g?'data-gshow':'data-gsave'}="1"><span><b>${g?'기초조사서 이미지 · PDF':'기초조사서 저장'}</b><small>${g?`저장됨 · ${hn} · 누르면 이미지와 PDF 창이 열립니다`:`${hn} · 저장하면 곳간이 금빛으로 바뀌고 이미지·PDF 창이 열립니다`}</small></span><span aria-hidden="true">›</span></button>`})()}</div></div>
  <dialog id="gcd" class="wkd" aria-labelledby="gcdt"><div class="wkdh"><b id="gcdt">교도 법위 기초 조사서</b><form method="dialog"><button class="btn ghost">닫기</button></form></div>
  <div class="bar"><button type="button" class="btn" id="b-fdl" hidden>이미지 내려받기</button><button type="button" class="btn ghost" onclick="document.getElementById('gcd').close();setTimeout(()=>window.print(),150)">PDF로 저장 / 인쇄</button><span class="small" id="fdl-msg" role="status"></span></div>
+ ${window.mlSentBox?.('gc')||''}
  <div id="form-out"></div>
  <p class="small muted">이미지에는 <b>매긴 등급(동그라미)과 머리 칸, 의견만</b> 들어갑니다. 참고·추천·반영 근거는 들어가지 않습니다. 단장이 매긴 등급이 있으면 그것을, 없으면 본인이 고른 등급을 동그라미로 칩니다. 연동되지 않는 칸(판단할 수 없는 칸·개발 과제 칸)은 동그라미 없이 비워 두니, 내려받아 출력한 뒤 손으로 적으면 됩니다.</p>
  <p class="small dan" style="color:#b3261e">단장님께: 이미지의 등급 칸 오른쪽 위 작은 검은 삼각 표시(◥)는 본인이 추천과 다르게 고른 칸, 곧 문답·감정이 필요한 칸입니다. 이미지에는 따로 설명이 없습니다.</p></dialog>`;
@@ -2678,7 +2697,7 @@ window.mlLid=q=>{if(!q.at)return '';let h=2166136261,g=5381;for(const c of Strin
 // 한마디 자리: 그날 줄들과 계문 범과가 있는지, 그 글이 있는 화면으로 가기
 window.mlLn=d=>{const i=idx[d];return i==null?{l:[],k:0}:{l:l1s(i),k:bum[i].length+sb[i].length}};
 window.mlGoN=(d,s,r)=>{if(idx[d]==null)return;day=idx[d];$('#dn')?.close();let h='daily';if(s==='k'){h='sangsi';SGT='ky';const g=K.find(x=>x[0]===r)?.[1];if(g<3&&LVL!==9&&g>LVL)LVL=9}else L1M=true;if(location.hash==='#'+h)render();else location.hash=h};
-window.mlSnap=(since,sc)=>{const o={v:1,days:{},months:{}},a=Math.max(idx[since]??TD,TD-34),T=x=>String(x??'').trim();
+window.mlSnap=(since,sc)=>{const o={v:1,days:{},months:{},hv:Object.fromEntries(YRS.map((Y,y)=>[Y,SELF[y].hv?.code]).filter(x=>x[1]))},a=Math.max(idx[since]??TD,TD-34),T=x=>String(x??'').trim();
  for(let i=a;i<=TD;i++){if(!wrote(i))continue;const x={},j=JG[i]||{},l=l1s(i).filter(q=>T(q.t));if(l.length){x.l=l.map(q=>T(q.t));x.la=l.map(window.mlLid)}else if(T(L1[i]))x.l=[T(L1[i])];if(yu[i])x.u=yu[i];if(mu[i])x.n=mu[i];x.f=[Math.min(9,dayN(i)),bloomed(i)?1:0];
   const J=jgJ(i);if(J.length)x.j=J;
   if(sc===2&&bum[i].length+sb[i].length)x.k=[...[...new Set(bum[i])].map(k=>[K[k][0],bum[i].filter(q=>q===k).length,(KM[i]?.[k]||[]).map(T).filter(Boolean)]),...[...new Set(sb[i])].map(k=>['심계 '+(T(SIM[k])||''),sb[i].filter(q=>q===k).length,[]])];o.days[ymd(dates[i])]=x}
@@ -2702,6 +2721,6 @@ console.assert(K.length===33&&D.length===23,'계문 33·갈래 23');
 console.assert(fsug(28,25)===3&&fsug(0,1)===1&&fsug(5,0)===0,'빈도 제안');
 }
 </script>
-<script src="dan.js?v=20" defer></script>
+<script src="dan.js?v=21" defer></script>
 </body>
 </html>
