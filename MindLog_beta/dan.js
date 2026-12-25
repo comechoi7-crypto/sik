@@ -266,7 +266,7 @@ let at=0;async function refresh(){at=Date.now();if(!window.mlIn?.()){me=null;btn
 window.mlDanOn=async()=>{await refresh();if(me){invited();goNews()}};
 // 종 모양: 지나간 소식(석 달)과 받은 말씀을 모아 봄. 17_bell.sql을 실행하기 전에는 보이지 않음
 document.head.insertAdjacentHTML('beforeend',`<style>
-#nwb{position:relative;flex:none;width:44px;height:44px;margin:-4px -11px -4px -4px;padding:0;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}#nwb[hidden]{display:none}#nwb i{position:absolute;top:8px;right:9px;width:10px;height:10px;border-radius:50%;background:#D8842F}
+#nwb{position:relative;flex:none;width:44px;height:44px;margin:-4px -11px -4px -4px;padding:0;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}#nwb[hidden]{display:none}.setm:has(+#nwb:not([hidden]))>div{right:-39px}#nwb i{position:absolute;top:8px;right:9px;width:10px;height:10px;border-radius:50%;background:#D8842F}
 #nw-panel{gap:14px!important}body:has(#nw-panel:not([hidden])) #ymfab{display:none!important}#nw-panel button:not(.mgt button){font:inherit;cursor:pointer}
 .nwt{display:flex;gap:8px}.nwt button{min-height:44px;padding:0 17px;border-radius:22px;border:1px solid #C9D3CC;background:#fff;color:#1F2421;font-size:14px!important}.nwt button[aria-pressed=true]{background:#3E6B57;border-color:#3E6B57;color:#fff;font-weight:700}
 #nw-panel h3{margin:6px 4px 8px}.nwc{background:#fff;border:1px solid #E2DDCE;border-radius:16px;overflow:hidden}.nwc>*+*{border-top:1px solid #EEE9DE!important}
