@@ -319,6 +319,7 @@ body:not(.rs) :is(.whyb,tr.why,#trace,#rq-fab,#rq,[data-cmp],.tagx,.tagd,.rsx){d
     <div id="stk-box"></div>
     <p class="mpsub">공개 · 화면</p>
     <div><label class="mpchk"><input type="checkbox" id="mp-open"> 단장에게 매일 일기 내용 공개</label><span class="small mpn">끄면 단장은 달마다 낸 점검표부터 봅니다.</span></div>
+    <div id="dan-set"></div>
     <div class="mprow"><span>화면 테마</span><div class="thm" role="group" aria-label="화면 테마"><button type="button" data-thm="light" aria-pressed="true">라이트 (기본)</button><button type="button" data-thm="dark" aria-pressed="false">다크</button></div></div>
   </div>
   <h1>매일 적은 일기가 3년 법위사정까지 이어집니다</h1>
@@ -818,6 +819,7 @@ const dict=()=>{if(!SR)return null;let rec=null;const F=[],P=[],S=[],emit=(a,x)=
 // 이달의 일기: 본문이 쓰던 db 자리(pick·share)를 Supabase 함수(list_shares·add_share·del_share)로 대신함. 낸 일기는 가입자 모두에게 바로 보임
 let rdy;const ready=new Promise(r=>rdy=r),LIS=[];
 const rpc=async(f,a)=>{await ready;if(!ses)throw{code:'login'};const{data,error}=await sb.rpc(f,a);if(error)throw error;return data};
+window.mlRpc=rpc;window.mlReady=ready;window.mlIn=()=>!!ses; // 우리 단(dan.js)이 씀
 const refresh=async()=>{let a=[];try{a=await rpc('list_shares',{})||[]}catch(e){}
   const snap={docs:a.map(x=>({id:x.id,data:()=>({t:x.t,text:x.body,m:x.m,nm:x.nm||'',mine:!!x.mine,at:x.at})}))};LIS.forEach(f=>{try{f(snap)}catch(e){}})};
 const shareDB={collection:p=>({onSnapshot:f=>{if(p==='pick'){LIS.push(f);refresh()}else f({docs:[]});return()=>{}}}),
@@ -935,7 +937,7 @@ const b=document.createElement('div');b.id='mlauth';const me=document.getElement
   s.onload=async()=>{sb=supabase.createClient(SB_URL,SB_KEY);
     ses=(await sb.auth.getSession()).data.session;bar();adm();rdy();
     if(ses){if(!dev())await login();else if(!sessionStorage.getItem('ml-pulled'))await check()}sessionStorage.removeItem('ml-pulled');
-    sb.auth.onAuthStateChange((ev,s2)=>{const was=!!ses;ses=s2;bar();adm();if(ev==='PASSWORD_RECOVERY'){setTimeout(resetDlg,0);return}if(ev==='SIGNED_IN'&&!was)login()})};
+    sb.auth.onAuthStateChange((ev,s2)=>{const was=!!ses;ses=s2;bar();adm();if(ev==='PASSWORD_RECOVERY'){setTimeout(resetDlg,0);return}if(ev==='SIGNED_IN'&&!was)login().then(()=>window.mlDanOn?.());if(ev==='SIGNED_OUT')window.mlDanOn?.()})};
   document.head.append(s)};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',boot):boot();
 // 저녁 알림(웹 푸시): 이 기기를 push_subs에 등록만 함. 보내는 일은 서버 함수 push-evening이 매일 밤 9시에 함
@@ -1499,7 +1501,7 @@ const stamp=()=>{const first=!SPT._v,now=Date.now();for(let i=0;i<=TD&&i<N;i++){
 const bloomed=i=>{if(!(dayN(i)>0))return false;const a=wk0(i);for(let k=Math.max(0,a);k<Math.min(N,a+7);k++)if(wtMask(k)&&(SPT[i]??0)<=(SWT[k]?.t??1))return true;return false};
 const dayN=i=>{const t=ST[i]||{},j=JG[i]||{};return (String(L1[i]||'').trim()?1:0)+(Object.entries(t).some(([k,v])=>v&&k!=='kyeOk'&&k!=='yuX'&&k!=='muX')?1:0)+((j.gyeong||j.al||j.fr||'').trim()?1:0)+((yu[i]||0)+(mu[i]||0)+cy[i][0]+cy[i][1]+cm[i][0]+cm[i][1]>0?1:0)+(bum[i].length>0||t.kyeOk?1:0)};
 const stageNm=(n,b)=>!n?'':b?(n<3?'꽃봉오리':n<4?'들꽃':'활짝 핀 꽃'):['','씨앗','싹','작은 잎','큰 잎','큰 잎'][n];
-const plantSvg=(i,x='')=>{const n=dayN(i),b=bloomed(i),G='light-dark(#4F8A4A,#7FB77A)',S='light-dark(#C9B48A,#6a5a3a)',P='light-dark(#D4537E,#ED93B1)',A='light-dark(#E2A92B,#D9A93A)',lf=(x,y,r,a)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.5}" transform="rotate(${a} ${x} ${y})" fill="${G}"/>`,st=y=>`<rect x="11.2" y="${y}" width="1.6" height="${21-y}" fill="${G}"/>`;let g=`<ellipse cx="12" cy="21.5" rx="7" ry="1.8" fill="${S}"/>`;
+const plantSvg=(i,x='',f)=>{const n=f?+f[0]:dayN(i),b=f?!!f[1]:bloomed(i),G='light-dark(#4F8A4A,#7FB77A)',S='light-dark(#C9B48A,#6a5a3a)',P='light-dark(#D4537E,#ED93B1)',A='light-dark(#E2A92B,#D9A93A)',lf=(x,y,r,a)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.5}" transform="rotate(${a} ${x} ${y})" fill="${G}"/>`,st=y=>`<rect x="11.2" y="${y}" width="1.6" height="${21-y}" fill="${G}"/>`;let g=`<ellipse cx="12" cy="21.5" rx="7" ry="1.8" fill="${S}"/>`;
 if(!n)g+='';else if(b){if(n<3)g+=st(n<2?14:11)+lf(8.5,18,3,-25)+lf(15.5,18,3,25)+`<ellipse cx="12" cy="${n<2?12:9}" rx="2.6" ry="3.6" fill="${P}"/>`;else if(n<4)g+=st(10)+lf(8,17,3.4,-25)+lf(16,17,3.4,25)+[0,72,144,216,288].map(a=>`<circle cx="${12+3.2*Math.sin(a*Math.PI/180)}" cy="${8-3.2*Math.cos(a*Math.PI/180)}" r="2.3" fill="${A}"/>`).join('')+`<circle cx="12" cy="8" r="1.5" fill="${P}"/>`;else g+=st(12)+lf(8,18,3.6,-25)+lf(16,18,3.6,25)+[0,45,90,135,180,225,270,315].map(a=>`<circle cx="${12+4.4*Math.sin(a*Math.PI/180)}" cy="${8-4.4*Math.cos(a*Math.PI/180)}" r="2.5" fill="${P}"/>`).join('')+`<circle cx="12" cy="8" r="2.4" fill="${A}"/>`}
 else if(n<2)g+=`<ellipse cx="12" cy="19.4" rx="2.6" ry="1.8" fill="${A}"/>`;else if(n<3)g+=st(14)+lf(9,14.5,3,-25)+lf(15,14.5,3,25);else if(n<4)g+=st(9)+lf(8.5,16,3.6,-25)+lf(15.5,16,3.6,25)+lf(9,11,3,-25)+lf(15,11,3,25);else g+=st(5)+lf(7.5,17,4.8,-25)+lf(16.5,17,4.8,25)+lf(8,11.5,4.2,-25)+lf(16,11.5,4.2,25)+lf(12,5.5,3.2,0);
 return `<svg class="pl${x?' '+x:''}" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${g}</svg>`};
@@ -2491,7 +2493,7 @@ document.addEventListener('change',e=>{if(e.target.dataset?.kms){if(e.target.che
 const DK='yeongye-diary',DA={yu,mu,bum,sb,cy,cm,CH,SIM,SIMK},DO={JG,L1,L1S,L1D,KM,ST,AI,M1,TL,PL,ADD,SHEETS,KAI,SPT,SWT};let SVT=null,SVAT=null,svFade=null;
 const svHM=t=>{const d=new Date(t);return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 const svShow=(t,ok=true)=>{const e=document.getElementById('svst');if(e){e.textContent=t;e.dataset.ok=ok?'1':'';e.dataset.active='1';clearTimeout(svFade);svFade=setTimeout(()=>{e.dataset.active='0'},1800)}const m=document.getElementById('svmini');if(m)m.textContent=(ok&&t.startsWith('저장됨')?'✓ ':'')+t};
-function saveD(){clearTimeout(SVT);try{const B={v:1,z:1,a:DA,o:DO,x:SELF.map(S=>({dq:S.dq,bu:S.bu,self:S.self,suji:S.suji,scene:[...S.scene],hv:S.hv})),op:OPIN,sg:SELFG},old=(()=>{try{const o=JSON.parse(localStorage.getItem(DK)||'null');if(o)delete o.at;return JSON.stringify(o)}catch(e){return''}})();if(old!==JSON.stringify(B))localStorage.setItem(DK,JSON.stringify({...B,at:Date.now()}));SVAT=Date.now();svShow('저장됨 · '+svHM(SVAT));return true}catch(e){svShow('저장하지 못했습니다',false);return false}}
+function saveD(){clearTimeout(SVT);try{const B={v:1,z:1,a:DA,o:DO,x:SELF.map(S=>({dq:S.dq,bu:S.bu,self:S.self,suji:S.suji,scene:[...S.scene],hv:S.hv})),op:OPIN,sg:SELFG},old=(()=>{try{const o=JSON.parse(localStorage.getItem(DK)||'null');if(o)delete o.at;return JSON.stringify(o)}catch(e){return''}})();if(old!==JSON.stringify(B)){localStorage.setItem(DK,JSON.stringify({...B,at:Date.now()}));window.mlSaved?.()}SVAT=Date.now();svShow('저장됨 · '+svHM(SVAT));return true}catch(e){svShow('저장하지 못했습니다',false);return false}}
 const svSoon=()=>{setTimeout(()=>{stamp();wkRe();wkgRe()},0);clearTimeout(SVT);svShow('저장 중…');SVT=setTimeout(saveD,700)};
 function svBar(){return `<div class="svbar"><button type="button" class="btn" data-savenow="1">오늘 일기 저장</button><span class="small muted" id="svmsg">적는 대로 자동으로 저장됩니다. 로그인하면 서버에도 저장됩니다.</span></div>`}
 try{const s=JSON.parse(localStorage.getItem(DK)||'null');if(s?.v===1){if(s.z)for(const[k,a]of Object.entries(DA)){const x=s.a?.[k];if(Array.isArray(x)&&(k==='CH'||k==='SIM'||k==='SIMK'||x.length<=a.length))a.splice(0,k==='CH'||k==='SIM'||k==='SIMK'?a.length:x.length,...x)}for(const[k,o]of Object.entries(DO)){if(!s.z&&k==='ST')continue;const x=s.o?.[k];if(x&&typeof x==='object'){for(const q of Object.keys(o))delete o[q];Object.assign(o,x)}}if(typeof s.op==='string')OPIN=s.op;if(s.sg&&typeof s.sg==='object')Object.assign(SELFG,s.sg);if(Array.isArray(s.x))s.x.forEach((v,y)=>{const S=SELF[y];if(S&&v){Object.assign(S,v);S.scene=new Set(v.scene||[])}});SVAT=s.at}}catch(e){}
@@ -2577,9 +2579,21 @@ function micUI(st){document.querySelectorAll('[data-mic]').forEach(b=>{const me=
 document.addEventListener('click',e=>{const b=document.body,o=b.classList.contains('ymo');
  if(e.target.closest('#ymfab'))b.classList.add('ymo');else if(o&&(e.target.closest('.ymx')||!e.target.closest('#ym')))b.classList.remove('ymo')},true);
 addEventListener('hashchange',()=>document.body.classList.remove('ymo'));
+// 우리 단(dan.js): 연결한 날부터 최근 5주, 고른 범위에 드는 것만 골라 냄. 범위 1에는 계문을 넣지 않음
+window.mlSnap=(since,sc)=>{const o={v:1,days:{},months:{}},a=Math.max(idx[since]??TD,TD-34),T=x=>String(x??'').trim();
+ for(let i=a;i<=TD;i++){if(!wrote(i))continue;const x={},j=JG[i]||{},l=l1s(i).map(q=>T(q.t)).filter(Boolean);if(l.length)x.l=l;else if(T(L1[i]))x.l=[T(L1[i])];if(yu[i])x.u=yu[i];if(mu[i])x.n=mu[i];x.f=[Math.min(9,dayN(i)),bloomed(i)?1:0];
+  const J=(!j.t&&j.m!=='f'?[]:[['제목',j.title],...(j.m==='f'?[['글',j.fr]]:j.t==='c'?[['경계와 처리한 실경',j.gyeong],['시비이해',j.sibi]]:[['경계와 알아진 것',j.al],['대소유무 대조',j.daejo]])]).filter(q=>T(q[1])).map(q=>[q[0],T(q[1])]);if(J.length)x.j=J;
+  if(sc===2&&bum[i].length+sb[i].length)x.k=[...[...new Set(bum[i])].map(k=>[K[k][0],bum[i].filter(q=>q===k).length,(KM[i]?.[k]||[]).map(T).filter(Boolean)]),...[...new Set(sb[i])].map(k=>['심계 '+(T(SIM[k])||''),sb[i].filter(q=>q===k).length,[]])];o.days[ymd(dates[i])]=x}
+ for(const q of [...new Set([a,TD].map(i=>dates[i].getFullYear()+'-'+dates[i].getMonth()))]){const[Y,m]=q.split('-').map(Number),y=Y-2026,st=SHEETS[y+'-'+m];if(!st)continue;const g=[...SROWS.slice(0,7).map(([k])=>st.g?.[k]??null),cgv(y,m,0),cgv(y,m,1)],e={g,v:[0,1,2,3,4].map(i=>T(st.v?.[i])),done:!!st.done};if(sc===2)e.k=[0,1,2,3].map(i=>kv(y,m,i));if(g.some(z=>z!=null)||e.v.some(Boolean)||e.done)o.months[Y+'-'+String(m+1).padStart(2,'0')]=e}
+ return o};
+window.mlPlant=f=>plantSvg(0,'',Array.isArray(f)?f:[0,0]);window.mlGo=d=>{if(idx[d]!=null){day=idx[d];$('#dn')?.close();if(location.hash==='#daily')render();else location.hash='daily';scrollTo(0,0)}};
+window.mlRe=()=>{if(SEC(location.hash.slice(1)||'daily')==='d')danRe()};
+const danRe=()=>{const v=$('#view .l1')||$('#l1');if(!v||!window.mlNotes)return;let b=$('#dan-notes');if(!b){b=document.createElement('div');b.id='dan-notes';v.append(b)}const h=window.mlNotes(ymd(dates[day]));if(b.dataset.h!==h){b.innerHTML=h;b.dataset.h=h}};
+new MutationObserver(()=>{if(!$('#dan-notes')&&$('#l1'))danRe()}).observe($('#view'),{childList:true,subtree:true});
 console.assert(K.length===33&&D.length===23,'계문 33·갈래 23');
 console.assert(fsug(28,25)===3&&fsug(0,1)===1&&fsug(5,0)===0,'빈도 제안');
 }
 </script>
+<script src="dan.js" defer></script>
 </body>
 </html>
