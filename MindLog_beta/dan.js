@@ -207,7 +207,17 @@ async function put(){if(!me?.link)return;const l=me.link,s=JSON.stringify(window
 window.mlSaved=()=>{if(!me?.link)return;clearTimeout(timer);timer=setTimeout(put,2000);gong()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(me?.link){clearTimeout(timer);put()}}else if(me&&Date.now()-at>60000)refresh()});
 let at=0;async function refresh(){at=Date.now();if(!window.mlIn?.()){me=null;btn();['#dan-lead','#dan-adm'].forEach(q=>{const x=$(q);if(x)x.hidden=true});return}let r;try{r=await rpc('dan_me')}catch(e){return}me=r;if(!r.link)last='';setV();btn();window.mlRe?.();put();{const o=JSON.stringify([HM,HL]);await loadHM();await loadH();if(JSON.stringify([HM,HL])!==o)window.mlRender?.()}if(me.admin){if(me.manager!=null)await loadB().catch(()=>{BD=null});if(!MB.length)MB=await rpc('dan_members').catch(()=>[]);setV()}}
-window.mlDanOn=async()=>{await refresh();if(me)invited()};
-const q=new URLSearchParams(location.search).get('dan');if(q&&/^[0-9a-f]{20}$/.test(q)){LS.set('ml-dancode',q);history.replaceState(null,'',location.pathname+location.hash)}
+window.mlDanOn=async()=>{await refresh();if(me){invited();goNews()}};
+// 소식 알림을 눌렀을 때 그 자리로: 그날 한 줄, 매월 단회 칸, 설정, 함께 보기, 단회 준비, 매칭
+let GO='';const goNews=async()=>{const g=GO;GO='';if(!g||!me)return;$('#dn')?.close();if(g!=='set'&&$('#me-panel')?.hidden===false)$('#b-me')?.click();const tap=(a,v)=>{const b=document.createElement('button');b.hidden=true;b.dataset.dn=a;if(v)b.dataset.v=v;document.body.append(b);b.click();b.remove()};
+  if(/^day:\d{4}-\d\d-\d\d$/.test(g))return tap('goday',g.slice(4));
+  if(g==='daily')return window.mlGo(iso(new Date()));
+  if(g==='month'){location.hash='monthly';return}
+  if(g==='set'){if($('#me-panel')?.hidden)$('#b-me')?.click();$('#dan-set')?.scrollIntoView({block:'center'});return}
+  if(g==='board'&&me.admin)return tap('board');
+  if(g==='dan'&&(me.leader||me.manager))return tap('mates');
+  if(g==='hoe'&&me.leader){await loadM().catch(()=>{});tap('hoe','0')}};
+navigator.serviceWorker?.addEventListener('message',async e=>{if(!e.data?.go)return;GO=String(e.data.go);await refresh();goNews()});
+const qs=new URLSearchParams(location.search),q=qs.get('dan');if(qs.get('go')){GO=qs.get('go');history.replaceState(null,'',location.pathname+location.hash)}if(q&&/^[0-9a-f]{20}$/.test(q)){LS.set('ml-dancode',q);history.replaceState(null,'',location.pathname+location.hash)}
 window.mlReady?.then(async()=>{if(LS.get('ml-dancode')&&!window.mlIn())setTimeout(()=>{if(!window.mlIn()){show(top('단장님의 초대')+'<p>로그인하면 초대를 볼 수 있습니다. 처음이시면 가입부터 해 주세요.</p><button type="button" class="dnb p" data-dn="x" data-mlin>로그인 · 가입</button>')}},300);window.mlDanOn()});
 })();

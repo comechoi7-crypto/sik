@@ -943,7 +943,7 @@ ${ses?'<h4>서버 보관본</h4><p class="mlnote">서버가 1시간에 한 벌�
 document.addEventListener('click',e=>{if(e.target.closest('[data-mlbak]'))bakDlg()});
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-mlin],[data-mlout]');if(!t)return;
   if(t.dataset.mlin!=null)($q('#mldlg')||dlg()).showModal();
-  else{if(stale()){freeze();return}clearTimeout(pushT);if(mine()&&dirty()&&!await push()&&mine()){alert('서버에 저장하지 못해 로그아웃을 멈췄습니다. 인터넷 연결을 확인한 뒤 다시 눌러 주세요. 일기는 이 기기에 그대로 있습니다.');return}HERE=true;await sb.auth.signOut({scope:'local'});[...KEYS,OWN,SYNC,DIRTY,DEV].forEach(k=>localStorage.removeItem(k));location.reload()}});
+  else{if(stale()){freeze();return}clearTimeout(pushT);if(mine()&&dirty()&&!await push()&&mine()){alert('서버에 저장하지 못해 로그아웃을 멈췄습니다. 인터넷 연결을 확인한 뒤 다시 눌러 주세요. 일기는 이 기기에 그대로 있습니다.');return}HERE=true;try{const s=await pSub();if(s)await sb.rpc('news_off',{p_endpoint:s.endpoint})}catch(e){}await sb.auth.signOut({scope:'local'});[...KEYS,OWN,SYNC,DIRTY,DEV].forEach(k=>localStorage.removeItem(k));location.reload()}});
 const boot=()=>{
   // 이 판 이전에 두 칸(yeongye-bak-device·server)에 남은 사본을 목록으로 옮김(옛 칸은 지우지 않음)
   if(!localStorage.getItem(BL+'-mig')){['device','server'].forEach(k=>{try{const o=JSON.parse(localStorage.getItem('yeongye-bak-'+k)||'null');if(o?.d)badd(k,o.d)}catch(e){}});orig.call(localStorage,BL+'-mig','1')}
@@ -963,15 +963,20 @@ async function pPaint(){const e=$q('#mlpush');if(!e)return;
   if(!pOK){e.textContent='이 브라우저에서는 받을 수 없습니다(아이폰은 홈 화면에 추가한 앱에서만 됩니다).';return}
   if(!ses){e.innerHTML='<span class="small" style="color:#5b6765">로그인하면 켤 수 있습니다</span>';return}
   if(Notification.permission==='denied'){e.textContent='휴대폰(브라우저) 설정에서 이 앱의 알림이 막혀 있습니다.';return}
-  const on=!!await pSub();let w=e.querySelector('.mlsw');if(!w){e.innerHTML='<button type="button" role="switch" class="mlsw" aria-label="저녁 알림"><i></i></button>';w=e.firstChild}
-  w.classList.toggle('on',on);w.setAttribute('aria-checked',on);w.dataset.mlpush=on?'off':'on';w.disabled=false}
-async function pOn(){if(await Notification.requestPermission()!=='granted')return;
+  const s=await pSub(),[ev,nw]=s?await Promise.all([pEve(s),pNews(s)]):[false,await pNews(null)];
+  const sw=(e,on,k,t)=>{let w=e.querySelector('.mlsw');if(!w){e.innerHTML=`<button type="button" role="switch" class="mlsw" aria-label="${t}"><i></i></button>`;w=e.firstChild}
+    w.classList.toggle('on',on);w.setAttribute('aria-checked',on);w.dataset.mlpush=on?'off':'on';w.dataset.k=k;w.disabled=false};
+  sw(e,ev,'',"저녁 알림");const r=$q('#mlnewsr');if(r){r.hidden=nw==null;if(nw!=null)sw($q('#mlnews'),nw,'n','소식 알림')}}
+// 두 알림은 기기 등록 하나를 같이 씀. 저녁은 push_subs, 소식은 news_subs에 있으면 켜진 것(소식은 11_news.sql을 실행하기 전이면 null → 줄을 숨김)
+const pEve=async s=>{const{data,error}=await sb.from('push_subs').select('endpoint').eq('endpoint',s.endpoint);return error?true:data.length>0};
+const pNews=async s=>{const{data,error}=await sb.rpc('news_mine',{p_endpoint:s?.endpoint||''});return error?null:!!data};
+async function pOn(news){if(await Notification.requestPermission()!=='granted')return;
   const k=(await (await fetch(PF)).json()).key;if(!k)throw 0;
   const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription()||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k)});
-  const{error}=await sb.from('push_subs').upsert({endpoint:s.endpoint,user_id:ses.user.id,sub:s.toJSON()},{onConflict:'endpoint'});if(error)throw error}
-async function pOff(){const s=await pSub();if(s){await sb.from('push_subs').delete().eq('endpoint',s.endpoint);await s.unsubscribe()}}
+  const{error}=news?await sb.rpc('news_on',{p:s.toJSON()}):await sb.from('push_subs').upsert({endpoint:s.endpoint,user_id:ses.user.id,sub:s.toJSON()},{onConflict:'endpoint'});if(error)throw error}
+async function pOff(news){const s=await pSub();if(!s)return;const{error}=news?await sb.rpc('news_off',{p_endpoint:s.endpoint}):await sb.from('push_subs').delete().eq('endpoint',s.endpoint);if(error)throw error;if(!(news?await pEve(s):await pNews(s)))await s.unsubscribe()}
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-mlpush]');if(!t)return;t.disabled=true;t.classList.toggle('on',t.dataset.mlpush==='on');
-  try{t.dataset.mlpush==='on'?await pOn():await pOff()}catch(x){alert('알림을 켜지 못했습니다. 잠시 뒤 다시 해 주세요.')}pPaint()});
+  try{t.dataset.mlpush==='on'?await pOn(t.dataset.k):await pOff(t.dataset.k)}catch(x){alert('알림을 바꾸지 못했습니다. 잠시 뒤 다시 해 주세요.')}pPaint()});
 window.mlPushPaint=pPaint;
 })();
 </script>
@@ -1475,7 +1480,7 @@ function cfgHTML(){return `<section class="cfg" id="cfg"><h3>내 일기장 설�
 function boardHTML(i,g){return `<div class="bh2"><h3 style="margin:26px 0 4px;font-size:24px">내 일기장</h3><button type="button" class="btn ghost" data-deco="1" data-dtab="${g==='j'?'j':curTab()}">${DECO?'꾸미기 마치기':g==='j'?'✎ 정기일기 꾸미기':'✎ 이 탭 꾸미기'}</button></div>
  ${DECO?`<p class="small muted" style="margin:0 0 6px">⠿ 손잡이를 끌어 자리를 바꾸고, 아래 서랍의 항목을 끌어와 원하는 자리에 놓습니다. 서랍으로 끌어 내리면 뗍니다.</p><details class="ex"><summary>이 기능의 근거</summary><p>${GEUN}</p></details>`:''}
  <div id="board">${(ORD=normO(ORD),'')}${g!=='j'&&(DECO||ORD.some(k=>!JGK.has(k)))?`${g?'':'<h4 class="sub">상시일기 <small class="muted">날마다 · 누구나</small></h4>'}<div class="bd" data-g="s">${g==='s'?(DECO?dgrpHTML(i):tabHTML(i)):rowsHTML(ORD.filter(k=>!JGK.has(k)),i)}</div>`:''}${g!=='s'&&(DECO||ORD.some(k=>JGK.has(k)))?`${g?'':'<h4 class="sub">정기일기 <small class="muted">더 깊이 · 오늘 더 적고 싶을 때</small></h4>'}<div class="bd" data-g="j">${rowsHTML(ORD.filter(k=>JGK.has(k)),i)}</div>`:''}${ORD.some(k=>g==='j'?JGK.has(k):g==='s'?!JGK.has(k):1)?'':'<p class="muted">일기장이 비었습니다. 꾸미기를 눌러 항목을 끌어와 보세요.</p>'}</div>${DECO?trayHTML():''}`}
-function stkHTML(){const d=LVD();return `<label class="mrow"><span class="mtx">내 급</span><select data-plv="1"><option value="" ${d==null?'selected':''}>고르기</option>${[[0,'보통급'],[1,'특신급'],[2,'법마상전급'],[9,'전부']].map(([v,n])=>`<option value="${v}" ${d===v?'selected':''}>${n}</option>`).join('')}</select></label><label class="mrow"><span class="mtx">법회 요일</span><select data-pyd="1">${[...'일월화수목금토'].map((w,k)=>`<option value="${k}" ${YD()===k?'selected':''}>${w}요일</option>`).join('')}</select></label><div class="mrow"><span class="mtx">저녁 알림<small>밤 9시 · 아직 일기를 적지 않은 날, 법회·단회 전날</small></span><span id="mlpush"></span></div><button type="button" class="mrow" data-cfg="1"><span class="mtx">쓸 기능 켜고 끄기</span><span class="mch" aria-hidden="true">›</span></button>`} const rstk=()=>{const b=$('#stk-box');if(b)b.innerHTML=stkHTML();window.mlPushPaint?.()};
+function stkHTML(){const d=LVD();return `<label class="mrow"><span class="mtx">내 급</span><select data-plv="1"><option value="" ${d==null?'selected':''}>고르기</option>${[[0,'보통급'],[1,'특신급'],[2,'법마상전급'],[9,'전부']].map(([v,n])=>`<option value="${v}" ${d===v?'selected':''}>${n}</option>`).join('')}</select></label><label class="mrow"><span class="mtx">법회 요일</span><select data-pyd="1">${[...'일월화수목금토'].map((w,k)=>`<option value="${k}" ${YD()===k?'selected':''}>${w}요일</option>`).join('')}</select></label><div class="mrow"><span class="mtx">저녁 알림<small>밤 9시 · 아직 일기를 적지 않은 날, 법회·단회 전날</small></span><span id="mlpush"></span></div><div class="mrow" id="mlnewsr" hidden><span class="mtx">소식 알림<small>한마디·단회 소식이 오면 바로</small></span><span id="mlnews"></span></div><button type="button" class="mrow" data-cfg="1"><span class="mtx">쓸 기능 켜고 끄기</span><span class="mch" aria-hidden="true">›</span></button>`} const rstk=()=>{const b=$('#stk-box');if(b)b.innerHTML=stkHTML();window.mlPushPaint?.()};
 const mpHead=()=>{const n=(PROFILE.name||'').trim();$('#mp-av').textContent=n[0]||'나';$('#mp-nm').textContent=n||'법명을 적어 주세요';$('#mp-sb').textContent=[PROFILE.hang&&suf(PROFILE.hang,'항단'),PROFILE.gak&&suf(PROFILE.gak,'각단')].filter(Boolean).join(' · ')||'항단 · 각단 · 기초 조사서'};
 function introHTML(){return `<button type="button" class="introbtn" data-guide="1"><span>“챙기지 아니하고 어찌 그 마음을 닦을 수 있으리요”</span><b><i>일기법 </i>안내 ›</b></button>`}
 // 일기법 안내 카드 창: 열릴 때만 효과(움직임 줄이기 설정이면 효과 없음)
@@ -2622,6 +2627,6 @@ console.assert(K.length===33&&D.length===23,'계문 33·갈래 23');
 console.assert(fsug(28,25)===3&&fsug(0,1)===1&&fsug(5,0)===0,'빈도 제안');
 }
 </script>
-<script src="dan.js?v=10" defer></script>
+<script src="dan.js?v=11" defer></script>
 </body>
 </html>
