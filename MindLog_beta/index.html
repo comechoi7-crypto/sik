@@ -1417,7 +1417,7 @@ const lockD=()=>document.body.classList.contains('dan')&&!OPEN?`<h2>매일 · �
 const dbar=i=>`<div class="bar"><label for="dd">날짜</label><input type="date" id="dd" min="2026-01-01" max="2040-12-31" value="${ymd(dates[i])}"><span class="muted small">원기 ${WK(dates[i].getFullYear())}년</span><a class="rqgo" href="#cal" style="margin-left:auto;text-decoration:none">달력 보기</a></div>${roHTML(i)}`;
 const pickC=(h,m,t,d,s,c)=>`<a class="pc ${c}" href="#${h}"><span class="hd"><span class="pcm" aria-hidden="true">${m}</span><span style="flex:1"><b>${t}</b><small>${d}</small></span><span aria-hidden="true" style="font-size:22px">›</span></span><span class="pcs">${s}</span></a>`;
 // 지난 날: 어제까지는 고침, 그 전은 보기만 하고 덫붙이기만(덫붙인 날짜 표시)
-const pickHTML=i=>`<h3 class="mj dsec" style="font-size:22px;margin-bottom:2px">${i===TD?'오늘 더 적어 볼까요':'이날 더 살펴보기'}</h3><p class="small muted" style="margin:0">더 깊이 마음밭을 돌보고 싶다면 이어서 적어 보세요.</p><div class="pick"><div class="pcw">${pickC('sangsi','常','상시일기','날마다 · 유무념, 학습 상황, 계문',`유념 ${yu[i]} · 무념 ${mu[i]}`,'s')}${window.mlHoeG?.(ymd(dates[i]),+(ST[i]?.gn)||0,i>=TD-1)||''}${window.mlAskC?.('q',ymd(dates[i]),i>=TD-1)||''}</div><div class="pcw">${pickC('jeonggi','定','정기일기','더 깊이 · 작업 시간, 수입·지출, 처리건, 감각감상',JG[i]?.t?'오늘 적음':'아직 안 적음','j')}${window.mlHoeJ?.(ymd(dates[i]))||''}${window.mlAskC?.('j')||''}</div></div>`;
+const pickHTML=i=>`<h3 class="mj dsec" style="font-size:22px;margin-bottom:2px">${i===TD?'오늘 더 적어 볼까요':'이날 더 살펴보기'}</h3><p class="small muted" style="margin:0">더 깊이 마음밭을 돌보고 싶다면 이어서 적어 보세요.</p><div class="pick"><div class="pcw">${pickC('sangsi','常','상시일기','날마다 · 유무념, 학습 상황, 계문',`유념 ${yu[i]} · 무념 ${mu[i]}`,'s')}${window.mlHoeG?.(ymd(dates[i]),+(ST[i]?.gn)||0,i>=TD-1)||''}</div><div class="pcw">${pickC('jeonggi','定','정기일기','더 깊이 · 작업 시간, 수입·지출, 처리건, 감각감상',JG[i]?.t?'오늘 적음':'아직 안 적음','j')}${window.mlHoeJ?.(ymd(dates[i]))||''}${window.mlAskC?.('j')||''}</div></div>${window.mlAskC?.('q',ymd(dates[i]),i>=TD-1)||''}`;
 const WD='일월화수목금토',md=i=>`${dates[i].getMonth()+1}월 ${dates[i].getDate()}일`;
 const roHTML=i=>i<TD-1?`<div class="flag" style="border-color:var(--line)"><b>${md(i)} 일기는 보기만 합니다.</b> 어제까지는 고칠 수 있고, 그 전 날은 빠뜨린 것만 덧붙입니다.${(ADD[i]||[]).map(a=>`<span class="rvl" style="margin-top:6px">${esc(a.t)} <span class="small muted">· ${a.w}에 덧붙임</span></span>`).join('')}<div class="bar" style="margin:8px 0 0"><input id="add-t" class="stx" style="flex:1;margin:0" placeholder="빠뜨린 것을 덧붙여 적기" aria-label="덧붙이기"><button type="button" class="btn" data-addsave="1">덧붙이기</button></div></div>`:'';
 let CP=false;
@@ -2721,6 +2721,6 @@ console.assert(K.length===33&&D.length===23,'계문 33·갈래 23');
 console.assert(fsug(28,25)===3&&fsug(0,1)===1&&fsug(5,0)===0,'빈도 제안');
 }
 </script>
-<script src="dan.js?v=21" defer></script>
+<script src="dan.js?v=22" defer></script>
 </body>
 </html>
