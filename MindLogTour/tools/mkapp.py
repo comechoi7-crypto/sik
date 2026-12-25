@@ -5,3 +5,4 @@ hook="window.__ML={yu,mu,bum,cy,cm,CH,SIM,sb,JG,L1,ST,PL,SELF,DQ,qp,PROFILE,save
 open('/home/claude/cap/app.html','w',encoding='utf-8').write(s[:k]+hook+s[k:])
 import shutil  # 우리 단(dan.js)·설치(install.js)도 사본 옆에 둠
 for f in ['dan.js', 'install.js']: shutil.copy('/home/claude/sik/MindLog_beta/' + f, '/home/claude/cap/' + f)
+shutil.copytree('/home/claude/sik/MindLog_beta/news','/home/claude/cap/news',dirs_exist_ok=True)  # 종(소식) 그림

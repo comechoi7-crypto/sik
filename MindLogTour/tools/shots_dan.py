@@ -10,8 +10,14 @@ const mates=[{id:'m1',name:'한결',since:'2028-10-02',scope:1,data:{days:D([['2
  {id:'m4',name:'정월',since:'2028-11-20',scope:1,data:null}];
 const LK={name:'정산',scope:1,since:'2028-10-02'};
 const ME={lead:{leader:true,link:null,admin:false,manager:null,notes:[]},hoe:{leader:true,link:null,admin:false,manager:null,notes:[]},join:{leader:false,link:null,admin:false,manager:null,notes:[]},
- ask:{leader:false,link:LK,admin:false,manager:null,notes:[]},mgr:{leader:false,link:null,admin:false,manager:false,want:0,notes:[]},adm:{leader:false,link:null,admin:true,manager:true,notes:[]}};
+ ask:{leader:false,link:LK,admin:false,manager:null,notes:[]},mgr:{leader:false,link:null,admin:false,manager:false,want:0,notes:[]},adm:{leader:false,link:null,admin:true,manager:true,notes:[]},bell:{leader:false,link:LK,admin:false,manager:null,notes:[]}};
 const R={dan_me:ME[mode],
+ news_list:mode==='bell'?[{id:5,ico:'say-dan',tag:'say-1',title:'정산 단장님의 한마디',body:'회의에서 끝까지 듣고 말한 날이 늘었네요. 그 마음 그대로 이어 가요.',go:'n:5',at:'2028-11-23T20:10:00',seen:false},
+  {id:4,ico:'pen-dan',tag:'ask',title:'정산 단장님이 여쭌 글에 답했습니다',body:'멈추지 못한 것을 알아차린 것도 챙긴 것입니다.',go:'q:2028-11-20',at:'2028-11-22T19:00:00',seen:false},
+  {id:3,ico:'moon-dan',tag:'hoe',title:'11월 단회 날이 정해졌습니다',body:'11월 26일(일) · 나누고 싶은 글을 골라 보세요',go:'month',at:'2028-11-20T09:00:00',seen:true},
+  {id:2,ico:'gong-dan',tag:'gong',title:'이달 공동유무념',body:'말하기 전에 한 번 멈추기',go:'daily',at:'2028-11-12T21:30:00',seen:true},
+  {id:1,ico:'ilwon',tag:'msg',title:'관리자 소식',body:'소식 알림은 설정에서 따로 켭니다.',go:'msg',at:'2028-11-02T10:00:00',seen:true}]:null,
+ news_seen:true,news_words:[],
  dan_ask_me:[{id:11,src:'q',day:'2028-11-20',name:'정산',body:'말하기 전에 멈추려 해도 회의가 빨라지면 놓칩니다. 어떻게 챙기면 좋을까요?',reply:'멈추지 못한 것을 알아차린 것도 챙긴 것입니다. 회의 전에 한 번 심고를 올리고 들어가 보세요.',seen:true},{id:12,src:'q',day:'2028-11-22',name:'정산',body:'의두를 붙들다 보면 일이 손에 안 잡힙니다.',reply:null}],
  dan_hoe_me:null,mgr_board:{wait:[{id:'w1'},{id:'w2'}],apps:[{status:'wait'}],links:[{},{},{}]},
  dan_members:[{id:'a',name:'한결',leader:false,manager:false,wait:true},{id:'b',name:'도원',leader:false,manager:false,pw:true},{id:'c',name:'은산',leader:false,manager:false,ask:true},{id:'d',name:'정산',leader:true,manager:false},{id:'e',name:'정월',leader:false,manager:true,app:false}],
@@ -55,6 +61,13 @@ with sync_playwright() as p:
             else:
                 el=pg.locator('#dan-adm'); el.scroll_into_view_if_needed(); pg.wait_for_timeout(400); el.screenshot(path=f'{OUT}/r9_adm.png'); r=el.bounding_box()
                 m=pg.evaluate(FIND,[['관리자','후보 · 매칭','가입자'],r['x'],r['y'],r['width'],r['height'],False if False else True]); fin('r9_adm',m)
+        elif mode=='bell':
+            pg.locator('#nwb').click(); pg.wait_for_timeout(1200)
+            HIDE=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'shots2.py')).read().split('HIDE = """')[1].split('"""')[0]; pg.evaluate(HIDE)
+            r=pg.locator('#nw-panel').bounding_box(); r={'x':130,'y':0,'width':1020,'height':r['y']+r['height']+16}
+            pg.set_viewport_size({'width':1280,'height':int(r['height'])+10}); pg.wait_for_timeout(400)
+            pg.screenshot(path=f'{OUT}/r10_bell.png', clip=r)
+            m=pg.evaluate(FIND,[['소식','전체','받은 말씀','오늘','이번 주','지난 소식','소식은 석 달'],r['x'],r['y'],r['width'],r['height'],True]); fin('r10_bell',m)
         else:
             cap_dlg(pg,'r5_join',['정산 단장님이','공부 나누기','계문까지 나누기','범위를 고르면'])
         c.close()

@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 META = json.load(open(f'{ROOT}/img/meta.json'))
 FREE = {('d4_ymfab', 0)}
 # 칸이 빽빽해 바깥에 빈 자리가 없을 때 손으로 정한 자리(그 칸 안의 빈 곳) [left%, top%]
-FIXED = {('s_ky', 1): [78.5, 57.0], ('s_ky', 5): [84.0, 60.3]}  # 떠 있는 단추처럼 줄 맨 앞을 따지지 않을 번호
+FIXED = {('s_ky', 1): [78.5, 57.0], ('s_ky', 5): [84.0, 60.3], ('r10_bell', 7): [93.6, 7.8], ('r10_bell', 2): [33.6, 21.7]}  # 떠 있는 단추처럼 줄 맨 앞을 따지지 않을 번호
 CHROME = os.environ.get('CHROME')  # 브라우저 위치(없으면 playwright 기본)
 
 def widths():
