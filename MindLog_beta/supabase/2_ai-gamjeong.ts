@@ -33,10 +33,10 @@ Deno.serve(async (req) => {
   try { input = String((await req.json()).input || ""); } catch { /* 빈 입력 */ }
   if (!input.trim() || input.length > MAXLEN) return out(400, { code: "bad_input" });
 
-  const day = new Date().toISOString().slice(0, 10);
-  const { data: use } = await admin.from("ai_usage").select("n").eq("user_id", u.user.id).eq("day", day).maybeSingle();
-  if ((use?.n ?? 0) >= DAILY) return out(429, { code: "rate_limited", message: "오늘 쓸 수 있는 횟수를 다 썼습니다." });
-  await admin.from("ai_usage").upsert({ user_id: u.user.id, day, n: (use?.n ?? 0) + 1 });
+  const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 한국 날짜(밤 12시에 새로 셈)
+  const { data: ok, error } = await admin.rpc("ai_take", { p_user: u.user.id, p_day: day, p_max: DAILY }); // 20_limits.sql
+  if (error) return out(500, { code: "error", message: "횟수를 확인하지 못했습니다." });
+  if (!ok) return out(429, { code: "rate_limited", message: "오늘 쓸 수 있는 횟수를 다 썼습니다." });
 
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",

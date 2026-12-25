@@ -840,7 +840,7 @@ const refresh=async()=>{let a=[];try{a=await rpc('list_shares',{})||[]}catch(e){
   const snap={docs:a.map(x=>({id:x.id,data:()=>({t:x.t,text:x.body,m:x.m,nm:x.nm||'',mine:!!x.mine,at:x.at})}))};LIS.forEach(f=>{try{f(snap)}catch(e){}})};
 const shareDB={collection:p=>({onSnapshot:f=>{if(p==='pick'){LIS.push(f);refresh()}else f({docs:[]});return()=>{}}}),
   doc:path=>{const[c,id]=path.split('/');return{
-    set:async v=>{if(c!=='share')return;await rpc('add_share',{p_id:id,p_t:v.t,p_text:v.text,p_m:v.m,p_named:!!v.named});refresh()},
+    set:async v=>{if(c!=='share')return;try{await rpc('add_share',{p_id:id,p_t:v.t,p_text:v.text,p_m:v.m,p_named:!!v.named})}catch(e){if(e?.message==='share_max')alert('이달의 일기는 한 달에 5편까지 낼 수 있습니다.');throw e}refresh()},
     delete:async()=>{await rpc('del_share',{p_id:id});refresh()}}}};
 // 이미지 내려받기: 본문이 쓰던 downloads.save({filename,data})를 브라우저 보통 내려받기로 대신함
 const downloads={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data])),a=document.createElement('a');a.href=u;a.download=filename||'image.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
@@ -1002,7 +1002,7 @@ ${ses?'<h4>서버 보관본</h4><p class="mlnote">서버가 1시간에 한 벌�
     if(mine()){if(!await push()){d.querySelector('.mlmsg').textContent='이 기기에는 되살렸지만 서버에 올리지 못했습니다. 인터넷 연결을 확인해 주세요.';orig.call(localStorage,DIRTY,'1');return}}
     sessionStorage.setItem('ml-pulled','1');location.reload()});
   document.body.append(d);d.showModal();
-  if(ses)sb.from('diary_history').select('id,saved_at,created_at,kb').eq('user_id',ses.user.id).order('created_at',{ascending:false}).limit(48).then(({data,error})=>{const o=d.querySelector('#mlsh');if(!o)return;
+  if(ses)sb.from('diary_history').select('id,saved_at,created_at,kb').eq('user_id',ses.user.id).order('created_at',{ascending:false}).limit(80).then(({data,error})=>{const o=d.querySelector('#mlsh');if(!o)return;
     o.innerHTML=error?'<li>서버 보관본이 아직 준비되지 않았습니다(관리자 설정 필요).</li>':!data.length?'<li>아직 남겨진 보관본이 없습니다. 일기를 적으면 1시간에 한 벌씩 쌓입니다.</li>':data.map(h=>`<li><b>서버 보관</b> · ${f(h.created_at)}<br>서버에 올라간 시각 ${f(h.saved_at)} · ${h.kb}KB <button type="button" data-hi="${h.id}">이것으로 되살리기</button></li>`).join('')})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-mlbak]'))bakDlg()});
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-mlin],[data-mlout]');if(!t)return;

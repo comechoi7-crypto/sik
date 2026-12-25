@@ -63,14 +63,15 @@ Deno.serve(async (req) => {
 
   webpush.setVapidDetails("mailto:comechoi7@gmail.com", PUB, PRIV);
   let sent = 0; const gone: string[] = [];
-  for (const s of subs) {
+  const one = async (s: (typeof subs)[number]) => {
     const L = by.get(s.user_id) ?? lines({}, idx, tmIso, tmDow);
-    if (!L.length) continue;
+    if (!L.length) return;
     try {
       await webpush.sendNotification(s.sub, JSON.stringify({ title: "교화단 MindLog", body: L.join("\n") }), { TTL: 3 * 3600 });
       sent++;
     } catch (e: any) { if (e?.statusCode === 404 || e?.statusCode === 410) gone.push(s.endpoint); } // 알림을 끈·지운 기기
-  }
+  };
+  for (let i = 0; i < subs.length; i += 50) await Promise.all(subs.slice(i, i + 50).map(one)); // 50곳씩 한꺼번에
   if (gone.length) await admin.from("push_subs").delete().in("endpoint", gone);
   return out({ sent, gone: gone.length });
 });
