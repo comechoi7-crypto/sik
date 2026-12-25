@@ -688,6 +688,7 @@ body:not(.mladmin) .role,body:not(.mladmin) #b-rs,body:not(.mladmin) .ftt{displa
 #mldlg3 .mlbl{padding-left:20px;margin:10px 0}#mldlg3 .mlbl li{margin:0 0 12px;line-height:1.6}#mldlg3 .mlbl button{margin-top:4px}#mldlg3{max-width:520px}.kmbox{border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:10px 0}.kmbox ul{margin:4px 0 6px;padding-left:1.2em}.kmbox p{margin:0}.kmw{grid-column:1/-1;margin:-2px 0 4px}.kmw summary{font-size:13px;color:var(--sub);cursor:pointer;padding:2px 4px}.kmr{display:flex;align-items:center;gap:6px;margin-top:4px}.kmr>span{font-size:12px;color:var(--sub);width:1.2em;text-align:right}.kmr button{border:0;background:none;color:var(--sub);font-size:18px;padding:2px 8px;cursor:pointer}.kmi{flex:1;width:100%;box-sizing:border-box;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg);font-size:16px}#mldlg3 h4{margin:14px 0 2px;font-size:15px}#mldlg,#mldlg2,#mldlg3{background:light-dark(#fff,#18211f);color:light-dark(#1E2421,#e8efec)}#mldlg input,#mldlg2 input{background:light-dark(#fff,#0f1715)!important;color:inherit;border-color:light-dark(#ccc,#3a4744)!important}#mldlg .mlnote{color:light-dark(#666,#a9b7b2)!important}#mldlg .mlmsg,#mldlg2 .mlmsg{color:light-dark(#b04a3c,#f0a090)}#mldlg .mlfg{color:light-dark(#3D7C7E,#8fd0c8)!important;background:none!important;border:0!important;padding:0!important}
 #mldlg{border:0;border-radius:14px;padding:22px;max-width:360px;width:calc(100% - 32px);box-shadow:0 10px 40px rgba(0,0,0,.25)}
 #mldlg h3{margin:0 0 12px}#mldlg label{display:block;margin:8px 0;font-size:14px}
+#mlauth button[data-mlpend]{border-color:#D8B25E;background:light-dark(#FFF8E6,#2a2516)}#mldlg [hidden]{display:none!important}#mldlg small{display:block;margin-top:4px;font-size:12px;line-height:1.6;opacity:.8}.mltab{display:flex;gap:0;background:light-dark(#E4E0D2,#2b312d);border-radius:14px;padding:3px;margin-bottom:12px}#mldlg .mltab button{flex:1;min-height:40px;border:0;background:none;border-radius:12px;font-size:14px}#mldlg .mltab button[aria-pressed=true]{background:#3E6B57;color:#fff;font-weight:700}#mldlg .mlbx{padding:10px 12px;border-radius:12px;border:2px solid #D8B25E}#mldlg button.p,.mlnd button.p{background:#3E6B57!important;border-color:#3E6B57!important;color:#fff!important;font-weight:700}#mldlg form>div:not(.mltab) button,.mlnd button{min-height:44px;padding:4px 16px!important}.mlnd{border:0;border-radius:14px;padding:22px;max-width:360px;width:calc(100% - 32px);box-shadow:0 10px 40px rgba(0,0,0,.25);line-height:1.7}.mlnd h3{margin:0 0 10px}.mlnd p{margin:0 0 12px}.mlnd button{font:inherit;border-radius:8px;border:1px solid light-dark(rgba(0,0,0,.2),rgba(255,255,255,.25));background:light-dark(#fff,#24302d);color:light-dark(#1E2421,#e8efec);cursor:pointer}#mlpendc{background:#FFF8E6;border:2px solid #D8B25E;border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.7;color:#1F2421}#mlpendc div{font-size:13px;color:#55605A;overflow-wrap:anywhere}#mlpendc button{min-height:44px;border:0;background:none;padding:0;color:#A3341F;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 #mldlg input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px;font:inherit;border:1px solid #ccc;border-radius:8px}
 #mldlg .mlfg{border:0;background:none;padding:0;color:#3D7C7E;text-decoration:underline;font-size:12.5px}#mldlg2{border:0;border-radius:14px;padding:22px;max-width:360px;width:calc(100% - 32px);box-shadow:0 10px 40px rgba(0,0,0,.25)}#mldlg2 input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px;font:inherit;border:1px solid #ccc;border-radius:8px}#mldlg2 button{font:inherit;padding:4px 12px;border-radius:8px;border:1px solid rgba(0,0,0,.2);background:#fff}#mldlg2 .mlmsg{font-size:13px;color:#b04a3c;min-height:1em}#mldlg .mlnote{font-size:12.5px;color:#666;margin:10px 0 4px}#mldlg .mlmsg{font-size:13px;color:#b04a3c;min-height:1em;margin:4px 0}
 .hgx{background:light-dark(#FFFDF8,#2a2418);border-left:3px solid #D9A93A;border-radius:0 12px 12px 0;padding:16px 18px;box-shadow:0 1px 3px rgba(90,63,16,.08);white-space:normal}
@@ -861,7 +862,8 @@ const adm=async()=>{let a=false;if(ses){const{data}=await sb.from('members').sel
 const bar=()=>{document.documentElement.dataset.ml=ses?'in':'out';const b=$q('#mlauth');if(!b)return;
   const m=$q('#setm');if(m){ses?m.querySelector('div').append(b):m.before(b)}
   if(ses){const nm=ses.user.user_metadata?.name||ses.user.email;b.innerHTML='<span></span> <span class="mls"></span> <button type="button" data-mlout>로그아웃</button>';b.firstChild.textContent=nm+'님';b.querySelector('.mls').textContent=lastAt?'· 서버 저장 '+lastAt:'· 서버에 연결됨'}
-  else b.innerHTML='<button type="button" data-mlin>로그인 · 가입</button>';
+  else b.innerHTML=PEND?'<button type="button" data-mlpend>승인 기다리는 중</button>':'<button type="button" data-mlin>로그인 · 가입</button>';
+  {const h=$q('#me-panel .mgt');let c=$q('#mlpendc');if(!PEND)c?.remove();else if(h){if(!c){c=document.createElement('div');c.id='mlpendc';h.after(c)}c.innerHTML=`<b>승인을 기다리는 중입니다</b><div>${[PEND.name,PEND.church,PEND.email].filter(Boolean).map(X).join(' · ')}<br>일기는 지금 이 기기에만 저장됩니다. 승인되면 로그인되고, 쓴 일기가 서버로 올라갑니다.</div><button type="button" data-mlcancel>가입 신청 취소</button>`}}
   if(bget().length||ses)b.insertAdjacentHTML('beforeend','<button type="button" data-mlbak>예비 사본</button>');pPaint()};
 // 기기의 일기가 누구 것인지 표시(로그아웃 뒤나 로그인 없이 쓴 빈 기록이 서버를 덮어쓰지 않게)
 const OWN='ml-owner',DEV='ml-dev',dev=()=>localStorage.getItem(DEV),mine=()=>!!ses&&!!dev();  // DEV: 서버가 '지금 쓰는 기기'로 아는 이 기기 표시
@@ -902,22 +904,53 @@ async function check(){if(stale()){freeze();return}let r;try{r=await row('device
 // 앱·탭으로 돌아올 때 서버를 다시 확인(열어 둔 기기가 옛 기록으로 덮지 않게)
 let chkAt=0;const recheck=async()=>{if(!sb||!mine()||document.hidden||Date.now()-chkAt<10000)return;chkAt=Date.now();await check()};
 document.addEventListener('visibilitychange',recheck);addEventListener('pageshow',recheck);addEventListener('online',recheck);
+// 가입 승인(supabase/15_join.sql): 승인 전(PEND)에는 ses를 비워 두어 로그인하지 않은 것과 똑같이 이 기기에만 저장함. 승인되면 이 기기에서 저절로 이어짐
+// JO: 서버에 승인제가 켜져 있는지, JM: 확인 메일이 없는지(Supabase 설정에서 읽음). 서버가 준비되기 전에는 예전 가입 그대로
+const MJ='ml-join',X=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let PEND=null,JO=false,JM=false,GP=null;
+const gate0=async s=>{let r=null;try{const{data,error}=await sb.rpc('join_me');if(!error)r=data}catch(e){}
+  if(!r||r.ok!==false){PEND=null;return true}
+  if(r.gone){const mine=localStorage.getItem(MJ)===s.user.id;PEND=null;localStorage.removeItem(MJ);try{await sb.auth.signOut({scope:'local'})}catch(e){}if(mine)note('가입 신청이 닫혔습니다','이 기기에 쓴 일기는 그대로 있습니다.');return false}
+  const c=localStorage.getItem('ml-dancode');if(c)try{const{data}=await sb.rpc('join_code',{p_code:c});if(data){PEND=null;return true}}catch(e){}
+  PEND={...r,id:s.user.id};if(!localStorage.getItem(MJ))localStorage.setItem(MJ,s.user.id);return false};
+const gate=s=>{if(!s)return Promise.resolve(false);const k=s.access_token;if(GP?.k!==k){GP={k,p:gate0(s)};GP.p.finally(()=>{setTimeout(()=>{if(GP?.k===k)GP=null},1500)})}return GP.p};
+const enter=async s=>{const w=localStorage.getItem(MJ)===s.user.id;PEND=null;ses=s;localStorage.removeItem(MJ);if(w)sessionStorage.setItem('ml-okd','1');bar();adm();await login();setTimeout(welcome,1500);window.mlDanOn?.()};
+const welcome=()=>{if(!ses||!sessionStorage.getItem('ml-okd'))return;sessionStorage.removeItem('ml-okd');note('승인되었습니다','로그인되었습니다. 이 기기에 쓴 일기도 서버로 올라갔습니다.')};
+let pAt=0;const rePend=async()=>{if(!PEND||document.hidden||Date.now()-pAt<5000)return;pAt=Date.now();const{data}=await sb.auth.getSession(),s=data.session;if(s&&await gate(s)&&!ses)enter(s);else bar()};
+document.addEventListener('visibilitychange',rePend);addEventListener('pageshow',rePend);setInterval(rePend,60000);
+function note(h,p,b=''){const d=document.createElement('dialog');d.className='mlnd';d.innerHTML=`<form method="dialog"><h3>${h}</h3><p>${p}</p>${b}<div><button value="x" class="p">확인</button></div></form>`;d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal();return d}
+const pendDlg=()=>{const d=note('가입 신청을 보냈습니다','승인되면 로그인됩니다. 그 전에는 로그인 없이 이 기기에 일기를 쓰실 수 있습니다.','<p class="mlnote" style="font-size:14px">이 기기에 쓴 일기는 승인되면 서버로 그대로 올라갑니다. 승인 전에는 앱이나 인터넷 기록을 지우지 말아 주세요.</p>');d.querySelector('button').textContent='로그인 없이 일기 쓰기'};
+document.addEventListener('click',async e=>{if(e.target.closest('[data-mlpend]')){const d=note('승인을 기다리는 중입니다',`${[PEND?.name,PEND?.church,PEND?.email].filter(Boolean).map(X).join(' · ')}`,'<p class="mlnote" style="font-size:14px">일기는 지금 이 기기에만 저장됩니다. 승인되면 로그인되고, 쓴 일기가 서버로 올라갑니다.</p>');d.querySelector('div').insertAdjacentHTML('beforeend',' <button type="button" data-mlcancel>가입 신청 취소</button>');return}
+  if(!e.target.closest('[data-mlcancel]')||!confirm('가입 신청을 취소할까요? 이 기기에 쓴 일기는 그대로 있습니다.'))return;
+  const{error}=await sb.rpc('join_cancel');if(error){alert('취소하지 못했습니다. 잠시 뒤 다시 해 주세요.');return}
+  PEND=null;localStorage.removeItem(MJ);try{await sb.auth.signOut({scope:'local'})}catch(x){}e.target.closest('dialog')?.close();bar()});
 let LIN=false;  // 이 창에서 로그인하는 중
-function dlg(){const d=document.createElement('dialog');d.id='mldlg';d.innerHTML=`<form method="dialog"><h3>로그인 · 가입</h3>
-<label>이메일<input name="em" type="email" required autocomplete="email"></label>
-<label>비밀번호(6자 이상)<input name="pw" type="password" required minlength="6" autocomplete="current-password"></label>
-<label>법명(처음 가입할 때만)<input name="nm" autocomplete="name"></label>
-<p class="mlnote">적은 일기는 서버에 저장되며, 수위단회사무처가 데이터 관리를 위해 열람합니다. 로그인하면 AI 감정도 쓸 수 있습니다.</p>
+function dlg(){const d=document.createElement('dialog');d.id='mldlg';d.innerHTML=`<form method="dialog"><div class="mltab"><button type="button" data-mltab="in">로그인</button><button type="button" data-mltab="up"></button></div>
+<label>이메일<input name="em" type="email" required autocomplete="email"><small data-up>비밀번호를 찾을 때 쓰니 정확히 적어 주세요</small></label>
+<label>비밀번호(6자 이상)<input name="pw" type="password" required minlength="6"></label>
+<label data-up><span data-nl></span><input name="nm" autocomplete="name" maxlength="40"></label>
+<label data-up data-jo>소속 교당<input name="ch" maxlength="60" placeholder="예) ○○교당"></label>
+<p class="mlnote mlbx" data-up data-jo></p>
+<p class="mlnote" data-up>적은 일기는 서버에 저장되며, 수위단회사무처가 데이터 관리를 위해 열람합니다. 로그인하면 AI 감정도 쓸 수 있습니다.</p>
 <p class="mlnote">일기는 서버에 저장되고, 한 번에 한 기기에서만 쓸 수 있습니다. 다른 기기에서 로그인하면 그 기기가 서버 기록을 불러오고, 먼저 쓰던 기기는 저절로 로그아웃됩니다.</p>
 <p class="mlmsg" aria-live="polite"></p>
-<div><button value="in">로그인</button> <button value="up">가입</button> <button value="x" formnovalidate>닫기</button></div>
+<div><button value="in" class="p"></button> <button value="x" formnovalidate>닫기</button></div>
 <p class="mlnote"><button type="button" class="mlfg" data-mlforgot>비밀번호를 잊으셨나요?</button></p></form>`;
-  document.body.append(d);const f=d.querySelector('form'),msg=d.querySelector('.mlmsg');
-  f.addEventListener('submit',async e=>{const v=e.submitter?.value;if(v==='x')return;e.preventDefault();const em=f.em.value.trim(),pw=f.pw.value;if(stale()){freeze();return}LIN=true;
+  document.body.append(d);const f=d.querySelector('form'),msg=d.querySelector('.mlmsg');let mode='in';
+  const paint=m=>{mode=m;const u=m==='up',w=JO?'가입 신청':'가입';d.querySelectorAll('[data-up]').forEach(x=>x.hidden=!u||(x.dataset.jo!=null&&!JO));d.querySelectorAll('[data-mltab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mltab===m));d.querySelector('[data-mltab=up]').textContent=w;const b=d.querySelector('.p');b.value=m;b.textContent=u?(JO?'가입 신청하기':'가입하기'):'로그인';
+    d.querySelector('[data-nl]').textContent=JO?'법명(관리자가 보고 승인합니다)':'법명';f.nm.required=u&&JO;f.pw.autocomplete=u?'new-password':'current-password';msg.textContent='';
+    d.querySelector('.mlbx').textContent=(JM?'확인 메일은 없습니다. ':'확인 메일의 링크를 누르면 신청됩니다. ')+'관리자가 승인하면 서버 저장과 AI 감정, 단장 연결이 열립니다. 그동안 일기는 로그인 없이 이 기기에 적으시면 됩니다.'};
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-mltab]');if(b)paint(b.dataset.mltab)});paint('in');d.mlPaint=()=>paint(mode);
+  f.addEventListener('submit',async e=>{const v=e.submitter?.value||mode;if(v==='x')return;e.preventDefault();const em=f.em.value.trim(),pw=f.pw.value;if(stale()){freeze();return}LIN=true;
     msg.textContent='잠시만요…';
-    const r=v==='up'?await sb.auth.signUp({email:em,password:pw,options:{data:{name:f.nm.value.trim()},emailRedirectTo:location.href.split('#')[0]}}):await sb.auth.signInWithPassword({email:em,password:pw});
+    const r=v==='up'?await sb.auth.signUp({email:em,password:pw,options:{data:{name:f.nm.value.trim(),church:f.ch.value.trim(),dan:localStorage.getItem('ml-dancode')||''},emailRedirectTo:location.href.split('#')[0]}}):await sb.auth.signInWithPassword({email:em,password:pw});
     if(r.error){msg.textContent=ko(r.error.message);return}
     if(v==='up'&&!r.data.session){msg.textContent='확인 메일을 보냈습니다. 메일의 링크를 누른 뒤 로그인해 주세요.';return}
+    const id=r.data.session.user.id,was=localStorage.getItem(MJ);if(v==='up')localStorage.setItem(MJ,id);
+    if(!await gate(r.data.session)){
+      // 다른 기기에서 누른 로그인: 신청한 기기에서 이어지도록 여기서는 들어가지 않음
+      if(v==='in'&&PEND&&was!==id){PEND=null;was?localStorage.setItem(MJ,was):localStorage.removeItem(MJ);try{await sb.auth.signOut({scope:'local'})}catch(x){}msg.textContent='아직 승인을 기다리는 중입니다. 승인되면 로그인할 수 있습니다. 그 전에는 신청한 기기에서 로그인 없이 일기를 쓰실 수 있습니다.';bar();return}
+      bar();if(PEND){d.close();pendDlg()}else msg.textContent='다시 시도해 주세요.';return}
     d.close()});
   d.querySelector('[data-mlforgot]').addEventListener('click',async()=>{const em=f.em.value.trim();if(!em){msg.textContent='이메일을 먼저 적어 주세요.';return}msg.textContent='잠시만요…';
     const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.href.split('#')[0]});msg.textContent=error?ko(error.message):'비밀번호를 새로 정하는 링크를 메일로 보냈습니다. 메일의 링크를 눌러 주세요.'});return d}
@@ -942,17 +975,22 @@ ${ses?'<h4>서버 보관본</h4><p class="mlnote">서버가 1시간에 한 벌�
     o.innerHTML=error?'<li>서버 보관본이 아직 준비되지 않았습니다(관리자 설정 필요).</li>':!data.length?'<li>아직 남겨진 보관본이 없습니다. 일기를 적으면 1시간에 한 벌씩 쌓입니다.</li>':data.map(h=>`<li><b>서버 보관</b> · ${f(h.created_at)}<br>서버에 올라간 시각 ${f(h.saved_at)} · ${h.kb}KB <button type="button" data-hi="${h.id}">이것으로 되살리기</button></li>`).join('')})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-mlbak]'))bakDlg()});
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-mlin],[data-mlout]');if(!t)return;
-  if(t.dataset.mlin!=null)($q('#mldlg')||dlg()).showModal();
-  else{if(stale()){freeze();return}clearTimeout(pushT);if(mine()&&dirty()&&!await push()&&mine()){alert('서버에 저장하지 못해 로그아웃을 멈췄습니다. 인터넷 연결을 확인한 뒤 다시 눌러 주세요. 일기는 이 기기에 그대로 있습니다.');return}HERE=true;try{const s=await pSub();if(s)await sb.rpc('news_off',{p_endpoint:s.endpoint})}catch(e){}await sb.auth.signOut({scope:'local'});[...KEYS,OWN,SYNC,DIRTY,DEV].forEach(k=>localStorage.removeItem(k));location.reload()}});
+  if(t.dataset.mlin!=null){const d=$q('#mldlg')||dlg();d.mlPaint();d.showModal()}
+  else{if(stale()){freeze();return}clearTimeout(pushT);if(mine()&&dirty()&&!await push()&&mine()){alert('서버에 저장하지 못해 로그아웃을 멈췄습니다. 인터넷 연결을 확인한 뒤 다시 눌러 주세요. 일기는 이 기기에 그대로 있습니다.');return}HERE=true;try{await Promise.race([pSub().then(s=>s&&sb.rpc('news_off',{p_endpoint:s.endpoint})),new Promise(r=>setTimeout(r,2500))])}catch(e){}await sb.auth.signOut({scope:'local'});[...KEYS,OWN,SYNC,DIRTY,DEV].forEach(k=>localStorage.removeItem(k));location.reload()}});
 const boot=()=>{
   // 이 판 이전에 두 칸(yeongye-bak-device·server)에 남은 사본을 목록으로 옮김(옛 칸은 지우지 않음)
   if(!localStorage.getItem(BL+'-mig')){['device','server'].forEach(k=>{try{const o=JSON.parse(localStorage.getItem('yeongye-bak-'+k)||'null');if(o?.d)badd(k,o.d)}catch(e){}});orig.call(localStorage,BL+'-mig','1')}
 const b=document.createElement('div');b.id='mlauth';const me=document.getElementById('b-me');me?me.closest('details').before(b):document.body.prepend(b);bar();
   const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
   s.onload=async()=>{sb=supabase.createClient(SB_URL,SB_KEY);
-    ses=(await sb.auth.getSession()).data.session;bar();adm();rdy();
-    if(ses){if(!dev())await login();else if(!sessionStorage.getItem('ml-pulled'))await check()}sessionStorage.removeItem('ml-pulled');
-    sb.auth.onAuthStateChange((ev,s2)=>{if(!LIN&&s2&&PU&&s2.user.id!==PU){freeze();return}if(ev==='SIGNED_OUT')setTimeout(()=>{if(stale())freeze()},600);if(ev==='SIGNED_IN'&&!LIN&&stale()){freeze();return}const was=!!ses;ses=s2;bar();adm();if(ev==='PASSWORD_RECOVERY'){setTimeout(resetDlg,0);return}if(ev==='SIGNED_IN'&&!was)login().then(()=>window.mlDanOn?.());if(ev==='SIGNED_OUT')window.mlDanOn?.()})};
+    // 가입 창에 쓸 두 가지를 미리 물어봄(답이 없으면 예전 가입 그대로)
+    sb.rpc('join_on').then(({data})=>{JO=data===true;$q('#mldlg')?.mlPaint()},()=>{});fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}}).then(r=>r.json()).then(j=>{JM=j.mailer_autoconfirm===true},()=>{});
+    const s0=(await sb.auth.getSession()).data.session;ses=await gate(s0)?s0:null;if(ses&&localStorage.getItem(MJ)===ses.user.id){localStorage.removeItem(MJ);sessionStorage.setItem('ml-okd','1')}bar();adm();rdy();
+    if(ses){if(!dev())await login();else if(!sessionStorage.getItem('ml-pulled'))await check()}sessionStorage.removeItem('ml-pulled');welcome();
+    sb.auth.onAuthStateChange((ev,s2)=>{if(!LIN&&s2&&PU&&s2.user.id!==PU){freeze();return}if(ev==='SIGNED_OUT')setTimeout(()=>{if(stale())freeze()},600);if(ev==='SIGNED_IN'&&!LIN&&stale()){freeze();return}if(ev==='PASSWORD_RECOVERY'&&!ses){setTimeout(resetDlg,0);return}
+      // 아직 들어오지 않은 창: 승인을 확인한 뒤에만 로그인된 것으로 함
+      if(!ses&&s2){if(ev==='SIGNED_IN')setTimeout(async()=>{if(await gate(s2)){if(!ses)enter(s2)}else bar()},0);return}
+      if(!s2)PEND=null;const was=!!ses;ses=s2;bar();adm();if(ev==='PASSWORD_RECOVERY'){setTimeout(resetDlg,0);return}if(ev==='SIGNED_IN'&&!was)login().then(()=>window.mlDanOn?.());if(ev==='SIGNED_OUT')window.mlDanOn?.()})};
   document.head.append(s)};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',boot):boot();
 // 저녁 알림(웹 푸시): 이 기기를 push_subs에 등록만 함. 보내는 일은 서버 함수 push-evening이 매일 밤 9시에 함
@@ -2628,6 +2666,6 @@ console.assert(K.length===33&&D.length===23,'계문 33·갈래 23');
 console.assert(fsug(28,25)===3&&fsug(0,1)===1&&fsug(5,0)===0,'빈도 제안');
 }
 </script>
-<script src="dan.js?v=13" defer></script>
+<script src="dan.js?v=14" defer></script>
 </body>
 </html>
