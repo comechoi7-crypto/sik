@@ -7,7 +7,7 @@ import cap
 OUT = '/home/claude/sik/MindLogTour/img'; os.makedirs(OUT, exist_ok=True)
 W, H = 1280, 860
 META = {}
-HIDE = """()=>{for(const e of document.querySelectorAll('body *')){const p=getComputedStyle(e).position;if(p==='fixed'||e.classList.contains('wkbtn')){e.dataset.hid=e.style.visibility;e.style.visibility='hidden'}}}"""
+HIDE = """()=>{for(const e of document.querySelectorAll('body *')){const p=getComputedStyle(e).position;if(p==='fixed'||(p==='sticky'&&!e.closest('.bh2,#tray'))||e.classList.contains('wkbtn')){e.dataset.hid=e.style.visibility;e.style.visibility='hidden'}}}"""
 SHOW = """()=>{for(const e of document.querySelectorAll('[data-hid]')){e.style.visibility=e.dataset.hid;delete e.dataset.hid}}"""
 # 글자 위치(그림 안의 % 자리): [가로%, 세로%]
 FIND = """([texts,x0,y0,w,h,vp])=>texts.map(t=>{const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
@@ -105,13 +105,16 @@ def week(pg):
 
 def month(pg):
     go(pg, 'monthly')
-    shot(pg, 'm1_top', 'h2', height=560, marks=['일기로 채움', '이달 단회 날', '점검 · 제출과 발표'])
+    shot(pg, 'm1_top', 'h2', height=480, marks=['설명 접기', '11월', '이달 단회 날', '달력에서 정하기'])
     pg.evaluate("document.querySelectorAll('#view details').forEach(d=>{if(d.querySelector('summary')?.textContent.includes('내 계문 보기'))d.open=true})")
     tag(pg, "[...document.querySelectorAll('#view details')].find(d=>d.querySelector('summary')?.textContent.includes('내 계문 보기'))", 'kbm')
     shot(pg, 'm2_kye', '#kbm', height=520, marks=['이달 많이 적힌 계문', '범계의 원인 · 대치방법'])
     pg.evaluate("[...document.querySelectorAll('section.sheet fieldset')].forEach((f,k)=>f.id='fs'+k)")
+    pg.evaluate("(document.querySelector('#fs0 details')||{}).open=true")
     tag(pg, "document.querySelector('section.sheet')", 'sheet')
-    shot(pg, 'm3_sheet', '#sheet', ('#fs3', 'bottom'), marks=['금색 테두리', '일기 값으로 채우기', '1조', '2. 교당내왕시', '3. 계문', '4. 유무념'])
+    pg.evaluate("(()=>{const t=document.createElement('style');t.id='nowk';t.textContent='.wkbtn{visibility:hidden!important}';document.head.append(t)})()")
+    shot(pg, 'm3_sheet', '#sheet', ('#fs3', 'bottom'), marks=['일기로 채움', '세는 기준', '일기 값으로 채우기', '일기 26일', '2. 교당내왕시', '3. 계문', '4. 유무념', '유념·무념 번수'])
+    pg.evaluate("document.getElementById('nowk').remove()")
     band(pg, 'data-msave'); pg.wait_for_timeout(1500); band(pg, 'data-mdopen')
     pg.locator('#b-pe').click(); pg.wait_for_timeout(600)
     dlg(pg, 'm5_say', ['이달 단회에서 나눌 것', '이미지 내려받기', '단회 발표 예문', '괄호로 남은 칸', '복사'])
@@ -119,13 +122,19 @@ def month(pg):
 def year(pg):
     pg.on('dialog', lambda d: d.accept())
     go(pg, 'yearly')
-    shot(pg, 'y1_top', 'h2', height=1330, marks=['원기 113년', '법위 말로 보면', '유념 비율', '당연등급', '원문 설명', '진리를 믿고'])
+    shot(pg, 'y1_top', 'h2', height=1080, marks=['원기 113년', '당연등급', '신심', '원문 설명', '진리를 믿고'])
+    pg.evaluate("document.querySelectorAll('#view details').forEach(d=>{const t=d.querySelector('summary')?.textContent||'';if(t.includes('열매 · 유념')||t.includes('올해 계문 흐름'))d.open=true})")
+    tag(pg, "[...document.querySelectorAll('#view summary')].find(e=>e.textContent.includes('열매 · 유념'))", 'ylook')
+    tag(pg, "[...document.querySelectorAll('#view summary')].find(e=>e.textContent.includes('12개월 요약'))", 'y12s')
+    shot(pg, 'y_look', '#ylook', height=1100, marks=['열매 · 유념', '법위 말로 보면', '달마다 유념 비율', '올해 계문 흐름'])
+    pg.evaluate("document.getElementById('y12s').parentElement.open=true")
     for t, k, mk in [('부당등급', 'bu', ['일기로 미리 고른 값', '일기 기준']), ('수지대조', 'suji', ['전년도까지 계를', '혜시 전년도까지 계', '혜시 본년분']), ('자기평가', 'self', ['해 보면서', '내년에 날마다', '가장 키우고', '종합 평가'])]:
         go(pg, 'yearly'); pg.get_by_role('button', name=t).first.click(); pg.wait_for_timeout(500)
         pg.evaluate("t=>{[...document.querySelectorAll('button')].find(b=>b.textContent.trim()===t).id='ytab'}", t)
         shot(pg, 'y_' + k, '#ytab', height=900, marks=mk)
-    tag(pg, "[...document.querySelectorAll('h3')].find(h=>h.textContent.includes('12개월 요약'))", 'y12')
-    shot(pg, 'y5_12', '#y12', height=520, marks=['월 점검표 12개월', '상시응용 1조'])
+    go(pg, 'yearly'); tag(pg, "[...document.querySelectorAll('#view summary')].find(e=>e.textContent.includes('12개월 요약'))", 'y12s')
+    pg.evaluate("document.getElementById('y12s').parentElement.open=true"); pg.wait_for_timeout(400)
+    shot(pg, 'y5_12', '#y12s', height=560, marks=['월 점검표 12개월', '1조'])
     go(pg, 'yearly'); pg.get_by_role('button', name='부당등급').first.click(); pg.wait_for_timeout(400)
     pg.locator('button', has_text='법마상전급').first.click(); pg.wait_for_timeout(400)
     pg.locator('[data-yb="28"][data-v="1"]').click(); pg.wait_for_timeout(500)
@@ -145,14 +154,35 @@ def hv_all(pg):  # 세 해를 모두 거둠
 
 def three(pg):
     hv_all(pg)
-    go(pg, 'three')
-    shot(pg, 't1_top', 'h2', height=640, marks=['원기 114년 법위사정', '사정 설정', '교도 법위 기초 조사서'])
+    go(pg, 'three'); pg.locator('[data-t3="0"]').click(); pg.wait_for_timeout(500)
+    shot(pg, 't1_top', 'h2', height=1000, marks=['곳간·안내', '기초조사서', '문답할 거리', '사정 설정', '원기 114년'])
+    pg.locator('[data-t3="1"]').click(); pg.wait_for_timeout(500)
     tag(pg, "[...document.querySelectorAll('#view *')].find(e=>e.children.length===0&&e.textContent.trim()==='양식 1')", 'form1')
-    shot(pg, 't1_form', '#form1', height=820, marks=['양식 1', '참고', '추천'])
+    shot(pg, 't1_form', '#form1', height=820, marks=['양식 1', '참고', '18점'])
     tag(pg, "[...document.querySelectorAll('td,th')].find(e=>e.textContent.trim().startsWith('1. 법마상전급'))", 'bm1')
     shot(pg, 't2_bm', '#bm1', height=820, marks=['천만 경계', '10×0.2+20×0.3+40×0.5'])
+    pg.locator('[data-t3="2"]').click(); pg.wait_for_timeout(500)
     shot(pg, 't3_flags', '#t-flags', height=640, marks=['문답할 거리', '일기 기재 일수', '당연등급이 기록과'])
+    pg.locator('[data-t3="1"]').click(); pg.wait_for_timeout(500)
     band(pg, 'data-gsave'); pg.wait_for_timeout(1200); dlg(pg, 't4_img', ['이미지 내려받기', 'PDF로 저장'])
+
+# 가입 신청 창: 서버 대신 흉내(가입 승인·아이디 가입·확인 메일 끔이 켜진 서버의 모습). 기록은 넣지 않음
+STUB = """window.supabase={createClient:()=>{const ok=d=>Promise.resolve({data:d,error:null});const auth={getSession:()=>ok({session:null}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}}),signOut:()=>ok(null),getUser:()=>ok({user:null}),refreshSession:()=>ok({session:null})};const q={select(){return q},eq(){return q},order(){return q},limit(){return q},maybeSingle:()=>ok(null),single:()=>ok(null),then:r=>r({data:[],error:null})};return {auth,rpc:n=>ok(n==='pw_on'||n==='join_on'?true:null),from:()=>q,channel:()=>({on(){return this},subscribe(){return this}}),removeChannel(){}}}}"""
+def join():
+    with sync_playwright() as p:
+        c, pg = cap.page(p, dt.datetime(2028, 11, 16, 21)); pg.set_viewport_size({'width': W, 'height': H})
+        c.route('**/auth/v1/settings', lambda r: r.fulfill(status=200, content_type='application/json', body='{"mailer_autoconfirm":true}'))
+        c.route('**/@supabase/**', lambda r: r.fulfill(status=200, content_type='application/javascript', body=STUB))
+        pg.goto('file:///home/claude/cap/app.html'); pg.wait_for_timeout(1200)
+        for b in pg.get_by_role('button', name='닫기').all():
+            if b.is_visible(): b.click(); pg.wait_for_timeout(300); break
+        pg.locator('[data-mlin]').first.click(); pg.wait_for_timeout(600)
+        pg.locator('[data-mltab=up]').first.click(); pg.wait_for_timeout(500)
+        d = pg.locator('dialog[open]'); r = d.bounding_box(); pg.screenshot(path=f'{OUT}/r0_join.png', clip=r)
+        META['r0_join'] = pg.evaluate(FIND, [['가입 신청', '영문 소문자', '법명(관리자', '관리자가 승인하면', '가입 신청하기'], r['x'], r['y'], r['width'], r['height'], True]); print('r0_join', META['r0_join'])
+    f = f'{OUT}/meta.json'; m = json.load(open(f)); m.update(META); json.dump(m, open(f, 'w'), ensure_ascii=False, indent=0); META.clear()
+    from PIL import Image
+    Image.open(f'{OUT}/r0_join.png').convert('RGB').save(f'{OUT}/r0_join.webp', 'WEBP', quality=82, method=4); os.remove(f'{OUT}/r0_join.png')
 
 if __name__ == '__main__':
     a = sys.argv[1:]
@@ -162,3 +192,4 @@ if __name__ == '__main__':
     if 'month' in a: run(dt.datetime(2028, 11, 30, 21), month)
     if 'year' in a: run(dt.datetime(2028, 12, 31, 12), year)
     if 'three' in a: run(dt.datetime(2028, 12, 31, 12), three)
+    if 'join' in a: join()
