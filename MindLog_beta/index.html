@@ -2563,7 +2563,7 @@ document.addEventListener('click',e=>{
   try{await dl.save({filename:LAST.name,data:a});msg.textContent='저장했습니다.'}catch(err){msg.textContent=err?.code==='declined'?'저장을 취소했습니다.':'저장하지 못했습니다. 이미지를 길게 눌러 저장하세요.'}})();return}
  if(t.classList.contains('stp')){const i=t.parentNode.querySelector('input');i.value=Math.max(0,(+i.value||0)+t.dataset.d*(/^(inc|exp|hc|hs)$/.test(i.dataset.stn)?1000:1));i.dispatchEvent(new Event('change',{bubbles:true}));return}
  if(t.dataset.role){document.body.classList.toggle('dan',t.dataset.role==='dan');document.querySelectorAll('[data-role]').forEach(b=>b.setAttribute('aria-pressed',b===t));const h=t.dataset.role==='dan'?'monthly':'daily';if(location.hash==='#'+h)render();else location.hash=h;return}
- if(t.dataset.k!=null){bum[day].push(+t.dataset.k);keepScroll();return}
+ if(t.dataset.k!=null){if(kOk(+t.dataset.k))bum[day].push(+t.dataset.k);keepScroll();return}
  if(t.dataset.sm!=null){sb[day].push(+t.dataset.sm);keepScroll();return}
  if(t.dataset.smd!=null){const a=sb[day],j=a.indexOf(+t.dataset.smd);if(j>=0)a.splice(j,1);keepScroll();return}
  if(t.id==='b-sim-add'){const v=$('#sim-new').value.trim();if(v){SIM.push(v);keepScroll()}return}
@@ -2625,6 +2625,8 @@ function saveD(){clearTimeout(SVT);try{const B={v:1,z:1,a:DA,o:DO,x:SELF.map(S=>
 const svSoon=()=>{setTimeout(()=>{stamp();wkRe();wkgRe()},0);clearTimeout(SVT);svShow('저장 중…');SVT=setTimeout(saveD,700)};
 function svBar(){return `<div class="svbar"><button type="button" class="btn" data-savenow="1">오늘 일기 저장</button><span class="small muted" id="svmsg">적는 대로 자동으로 저장됩니다. 로그인하면 서버에도 저장됩니다.</span></div>`}
 try{const s=JSON.parse(localStorage.getItem(DK)||'null');if(s?.v===1){if(s.z)for(const[k,a]of Object.entries(DA)){const x=s.a?.[k];if(Array.isArray(x)&&(k==='CH'||k==='SIM'||k==='SIMK'||x.length<=a.length))a.splice(0,k==='CH'||k==='SIM'||k==='SIMK'?a.length:x.length,...x)}for(const[k,o]of Object.entries(DO)){if(!s.z&&k==='ST')continue;const x=s.o?.[k];if(x&&typeof x==='object'){for(const q of Object.keys(o))delete o[q];Object.assign(o,x)}}if(typeof s.op==='string')OPIN=s.op;if(s.sg&&typeof s.sg==='object')Object.assign(SELFG,s.sg);if(Array.isArray(s.x))s.x.forEach((v,y)=>{const S=SELF[y];if(S&&v){Object.assign(S,v);S.scene=new Set(v.scene||[])}});SVAT=s.at}}catch(e){}
+// 계문 번수에 잘못 들어간 값(빈값 등)은 버림: 남아 있으면 상시응용 주의사항 탭이 열리지 않음
+const kOk=k=>Number.isInteger(k)&&k>=0&&k<K.length;bum.forEach(a=>a.splice(0,a.length,...a.filter(kOk)));
 // 오늘 한 줄 여러 건: 예전 한 칸(L1)을 첫 줄로 옮김(한 번만). L1은 대표 줄 사본으로 계속 둠(예전 화면·집계용)
 try{if(localStorage.getItem('ml-kmshare')==='1'){KM._s=1;localStorage.removeItem('ml-kmshare')}}catch(e){}// 잠깐 기기에만 두었던 설정을 옮김
 if(!L1S._m){for(const[i,t]of Object.entries(L1))if(String(t||'').trim()&&!L1S[i])L1S[i]=[{t:String(t).trim()}];L1S._m=1}
