@@ -1170,8 +1170,8 @@ const mN=y=>CLIP()?Math.max(1,[...Array(12).keys()].filter(m=>mIn(y,m)).length):
 const SJY=y=>mIn(y,11); // 그 해 12월이 기간 안이어야 그 해 신분검사를 셈
 const wspan=y=>{const s=span(y);if(!CLIP())return s;const ms=[...Array(12).keys()].filter(m=>mIn(y,m));return ms.length?[mr(y,ms[0])[0],mr(y,ms[ms.length-1])[1]]:[s[0],s[0]]};
 const YD=()=>PROFILE.yd!=null&&PROFILE.yd!==''?+PROFILE.yd:0; // 예회(법회) 요일, 기본 일요일
-// 지난 주의 법회 표시는 실제 참석 체크한 날만, 이번 주부터는 설정 요일(이번 주에 이미 적은 기록이 있으면 그날)
-const bpRec=i=>!!(ST[i]?.ye||ST[i]?.ycj||String(ST[i]?.sdT||'').trim());
+// 지난 주의 법회 표시는 실제 참석 체크한 날만, 이번 주부터는 설정 요일(이번 주에 이미 참석 체크했으면 그날)
+const bpRec=i=>i<=TD&&!!(ST[i]?.ye||ST[i]?.ycj); // 참석 체크만 법회 날을 붙듦(소득 반조 글은 아님)
 const bpDay=a=>{const d=Array.from({length:7},(_,j)=>a+j).filter(k=>k>=0&&k<N),s=d.find(k=>dates[k].getDay()===YD());return s!=null&&bpRec(s)?s:d.find(bpRec)??s??d[0]};
 const bpOn=i=>wk0(i)<TD-(dates[TD].getDay()+6)%7?!!(ST[i]?.ye||ST[i]?.ycj):bpDay(wk0(i))===i;
 const LVD=()=>PROFILE.lv!=null&&PROFILE.lv!==''?+PROFILE.lv:null;if(LVD()!=null)LVL=LVD(); // 내 급 기본값은 내 정보 설정, 계문 탭에서 바꾼 것은 그 자리에서만
@@ -2166,7 +2166,7 @@ function vWeekly(){const[a,b]=wkR(),f=d=>`${d.getMonth()+1}월 ${d.getDate()}일
   return all.length?all.map(([i,tag,x,j])=>`<label class="wkl"><input type="checkbox" data-wst="${k}" data-wi="${i}" ${ST[i]?.[k]?'checked':''} ${i>TD?'disabled':''}><span><em>${mdd(i)}${tag?' '+tag:''}</em>${esc(x)}${ST[i]?.[k]?'<i>받음</i>':''}</span>${j===undefined?'':`<button type="button" class="wkdel" data-wkdel="${i}" data-j="${j}" aria-label="${mdd(i)} 여쭐 것 삭제">×</button>`}</label>`).join(''):note(empty)};
  const gam=days.map(i=>{const x=jgLine(i);return x&&[i,'',x]}).filter(Boolean);
  const hae=days.flatMap(i=>[String(ST[i]?.uiT||'').trim()&&[i,'의두',cut(ST[i].uiT.trim())],...qLines(i).map((x,j)=>[i,'여쭐 것',cut(x),j])].filter(Boolean));
- const ws=yi; // 소득 반조는 예회 날 일기에 적음
+ const ws=days.find(i=>String(ST[i]?.sdT||'').trim())??yi; // 소득 반조는 법회 날 일기에 적음. 이미 적은 글이 있으면 그 칸에 이어 적음
  const oth=days.filter(i=>i!==ws&&String(ST[i]?.sdT||'').trim()).map(i=>`<li>${mdd(i)} ${esc(ST[i].sdT)}</li>`).join('');
  const yeOld=days.filter(i=>i!==yi&&ST[i]?.ye).map(i=>`${mdd(i)}(${DW[dates[i].getDay()]})`).join(', ');
  const wdW=dsum(a,b,wrote),C=count(a,b),P=a>0?count(Math.max(0,a-7),a):null,has=C.u+C.m>0;
