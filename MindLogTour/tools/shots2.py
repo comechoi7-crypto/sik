@@ -74,6 +74,11 @@ def day(pg):
         pg.evaluate("document.querySelectorAll('details.sgd').forEach(d=>d.open=false)")
         if t == 'sg': shot(pg, 's_sg', '.stbar', ('#board', 'bottom'), marks=['심고·기도', '아침 교법 심고', '올림'])
         if t == 'au': shot(pg, 's_au', '.stbar', height=1240, marks=['응용하는 데 온전한', '말하기 전에', '응용하기 전에', '노는 시간이', '석반 후', '모든 일을 처리한'])
+        if t == 'au':  # 저녁 질문이 보이게 빈 조목을 하나 잠시 더함
+            pg.evaluate("()=>{const M=window.__ML;M.CH.push('남의 말 끝까지 듣기');render()}"); pg.wait_for_timeout(300)
+            tag(pg, "document.querySelector('#rv6').closest('.blk')", 'jo6')
+            shot(pg, 's_jo6', '#jo6', ('#jo6', 'bottom'), marks=['유무념 조목', '적지 않은 조목', '남의 말 끝까지', '계문 · 심계'])
+            pg.evaluate("()=>{window.__ML.CH.pop();render()}"); pg.wait_for_timeout(300)
         if t == 'ky': shot(pg, 's_ky', '.stbar', ('.stw', 'bottom'), marks=['보이는 급', '진심', '심계(말자는', '남의 말 끊고', '매주 화면'])
     pg.get_by_role('button', name='✎ 이 탭 꾸미기').first.click(); pg.wait_for_timeout(600)
     shot(pg, 's_deco', '.bh2', ('#tray', 'bottom'), marks=['꾸미기 마치기', '손잡이를 끌어', '칸 서랍', '다 됐어요'])
