@@ -809,6 +809,15 @@ body[data-v=daily] #ymfab{left:auto!important;right:12px!important;padding:6px 1
 .setm>div>button{background:var(--bg)!important;color:var(--ink)!important;border:1px solid var(--line);min-height:44px!important}.setm #mlauth{margin:0;color:var(--ink)}.setm #mlauth .mls{display:inline}
 @media(max-width:600px){.hero .top>.small{flex:1 1 0;min-width:0;word-break:keep-all}}
 .dhd .dhk{padding-right:0!important}
+/* 원기111.12.26 화면 손질 */
+@media(max-width:900px),(orientation:portrait) and (max-width:1100px){body[data-v=daily] .foot{padding-bottom:88px!important}}
+body:is([data-v=weekly],[data-v=monthly]) .wkbtn.soft{padding-block:8px}
+@media(min-width:601px){#mlauth~.setm{margin-left:0}}
+@media(min-width:901px){.wkgp{flex:1}.wkgc{flex:1}}
+textarea.stx{font-family:inherit;line-height:1.5}
+@media(max-width:600px){.cyf{flex-basis:100%}.cyd{display:none}}
+.cyf{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;min-width:0}.cyf>.cyp{min-width:0;max-width:100%}
+@media(min-width:901px) and (orientation:landscape),(min-width:1101px){body[data-v=daily] #ym{right:max(16px,calc(54vw - 746px))}}
 </style>
 <div class="wrap"><div id="mlinst" data-banner hidden></div></div><!-- 휴대폰 브라우저에서만 보이는 앱 설치 안내(install.js) -->
 <main class="wrap" id="view"></main>
@@ -2214,7 +2223,7 @@ function cyHTML(){
  ${L.length>1?`<div class="cyc">${L.map((x,j)=>`<button type="button" data-cyi="${j}" aria-pressed="${j===i}">${x.sa}년 사정${x.g?' · 가안':''}</button>`).join('')}</div>`:''}
  <details class="more" data-mo="cyset" ${MO.has('cyset')?'open':''}><summary>사정 설정 · 연도와 행정 기간 바꾸기</summary>
  <p class="small muted" style="margin:6px 0">사정 연도를 정하면 그 앞 세 해가 대상이 되고(예: 115년 사정 → 112·113·114년, 반영 20·30·50%), 행정 기간이 그 해들의 시작과 끝을 자릅니다. 내 정보와 함께 저장되어 다른 기기에서도 이어집니다.</p>
- ${L.map((x,j)=>`<div class="cyr"><b>${x.sa}년 사정</b>사정 연도 원기 ${inp('sa',x.sa,114,126).replace('IDX',j)}년 · 행정 기간 <span class="cyp">원기 ${inp('fy',x.f[0],111,125).replace('IDX',j)}년 ${inp('fm',x.f[1],1,12).replace('IDX',j)}월 ~ ${inp('ty',x.t[0],111,125).replace('IDX',j)}년 ${inp('tm',x.t[1],1,12).replace('IDX',j)}월</span> <label><input type="checkbox" data-cyf="${j}:g" ${x.g?'checked':''}> 가안</label>${L.length>1?`<button type="button" class="btn ghost" data-cydel="${j}">지우기</button>`:''}</div>`).join('')}
+ ${L.map((x,j)=>`<div class="cyr"><b>${x.sa}년 사정</b>사정 연도 <span class="cyp">원기 ${inp('sa',x.sa,114,126).replace('IDX',j)}년</span> <span class="cyf"><span class="cyd">· </span>행정 기간 <span class="cyp">원기 ${inp('fy',x.f[0],111,125).replace('IDX',j)}년 ${inp('fm',x.f[1],1,12).replace('IDX',j)}월 ~ ${inp('ty',x.t[0],111,125).replace('IDX',j)}년 ${inp('tm',x.t[1],1,12).replace('IDX',j)}월</span></span> <label><input type="checkbox" data-cyf="${j}:g" ${x.g?'checked':''}> 가안</label>${L.length>1?`<button type="button" class="btn ghost" data-cydel="${j}">지우기</button>`:''}</div>`).join('')}
  <div class="cyr"><button type="button" class="btn ghost" data-cyadd="1">다음 사정 주기 추가</button></div></details></div>`}
 let T3=0;
 // 접거나 탭 뒤에 있는 곳으로 '이동'할 때 먼저 펼침
