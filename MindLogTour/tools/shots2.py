@@ -57,11 +57,13 @@ def go(pg, h): pg.evaluate(f"location.hash='{h}'"); pg.wait_for_timeout(450)
 EV = """()=>{const P=window.__ML.PROFILE;P.cat=[{id:'a',n:'교화단',c:'#2563B0'},{id:'b',n:'교당',c:'#1F7A5A'},{id:'c',n:'개인',c:'#D9731A'}];
  const e=(id,t,d,a,b,c,m)=>({id,t,d1:'2028-11-'+d,d2:'2028-11-'+d,a,b,c,m:m||''});
  P.ev=[e('1','단회 자료 읽기','16',0,0,'a','나눌 것 한 가지 적어 두기'),e('2','교당 청소','16',28,30,'b'),e('3','부모님께 전화','16',40,41,'c'),e('4','단회','23',38,42,'a'),e('5','법회 준비 모임','11',20,22,'b'),e('6','건강 검진','28',18,20,'c')];
- P.sun=[['2028-11-06','2028-11-10']];window.__ML.saveP()}"""
+ P.sun=[['2028-11-06','2028-11-10']];const M=window.__ML;P.ev=P.ev.filter(x=>{if(!(x.b>x.a))return true;const i=M.idx[x.d1],l=M.PL[i]=(M.PL[i]||[]).filter(y=>Math.min(y.b,x.b)<=Math.max(y.a,x.a));l.push({a:x.a,b:x.b,p:x.t,c:x.c,m:x.m,s:x.d1==='2028-11-16'?1:0,ok:x.d1==='2028-11-16'?1:0});l.sort((p,q)=>p.a-q.a)}); // 시간 있는 하루 일정은 앱처럼 일과표에
+ P.ev.push(e('7','입선 준비물 챙기기','17',0,0,'b'));M.PL[M.idx['2028-11-16']].push({a:32,b:34,t:'이웃 단원과 차담',x:true,c:'c',m:'',s:1});M.saveP();M.saveD()}"""
 
 def day(pg):
     pg.evaluate(EV)
     go(pg, 'daily'); vp(pg, 'd1_today', ['11월 16일', '설정', '오늘 한 줄', '씨앗 심기', '오늘 일정', '매주'])
+    shot(pg, 'd7_ev', '.tdev', ('.tdev', 'bottom'), marks=['작업 시간 수', '단회 자료', '14:00', '+ 일정 넣기'])
     shot(pg, 'd2_more', 'h3.dsec', height=170, marks=['상시일기', '정기일기'])
     pg.locator('#setm summary').click(); pg.locator('#setm [data-cfg]').click(); pg.wait_for_timeout(500)
     shot(pg, 'd3_cfg', '#cfg', ('#cfg', 'bottom'), marks=['한 번에 고르기', '아침·밤 교법', '1~6조', '급별 계문', '작업 시간 수'])
@@ -71,12 +73,14 @@ def day(pg):
         pg.locator(f'[data-stab="{t}"]').first.click(); pg.wait_for_timeout(400)
         pg.evaluate("document.querySelectorAll('details.sgd').forEach(d=>d.open=false)")
         if t == 'sg': shot(pg, 's_sg', '.stbar', ('#board', 'bottom'), marks=['심고·기도', '아침 교법 심고', '올림'])
-        if t == 'au': shot(pg, 's_au', '.stbar', height=1180, marks=['응용하는 데 온전한', '말하기 전에', '응용하기 전에', '노는 시간이', '석반 후', '모든 일을 처리한'])
+        if t == 'au': shot(pg, 's_au', '.stbar', height=1240, marks=['응용하는 데 온전한', '말하기 전에', '응용하기 전에', '노는 시간이', '석반 후', '모든 일을 처리한'])
         if t == 'ky': shot(pg, 's_ky', '.stbar', ('.stw', 'bottom'), marks=['보이는 급', '진심', '심계(말자는', '남의 말 끊고', '매주 화면'])
     pg.get_by_role('button', name='✎ 이 탭 꾸미기').first.click(); pg.wait_for_timeout(600)
     shot(pg, 's_deco', '.bh2', ('#tray', 'bottom'), marks=['꾸미기 마치기', '손잡이를 끌어', '칸 서랍', '다 됐어요'])
     pg.get_by_role('button', name='다 됐어요').first.click(); pg.wait_for_timeout(400)
     go(pg, 'jeonggi')
+    tag(pg, "document.querySelector('[data-tadd]').closest('.blk')", 'wtblk')
+    shot(pg, 'j4_wt', '#wtblk', ('#wtblk', 'bottom'), marks=['가치 ', '이날 일정', '14:00', '계획에 없던 일', '+ 계획에 없던'])
     shot(pg, 'j0_mode', '#jg', height=330, marks=['심신작용 처리건', '길잡이 따라 적기', '자유롭게 적기', '적는 법 다섯', '감정 기준'])
     tag(pg, "[...document.querySelectorAll('section.blk')].find(e=>e.textContent.includes('오늘의 공부 기록'))", 'jgblk')
     shot(pg, 'j1_jg', '#jgblk', ('#jgblk', 'bottom'), marks=['경계와 처리한 실경', '시비이해를 밝혀 보기', '스스로 점검', '감정 받아 보기'])
