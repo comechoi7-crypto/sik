@@ -712,7 +712,7 @@ body:not(.mladmin) .role,body:not(.mladmin) #b-rs,body:not(.mladmin) .ftt{displa
 /* 안내 창 아래 줄(오늘은 다시 보지 않기·닫기)은 내리지 않아도 늘 보이게 */
 .gvfoot{position:sticky;bottom:0;z-index:1;background:var(--bg);margin-bottom:0;padding:12px 24px 14px}
 @media(min-width:900px){.gvc{width:min(760px,100%)}}
-.gvskip{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);cursor:pointer}.gvskip input{width:18px;height:18px;accent-color:var(--navy)}.gvsks .gvskip{min-height:36px}
+.gvskip{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);cursor:pointer}.gvskip input{width:18px;height:18px;accent-color:var(--navy)}.gvsks{display:flex;gap:14px}.gvsks .gvskip{min-height:36px;gap:6px;white-space:nowrap}.gvfoot:has(.gvsks){flex-wrap:nowrap;gap:8px}.gvsks input{flex:none}.gvsks~.gvx2{white-space:nowrap}@media(max-width:400px){.gvfoot:has(.gvsks){padding-left:12px;padding-right:12px;gap:6px}.gvsks{gap:8px}.gvsks .gvskip{gap:4px;font-size:13px}.gvsks~.gvx2{padding:8px 14px}}
 .gvx2{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 20px;font:inherit;font-weight:700;cursor:pointer}
 /* 어두운 화면: 흐리던 링크와 머리 단추 */
 .introbtn b,.ftq a,.svmini .lk{color:light-dark(var(--sun),var(--hdrk,#cfe3d8))}
@@ -1575,7 +1575,7 @@ const GVBODY=`<button type="button" class="gvx" data-gvx="1">닫기</button>
  <div class="gvi" style="margin-top:8px"><div><b>상시일기 · 날마다</b><p>챙긴 순간(유념)·놓친 순간(무념), 학습 상황, 계문 범과를 적습니다. 계문마다 ⓘ를 누르면 풀이를 볼 수 있습니다.</p></div><div><b>정기일기 · 더 깊이</b><p>경계를 당해 처리한 일(심신작용 처리건)과 보고 듣다 알아진 것(감각감상)을 적습니다.</p></div><div class="gw"><b>법회 · 한 주를 들고</b><p>법회에 오가며 지킬 교당 내왕시 주의 사항을 한 주 단위로 챙깁니다(『정전』 수행편 교당 내왕시 주의 사항). 교당에서 문답·감정을 받을 때 꺼내 볼 한 주 정리도 만들 수 있습니다.</p></div><div class="gm"><b>교화단회 · 함께</b><p>적은 일기를 교화단회에서 나누고, 지도인에게 문답·감정·해오를 얻습니다(『정전』 수행편 상시 훈련법). 달마다 일기에 적은 날수로 상시일기 점검표가 미리 채워지고, 상시일기장 양식 그대로 이미지로 만들어 제출할 수 있습니다.</p></div><div class="gy"><b>신분검사 · 한 해를 돌아보며</b><p>한 해 동안 적은 일기가 신분검사의 근거가 됩니다. 계문 범과는 부당등급으로, 수입·지출과 혜시·혜수는 수지대조로 모여 미리 셈 값을 보여 줍니다. 당연등급을 매길 때는 일기 기록을 곁에 두고 보고, 기록과 어긋나는 곳은 짚어 줍니다. 한 해 계문의 흐름과 『계문 공부길』의 대치방법으로 스스로를 돌아봅니다.</p></div><div class="gt"><b>법위사정 · 3년의 자취</b><p>3년 동안의 일기·월 점검표·신분검사를 바탕으로 교도법위 기초조사서의 칸마다 참고값과 추천 등급을 미리 보여 줍니다. 등급을 매기고 나면 제출용 기초조사서 이미지를 만들 수 있고, 사정 전에 단장과 문답할 거리도 정리해 줍니다.</p></div></div></div>
  <button type="button" class="gvgo" data-introgo="1">오늘 한 줄부터 적어 보기</button>
  <a class="gvhow" href="https://comechoi7-crypto.github.io/sik/MindLogTour/" target="_blank" rel="noopener">화면 사용법 보기 ›</a>
- <div class="gvfoot"><div class="gvsks"><label class="gvskip"><input type="checkbox" data-gvskip="1"> 오늘은 다시 보지 않기</label><label class="gvskip"><input type="checkbox" data-gvskip="7"> 일주일간 보지 않기</label></div><button type="button" class="gvx2" data-gvx="1">닫기</button></div>`;
+ <div class="gvfoot"><div class="gvsks"><label class="gvskip"><input type="checkbox" data-gvskip="1"> 오늘 안 보기</label><label class="gvskip"><input type="checkbox" data-gvskip="7"> 일주일 안 보기</label></div><button type="button" class="gvx2" data-gvx="1">닫기</button></div>`;
 function gvFont(){if(!document.getElementById('gvfont')){const l=document.createElement('link');l.id='gvfont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap';document.head.appendChild(l);const p=document.createElement('link');p.rel='stylesheet';p.href='https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css';document.head.appendChild(p)}}
 gvFont();
 function gvOpen(){gvFont();
