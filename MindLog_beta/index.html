@@ -1643,10 +1643,10 @@ const l1ex=i=>{const d=dates[i];return '예) '+EX1[Math.floor((d-new Date(d.getF
 // 하루 식물: 그날 한 일 가짓수(한 줄·상시일기·정기일기·유무념·계문)로 자람, 교당내왕을 한 주면 꽃
 const KWET=['mdA','mdB','mdC','ip','ye','ycj'],wk0=i=>i-(dates[i].getDay()+6)%7;
 const wkWet=i=>{const a=wk0(i);for(let k=Math.max(0,a);k<Math.min(N,a+7);k++){const t=ST[k];if(t&&(KWET.some(x=>t[x])||String(t.sdT||'').trim()))return true}return false};
-// 물 준 시점까지 적은 날만 꽃: SPT=그 날을 처음 적은 때, SWT=교당내왕 항목을 새로 챙긴 때
+// 꽃은 그 주에서 교당내왕을 표시한 가장 늦은 날짜까지만(누른 시각은 보지 않음)
 const wtMask=i=>KWET.reduce((m,x,j)=>m|(ST[i]?.[x]?1<<j:0),String(ST[i]?.sdT||'').trim()?64:0);
 const stamp=()=>{const first=!SPT._v,now=Date.now();for(let i=0;i<=TD&&i<N;i++){if(SPT[i]==null&&dayN(i)>0)SPT[i]=first?0:now;const m=wtMask(i),w=SWT[i];if(!m){if(w)delete SWT[i]}else if(!w||m&~w.m)SWT[i]={m,t:first?1:now};else w.m=m}SPT._v=1};
-const bloomed=i=>{if(!(dayN(i)>0))return false;const a=wk0(i);for(let k=Math.max(0,a);k<Math.min(N,a+7);k++)if(wtMask(k)&&(SPT[i]??0)<=(SWT[k]?.t??1))return true;return false};
+const bloomed=i=>{if(!(dayN(i)>0))return false;for(let k=i,e=Math.min(N,wk0(i)+7);k<e;k++)if(wtMask(k))return true;return false};
 const dayN=i=>{const t=ST[i]||{},j=JG[i]||{};return (String(L1[i]||'').trim()?1:0)+(Object.entries(t).some(([k,v])=>v&&k!=='kyeOk'&&k!=='yuX'&&k!=='muX')?1:0)+((j.gyeong||j.al||j.fr||'').trim()?1:0)+((yu[i]||0)+(mu[i]||0)+cy[i][0]+cy[i][1]+cm[i][0]+cm[i][1]>0?1:0)+(bum[i].length>0||t.kyeOk?1:0)};
 const stageNm=(n,b)=>!n?'':b?(n<3?'꽃봉오리':n<4?'들꽃':'활짝 핀 꽃'):['','씨앗','싹','작은 잎','큰 잎','큰 잎'][n];
 const plantSvg=(i,x='',f)=>{const n=f?+f[0]:dayN(i),b=f?!!f[1]:bloomed(i),G='light-dark(#4F8A4A,#7FB77A)',S='light-dark(#C9B48A,#6a5a3a)',P='light-dark(#D4537E,#ED93B1)',A='light-dark(#E2A92B,#D9A93A)',lf=(x,y,r,a)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.5}" transform="rotate(${a} ${x} ${y})" fill="${G}"/>`,st=y=>`<rect x="11.2" y="${y}" width="1.6" height="${21-y}" fill="${G}"/>`;let g=`<ellipse cx="12" cy="21.5" rx="7" ry="1.8" fill="${S}"/>`;
