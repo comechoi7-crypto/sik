@@ -1795,11 +1795,11 @@ const l1ex=i=>{const d=dates[i];return '예) '+EX1[Math.floor((d-new Date(d.getF
 // 이번 주: 일기를 적은 날 초록 점, 오늘은 테두리, 누르면 그날로
 // 하루 식물: 그날 한 일 가짓수(한 줄·상시일기·정기일기·유무념·계문)로 자람, 교당내왕을 한 주면 꽃
 const KWET=['mdA','mdB','mdC','ip','ye','ycj'],wk0=i=>i-(dates[i].getDay()+6)%7;
-const wkWet=i=>{const a=wk0(i);for(let k=Math.max(0,a);k<Math.min(N,a+7);k++){const t=ST[k];if(t&&(KWET.some(x=>t[x])||String(t.sdT||'').trim()))return true}return false};
-// 꽃은 조항마다 그날에만: 문답·입선은 표시한 칸의 날, 감정·해오·처결·소득 반조는 체크(처음 적은)한 날(~d, 예전 기록은 그 칸의 날). 예회만 월요일부터 법회 날까지(기록 있는 날)
-const wtMask=i=>KWET.reduce((m,x,j)=>m|(ST[i]?.[x]?1<<j:0),String(ST[i]?.sdT||'').trim()?64:0);
+const wkWet=i=>{const a=wk0(i);for(let k=Math.max(0,a);k<Math.min(N,a+7);k++){const t=ST[k];if(t&&KWET.some(x=>t[x]))return true}return false};
+// 꽃은 조항마다 그날에만: 문답·입선은 표시한 칸의 날, 감정·해오·처결은 체크한 날(~d, 예전 기록은 그 칸의 날). 예회만 월요일부터 법회 날까지(기록 있는 날). 소득 반조 글은 저장만 하고 꽃을 피우지 않음
+const wtMask=i=>KWET.reduce((m,x,j)=>m|(ST[i]?.[x]?1<<j:0),0);
 const stamp=()=>{const first=!SPT._v,now=Date.now();for(let i=0;i<=TD&&i<N;i++){if(SPT[i]==null&&dayN(i)>0)SPT[i]=first?0:now;const m=wtMask(i),w=SWT[i];if(!m){if(w)delete SWT[i]}else if(!w||m&~w.m)SWT[i]={m,t:first?1:now};else w.m=m}SPT._v=1};
-const DK2=['mdB','mdC','ycj','sdT'],has=(t,k)=>k==='sdT'?!!String(t?.sdT||'').trim():!!t?.[k];
+const DK2=['mdB','mdC','ycj'],has=(t,k)=>!!t?.[k];
 // 교당내왕 표시는 모두 여기로: 처음 표시한 날짜를 함께 남기고, 지우면 같이 지움
 const mark=(i,k,v)=>{const t=ST[i]??={},was=has(t,k);t[k]=v;if(!DK2.includes(k))return;if(!has(t,k))delete t[k+'d'];else if(!was)t[k+'d']=isoD(dates[TD])};
 const bloomed=i=>{const t=ST[i]||{},s=isoD(dates[i]);if(t.mdA||t.ip||DK2.some(k=>has(t,k)&&!t[k+'d']))return true;
