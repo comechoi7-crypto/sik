@@ -375,8 +375,9 @@ document.addEventListener('click',e=>{if(e.target.closest('#nwb')){if(nwP()&&!nw
   if(a==='tab'){NT=t.dataset.nwt;nwV();if(NT==='say'&&!NW)nwSay()}
   if(a==='go'){GO=t.dataset.nwg;goNews()}});
 addEventListener('hashchange',nwX);
+window.mlLead=()=>!!(me?.leader||me?.manager);
 // 소식 알림을 눌렀을 때 그 자리로: 그날 한 줄, 매월 단회 칸, 설정, 함께 보기, 단회 준비, 매칭
-let GO='';const goNews=async()=>{const g=GO;GO='';if(!g||!me)return;nwX();nwSaw(g);$('#dn')?.close();if(g!=='set'&&$('#me-panel')?.hidden===false)$('#b-me')?.click();const tap=(a,v)=>{const b=document.createElement('button');b.hidden=true;b.dataset.dn=a;if(v)b.dataset.v=v;document.body.append(b);b.click();b.remove()};
+let GO='';const goNews=async()=>{const g=GO;GO='';if(/^cal:\d{4}-\d\d-\d\d$/.test(g)){nwX();return window.mlGoCal(g.slice(4))}if(!g||!me)return;nwX();nwSaw(g);$('#dn')?.close();if(g!=='set'&&$('#me-panel')?.hidden===false)$('#b-me')?.click();const tap=(a,v)=>{const b=document.createElement('button');b.hidden=true;b.dataset.dn=a;if(v)b.dataset.v=v;document.body.append(b);b.click();b.remove()};
   if(/^n:\d+$/.test(g)){const id=+g.slice(2),n=me.notes.find(x=>x.id===id)||NW?.find(x=>x.t==='say'&&x.id===id);if(!n)return nwOpen('say');if(!n.seen){n.seen=true;if(!me.notes.some(x=>x.day===n.day&&!x.seen))rpc('dan_seen',{p_day:n.day}).catch(()=>{});window.mlRe?.()}return goNote(n)}
   if(/^day:\d{4}-\d\d-\d\d$/.test(g))return tap('goday',g.slice(4));
   if(/^[qj]:\d{4}-\d\d-\d\d$/.test(g)){window.mlRender?.();return window.mlGoS(g.slice(2),g[0])}

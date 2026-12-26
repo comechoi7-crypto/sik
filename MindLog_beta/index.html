@@ -199,6 +199,7 @@ body[data-sec=t]{--wm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .dhm{margin:0 0 10px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,light-dark(#3A5590,#aebfea) 13%,transparent)}.dhm .lk{margin-left:8px;padding:6px 0;border:0;background:none;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer}
 /* 오늘의 유무념: 오늘의 일기 화면에서 본문 밖에 뜬 상자. PC·태블릿은 오른쪽에 늘, 휴대폰은 단추로 열기 */
 /* 저녁 알림 스위치: 켜면 동그라미가 오른쪽으로 밀림 */
+#al-box .ah{margin:14px 0 0;font-size:13px;font-weight:700;color:#2F6B57}#al-box .ah+.mrow{border-top:0}#al-box .mrow.sub{padding:0 0 0 14px;min-height:48px;border-top:0;font-size:14px}#al-box .sub .mtx{color:#55605A}#al-box .mrow.sub select{color:#1F2421}#al-box [hidden]{display:none!important}#al-box .mrow{cursor:default}#al-box .sub+.mrow:not(.sub),#al-box .mlhelp{border-top:1px solid #ECEAE0}
 .mlsw{position:relative;width:46px;height:26px;flex:none;border:0;border-radius:999px;padding:0;cursor:pointer;background:light-dark(#cfd6d3,#4a5552);transition:background .25s,opacity .2s}
 .mlsw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .25s}
 .mlsw.on{background:var(--acc,#2E6B57)}.mlsw.on i{transform:translateX(20px)}.mlsw:disabled{opacity:.55;cursor:default}
@@ -353,6 +354,10 @@ body:not(.rs) :is(.whyb,tr.why,#trace,#rq-fab,#rq,[data-cmp],.tagx,.tagd,.rsx){d
     </div></details>
     <div class="mpsave"><button type="button" class="btn" id="b-me-close">저장</button><span class="small">점검표·조사서 머리 칸에 저절로 들어갑니다</span></div></details><button type="button" class="mrow" id="mlpwr" data-mlpw="1" hidden><span class="mtx">비밀번호 바꾸기</span><span class="mch" aria-hidden="true">›</span></button></div></section>
     <section class="mg"><h3>일기장</h3><div class="mc" id="stk-box"></div></section>
+    <section class="mg" id="al-box"><h3>알림</h3><div class="mc"><p class="ah">하루 돌아보기</p><div class="mrow"><span class="mtx">저녁 알림<small id="al-evd">밤 9시 · 아직 일기를 적지 않은 날, 법회·단회 전날</small></span><span id="mlpush"></span></div><label class="mrow sub" data-alw="eve" hidden><span class="mtx">받을 시각</span><select data-alv="eve"><option value="20">밤 8시</option><option value="21">밤 9시</option><option value="22">밤 10시</option></select></label>
+      <div id="al-x" hidden><p class="ah">일정</p><div class="mrow"><span class="mtx">일정 알림<small>분류를 정한 일정</small></span><span data-als="ev"></span></div><label class="mrow sub" data-alw="ev" hidden><span class="mtx">미리 알릴 때</span><select data-alv="ev"><option value="0">정각</option><option value="10">10분 전</option><option value="30">30분 전</option><option value="60">1시간 전</option></select></label><div class="mrow"><span class="mtx">작업 시간 수 알림<small>수면·점심처럼 분류가 없는 일</small></span><span data-als="wk"></span></div><label class="mrow sub" data-alw="wk" hidden><span class="mtx">미리 알릴 때</span><select data-alv="wk"><option value="0">정각</option><option value="10">10분 전</option><option value="30">30분 전</option><option value="60">1시간 전</option></select></label><div class="mrow" data-alw="hide" hidden><span class="mtx">제목 숨기기<small>잠금 화면에 “일정이 있습니다”로만 보입니다</small></span><span data-als="hide"></span></div></div>
+      <div id="mlnewsr" hidden><p class="ah">함께 공부하기</p><div class="mrow"><span class="mtx">소식 알림<small id="al-nd">한마디·단회 소식이 오면 바로</small></span><span id="mlnews"></span></div><div id="al-n" hidden><div class="mrow sub"><span class="mtx">단장님·매니저님 한마디</span><span data-als="o:say"></span></div><div class="mrow sub"><span class="mtx">문답·정기일기에 단 답</span><span data-als="o:ans"></span></div><div class="mrow sub"><span class="mtx">단회 소식</span><span data-als="o:hoe"></span></div><div class="mrow sub"><span class="mtx">연결·관리자 안내</span><span data-als="o:etc"></span></div><div class="mrow sub" id="al-mem"><span class="mtx">단원이 여쭌 것·올린 글</span><span data-als="o:mem"></span></div></div></div>
+      <details class="mrow mlhelp"><summary><span class="mtx">알림이 안 오거나 다른 알림이 많이 올 때</span><span class="mch" aria-hidden="true">›</span></summary><ul><li><b>안드로이드:</b> 홈 화면의 MindLog를 길게 누르고 앱 정보 → 알림을 켜 주세요.</li><li><b>크롬에서 바로 쓰는 분:</b> 크롬 → 점 세 개 → 설정 → 알림에서 comechoi7-crypto.github.io를 허용해 주세요. 다른 사이트 알림이 많으면 같은 곳에서 끌 수 있습니다.</li><li><b>아이폰:</b> 홈 화면에 추가한 MindLog에서만 옵니다.</li><li>휴대폰이 무음이면 소리 없이 뜹니다.</li></ul></details></div></section>
     <section class="mg"><h3>내 일기를 함께 보는 분</h3><div class="mc"><div class="mpo"><label class="mpchk"><input type="checkbox" id="mp-open"> 단장에게 매일 일기 내용 공개</label><span class="small mpn">끄면 단장은 달마다 낸 점검표부터 봅니다.</span></div><div id="dan-set"></div></div></section>
     <section class="mg" id="dan-lead" hidden></section>
     <section class="mg"><h3>화면 테마</h3><div class="thm" role="group" aria-label="화면 테마"><button type="button" data-thm="light" aria-pressed="true">라이트 (기본)</button><button type="button" data-thm="dark" aria-pressed="false">다크</button></div></section>
@@ -1066,28 +1071,47 @@ const b=document.createElement('div');b.id='mlauth';const me=document.getElement
       if(!s2)PEND=null;const was=!!ses;ses=s2;bar();adm();if(ev==='PASSWORD_RECOVERY'){setTimeout(resetDlg,0);return}if(ev==='SIGNED_IN'&&!was)login().then(()=>window.mlDanOn?.());if(ev==='SIGNED_OUT')window.mlDanOn?.()})};
   document.head.append(s)};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',boot):boot();
-// 저녁 알림(웹 푸시): 이 기기를 push_subs에 등록만 함. 보내는 일은 서버 함수 push-evening이 매일 밤 9시에 함
+// 알림(웹 푸시): 이 기기를 등록하고 고른 것을 적어 둠. 보내는 일은 서버 함수 push-evening(저녁·일정)과 push-news(소식)가 함
+// 고른 것: push_subs의 eve(저녁 시각)·ev(일정)·wk(작업 시간)·hide는 기기마다, news_opt.off(끈 소식 종류)는 사람마다. 23_alarm.sql을 실행하기 전이면 예전 스위치 둘만 보임
 const PF=SB_URL+'/functions/v1/push-evening',pOK='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 const pSub=async()=>pOK?(await navigator.serviceWorker.ready).pushManager.getSubscription():null;
 const b64=s=>Uint8Array.from(atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const AL0={eve:null,ev:null,wk:null,hide:false};let AL=null,NOFF=null;  // AL null: 23번 SQL 전
+const pOpt=async s=>{const{data,error}=await sb.from('push_subs').select('eve,ev,wk,hide').eq('endpoint',s?.endpoint||'');return error?null:data[0]||{...AL0}};
+const pOff0=async()=>{const{data,error}=await sb.from('news_opt').select('off').eq('user_id',ses.user.id);return error?null:data[0]?.off||[]};
+const pSw=(e,on,k,t)=>{let w=e.querySelector('.mlsw');if(!w){e.innerHTML=`<button type="button" role="switch" class="mlsw"><i></i></button>`;w=e.firstChild}
+  w.classList.toggle('on',on);w.setAttribute('aria-checked',on);w.setAttribute('aria-label',t);w.dataset.mlpush=on?'off':'on';w.dataset.k=k;w.disabled=false};
 async function pPaint(){const e=$q('#mlpush');if(!e)return;e.parentNode.classList.toggle('mltx',!pOK||!ses||Notification.permission==='denied');  // 스위치 대신 글이 나올 때는 아래 줄로
-  if(!pOK){e.textContent='이 브라우저에서는 받을 수 없습니다(아이폰은 홈 화면에 추가한 앱에서만 됩니다).';return}
-  if(!ses){e.innerHTML='<span class="small" style="color:#5b6765">로그인하면 켤 수 있습니다</span>';return}
-  if(Notification.permission==='denied'){e.textContent='휴대폰(브라우저) 설정에서 이 앱의 알림이 막혀 있습니다.';return}
-  const s=await pSub(),[ev,nw]=s?await Promise.all([pEve(s),pNews(s)]):[false,await pNews(null)];
-  const sw=(e,on,k,t)=>{let w=e.querySelector('.mlsw');if(!w){e.innerHTML=`<button type="button" role="switch" class="mlsw" aria-label="${t}"><i></i></button>`;w=e.firstChild}
-    w.classList.toggle('on',on);w.setAttribute('aria-checked',on);w.dataset.mlpush=on?'off':'on';w.dataset.k=k;w.disabled=false};
-  sw(e,ev,'',"저녁 알림");const r=$q('#mlnewsr');if(r){r.hidden=nw==null;if(nw!=null)sw($q('#mlnews'),nw,'n','소식 알림')}}
-// 두 알림은 기기 등록 하나를 같이 씀. 저녁은 push_subs, 소식은 news_subs에 있으면 켜진 것(소식은 11_news.sql을 실행하기 전이면 null → 줄을 숨김)
+  const hide=()=>document.querySelectorAll('#al-x,#mlnewsr,#al-box [data-alw]').forEach(x=>x.hidden=true);
+  if(!pOK){hide();e.textContent='이 브라우저에서는 받을 수 없습니다(아이폰은 홈 화면에 추가한 앱에서만 됩니다).';return}
+  if(!ses){hide();e.innerHTML='<span class="small" style="color:#5b6765">로그인하면 켤 수 있습니다</span>';return}
+  if(Notification.permission==='denied'){hide();e.textContent='휴대폰(브라우저) 설정에서 이 앱의 알림이 막혀 있습니다.';return}
+  const s=await pSub(),[o,ev0,nw,off]=await Promise.all([pOpt(s),s?pEve(s):false,pNews(s),pOff0()]);AL=o;NOFF=off;
+  pSw(e,o?o.eve!=null:ev0,'',"저녁 알림");
+  if(o)$q('#al-evd').textContent='일기를 적지 않은 날, 내일이 법회·단회인 날. 내일 일정도 함께';
+  $q('#al-x').hidden=!o;
+  if(o){['ev','wk','hide'].forEach(k=>pSw($q(`[data-als=${k}]`),k==='hide'?o.hide:o[k]!=null,k,{ev:'일정 알림',wk:'작업 시간 수 알림',hide:'제목 숨기기'}[k]));
+    ['eve','ev','wk'].forEach(k=>{$q(`[data-alw=${k}]`).hidden=o[k]==null;if(o[k]!=null)$q(`[data-alv=${k}]`).value=o[k]});$q('[data-alw=hide]').hidden=o.ev==null&&o.wk==null&&o.eve==null}
+  const r=$q('#mlnewsr');r.hidden=nw==null;if(nw!=null)pSw($q('#mlnews'),nw,'n','소식 알림');
+  $q('#al-n').hidden=!nw||!off;if(off){$q('#al-nd').textContent='오면 바로 울립니다. 꺼도 앱의 종에는 남습니다';$q('#al-mem').hidden=!window.mlLead?.();document.querySelectorAll('[data-als^="o:"]').forEach(x=>{const k=x.dataset.als;pSw(x,!off.includes(k.slice(2)),k,x.previousElementSibling.textContent)})}}
+// 저녁·일정은 push_subs, 소식은 news_subs에 있으면 켜진 것(소식은 11_news.sql을 실행하기 전이면 null → 줄을 숨김)
 const pEve=async s=>{const{data,error}=await sb.from('push_subs').select('endpoint').eq('endpoint',s.endpoint);return error?true:data.length>0};
 const pNews=async s=>{const{data,error}=await sb.rpc('news_mine',{p_endpoint:s?.endpoint||''});return error?null:!!data};
-async function pOn(news){if(await Notification.requestPermission()!=='granted')return;
-  const k=(await (await fetch(PF)).json()).key;if(!k)throw 0;
-  const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription()||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k)});
-  const{error}=news?await sb.rpc('news_on',{p:s.toJSON()}):await sb.from('push_subs').upsert({endpoint:s.endpoint,user_id:ses.user.id,sub:s.toJSON()},{onConflict:'endpoint'});if(error)throw error}
-async function pOff(news){const s=await pSub();if(!s)return;const{error}=news?await sb.rpc('news_off',{p_endpoint:s.endpoint}):await sb.from('push_subs').delete().eq('endpoint',s.endpoint);if(error)throw error;if(!(news?await pEve(s):await pNews(s)))await s.unsubscribe()}
-document.addEventListener('click',async e=>{const t=e.target.closest('[data-mlpush]');if(!t)return;t.disabled=true;t.classList.toggle('on',t.dataset.mlpush==='on');
-  try{t.dataset.mlpush==='on'?await pOn(t.dataset.k):await pOff(t.dataset.k)}catch(x){alert('알림을 바꾸지 못했습니다. 잠시 뒤 다시 해 주세요.')}pPaint()});
+const pNew=async()=>{if(await Notification.requestPermission()!=='granted')return null;const r=await navigator.serviceWorker.ready,old=await r.pushManager.getSubscription();if(old)return old;
+  const k=(await (await fetch(PF)).json()).key;if(!k)throw 0;return r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k)})};
+const pRow=async(s,x={})=>{const{error}=await sb.from('push_subs').upsert({endpoint:s.endpoint,user_id:ses.user.id,sub:s.toJSON(),...x},{onConflict:'endpoint'});if(error)throw error};
+const pDel=async s=>{const{error}=await sb.from('push_subs').delete().eq('endpoint',s.endpoint);if(error)throw error;if(!await pNews(s))await s.unsubscribe()};
+// 이 기기에서 고른 것을 바꿈. 저녁·일정·작업 시간을 모두 끄면 기기 등록도 지움
+async function pSet(x){const n={...AL0,...AL,...x};if(n.eve==null&&n.ev==null&&n.wk==null){const s=await pSub();if(s)await pDel(s);return}const s=await pNew();if(s)await pRow(s,n)}
+async function pTog(k,on){
+  if(k==='n'){if(on){const s=await pNew();if(!s)return;const{error}=await sb.rpc('news_on',{p:s.toJSON()});if(error)throw error}
+    else{const s=await pSub();if(!s)return;const{error}=await sb.rpc('news_off',{p_endpoint:s.endpoint});if(error)throw error;if(!await pEve(s))await s.unsubscribe()}return}
+  if(k.startsWith('o:')){const c=k.slice(2),{error}=await sb.from('news_opt').upsert({user_id:ses.user.id,off:on?NOFF.filter(x=>x!==c):[...NOFF,c]});if(error)throw error;return}
+  if(AL)return pSet({[k||'eve']:k==='hide'?on:on?{'':21,ev:30,wk:0}[k]:null});
+  if(on){const s=await pNew();if(s)await pRow(s)}else{const s=await pSub();if(s)await pDel(s)}}
+const pTry=async f=>{try{await f()}catch(x){alert('알림을 바꾸지 못했습니다. 잠시 뒤 다시 해 주세요.')}pPaint()};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-mlpush]');if(!t)return;document.querySelectorAll('#al-box .mlsw').forEach(x=>x.disabled=true);t.classList.toggle('on',t.dataset.mlpush==='on');pTry(()=>pTog(t.dataset.k,t.dataset.mlpush==='on'))});
+document.addEventListener('change',e=>{const k=e.target.dataset?.alv;if(k)pTry(()=>pSet({[k]:+e.target.value}))});
 window.mlPushPaint=pPaint;
 })();
 </script>
@@ -1718,7 +1742,7 @@ function cfgHTML(){return `<section class="cfg" id="cfg"><h3>내 일기장 설�
 function boardHTML(i,g){return `<div class="bh2"><h3 style="margin:26px 0 4px;font-size:24px">내 일기장</h3><button type="button" class="btn ghost" data-deco="1" data-dtab="${g==='j'?'j':curTab()}">${DECO?'꾸미기 마치기':g==='j'?'✎ 정기일기 꾸미기':'✎ 이 탭 꾸미기'}</button></div>
  ${DECO?`<p class="small muted" style="margin:0 0 6px">⠿ 손잡이를 끌어 자리를 바꾸고, 아래 서랍의 항목을 끌어와 원하는 자리에 놓습니다. 서랍으로 끌어 내리면 뗍니다.</p><details class="ex"><summary>이 기능의 근거</summary><p>${GEUN}</p></details>`:''}
  <div id="board">${(ORD=normO(ORD),'')}${g!=='j'&&(DECO||ORD.some(k=>!JGK.has(k)))?`${g?'':'<h4 class="sub">상시일기 <small class="muted">날마다 · 누구나</small></h4>'}<div class="bd" data-g="s">${g==='s'?(DECO?dgrpHTML(i):tabHTML(i)):rowsHTML(ORD.filter(k=>!JGK.has(k)),i)}</div>`:''}${g!=='s'&&(DECO||ORD.some(k=>JGK.has(k)))?`${g?'':'<h4 class="sub">정기일기 <small class="muted">더 깊이 · 오늘 더 적고 싶을 때</small></h4>'}<div class="bd" data-g="j">${rowsHTML(ORD.filter(k=>JGK.has(k)),i)}</div>`:''}${ORD.some(k=>g==='j'?JGK.has(k):g==='s'?!JGK.has(k):1)?'':'<p class="muted">일기장이 비었습니다. 꾸미기를 눌러 항목을 끌어와 보세요.</p>'}</div>${DECO?trayHTML():''}`}
-function stkHTML(){const d=LVD();return `<label class="mrow"><span class="mtx">내 법위</span><select data-plv="1"><option value="" ${d==null?'selected':''}>고르기</option>${[[0,'보통급'],[1,'특신급'],[2,'법마상전급'],[9,'법강항마위 이상']].map(([v,n])=>`<option value="${v}" ${d===v?'selected':''}>${n}</option>`).join('')}</select></label><label class="mrow"><span class="mtx">법회 요일</span><select data-pyd="1">${[...'일월화수목금토'].map((w,k)=>`<option value="${k}" ${YD()===k?'selected':''}>${w}요일</option>`).join('')}</select></label><div class="mrow"><span class="mtx">저녁 알림<small>밤 9시 · 아직 일기를 적지 않은 날, 법회·단회 전날</small></span><span id="mlpush"></span></div><div class="mrow" id="mlnewsr" hidden><span class="mtx">소식 알림<small>한마디·단회 소식이 오면 바로</small></span><span id="mlnews"></span></div><details class="mrow mlhelp"><summary><span class="mtx">알림이 안 오거나 다른 알림이 많이 올 때</span><span class="mch" aria-hidden="true">›</span></summary><ul><li><b>안드로이드:</b> 홈 화면의 MindLog를 길게 누르고 앱 정보 → 알림을 켜 주세요.</li><li><b>크롬에서 바로 쓰는 분:</b> 크롬 → 점 세 개 → 설정 → 알림에서 comechoi7-crypto.github.io를 허용해 주세요. 다른 사이트 알림이 많으면 같은 곳에서 끌 수 있습니다.</li><li><b>아이폰:</b> 홈 화면에 추가한 MindLog에서만 옵니다.</li><li>휴대폰이 무음이면 소리 없이 뜹니다.</li></ul></details><button type="button" class="mrow" data-cfg="1"><span class="mtx">내 일기장 설정<small>쓸 기능 켜고 끄기</small></span><span class="mch" aria-hidden="true">›</span></button>`} const rstk=()=>{const b=$('#stk-box');if(b)b.innerHTML=stkHTML();window.mlPushPaint?.()};
+function stkHTML(){const d=LVD();return `<label class="mrow"><span class="mtx">내 법위</span><select data-plv="1"><option value="" ${d==null?'selected':''}>고르기</option>${[[0,'보통급'],[1,'특신급'],[2,'법마상전급'],[9,'법강항마위 이상']].map(([v,n])=>`<option value="${v}" ${d===v?'selected':''}>${n}</option>`).join('')}</select></label><label class="mrow"><span class="mtx">법회 요일</span><select data-pyd="1">${[...'일월화수목금토'].map((w,k)=>`<option value="${k}" ${YD()===k?'selected':''}>${w}요일</option>`).join('')}</select></label><button type="button" class="mrow" data-cfg="1"><span class="mtx">내 일기장 설정<small>쓸 기능 켜고 끄기</small></span><span class="mch" aria-hidden="true">›</span></button>`} const rstk=()=>{const b=$('#stk-box');if(b)b.innerHTML=stkHTML();window.mlPushPaint?.()};
 const mpHead=()=>{const n=(PROFILE.name||'').trim();$('#mp-av').textContent=n[0]||'나';$('#mp-nm').textContent=n||'법명을 적어 주세요';$('#mp-sb').textContent=[PROFILE.hang&&suf(PROFILE.hang,'항단'),PROFILE.gak&&suf(PROFILE.gak,'각단')].filter(Boolean).join(' · ')||'항단 · 각단 · 기초 조사서'};
 function introHTML(){return `<button type="button" class="introbtn" data-guide="1"><span>“챙기지 아니하고 어찌 그 마음을 닦을 수 있으리요”</span><b><i>일기법 </i>안내 ›</b></button>`}
 // 일기법 안내 카드 창: 열릴 때만 효과(움직임 줄이기 설정이면 효과 없음)
@@ -2894,7 +2918,7 @@ window.mlSnap=(since,sc)=>{const o={v:1,days:{},months:{},hv:Object.fromEntries(
 const jgJ=i=>{const j=JG[i]||{},T=x=>String(x??'').trim();return(!j.t&&j.m!=='f'?[]:[['제목',j.title],...(j.m==='f'?[['글',j.fr]]:j.t==='c'?[['경계와 처리한 실경',j.gyeong],['시비이해',j.sibi]]:[['경계와 알아진 것',j.al],['대소유무 대조',j.daejo]])]).filter(q=>T(q[1])).map(q=>[q[0],T(q[1])])};
 window.mlItems=d=>{const i=idx[d];if(i==null)return[];const r=l1s(i).map((q,k)=>({k:'l'+k,t:String(q.t||'').trim()})).filter(x=>x.t),J=jgJ(i);if(J.length)r.push({k:'j',t:J.map(([p,q])=>p==='제목'?q:p+': '+q).join('\n')});return r};
 window.mlQs=d=>idx[d]==null?[]:qLines(idx[d]);window.mlQadd=(d,v)=>{const t=ST[idx[d]]??={};t.mdT=(t.mdT?.trim()?t.mdT.trim()+'\n':'')+v;saveD()};window.mlGoS=(d,s)=>{if(idx[d]==null)return;day=idx[d];WKO=0;$('#dn')?.close();const h=s==='q'?'weekly':'jeonggi';if(location.hash==='#'+h)render();else location.hash=h;setTimeout(()=>$('#view .dask')?.scrollIntoView({block:'center'}),300)};
-window.mlDay=()=>ymd(dates[day]);window.mlGong=s=>{let n=0;for(let i=idx[s]??TD+1;i<=TD;i++)n+=+(ST[i]?.gn)||0;return n};
+window.mlGoCal=d=>{if(idx[d]==null)return;CSEL=idx[d];CM={y:dates[CSEL].getFullYear(),m:dates[CSEL].getMonth()};if($('#me-panel')?.hidden===false)$('#b-me')?.click();if(location.hash==='#cal')render();else location.hash='cal';setTimeout(()=>$('.calev')?.closest('.card2').scrollIntoView({block:'center'}),300)};window.mlDay=()=>ymd(dates[day]);window.mlGong=s=>{let n=0;for(let i=idx[s]??TD+1;i<=TD;i++)n+=+(ST[i]?.gn)||0;return n};
 window.mlSetDh=(k,v)=>{if((PROFILE.dh||{})[k])return false;PROFILE.dh={...(PROFILE.dh||{}),[k]:v};saveP();return true};
 // 켜 둔 채 날이 바뀌면 오늘로 넘김. 쓰는 중(칸에 있음·심지 않은 글·열린 창)이면 다 쓴 뒤에 넘김
 const newDay=()=>{const n=idx[ymd(new Date())];if(document.hidden||n==null||n<=TD||String(L1D[TD]||'').trim()||L1E||document.activeElement?.matches?.('input,textarea,select')||document.querySelector('dialog[open]'))return;
@@ -2909,6 +2933,6 @@ console.assert(K.length===33&&D.length===23,'계문 33·갈래 23');
 console.assert(fsug(28,25)===3&&fsug(0,1)===1&&fsug(5,0)===0,'빈도 제안');
 }
 </script>
-<script src="dan.js?v=23" defer></script>
+<script src="dan.js?v=24" defer></script>
 </body>
 </html>
