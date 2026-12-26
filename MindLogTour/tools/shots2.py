@@ -54,9 +54,15 @@ def run(when, fn):
 
 def go(pg, h): pg.evaluate(f"location.hash='{h}'"); pg.wait_for_timeout(450)
 
+EV = """()=>{const P=window.__ML.PROFILE;P.cat=[{id:'a',n:'교화단',c:'#2563B0'},{id:'b',n:'교당',c:'#1F7A5A'},{id:'c',n:'개인',c:'#D9731A'}];
+ const e=(id,t,d,a,b,c,m)=>({id,t,d1:'2028-11-'+d,d2:'2028-11-'+d,a,b,c,m:m||''});
+ P.ev=[e('1','단회 자료 읽기','16',0,0,'a','나눌 것 한 가지 적어 두기'),e('2','교당 청소','16',28,30,'b'),e('3','부모님께 전화','16',40,41,'c'),e('4','단회','23',38,42,'a'),e('5','법회 준비 모임','11',20,22,'b'),e('6','건강 검진','28',18,20,'c')];
+ P.sun=[['2028-11-06','2028-11-10']];window.__ML.saveP()}"""
+
 def day(pg):
-    go(pg, 'daily'); vp(pg, 'd1_today', ['11월 16일', '설정', '오늘 한 줄', '씨앗 심기', '이번 주', '매주'])
-    shot(pg, 'd2_more', 'h3.dsec', height=330, marks=['상시일기', '정기일기', '지난 일기 보기', '이달의 일기 함께'])
+    pg.evaluate(EV)
+    go(pg, 'daily'); vp(pg, 'd1_today', ['11월 16일', '설정', '오늘 한 줄', '씨앗 심기', '오늘 일정', '매주'])
+    shot(pg, 'd2_more', 'h3.dsec', height=170, marks=['상시일기', '정기일기'])
     pg.locator('#setm summary').click(); pg.locator('#setm [data-cfg]').click(); pg.wait_for_timeout(500)
     shot(pg, 'd3_cfg', '#cfg', ('#cfg', 'bottom'), marks=['한 번에 고르기', '아침·밤 교법', '1~6조', '급별 계문', '작업 시간 수'])
     pg.get_by_role('button', name='설정 닫기').first.click(); pg.wait_for_timeout(300)
@@ -79,7 +85,13 @@ def day(pg):
     pg.locator('#jg-fr').fill('오후 회의에서 내 안이 받아들여지지 않자 얼굴이 굳고 말이 짧아졌다. 돌아보니 안이 옳고 그름보다 내 안이 꺾인 것이 서운했던 것이다. 다음 회의에서는 다른 사람 안의 좋은 점부터 하나 찾아 말하기로 했다.')
     pg.wait_for_timeout(300); shot(pg, 'j3_free', '#jg', height=560, marks=['자유롭게 적기', '적는 법 다섯 가지'])
     pg.locator('[data-jgm="g"]').click(); pg.wait_for_timeout(300)
-    go(pg, 'cal'); vp(pg, 'c1_cal', ['씨앗 심은 날', '오늘 한 줄', '11월 16일'])
+    go(pg, 'cal')
+    tag(pg, "document.querySelector('#view .htab').parentElement.querySelectorAll('.card2')[0]", 'calA')
+    tag(pg, "document.querySelector('#view .htab').parentElement.querySelectorAll('.card2')[1]", 'calB')
+    shot(pg, 'c1_cal', '.htab', ('#calA', 'bottom'), marks=['내 지난 일기', '씨앗 심은 날', '+ 일정', '분류', '연꽃은'])
+    shot(pg, 'c2_date', '#calB', ('#calB', 'bottom'), marks=['11월 16일', '단회 날', '입선 기간 넣기', '그날 일기 열기'])
+    pg.locator('[data-cx=add]').first.click(); dlg(pg, 'c3_ev')
+    pg.locator('[data-cx=sun]').first.click(); dlg(pg, 'c4_sun')
 
 def dlg(pg, name, marks=()):  # 열린 창만 찍는다
     pg.wait_for_timeout(700); d = pg.locator('dialog[open]')
