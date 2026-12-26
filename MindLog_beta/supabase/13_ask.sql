@@ -39,7 +39,7 @@ language sql security definer set search_path = public as $$ update dan_ask set 
 create or replace function public.dan_ask_me() returns jsonb
 language sql stable security definer set search_path = public as $$
   select case when auth.uid() is null then null else coalesce(jsonb_agg(jsonb_build_object('id', a.id, 'src', a.src, 'day', a.day, 'body', a.body, 'reply', a.reply, 'kind', a.kind,
-    'name', m.name, 'seen', a.seen, 'hoe', coalesce(s.ok <> 2, false)) order by a.at), '[]'::jsonb) end
+    'name', m.name, 'seen', a.seen, 'rat', a.rat, 'hoe', coalesce(s.ok <> 2, false)) order by a.at), '[]'::jsonb) end
   from dan_ask a join members m on m.user_id = a.leader left join dan_share s on s.id = a.share where a.member = auth.uid()
 $$;
 
