@@ -921,10 +921,10 @@ const OWN='ml-owner',DEV='ml-dev',dev=()=>localStorage.getItem(DEV),mine=()=>!!s
 // SYNC: 마지막으로 서버에 올린 시각, DIRTY: 아직 서버에 못 올린 변경이 있음
 const SYNC='ml-sync',DIRTY='ml-dirty',dirty=()=>localStorage.getItem(DIRTY)==='1';
 const row=async f=>{const{data,error}=await sb.from('diaries').select(f).eq('user_id',ses.user.id).maybeSingle();if(error)throw error;return data};
-const load=d=>{badd('device',local());KEYS.forEach(k=>{d.data[k]!=null?orig.call(localStorage,k,d.data[k]):localStorage.removeItem(k)});orig.call(localStorage,OWN,ses.user.id);orig.call(localStorage,SYNC,d.updated_at||'');localStorage.removeItem(DIRTY);sessionStorage.setItem('ml-pulled','1');location.reload()};
+const load=d=>{badd('device',local());HOLD=true;clearTimeout(pushT);KEYS.forEach(k=>{d.data[k]!=null?orig.call(localStorage,k,d.data[k]):localStorage.removeItem(k)});orig.call(localStorage,OWN,ses.user.id);orig.call(localStorage,SYNC,d.updated_at||'');localStorage.removeItem(DIRTY);sessionStorage.setItem('ml-pulled','1');location.reload()};
 const BL='yeongye-bak-list',bget=()=>{try{return JSON.parse(localStorage.getItem(BL)||'[]')}catch(e){return[]}};
-const badd=(k,d)=>{if(!d||!d['yeongye-diary'])return;const L=bget(),j=JSON.stringify(d);if(L.some(x=>JSON.stringify(x.d)===j))return;L.unshift({at:Date.now(),k,d});
-  while(L.length){try{orig.call(localStorage,BL,JSON.stringify(L.slice(0,20)));break}catch(e){L.pop()}}};  // 저장 공간이 모자라면 오래된 것부터 버림
+const badd=(k,d)=>{const L=bget(),j=JSON.stringify(d);if(d?.['yeongye-diary']&&!L.some(x=>JSON.stringify(x.d)===j))L.unshift({at:Date.now(),k,d});
+  while(L.length){try{const t=JSON.stringify(L.slice(0,20));orig.call(localStorage,BL,t+' '.repeat(1e6));orig.call(localStorage,BL,t);break}catch(e){L.length=Math.min(L.length,20);L.pop()}}};  // 일기를 담을 자리(백만 자)를 남기고, 모자라면 오래된 것부터 버림
 // 서버가 원본. 서버의 '지금 쓰는 기기'(device)가 이 기기일 때만 저장됨 → 다른 기기에서 로그인했으면 한 줄도 안 바뀌고 이 기기는 로그아웃
 async function push(){if(stale()){freeze();return false}if(!mine())return false;const at=new Date().toISOString();
   const{data,error}=await sb.from('diaries').update({data:local(),updated_at:at}).eq('user_id',ses.user.id).eq('device',dev()).select('updated_at');
@@ -939,7 +939,9 @@ async function kicked(){if(stale()){freeze();return}if(await blocked())return;HE
 // 자주 나오는 오류를 한국어로
 const ko=m=>{const s=String(m||'');const w=s.match(/after (\d+) seconds/);return w?w[1]+'초 뒤에 다시 시도해 주세요.':/Invalid login/i.test(s)?'아이디나 비밀번호가 맞지 않습니다.':/not confirmed|confirm/i.test(s)?'메일함의 확인 링크를 먼저 눌러 주세요.':/already registered|already been registered/i.test(s)?'이미 쓰는 아이디입니다. 가입하셨으면 로그인하고, 아니면 다른 아이디를 적어 주세요.':/at least|weak/i.test(s)?'비밀번호를 6자 이상, 더 길게 정해 주세요.':/rate limit/i.test(s)?'메일을 너무 자주 보냈습니다. 잠시 뒤 다시 시도해 주세요.':/fetch|network/i.test(s)?'인터넷 연결을 확인해 주세요.':'다시 시도해 주세요. ('+s+')'};
 const orig=Storage.prototype.setItem;
-Storage.prototype.setItem=function(k,v){if(this===localStorage&&KEYS.includes(k)&&stale()){freeze();return}const same=this.getItem(k)===String(v);orig.call(this,k,v);if(!same&&this===localStorage&&KEYS.includes(k)&&mine()){orig.call(this,DIRTY,'1');clearTimeout(pushT);pushT=setTimeout(push,5000)}};
+// HOLD: 서버·사본의 기록을 이 기기에 막 담은 때. 화면은 아직 옛 내용이라, 다시 열릴 때까지 자동 저장(누른 뒤 0.7초)이 담은 기록을 덮지 못하게 함
+let HOLD=false;
+Storage.prototype.setItem=function(k,v){if(HOLD&&this===localStorage&&KEYS.includes(k))return;if(this===localStorage&&KEYS.includes(k)&&stale()){freeze();return}const same=this.getItem(k)===String(v);orig.call(this,k,v);if(!same&&this===localStorage&&KEYS.includes(k)&&mine()){orig.call(this,DIRTY,'1');clearTimeout(pushT);pushT=setTimeout(push,5000)}};
 // 5초 기다리는 사이 앱을 닫거나 다른 앱으로 가면 바로 올림
 const flush=()=>{if(pushT&&dirty()&&mine()){clearTimeout(pushT);pushT=null;push()}};document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});addEventListener('pagehide',flush);
 // 로그인: 이 기기를 '지금 쓰는 기기'로 정하고 서버 기록을 그대로 불러옴(기기에 남은 기록과 견주지 않음)
@@ -949,7 +951,7 @@ async function login(){const prev=localStorage.getItem(OWN),id=crypto.randomUUID
   const bk=localStorage.getItem(BK)===ses.user.id;localStorage.removeItem(BK);
   if(d?.data?.['yeongye-diary']&&!(bk&&local()['yeongye-diary'])){load(d);return}  // 막혔다 풀린 기기는 그동안 이 기기에 쓴 것을 올림(막힌 동안 서버는 그대로였음)
   // 이 기기에 남은 일기가 다른 사람 것이면 새 계정에 올리지 않음(예비 사본으로만 남김)
-  if(prev&&prev!==ses.user.id){badd('device',local());KEYS.forEach(k=>localStorage.removeItem(k));if(!await fillName()){sessionStorage.setItem('ml-pulled','1');location.reload()}return}
+  if(prev&&prev!==ses.user.id){badd('device',local());HOLD=true;KEYS.forEach(k=>localStorage.removeItem(k));if(!await fillName()){sessionStorage.setItem('ml-pulled','1');location.reload()}return}
   if(!await fillName())await push();bar()}  // 서버에 일기가 없음(처음 가입) → 이 기기에 적어 둔 것을 올림
 // 내 정보에 법명이 비어 있으면 가입 때 적은 법명을 넣음
 async function fillName(){const nm=ses.user.user_metadata?.name;if(!nm)return false;try{const pf=JSON.parse(localStorage.getItem('yeongye-profile')||'{}');if(pf.name)return false;pf.name=nm;orig.call(localStorage,'yeongye-profile',JSON.stringify(pf));await push();sessionStorage.setItem('ml-pulled','1');location.reload();return true}catch(e){return false}}
@@ -1045,8 +1047,8 @@ ${ses?'<h4>서버 보관본</h4><p class="mlnote">서버가 1시간에 한 벌�
   d.addEventListener('click',async e=>{const b=e.target.closest('[data-bi],[data-hi]');if(!b)return;let x=L[+b.dataset.bi];
     if(b.dataset.hi){const{data,error}=await sb.from('diary_history').select('data').eq('id',b.dataset.hi).single();if(error||!data?.data){d.querySelector('.mlmsg').textContent='서버 보관본을 받지 못했습니다. 인터넷 연결을 확인해 주세요.';return}x={d:data.data}}
     if(!confirm('이 사본으로 되살릴까요? 지금 기록은 예비 사본으로 남겨 둡니다.'+(ses?' 서버에도 이 사본이 올라갑니다.':'')))return;
-    badd('device',local());clearTimeout(pushT);KEYS.forEach(k=>x.d[k]!=null?orig.call(localStorage,k,x.d[k]):localStorage.removeItem(k));
-    if(mine()){if(!await push()){d.querySelector('.mlmsg').textContent='이 기기에는 되살렸지만 서버에 올리지 못했습니다. 인터넷 연결을 확인해 주세요.';orig.call(localStorage,DIRTY,'1');return}}
+    badd('device',local());HOLD=true;clearTimeout(pushT);KEYS.forEach(k=>x.d[k]!=null?orig.call(localStorage,k,x.d[k]):localStorage.removeItem(k));
+    if(mine()){if(!await push()){d.querySelector('.mlmsg').textContent='이 기기에는 되살렸지만 서버에 올리지 못했습니다. 인터넷 연결을 확인하고 앱을 닫았다 다시 열어 주세요.';orig.call(localStorage,DIRTY,'1');return}}
     sessionStorage.setItem('ml-pulled','1');location.reload()});
   document.body.append(d);d.showModal();
   if(ses)sb.from('diary_history').select('id,saved_at,created_at,kb').eq('user_id',ses.user.id).order('created_at',{ascending:false}).limit(80).then(({data,error})=>{const o=d.querySelector('#mlsh');if(!o)return;
