@@ -28,6 +28,7 @@ const tag=e=>e?e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className===
 let p;addEventListener('pointerdown',e=>{const t=[...document.querySelectorAll('[data-stab]')].find(b=>{const r=b.getBoundingClientRect();return r.width&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});
   if(!t)return;const q=p={y:scrollY,id:t.dataset.stab,name:t.textContent.trim(),hit:e.target,in:t.contains(e.target),got:[]};
   setTimeout(()=>{if(Math.abs(scrollY-q.y)>24)return;// 화면을 민 것은 누른 것이 아니므로 알리지 않음
+    if(q.got.includes('pointercancel'))return;// 태블릿이 밀기 등으로 보고 누르기를 취소한 것은 오류가 아님
     if(document.querySelector('[data-stab="'+q.id+'"][aria-selected=true]'))return;
     show('탭 안 열림: '+q.name+' / 닿은 것: '+tag(q.hit)+(q.in?'':' (탭을 가림)')+' / 받은 신호: '+(q.got.join(',')||'없음')+' / 화면: '+location.hash+' '+innerWidth+'x'+innerHeight)},900)},true);
 ['pointerup','pointercancel','click'].forEach(n=>addEventListener(n,()=>p&&p.got.push(n),true));
