@@ -276,6 +276,10 @@ body:has(#me-panel:not([hidden])) #ymfab{display:none!important}.mepanel[hidden]
 .sample{font-size:13px;opacity:.8;margin-top:12px}
 #b-rs[aria-pressed=true]{background:#fff;color:#16443f}
 .study>summary small{display:inline-block;margin-left:6px}.study .stg{margin:0 0 8px;grid-template-columns:1fr}.study .stg.st3{grid-template-columns:repeat(3,minmax(0,1fr))}.study .st3 .stc{padding:8px 4px;gap:4px;justify-content:center;font-size:14px}
+.study .stg{display:flex;flex-wrap:wrap;gap:8px}.study .stg.st3{display:flex}
+.study label.stc:has(>input[type=checkbox]){position:relative;border-radius:22px;min-height:44px;padding:0 18px;background:var(--bg);cursor:pointer}.study .st3 .stc{font-size:15px;padding:0 18px}.study .st3 input{position:absolute;opacity:0;width:1px;height:1px}.study label.stc:has(>input:checked){border-color:var(--accent);background:var(--soft);font-weight:700}.study label.stc:has(>input:checked)::before{content:"✓"}.study label.stc:has(>input:focus-visible){outline:3px solid var(--gold)}
+.study .stg.tm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.study .tm .stc{flex-direction:column;gap:8px;border:0;background:var(--soft);padding:10px 12px;font-weight:700;font-size:14px}.study .tm .step{border:1px solid var(--line);border-radius:22px;background:var(--bg);gap:0}.study .tm .stp{border:0;background:transparent;color:var(--accent);width:44px;height:42px}.study .tm .num{width:2.6em;border:0;background:transparent;font-size:18px;padding:0}
+@media(max-width:600px){.study .tm .stc{flex-direction:row;justify-content:space-between;padding:6px 8px 6px 14px}}
 details.more{border:1.5px solid var(--line);border-radius:16px;padding:0 16px 8px;margin:16px 0}details.more>summary,details.intro>summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;font-size:17px}
 details.intro{background:var(--soft);border-radius:18px;padding:0 18px 16px;margin:8px 0 18px}details.intro:not([open]){padding-bottom:0;margin-bottom:12px}details.intro:not([open])>summary{padding:8px 0;min-height:0;font-size:15px}.l1b .btn{min-height:44px;padding:0 18px;font-size:15px}body.dict .l1b .mic{display:inline-flex;align-items:center}.iq{font-family:"Gowun Batang",serif;font-size:18px;line-height:1.6;margin:6px 0}.iq span{display:block;font:400 13px "Noto Sans KR",sans-serif;color:var(--sub)}
 .ic{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}.ic div{background:var(--bg);border-radius:14px;padding:12px 14px}.ic p{margin:4px 0 0;font-size:14px;color:var(--sub);line-height:1.6}
@@ -1268,9 +1272,9 @@ const SPT={},SWT={},JG={},L1={},L1S={},L1D={},KM={},ST={},AI={},M1={},TL={},MO=n
 const AIP=`당신은 원불교 정기일기를 읽고 첫 감정을 돕는 연습 상대입니다. 단장의 감정을 대신하지 않습니다.
 아래 네 제목과 순서로, 모두 합쳐 400자 안팎의 따뜻하고 쉬운 한국어로 답하세요. 마크다운 기호는 쓰지 마세요.
 【공감】 쓴 사람의 마음과 상황을 먼저 알아주는 한두 문장.
-【지금 모습】 분석 틀로 비추어 본 현재 상태. 잘된 것을 먼저 말하세요. 심신작용 처리건의 틀: ①주제결정 ②당일기재 ③객관성(제3자 입장에서 있는 그대로) ④주제유지 ⑤온전하게 시비이해를 밝혀 취사. 감각감상의 틀: ①주제결정 ②당일기재 ③진리성 ④주제유지 ⑤대소유무가 밝아지는 정도.
+【지금 모습】 글의 틀만 봅니다(아래 틀의 ①~④). 잘된 것을 먼저 말하세요. ⑤는 여기서 말하지 말고 감정에서만 다룹니다. 심신작용 처리건의 틀: ①주제결정 ②당일기재 ③객관성(제3자 입장에서 있는 그대로) ④주제유지 ⑤온전하게 시비이해를 밝혀 취사. 감각감상의 틀: ①주제결정 ②당일기재 ③진리성 ④주제유지 ⑤대소유무가 밝아지는 정도.
 【나아갈 방향】 다음 일기에서 해 볼 구체적인 한 가지.
-【감정】 아래 기준과 본보기에 비추어 밝혀진 곳 하나와 더 살필 곳 하나를 각각 한 문장. 등급·점수·급(정·병·을·갑, 丙·乙·甲 등)은 매기지도 쓰지도 마세요. 기준의 급 표시는 견주어 보는 데만 씁니다. 끝에 "(AI 연습 감정 · 법위사정 자료에 들어가지 않습니다)"를 붙이세요.
+【감정】 틀의 ⑤만 봅니다(처리건은 시비이해와 취사, 감각감상은 대소유무가 밝아진 정도). 아래 기준과 본보기에 비추어 밝혀진 곳 하나와 더 살필 곳 하나를 각각 한 문장으로 쓰고, 지금 모습에서 한 말은 되풀이하지 마세요. 등급·점수·급(정·병·을·갑, 丙·乙·甲 등)은 매기지도 쓰지도 마세요. 기준의 급 표시는 견주어 보는 데만 씁니다. 끝에 "(AI 연습 감정 · 법위사정 자료에 들어가지 않습니다)"를 붙이세요.
 처리건 기준: 정=틀이 거의 빗나가거나 시비이해를 전혀 밝히지 못하고 취사도 매우 부족 / 병=틀은 대체로 정확, 시비이해를 분명히 밝히지 못하고 취사도 부족 / 을=틀은 대체로 정확, 시비이해는 분명히 못 밝혔으나 취사가 어느 정도 원만 / 갑=시비이해를 분명히 밝혀 취사가 원만 / 2갑=틀이 모두 정확하고 시비이해를 훌륭히 논리적으로 밝혀 취사도 원만 / 3갑 이상=교법이 중심이 되어 훌륭히 밝힐수록 1갑씩.
 감각감상 기준: 정=틀이 많이 빗나가거나(특히 주제유지) 대소유무가 매우 밝지 못함 / 병=주제유지가 빗나가거나 많이 밝지 못함 / 을=대체로 정확, 밝음이 보통, 핵심은 있으나 논리적 기재가 미약 / 갑=밝은 편, 핵심이 대체로 논리적으로 드러남 / 2갑=모두 정확, 밝음, 논리적으로 잘 기재 / 3갑=밝음이 깊음.
 경전 구절은 정확히 아는 것이 아니면 인용하지 마세요. 일기가 너무 짧거나 비어 있으면 감정 대신 무엇을 더 적으면 좋을지만 안내하세요.
@@ -1888,7 +1892,7 @@ function wkHTML(i){const s=i-(dates[i].getDay()+6)%7,done=Array.from({length:7},
 const studySg=()=>S('sg')&&!TOFF.has('sg')?[['sgA','아침 심고'],['sgP','저녁 심고'],['gb','기도']]:[];
 const studyMin=()=>[['jw','염불·좌선'],['gj','경전·법규 연습'],['ui','의두·성리 연마']].filter(([k])=>S(k));
 const studySum=i=>{const t=ST[i]||{};return [...studySg().filter(([k])=>t[k]).map(x=>x[1]),...studyMin().filter(([k])=>t[k]>0).map(([k,n])=>`${n} ${t[k]}분`)].join(' · ')||'눌러서 적기'};
-function studyHTML(i){const a=studySg(),b=studyMin();return a.length||b.length?`<details class="more study" data-mo="study" ${MO.has('study')?'open':''}><summary>${i===TD?'오늘':'이날'} 한 공부 <small class="muted" id="study-sum">${studySum(i)}</small></summary>${a.length?`<div class="stg st3">${a.map(([k,n])=>chkB(i,k,n)).join('')}</div>`:''}${b.length?`<div class="stg">${b.map(([k,n])=>numB(i,k,n,'분')).join('')}</div>`:''}<p class="small" style="margin:0;text-align:right"><a href="#sangsi" style="color:var(--accent)">상시일기에서 자세히 ›</a></p></details>`:''}
+function studyHTML(i){const a=studySg(),b=studyMin();return a.length||b.length?`<details class="more study" data-mo="study" ${MO.has('study')?'open':''}><summary>${i===TD?'오늘':'이날'} 한 공부 <small class="muted" id="study-sum">${studySum(i)}</small></summary>${a.length?`<div class="stg st3">${a.map(([k,n])=>chkB(i,k,n)).join('')}</div>`:''}${b.length?`<div class="stg tm">${b.map(([k,n])=>numB(i,k,`<span>${n} <small class="muted">분</small></span>`,'')).join('')}</div>`:''}<p class="small" style="margin:0;text-align:right"><a href="#sangsi" style="color:var(--accent)">상시일기에서 자세히 ›</a></p></details>`:''}
 function l1HTML(i){const t=i===TD?'오늘 한 줄':'이날 한 줄';return `<section class="l1" id="l1"><h3 class="mj" style="font-size:24px;margin:0">${t}</h3><p style="margin:4px 0 8px;font-weight:700">오늘 마음을 챙긴 순간이 있었나요? <span class="small muted" style="font-weight:400;white-space:nowrap">한 줄이면 됩니다</span></p>
  <textarea id="l1-t" data-l1="1" rows="1" aria-label="${t}" placeholder="${esc(l1ex(i))}" style="width:100%;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)">${esc(L1D[i]||'')}</textarea><span class="l1u"><span class="small" style="color:var(--sub)">${L1E?.i===i?'고치는 중입니다. 씨앗 심기를 누르면 바뀝니다.':'흐린 글씨는 예시입니다. 씨앗 심기를 누르면 한 줄씩 쌓입니다.'}</span><button type="button" class="l1x" id="l1-x" data-l1x="1" hidden aria-controls="l1-t">펼치기 ▾</button></span>
  <div class="bar l1b" style="margin:10px 0 0"><button type="button" class="mic btn ghost" data-mic="l1-t">🎤 말로 적기</button><button type="button" class="btn" data-l1save="1">🌱 ${L1E?.i===i?'고친 줄 심기':'씨앗 심기'}</button>${L1E?.i===i?'<button type="button" class="btn ghost" data-l1edx="1">고치기 취소</button>':''}</div>${l1List(i)}<div id="l1-out" aria-live="polite">${l1Out(i)}</div></section>`}
@@ -1952,12 +1956,11 @@ function jgHTML(i){const j=JG[i]||{},t=j.t||'',d=j.d||[];
  ${t?`<div class="sjf"><div class="tah"><label for="jg-title">제목</label><span class="small muted">선택 · 매주 정리와 감정 목록에 이 제목이 한 줄로 나옵니다</span></div><input id="jg-title" data-jg="title" maxlength="40" placeholder="${t==='c'?'예: 회의에서 말이 끊겼을 때':'예: 낙엽 길에서 알아진 것'}" value="${esc(j.title||'')}"></div>`:''}
  <div class="jgmr"><span class="jgq">어떻게 적을까요</span><span class="jgpl">${[['g','길잡이 따라 적기'],['f','자유롭게 적기']].map(([v,b])=>`<button type="button" data-jgm="${v}" aria-pressed="${(j.m==='f'?'f':'g')===v}">${b}</button>`).join('')}</span></div>
  <div class="jgst">${t?`<details class="jgw5"><summary>적는 법 다섯 가지</summary><span>${STP[t==='c'?0:1].map((s,k)=>`${'①②③④⑤'[k]} ${s}`).join(' ')}</span></details>`:'<span>처리건이나 감각감상 가운데 하나를 고르면 적는 칸이 나옵니다.</span>'}<button type="button" class="rqgo" data-gdopen="1">감정 기준 · 본보기 보기</button></div>
- <div class="${t?'jgbody':''}">${t&&j.m==='f'?ta('fr',t==='c'?'심신작용 처리건':'감각감상',t==='c'?'있었던 일과 그때 내 마음, 어떻게 취사했는지를 자유롭게 적습니다.':'보고 듣는 가운데 알아진 것과 밝아진 것을 자유롭게 적습니다.','').replace('rows="4"','rows="9"'):t==='c'?`<p class="small" style="margin:12px 0 0"><b>처리하는 순서</b> 경계를 당한 순간 온전한 생각으로 취사하겠다고 먼저 챙기기 → 온전한 마음 → 시비이해 생각 → 옳은 것 실행</p>`
+ <div class="${t?'jgbody':''}">${t==='g'?`<p class="small" style="margin:12px 0 4px"><b>감상인가, 감각인가</b> <span class="muted">얕고 깊음의 차이입니다. 스스로 정해 적고, 감정에서 바로잡힐 수 있습니다.</span></p>`
+  +pick([['감상','감상','그것을 보고 그것에 대해 든 생각'],['감각','감각','그것을 떠나 다른 이치가 깨쳐짐']],'jgk',v=>v===j.k):''}${t&&j.m==='f'?ta('fr',t==='c'?'심신작용 처리건':'감각감상',t==='c'?'있었던 일과 그때 내 마음, 어떻게 취사했는지를 자유롭게 적습니다.':'보고 듣는 가운데 알아진 것과 밝아진 것을 자유롭게 적습니다.','').replace('rows="4"','rows="9"'):t==='c'?`<p class="small" style="margin:12px 0 0"><b>처리하는 순서</b> 경계를 당한 순간 온전한 생각으로 취사하겠다고 먼저 챙기기 → 온전한 마음 → 시비이해 생각 → 옳은 것 실행</p>`
   +ta('gyeong','경계와 처리한 실경','예: 회의 중 내 말이 가로막혔다. 얼굴이 달아올랐고, 한 호흡 쉬고 끝까지 들었다.','사진 찍듯, 제3자의 눈으로 있었던 그대로 적습니다.')
   +ta('sibi','시비이해를 밝혀 보기','무엇이 옳고 그르며 이롭고 해로웠나, 그래서 어떻게 취사했나','적은 뒤 온전하게 시비이해를 밝혀 취사했는지 스스로 돌아봅니다.')
- :t==='g'?`<p class="small" style="margin:12px 0 4px"><b>감상인가, 감각인가</b> <span class="muted">얕고 깊음의 차이입니다. 스스로 정해 적고, 감정에서 바로잡힐 수 있습니다.</span></p>`
-  +pick([['감상','감상','그것을 보고 그것에 대해 든 생각'],['감각','감각','그것을 떠나 다른 이치가 깨쳐짐']],'jgk',v=>v===j.k)
-  +ta('al','경계와 알아진 것','예: 낙엽 지는 길을 걷다가…','신앙·수행과 맞닿아 보고 듣는 가운데 스스로 알아진 느낌·생각·깨침을 적습니다.')
+ :t==='g'?''+ta('al','경계와 알아진 것','예: 낙엽 지는 길을 걷다가…','신앙·수행과 맞닿아 보고 듣는 가운데 스스로 알아진 느낌·생각·깨침을 적습니다.')
   +`<p class="small" style="margin:4px 0"><b>무엇이 밝아졌나</b> <span class="muted">여럿 고를 수 있습니다</span></p>`
   +pick([['대','대(大)','본체 · 진공·묘유의 자리'],['소','소(小)','만상이 저마다 다름'],['유무','유무(有無)','변화와 인과']],'jgd',v=>d.includes(v))
   +ta('daejo','대소유무에 대조해 보기','이 일로 무엇이 조금 더 밝아졌나','')
@@ -2747,7 +2750,7 @@ document.addEventListener('click',e=>{
   try{const r=await s(KAIP+'\n\n'+KAP[key],{onText:({text})=>{out.textContent=text}});out.textContent=r.text;KAI[key]=r.text}
   catch(e){out.textContent=e?.code==='rate_limited'?(e.message||'잠시 뒤 다시 눌러 주세요.'):e?.code==='not_granted'?'관리자 승인 뒤에 쓸 수 있습니다.':'소견을 받지 못했습니다. 잠시 뒤 다시 눌러 주세요.'}
   finally{t.disabled=false}})();return}
- if(t.dataset.ai){(async()=>{const j=JG[day]||{},out=$('#ai-out'),i0=day,body=j.m==='f'?`주제: ${j.t==='c'?'심신작용 처리건':'감각감상'}(자유롭게 적은 글)\n${j.fr||''}`:j.t==='c'?`주제: 심신작용 처리건\n경계와 처리한 실경: ${j.gyeong||''}\n시비이해: ${j.sibi||''}`:`주제: 감각감상(${j.k||'감각·감상 미정'})\n경계와 알아진 것: ${j.al||''}\n밝아진 것: ${(j.d||[]).join('·')||'고르지 않음'}\n대소유무 대조: ${j.daejo||''}`;
+ if(t.dataset.ai){(async()=>{const j=JG[day]||{},out=$('#ai-out'),i0=day,body=j.m==='f'?`주제: ${j.t==='c'?'심신작용 처리건':'감각감상'}${j.t==='g'?`(${j.k||'감각·감상 미정'})`:''}(자유롭게 적은 글)\n${j.fr||''}`:j.t==='c'?`주제: 심신작용 처리건\n경계와 처리한 실경: ${j.gyeong||''}\n시비이해: ${j.sibi||''}`:`주제: 감각감상(${j.k||'감각·감상 미정'})\n경계와 알아진 것: ${j.al||''}\n밝아진 것: ${(j.d||[]).join('·')||'고르지 않음'}\n대소유무 대조: ${j.daejo||''}`;
   if(!((j.m==='f'?j.fr:j.gyeong||j.al)||'').trim()){out.textContent='먼저 일기를 적어 주세요.';return}
   const s=await window.claude?.use?.('sample');if(!s){out.textContent='AI 감정은 맨 위에서 로그인하면 쓸 수 있습니다. 로그인하지 않아도 일기는 이 기기에 저장됩니다.';return}
   t.disabled=true;out.textContent='감정을 준비하고 있습니다…';
