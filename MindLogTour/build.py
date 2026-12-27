@@ -410,6 +410,7 @@ DLOG = [
  ('매월 탭 개편 시안', '원기111. 12. 21', '매월 화면(이달 점검·점검표·단회 제출)을 다시 그린 시안입니다.', ['<a href="https://claude.ai/artifact/JkkBvxs8ZsN4zeHbG25WV8" target="_blank" rel="noopener">매월 탭 개편 시안 열기</a>'], []),
  ('단장·매니저 화면 시안', '원기111. 12. 25', '단장의 우리 단과 일기 매니저 화면을 앱에 넣기 전에 그린 시안입니다.', ['<a href="https://claude.ai/artifact/8QzeseN52ELrfmYWgX3w78" target="_blank" rel="noopener">단장·매니저 화면 시안 열기</a>'], []),
  ('단회 쪽 시안', '원기111. 12. 25', '단회 준비·단회 자리·마친 뒤를 앱에 넣은 모습으로 그린 시안입니다.', ['<a href="https://claude.ai/artifact/8TscH81maYKhK6J4kuzkZu" target="_blank" rel="noopener">단회 쪽 시안 열기</a>'], []),
+ ('새싹 아기 이모티콘', '원기111. 12. 27', '단장의 한마디에 쓰는 캐릭터 새싹이의 개발 의도와 1~3차 그림 기록입니다.', ['<a href="../MindLogSticker/">새싹이 캐릭터 디자인 기록 열기</a>'], []),
 ]
 def ent(L):
     return ''.join(
