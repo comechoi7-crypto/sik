@@ -6,7 +6,7 @@ create table if not exists public.members (
   email     text,
   name      text,
   approved  boolean not null default false,  -- 관리자가 체크해야 AI 감정을 쓸 수 있음
-  is_admin  boolean not null default false,  -- 관리자: 모든 일기 열람
+  is_admin  boolean not null default false,  -- 관리자: 승인·운영 (남의 일기는 앱에서 못 읽음)
   created_at timestamptz not null default now()
 );
 
@@ -45,12 +45,12 @@ alter table public.members  enable row level security;
 alter table public.diaries  enable row level security;
 alter table public.ai_usage enable row level security;
 
--- 본인 것은 본인이, 관리자는 전부 볼 수 있음
+-- 일기는 본인만 읽음 (회원 목록·사용 횟수는 관리자도)
 drop policy if exists m_read on public.members;
 create policy m_read on public.members for select using (user_id = auth.uid() or public.is_admin());
 
 drop policy if exists d_read on public.diaries;
-create policy d_read on public.diaries for select using (user_id = auth.uid() or public.is_admin());
+create policy d_read on public.diaries for select using (user_id = auth.uid());
 drop policy if exists d_ins on public.diaries;
 create policy d_ins on public.diaries for insert with check (user_id = auth.uid());
 drop policy if exists d_upd on public.diaries;

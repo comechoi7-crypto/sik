@@ -16,7 +16,7 @@ create index if not exists diary_history_user on public.diary_history(user_id, c
 
 alter table public.diary_history enable row level security;
 drop policy if exists h_read on public.diary_history;
-create policy h_read on public.diary_history for select using (user_id = auth.uid() or public.is_admin());
+create policy h_read on public.diary_history for select using (user_id = auth.uid());
 
 create or replace function public.keep_history() returns trigger
 language plpgsql security definer set search_path = public as $$
