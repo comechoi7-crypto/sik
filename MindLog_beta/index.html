@@ -597,11 +597,11 @@ fieldset.ju{border:1.5px solid var(--line);border-radius:14px;padding:6px 14px 2
 .grt{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:2px 8px;margin:6px 0 8px;padding:8px 10px;border-radius:10px;background:light-dark(#E3E7F4,#2a3350);color:var(--ink)}
 .ynr{padding-bottom:6px}.ynr>.sg{grid-template-columns:1fr}fieldset.ju.macc{scroll-margin-top:10px}.ynr .pkr{align-items:center}.ynr+.ynr{margin-top:12px;padding-top:6px;border-top:2px solid light-dark(#9FB0D6,#4a5a86)}.ynr summary small{font-weight:400;color:var(--sub)}
 .mnx{display:none}.macc .mnx{display:block;width:100%;height:46px;margin:12px 0 6px;border:0;border-radius:12px;background:light-dark(#3A5590,#aebfea);color:light-dark(#fff,#16203a);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
-#hj{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:max(24px,7vh) 16px 20px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 46%,#1D1822 0,#121015 45%,#0A090C 75%);color:#EADFC4;font-family:'Nanum Myeongjo','Gowun Batang',serif;text-align:center;overflow:auto;cursor:pointer}#hj[open]{display:flex;flex-direction:column;align-items:center}#hj::backdrop{background:#0A090C}
-#hj p{margin:0;font-size:14px;color:#A79BB3}#hj h2{margin:4px 0 clamp(12px,3.5vh,32px);font-size:28px;letter-spacing:.25em;padding-left:.25em;color:#ECD189;font-family:inherit}#hj svg{flex:none;width:min(358px,100%,54vh);height:auto;overflow:visible;font-family:inherit}#hj button{margin-top:auto;min-height:44px;padding:0 20px;border:0;background:none;color:#ECD189;font:inherit;font-size:15px;cursor:pointer}
-.hjd{margin-top:clamp(12px,3.5vh,32px)}.hjd b{display:block;font-size:24px;line-height:1.5;color:#ECD189}.hjd span{font-size:15px}
-@keyframes hjc{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}@keyframes hjp{0%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.6)}30%{opacity:1}85%{opacity:1;transform:translate(0,0) scale(1.2)}100%{opacity:0;transform:scale(.3)}}@keyframes hjf{from{opacity:.4}to{opacity:0}}@keyframes hjn{from{opacity:0}to{opacity:1}}@keyframes hjr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.hjc{transform-box:fill-box;transform-origin:center;animation:hjc .4s ease-out both}.hjp{opacity:0;animation:hjp .6s ease-in-out both}.hj0{opacity:0;animation:hjf .5s both}.hj1{animation:hjn .5s both}.hjr{stroke-dasharray:1;animation:hjr .8s ease-in-out 2.2s both}.hjd{animation:hjn .5s 2.7s both}@media(prefers-reduced-motion:reduce){#hj *{animation:none!important}}
+#hj{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:max(24px,7vh) 16px 20px;box-sizing:border-box;background:#F7F7F3;color:#26325A;font-family:'Nanum Myeongjo','Gowun Batang',serif;text-align:center;overflow:auto;cursor:pointer}#hj[open]{display:flex;flex-direction:column;align-items:center}#hj::backdrop{background:#F7F7F3}
+#hj p{margin:0;font-size:14px;color:#5b6573}#hj h2{margin:4px 0 clamp(12px,3.5vh,32px);font-size:28px;letter-spacing:.25em;padding-left:.25em;font-family:inherit}#hj video{flex:none;width:min(380px,100%,54vh);aspect-ratio:1}#hj button{margin-top:auto;min-height:44px;padding:0 20px;border:0;background:none;color:inherit;font:inherit;font-size:15px;cursor:pointer}
+.hjd{margin-top:clamp(12px,3.5vh,32px)}.hjd b{display:block;font-size:24px;line-height:1.5}.hjd span{font-size:15px}
+@keyframes hjn{from{opacity:0}to{opacity:1}}
+.hjd{animation:hjn .5s 2.7s both}@media(prefers-reduced-motion:reduce){#hj *{animation:none!important}}
 .sg6 select{width:100%;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:8px 6px;background:var(--bg)}
 .chx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px;margin:6px 0 18px}
 .chx div{display:flex;gap:8px;align-items:center;background:var(--soft);border-radius:14px;padding:10px 12px}
@@ -2438,21 +2438,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(b
   const c=sl.dataset.kg!=null?kv(month.y,month.m,+sl.dataset.kg):SHEET(month.y,month.m).g[sl.dataset.sg];g.querySelectorAll('[data-pk]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.pk===c)));return}
  const n=e.target.closest('[data-mnx]');if(!n)return;const f=n.closest('fieldset'),j=+f.dataset.acc,set=(q,o)=>{const x=document.querySelector(`#view fieldset.macc[data-acc="${q}"]`);if(!x)return null;o?MAC.add(q):MAC.delete(q);x.classList.toggle('op',o);x.querySelector('.acch').setAttribute('aria-expanded',o);return x};
  set(j,false);const x=set(j+1,true)||f.nextElementSibling;x?.scrollIntoView({block:'start'});x?.querySelector('.acch')?.focus({preventScroll:true})});
-// 단회 날 매월을 처음 열면 절부합절(상징 화면): 건·감·간·진·손·이·곤·태 → 중앙 → 단장 → 일원상. 내 정보에 항단이나 각단을 적은 분께만, 하루 한 번
-const HJK='ml-hj',hjOn=()=>DH(TD)&&!!(PROFILE.hang||PROFILE.gak);
-const hjSvg=()=>{const P=(r,a)=>{const t=a*Math.PI/180;return (r*Math.sin(t)).toFixed(1)+' '+(-r*Math.cos(t)).toFixed(1)},A=(r,a,b)=>`M${P(r,a)}A${r} ${r} 0 0 1 ${P(r,b)}`;
- const T=(a,b,R)=>R.map((r,q)=>b[q]==='1'?A(r,a-18,a+18):A(r,a-18,a-3)+A(r,a+3,a+18)).join(''),D=[['건',135,'111'],['감',180,'010'],['간',225,'001'],['진',270,'100'],['손',315,'011'],['이',0,'101'],['곤',45,'000'],['태',90,'110']];
- const em=o=>`<path d="${D.filter(x=>x[0]!==o).map(([,a,b])=>T(a,b,[28,36,44])).join('')}" stroke="#D9C47C"/>`+D.filter(x=>x[0]===o).map(([,a,b])=>`<path d="${T(a,b,[33,41,49])}" stroke="#E9E9EE"/>`).join('');
- const card=(x,y,h,o,t,s,hd)=>{const r=`x="-23" y="${-h/2}" width="46" height="${h}" rx="4"`;return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect ${r} fill="none" stroke="#D4AE57" stroke-opacity=".35" stroke-dasharray="3 3"/><g class="hjc" style="animation-delay:${(s+.45).toFixed(2)}s"><rect ${r} fill="#17131B" stroke="${hd?'#ECD189':'#D4AE57'}" stroke-width="${hd?1.5:1}"/><g transform="translate(0 ${20-h/2}) scale(.268)" fill="none" stroke-width="6.5">${em(o)}</g><text y="${h/2-6}" text-anchor="middle" font-size="13" font-weight="700" fill="#EADFC4">${t}</text></g></g>`};
- const pt=(x,y,dx,dy,s)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle class="hjp" r="7" fill="url(#hjg)" style="--dx:${dx.toFixed(0)}px;--dy:${dy.toFixed(0)}px;animation-delay:${s.toFixed(2)}s"/></g>`;
- let bg='',big='',cs='',ps='';D.forEach(([d,a,b],q)=>{const s=.2+q*.16,t=a*Math.PI/180,x=132*Math.sin(t),y=-132*Math.cos(t);bg+=`<path d="M${P(100,a+22.5)}L${P(168,a+22.5)}"/>`;
-  big+=`<path class="hj0" d="${T(a,b,[62,69,76])}" stroke="#CFB46A" style="animation-delay:${(s+.6).toFixed(2)}s"/><path class="hj1" d="${T(a,b,[68,75,82])}" stroke="#E2C070" style="animation-delay:${(s+.6).toFixed(2)}s"/>`;
-  cs+=card(x,y,56,d,d,s);[-34,0,34].forEach((o,w)=>{const f=(a+o)*Math.PI/180;ps+=pt(x,y,184*Math.sin(f)-x,-184*Math.cos(f)-y,s+w*.06)})});
- [[25,'중앙',1.5],[-25,'단장',1.7,1]].forEach(([x,t,s,hd])=>{cs+=card(x,0,62,'',t,s,hd);[45,135,225,315].forEach(o=>{const f=o*Math.PI/180;ps+=pt(x,0,60*Math.sin(f)-x,-60*Math.cos(f),s)})});
- return `<svg viewBox="-179 -179 358 358" aria-hidden="true"><defs><radialGradient id="hjg"><stop offset="0" stop-color="#FFFBE6"/><stop offset=".35" stop-color="#FFE39A"/><stop offset=".6" stop-color="#E8B347"/><stop offset="1" stop-color="#E8B347" stop-opacity="0"/></radialGradient></defs><g fill="none" stroke="#4B3F57"><circle r="168"/>${bg}</g><g fill="none" stroke-width="4.6">${big}</g>${cs}${ps}<circle class="hjr" r="175" pathLength="1" fill="none" stroke="#E2C070" stroke-width="3" transform="rotate(-90)"/></svg>`};
+// 단회 날 매월을 처음 열면 절부합절(상징 화면): 정단회 자료집의 영상. 내 정보에 항단이나 각단을 적은 단원께만, 하루 한 번. 단장은 '우리 단'의 단회 자리에서 봄(ml-dl은 dan.js가 적음)
+const HJK='ml-hj',hjOn=()=>{try{if(localStorage.getItem('ml-dl'))return false}catch(e){}return DH(TD)&&!!(PROFILE.hang||PROFILE.gak)};
 let hjT=0;const hjClose=()=>{clearTimeout(hjT);const v=document.getElementById('hj');if(!v)return;v.close();v.remove()};
-function hjOpen(){hjClose();const d=dates[TD],v=document.createElement('dialog');v.id='hj';v.setAttribute('aria-label','절부합절');v.innerHTML=`<p>${d.getMonth()+1}월 ${d.getDate()}일 단회</p><h2>절부합절</h2>${hjSvg()}<div class="hjd"><b>합절</b><span>우리 단이 한자리에 모입니다</span></div><button type="button">바로 매월로 가기 ›</button>`;
- v.addEventListener('click',hjClose);v.addEventListener('close',()=>{clearTimeout(hjT);v.remove()});document.body.append(v);v.showModal();hjT=setTimeout(hjClose,4600)}
+function hjOpen(){hjClose();const d=dates[TD],v=document.createElement('dialog');v.id='hj';v.setAttribute('aria-label','절부합절');v.innerHTML=`<p>${d.getMonth()+1}월 ${d.getDate()}일 단회</p><h2>절부합절</h2><video muted autoplay playsinline src="/JDH/assets/jeolbu-hapjeol.mp4"></video><div class="hjd"><b>합절</b><span>우리 단이 한자리에 모입니다</span></div><button type="button">바로 매월로 가기 ›</button>`;
+ v.addEventListener('click',hjClose);v.addEventListener('close',()=>{clearTimeout(hjT);v.remove()});document.body.append(v);v.showModal();hjT=setTimeout(hjClose,6500)}
 const hjAuto=()=>{if(location.hash!=='#monthly'||!hjOn())return;const k=isoD(dates[TD]);try{if(localStorage.getItem(HJK)===k)return;localStorage.setItem(HJK,k)}catch(e){return}hjOpen()};
 addEventListener('hashchange',()=>setTimeout(hjAuto,0));setTimeout(hjAuto,0);
 document.addEventListener('click',e=>{if(e.target.closest('[data-hj]'))hjOpen()});
@@ -2945,6 +2935,6 @@ console.assert(K.length===33&&D.length===23,'계문 33·갈래 23');
 console.assert(fsug(28,25)===3&&fsug(0,1)===1&&fsug(5,0)===0,'빈도 제안');
 }
 </script>
-<script src="dan.js?v=28" defer></script>
+<script src="dan.js?v=29" defer></script>
 </body>
 </html>
