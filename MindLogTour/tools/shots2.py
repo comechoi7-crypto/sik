@@ -7,8 +7,8 @@ import cap
 OUT = '/home/claude/sik/MindLogTour/img'; os.makedirs(OUT, exist_ok=True)
 W, H = 1280, 860
 META = {}
-HIDE = """()=>{for(const e of document.querySelectorAll('body *')){const p=getComputedStyle(e).position;if(p==='fixed'||(p==='sticky'&&!e.closest('.bh2,#tray'))||e.classList.contains('wkbtn')){e.dataset.hid=e.style.visibility;e.style.visibility='hidden'}}}"""
-SHOW = """()=>{for(const e of document.querySelectorAll('[data-hid]')){e.style.visibility=e.dataset.hid;delete e.dataset.hid}}"""
+HIDE = """()=>{for(const e of document.querySelectorAll('body *')){const p=getComputedStyle(e).position;if(p==='sticky'&&!e.classList.contains('wkbtn')&&!e.closest('#tray')){e.dataset.stk=1;e.style.setProperty('position','relative','important');e.style.setProperty('inset','auto','important')}else if(p==='fixed'||e.classList.contains('wkbtn')){e.dataset.hid=e.style.visibility;e.style.visibility='hidden'}}}"""
+SHOW = """()=>{for(const e of document.querySelectorAll('[data-hid]')){e.style.visibility=e.dataset.hid;delete e.dataset.hid}for(const e of document.querySelectorAll('[data-stk]')){e.style.removeProperty('position');e.style.removeProperty('inset');delete e.dataset.stk}}"""
 # 글자 위치(그림 안의 % 자리): [가로%, 세로%]
 FIND = """([texts,x0,y0,w,h,vp])=>texts.map(t=>{const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
  while(n=tw.nextNode()){const i=n.textContent.indexOf(t);if(i<0)continue;const p=n.parentElement;
@@ -62,7 +62,7 @@ EV = """()=>{const P=window.__ML.PROFILE;P.cat=[{id:'a',n:'교화단',c:'#2563B0
 
 def day(pg):
     pg.evaluate(EV)
-    go(pg, 'daily'); vp(pg, 'd1_today', ['11월 16일', '설정', '오늘 한 줄', '씨앗 심기', '오늘 일정', '매주'])
+    go(pg, 'daily'); vp(pg, 'd1_today', ['11월 16일', '설정', '오늘 한 줄', '씨앗 심기', '이번 주', '매주', '일기법 안내'])
     shot(pg, 'd7_ev', '.tdev', ('.tdev', 'bottom'), marks=['작업 시간 수', '단회 자료', '14:00', '+ 일정 넣기'])
     shot(pg, 'd2_more', 'h3.dsec', height=170, marks=['상시일기', '정기일기'])
     pg.locator('#setm summary').click(); pg.locator('#setm [data-cfg]').click(); pg.wait_for_timeout(500)
@@ -126,7 +126,7 @@ def week(pg):
 
 def month(pg):
     go(pg, 'monthly')
-    shot(pg, 'm1_top', 'h2', height=480, marks=['설명 접기', '11월', '이달 단회 날', '달력에서 정하기'])
+    shot(pg, 'm1_top', 'h2', height=530, marks=['설명 접기', '11월', '이달 단회 날', '달력에서 정하기'])
     pg.evaluate("document.querySelectorAll('#view details').forEach(d=>{if(d.querySelector('summary')?.textContent.includes('내 계문 보기'))d.open=true})")
     tag(pg, "[...document.querySelectorAll('#view details')].find(d=>d.querySelector('summary')?.textContent.includes('내 계문 보기'))", 'kbm')
     shot(pg, 'm2_kye', '#kbm', height=520, marks=['이달 많이 적힌 계문', '범계의 원인 · 대치방법'])
@@ -205,9 +205,16 @@ def join():
     from PIL import Image
     Image.open(f'{OUT}/r0_join.png').convert('RGB').save(f'{OUT}/r0_join.webp', 'WEBP', quality=82, method=4); os.remove(f'{OUT}/r0_join.png')
 
+def phone(pg):  # 휴대폰 폭: 떠 있는 유무념 단추와 창
+    global W
+    pg.set_viewport_size({'width': 400, 'height': 860}); W = 400; pg.evaluate(EV); go(pg, 'daily'); pg.wait_for_timeout(600)
+    vpnow(pg, 'd4_ymfab', ['오늘의 유무념', '유념']); pg.locator('#ymfab').click(); pg.wait_for_timeout(900)
+    vpnow(pg, 'd5_ymopen', ['오늘의 유무념', '총 유념', '', '말하기 전에', '닫기', '상시일기에서 관리']); W = 1280
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if 'day' in a: run(dt.datetime(2028, 11, 16, 21), day)
+    if 'phone' in a: run(dt.datetime(2028, 11, 16, 21), phone)
     if 'sj' in a: run(dt.datetime(2028, 11, 16, 21), seonjin)
     if 'week' in a: run(dt.datetime(2028, 11, 18, 22), week)
     if 'month' in a: run(dt.datetime(2028, 11, 30, 21), month)
