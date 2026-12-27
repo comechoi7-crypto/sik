@@ -8,7 +8,8 @@ window.mlFbSend=(kind,body,errs,imgs)=>rpc('fb_add',{p_kind:kind,p_body:body,p_s
 // 캡처는 긴 변 1600px 안의 JPEG으로 줄여 올림
 const shrink=async f=>{const b=await createImageBitmap(f),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);
   for(let q=.8;q>.25;q-=.15){const u=c.toDataURL('image/jpeg',q);if(u.length<=600000)return u}throw new Error('big')};
-const css=document.createElement('style');css.textContent=`#fbd{width:min(460px,calc(100vw - 24px));border:1.5px solid var(--line);border-radius:18px;padding:18px;background:var(--bg);color:var(--ink);line-height:1.6}#fbd::backdrop{background:rgba(0,0,0,.45)}
+const css=document.createElement('style');css.textContent=`#fbd{width:min(460px,calc(100vw - 24px));border:1.5px solid var(--line);border-radius:18px;padding:18px;background:var(--bg);color:var(--ink);line-height:1.6}#fbd::backdrop,#fbx::backdrop{background:rgba(0,0,0,.45)}
+#fbx{width:min(520px,calc(100vw - 24px));max-height:85vh;border:1.5px solid var(--line);border-radius:18px;padding:18px;background:var(--bg);color:var(--ink);line-height:1.6}
 #fbd textarea,.fbc textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:inherit}
 .fbp{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer}.fbp[aria-pressed=true],.fbp.go{background:#2E6B57;border-color:#2E6B57;color:#fff}
 .fbr{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.fbth{display:flex;gap:8px;flex-wrap:wrap}.fbth img{height:96px;border-radius:8px;border:1px solid var(--line)}
@@ -44,13 +45,22 @@ const card=f=>`<div class="fbc" data-id="${f.id}"><div class="small muted">${X(f
  <details class="small"><summary>${f.errs?'오류·기기 정보':'기기 정보'}</summary><pre>${X(f.errs)}${f.errs?'\n':''}${X(f.device)}</pre></details>
  <div class="fbr">${ST.map(s=>`<button type="button" class="fbp" data-st="${s}" aria-pressed="${f.status===s}">${s}</button>`).join('')}</div>
  <div class="fbr"><button type="button" class="fbp" data-re>답하기</button><button type="button" class="fbp" data-task aria-pressed="${f.task}">${f.task?'과제에 올림':'과제로 올리기'}</button><button type="button" class="fbp" data-del>지우기</button></div><div class="fbre"></div></div>`;
-const paint=()=>{const b=$('#rq .fbl');if(b)b.innerHTML=`<div class="fbr"><button type="button" class="fbp" data-copy>모아 복사</button></div><p class="small" role="status"></p>${L.length?L.map(card).join(''):'<p class="muted">아직 받은 의견이 없습니다.</p>'}`;
+const fresh=()=>L.filter(f=>f.status==='접수').length;
+// 설정의 관리자 칸에 넣는 '받은 의견' 칸(dan.js)
+window.mlFbTile=()=>window.mlFbN==null?'':`<button type="button" class="dat" data-fbbox="1"><span>받은 의견<i aria-hidden="true">›</i></span><b data-fbnew>${fresh()}</b><small>새 의견 <i data-fbnew style="font-style:normal">${fresh()}</i><br>모두 <i data-fball style="font-style:normal">${L.length}</i></small></button>`;
+const count=()=>{document.querySelectorAll('[data-fbnew]').forEach(e=>e.textContent=fresh());document.querySelectorAll('[data-fball]').forEach(e=>e.textContent=L.length)};
+const open=async()=>{$('#fbx')?.remove();const d=document.createElement('dialog');d.id='fbx';d.setAttribute('aria-label','받은 의견');
+  d.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">받은 의견</b><button type="button" class="fbp" data-x>닫기</button></div><div class="fbl"><p class="muted">불러오는 중…</p></div>';
+  d.querySelector('[data-x]').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal();
+  if(await window.mlFbLoad()){paint();count()}else d.querySelector('.fbl').innerHTML='<p>불러오지 못했습니다. 로그인과 인터넷을 확인해 주세요.</p>'};
+const paint=()=>{const b=$('#fbx .fbl')||$('#rq .fbl');if(b)b.innerHTML=`<div class="fbr"><button type="button" class="fbp" data-copy>모아 복사</button></div><p class="small" role="status"></p>${L.length?L.map(card).join(''):'<p class="muted">아직 받은 의견이 없습니다.</p>'}`;
   window.mlFbN=L.length;const n=$('#rq [data-fbtab="1"]');if(n)n.textContent='받은 의견 '+L.length};
 const tasks=()=>window.mlFbTasks=L.filter(f=>f.task).map(f=>({id:'fb'+f.id,t:`${f.kind} · ${f.body||'(글 없이 보냄)'} (${f.screen})`}));
 window.mlFbLoad=async()=>{try{L=await rpc('fb_list')||[];window.mlFbN=L.length;tasks();return true}catch(e){return false}};
 document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
   if(t.dataset.fbopen){window.mlFbOpen();return}
-  const p=t.closest('#rq');if(!p)return;
+  if(t.dataset.fbbox){open();return}
+  const p=t.closest('#rq, #fbx');if(!p)return;
   if(t.dataset.fbtab!=null){const on=t.dataset.fbtab==='1';p.querySelectorAll('[data-fbtab]').forEach(b=>b.setAttribute('aria-pressed',b===t));p.querySelector('.fbl')?.remove();p.querySelector('.rqb:not(.fbl)').hidden=on;
     if(on){const b=document.createElement('div');b.className='rqb fbl';b.innerHTML='<p class="muted">불러오는 중…</p>';p.append(b);if(await window.mlFbLoad())paint();else b.innerHTML='<p>불러오지 못했습니다. 로그인과 인터넷을 확인해 주세요.</p>'}else window.mlRqPaint?.();return}
   if(!t.closest('.fbl'))return;const say=m=>{const s=p.querySelector('.fbl [role=status]');if(s)s.textContent=m};
@@ -59,10 +69,10 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
   const c=t.closest('.fbc'),f=c&&L.find(f=>f.id===+c.dataset.id);if(!f)return;
   try{
     if('img' in t.dataset){const a=await rpc('fb_imgs',{p_id:f.id});c.querySelector('.fbim').innerHTML=(a||[]).map(u=>`<img src="${X(u)}" alt="보낸 화면">`).join('');t.remove()}
-    else if(t.dataset.st){await rpc('fb_set',{p_id:f.id,p_status:t.dataset.st,p_task:null});f.status=t.dataset.st;c.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b===t))}
+    else if(t.dataset.st){await rpc('fb_set',{p_id:f.id,p_status:t.dataset.st,p_task:null});f.status=t.dataset.st;c.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b===t));count()}
     else if('task' in t.dataset){await rpc('fb_set',{p_id:f.id,p_status:null,p_task:!f.task});f.task=!f.task;tasks();t.setAttribute('aria-pressed',f.task);t.textContent=f.task?'과제에 올림':'과제로 올리기'}
     else if('re' in t.dataset){const b=c.querySelector('.fbre');b.innerHTML=b.innerHTML?'':`<textarea rows="2" aria-label="답" placeholder="${X(f.name)}님께 보낼 답"></textarea><button type="button" class="fbp go" data-send>답 보내기</button>`}
     else if('send' in t.dataset){const v=c.querySelector('.fbre textarea').value.trim();if(!v)return;t.disabled=true;await rpc('adm_send',{p_user:f.member,p_body:v});c.querySelector('.fbre').textContent='답을 보냈습니다.'}
-    else if('del' in t.dataset){if(!confirm('이 의견과 올린 캡처를 지울까요? 되돌릴 수 없습니다.'))return;await rpc('fb_del',{p_id:f.id});L=L.filter(x=>x!==f);tasks();paint()}
+    else if('del' in t.dataset){if(!confirm('이 의견과 올린 캡처를 지울까요? 되돌릴 수 없습니다.'))return;await rpc('fb_del',{p_id:f.id});L=L.filter(x=>x!==f);tasks();paint();count()}
   }catch(x){t.disabled=false;say('되지 않았습니다. 다시 눌러 주세요.')}});
 })();
