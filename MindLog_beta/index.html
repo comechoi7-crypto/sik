@@ -2677,6 +2677,12 @@ const FK='yeongye-fold';let FOLD=new Set();try{FOLD=new Set(JSON.parse(localStor
 const fkey=d=>(location.hash||'#daily')+'|'+(d.dataset.mo||(d.querySelector(':scope>summary')?.textContent||'').replace(/[\d,.·]+/g,'').replace(/\s+/g,' ').trim().slice(0,40));
 // 아침·밤 심고문 끝선 맞춤
 const fdc=d=>d.matches('#kbr .kbd, .kbin .kbd, .jgw5, .kbm .kbd, .sjf details.ex, details.sjcalc, .yq details.ex, details.sgd, #sheet-out .kbd+.kbd, details.wkfold, details.wkip, details.wkmore, details.sk, details[data-mo=cyset], details[data-mo=study], details.yrv, details.l1ai, details.swg'),fapply=r=>{r?.querySelectorAll?.('details:not(.tpane)').forEach(d=>{const k=fkey(d),o=fdc(d)?FOLD.has('o:'+k):!FOLD.has(k);if(d.open!==o)d.open=o});eqSg();ysync();hvScroll();jgFit()};
+// 여러 줄 입력칸은 적은 만큼 늘어남(처음 높이보다 줄이지는 않음). 제 규칙이 있는 오늘 한 줄(#l1-t)은 뺌
+const grow=a=>{if(a.id!=='l1-t'&&a.offsetParent&&a.scrollHeight>a.clientHeight+1)a.style.height=a.scrollHeight+a.offsetHeight-a.clientHeight+'px'};
+let growQ=0;const growAll=()=>{growQ||=requestAnimationFrame(()=>{growQ=0;document.querySelectorAll('textarea').forEach(grow)})};
+['input','focusin'].forEach(t=>document.addEventListener(t,e=>{if(e.target.tagName==='TEXTAREA')grow(e.target)}));
+document.addEventListener('toggle',growAll,true);addEventListener('resize',growAll);
+new MutationObserver(growAll).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open','hidden']});
 const jgFit=()=>document.querySelectorAll('.sjf textarea').forEach(a=>{if(!a.offsetParent)return;const y=scrollY;a.style.height='auto';a.style.height=a.scrollHeight+3+'px';scrollTo(scrollX,y)}); // 정기일기 칸은 쓴 만큼 늘어남
 document.addEventListener('input',e=>{if(e.target.closest?.('.sjf'))jgFit()});addEventListener('resize',jgFit);
 const hvArr=b=>{const w=b.parentElement,a=w.querySelectorAll('.hva');if(a.length<2)return;a[0].disabled=b.scrollLeft<4;a[1].disabled=b.scrollLeft+b.clientWidth>=b.scrollWidth-4};
