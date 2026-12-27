@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
-<script src="errlog.js"></script>
+<script src="errlog.js?v=2"></script>
 <script src="install.js"></script>
 <meta name="theme-color" content="#2E6B57">
 <script>try{if(localStorage.getItem('ml-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
@@ -332,7 +332,7 @@ body:not(.rs) :is(.whyb,tr.why,#trace,#rq-fab,#rq,[data-cmp],.tagx,.tagd,.rsx){d
 </style>
 <header class="hero"><div class="wrap">
   <div class="top"><span class="small">교화단 MindLog · 공부 일기 (베타)</span>
-    <details class="setm" id="setm"><summary class="mebtn">⚙ 설정</summary><div><button type="button" class="mebtn" id="b-me" aria-expanded="false" aria-controls="me-panel">내 정보 설정</button><button type="button" class="mebtn" data-cfg="1">내 일기장 설정</button></div></details><button type="button" class="mebtn" id="b-rs" aria-pressed="false" title="반영 근거·조항별 대조표·연구 과제 점검·연동 확인을 함께 보입니다">연구용 보기</button></div>
+    <details class="setm" id="setm"><summary class="mebtn">⚙ 설정</summary><div><button type="button" class="mebtn" id="b-me" aria-expanded="false" aria-controls="me-panel">내 정보 설정</button><button type="button" class="mebtn" data-cfg="1">내 일기장 설정</button><button type="button" class="mebtn" data-fbopen="1">의견 보내기</button></div></details><button type="button" class="mebtn" id="b-rs" aria-pressed="false" title="반영 근거·조항별 대조표·연구 과제 점검·연동 확인을 함께 보입니다">연구용 보기</button></div>
   <div class="mepanel" id="me-panel" hidden>
     <div class="mgt"><h2>설정</h2><button type="button" onclick="document.getElementById('b-me').click()">닫기</button></div>
     <section class="mg"><h3>나</h3><div class="mc"><details id="mp-mine"><summary class="mrow"><span class="mav" id="mp-av" aria-hidden="true"></span><span class="mtx"><b id="mp-nm"></b><small id="mp-sb"></small></span><span class="mch" aria-hidden="true">›</span></summary>
@@ -410,7 +410,7 @@ details.ex{margin:8px 0 0;font-size:14px;color:var(--sub);line-height:1.65}detai
 .ytool{display:flex;justify-content:flex-end;margin-bottom:6px}.exbtn{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;font-weight:700}.gn{color:var(--sub);margin:2px 0 4px;font-size:14px}
 .sjg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.sjh{font-weight:700;color:var(--accent);margin:8px 0 2px}.sjf{display:flex;flex-direction:column;gap:4px;margin:12px 0}.sjf label{font-weight:700}.sjf textarea,.sjf select,.sjf input{font:inherit;color:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}.unit{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sjr{font-size:17px;border-top:1.5px solid var(--line);padding-top:12px}.hg{background:var(--soft);border-radius:14px;padding:12px 16px;margin:14px 0}.hg .bar{flex-wrap:wrap}
 .whyb{border:0;background:none;color:var(--accent);font-weight:700;font-size:13px;padding:6px 0;min-height:32px;cursor:pointer}tr.why td{background:var(--soft);font-size:13px;line-height:1.6;padding:8px 14px;color:var(--ink)}tr.why p{margin:4px 0}tr.why .muted{color:var(--sub)}
-#rq-fab{position:fixed;right:16px;bottom:16px;z-index:40;border:0;border-radius:999px;padding:12px 18px;min-height:48px;background:var(--sun);color:#fff;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+#rq-fab{position:fixed;left:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;border:0;border-radius:999px;padding:12px 18px;min-height:48px;background:var(--sun);color:#fff;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
 #rq{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--bg);z-index:45;box-shadow:-8px 0 30px rgba(0,0,0,.22);display:flex;flex-direction:column}
 .rqh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1.5px solid var(--line)}.rqh b{font-size:17px;margin-right:auto}.rqh .btn{min-height:40px;padding:6px 12px}
 .rqb{overflow:auto;padding:6px 14px 40px}.rqb h3{margin:18px 0 6px;color:var(--accent);font-size:16px}
@@ -2613,14 +2613,18 @@ const RQ=[
 const RQK='yeongye-research-memo';let RQM={};try{RQM=JSON.parse(localStorage.getItem(RQK)||'{}')}catch(e){}
 {const mv={'b:법규준수':'t5','b:연원지도':'t6','b:대의·융화':'t7','b:보은헌공':'n6'};let ch=0;for(const[k,id]of Object.entries(mv))if(RQM[k]){const t=RQM[k].t.trim();if(t)RQM[id]={t:[RQM[id]?.t,t].filter(Boolean).join('\n'),at:RQM[k].at};delete RQM[k];ch=1}if(ch)try{localStorage.setItem('yeongye-research-memo',JSON.stringify(RQM))}catch(e){}}
 const rqSave=()=>{try{localStorage.setItem(RQK,JSON.stringify(RQM))}catch(e){}};
+// 관리자 메모는 서버에도 저장(과제마다 나중에 적은 것이 남음)
+let rqT=0;const rqSync=async()=>{if(!window.mlIn?.()||!document.body.classList.contains('mladmin'))return false;try{const d=await window.mlRpc('rq_memo_sync',{p_data:RQM});for(const[k,x]of Object.entries(d||{}))if(!(RQM[k]?.at>=x.at))RQM[k]=x;rqSave();return true}catch(e){return false}};
+const rqPush=()=>{clearTimeout(rqT);rqT=setTimeout(rqSync,1500)};
 const rqAt=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 const rqNm=(s,g)=>{let m;if(m=s.match(/^#row-(\d+)/))return ROWS[+m[1]][0];if(m=s.match(/id="(?:base|cc)-([^"]+)"/))return m[1];return {'#y-rule':'환산 기준 안내','#t-flags':'문답할 거리','#t-lead':'머리말','#t-calc':'기초조사서 점수 계산','#t-rows':'법위 조항 표','.sheet':'점검표 입력','#sv-hg':'그중 헌공 칸','.yh':g.dp,'#view h2':'일기 입력'}[s]||''};
 const rqWhere=g=>({daily:'매일',monthly:'매월',yearly:'매년',three:'3년'}[g.h]+(g.yk?' · '+{dang:'당연등급',budang:'부당등급',suji:'수지대조',self:'자기평가'}[g.yk]:'')+(g.cmp?' · 조항별 대조표':'')+(g.s?' → '+g.s.map(s=>rqNm(s,g)).join(', '):''));
 function rqHTML(){const n=Object.entries(RQM).filter(([k,x])=>!k.startsWith('b:')&&x.t&&x.t.trim()).length,all=RQ.reduce((a,[,l])=>a+l.length,0);
- return `<div class="rqh"><b>연구 과제 점검</b><span class="small muted">메모 ${n}/${all}</span><button type="button" class="btn ghost" id="rq-copy">메모 모아 복사</button><button type="button" class="btn ghost" id="rq-x">접기</button></div>
- <div class="rqb"><p class="small muted">과제마다 '이동'을 누르면 해당 화면이 열립니다. 메모는 기록용으로 이 브라우저에 저장되며, 다른 기기·사람에게는 보이지 않습니다.</p><p class="small" id="rq-msg" role="status"></p>
- ${RQ.map(([g,l],gi)=>`<h3>${gi+1}. ${g}</h3>`+l.map(([id,t,go])=>{const m=RQM[id]||{};return `<div class="rqi"><p>${t}</p><button type="button" class="rqgo" data-rqgo="${id}">이동 → ${rqWhere(go)}</button><textarea data-rqm="${id}" rows="2" aria-label="${t} 메모" placeholder="메모">${esc(m.t||'')}</textarea><span class="small muted" data-rqat="${id}">${m.at?'저장 '+rqAt(m.at):''}</span></div>`}).join('')).join('')}</div>`}
+ return `<div class="rqh"><b>연구 과제 점검</b><span class="small muted">메모 ${n}/${all}</span><button type="button" class="btn ghost" id="rq-copy">메모 모아 복사</button><button type="button" class="btn ghost" id="rq-x">접기</button><div class="fbr" style="width:100%;margin:6px 0 0"><button type="button" class="fbp" data-fbtab="0" aria-pressed="true">연구 과제 ${all}</button><button type="button" class="fbp" data-fbtab="1" aria-pressed="false">받은 의견 ${window.mlFbN??''}</button></div></div>
+ <div class="rqb"><p class="small muted">과제마다 '이동'을 누르면 해당 화면이 열립니다. 메모는 이 기기와 서버에 저장되며, 관리자에게만 보입니다.</p><p class="small" id="rq-msg" role="status"></p>
+ ${RQ.map(([g,l],gi)=>`<h3>${gi+1}. ${g}</h3>`+l.map(([id,t,go])=>{const m=RQM[id]||{};return `<div class="rqi"><p>${t}</p><button type="button" class="rqgo" data-rqgo="${id}">이동 → ${rqWhere(go)}</button><textarea data-rqm="${id}" rows="2" aria-label="${t} 메모" placeholder="메모">${esc(m.t||'')}</textarea><span class="small muted" data-rqat="${id}">${m.at?'저장 '+rqAt(m.at):''}</span></div>`}).join('')).join('')}${window.mlFbTasks?.length?`<h3>받은 의견에서 올린 것</h3>`+window.mlFbTasks.map(q=>{const m=RQM[q.id]||{};return `<div class="rqi"><p>${esc(q.t)}</p><textarea data-rqm="${q.id}" rows="2" aria-label="메모" placeholder="메모">${esc(m.t||'')}</textarea><span class="small muted" data-rqat="${q.id}">${m.at?'저장 '+rqAt(m.at):''}</span></div>`}).join(''):''}</div>`}
 let RQS=0;const rqOpen=o=>{const p=$('#rq');document.body.classList.toggle('rqon',o);if(!o&&p.querySelector('.rqb'))RQS=p.querySelector('.rqb').scrollTop;if(o){p.innerHTML=rqHTML();setTimeout(()=>{const b=p.querySelector(".rqb");if(b)b.scrollTop=RQS})}p.hidden=!o;$('#rq-fab').hidden=o;$('#rq-fab').setAttribute('aria-expanded',o)};
+window.mlRqPaint=()=>{const p=$('#rq');if(p.hidden)return;const y=p.querySelector('.rqb:not(.fbl)')?.scrollTop||0;RQS=y;p.innerHTML=rqHTML();p.querySelector('.rqb').scrollTop=y};
 function rqGo(id){const go=RQ.flatMap(([,l])=>l).find(x=>x[0]===id)[2];if(go.yk)YS.k=go.yk;if(go.dp)YS.pos.dang=D.indexOf(go.dp);(go.why||[]).forEach(k=>WHY.add(k));if(go.tag)TAGO.add(go.tag);(go.s||[]).forEach(s=>{const m=s.match(/cc-([^"]+)/);if(m)CO.add(m[1])});if(matchMedia('(max-width:760px)').matches)rqOpen(false);if(location.hash==='#'+go.h)render();else{location.hash=go.h;render()}setTimeout(()=>{document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));(go.s||[]).forEach(s=>{const e=document.querySelector(s);if(e)mShow(e)});const els=(go.s||[]).flatMap(s=>[...document.querySelectorAll(s)].slice(0,1)).map(e=>e.id==='sv-hg'?e.parentNode:e);els.forEach(e=>e.classList.add('hl'));els[0]?.scrollIntoView({block:'center'})},60);const msg=$('#rq-msg');if(msg)msg.textContent='금색 테두리로 표시한 칸을 보세요: '+rqWhere(go)}
 let L1X=false;const l1g=()=>{const e=document.getElementById('l1-t');if(!e)return;e.style.height='auto';e.style.height=e.scrollHeight+3+'px';
  const over=e.scrollHeight+3>119.5;/* 4줄(24px×4) + 위아래 여백 20px + 테두리 3px */e.classList.toggle('full',L1X);e.style.overflowY=over&&!L1X?'auto':'hidden';const b=document.getElementById('l1-x');if(b){b.hidden=!over;b.textContent=L1X?'접기 ▴':'펼치기 ▾';b.setAttribute('aria-expanded',L1X)}};
@@ -2739,10 +2743,10 @@ document.addEventListener('click',e=>{
  if(t.dataset.jgk){(JG[day]??={}).k=t.dataset.jgk;keepScroll();return}
  if(t.dataset.jgd){const j=JG[day]??={},a=j.d??=[],v=t.dataset.jgd,n=a.indexOf(v);n<0?a.push(v):a.splice(n,1);keepScroll();return}
  if(t.id==='b-rs'){const on=document.body.classList.toggle('rs');t.setAttribute('aria-pressed',on);if(!on){WHY.clear();TAGO.clear();CO.clear();CMP=false;document.body.style.overflow='';rqOpen(false)}keepScroll();return}
- if(t.id==='rq-fab'){rqOpen(true);return}
+ if(t.id==='rq-fab'){rqOpen(true);Promise.all([rqSync(),window.mlFbLoad?.()]).then(([a,b])=>{const p=$('#rq');if((a||b)&&!p.hidden&&!p.querySelector('.fbl')&&!p.querySelector('textarea:focus'))window.mlRqPaint()});return}
  if(t.id==='rq-x'){rqOpen(false);return}
  if(t.dataset.rqgo){rqGo(t.dataset.rqgo);return}
- if(t.id==='rq-copy'){const txt=RQ.map(([g,l],gi)=>`${gi+1}. ${g}\n`+l.map(([id,q])=>`- ${q}\n  메모: ${(RQM[id]?.t||'').trim()||'(없음)'}`).join('\n')).join('\n\n')+(()=>{const b=Object.entries(RQM).filter(([k,x])=>k.startsWith('b:')&&x.t.trim());return b.length?'\n\n기초조사서 칸 메모\n'+b.map(([k,x])=>`- ${k.slice(2)}: ${x.t.trim()}`).join('\n'):''})();const msg=$('#rq-msg');(navigator.clipboard?.writeText(txt)||Promise.reject()).then(()=>msg.textContent='메모를 모두 복사했습니다.',()=>msg.textContent='복사하지 못했습니다. 이 브라우저에서는 메모를 하나씩 복사해 주세요.');return}
+ if(t.id==='rq-copy'){const txt=RQ.map(([g,l],gi)=>`${gi+1}. ${g}\n`+l.map(([id,q])=>`- ${q}\n  메모: ${(RQM[id]?.t||'').trim()||'(없음)'}`).join('\n')).join('\n\n')+(()=>{const b=Object.entries(RQM).filter(([k,x])=>k.startsWith('b:')&&x.t.trim());return b.length?'\n\n기초조사서 칸 메모\n'+b.map(([k,x])=>`- ${k.slice(2)}: ${x.t.trim()}`).join('\n'):''})();const fbx=(window.mlFbTasks||[]).map(q=>`\n- ${q.t}\n  메모: ${(RQM[q.id]?.t||'').trim()||'(없음)'}`).join('');const msg=$('#rq-msg');(navigator.clipboard?.writeText(txt+(fbx&&'\n\n받은 의견에서 올린 것'+fbx))||Promise.reject()).then(()=>msg.textContent='메모를 모두 복사했습니다.',()=>msg.textContent='복사하지 못했습니다. 이 브라우저에서는 메모를 하나씩 복사해 주세요.');return}
  if(t.id==='b-yex'){YEX=!YEX;document.querySelectorAll('details.ex').forEach(d=>d.open=YEX);t.textContent=YEX?'설명 접기':'설명 펼치기';return}
  if(t.dataset.cmp){CO.size?CO.clear():CMPD.forEach(([,rs])=>rs.forEach(r=>CO.add(r[0])));keepScroll();return}
  if(t.dataset.cc){const c=t.dataset.cc;CO.has(c)?CO.delete(c):CO.add(c);keepScroll();return}
@@ -2778,7 +2782,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.dataset?.hq){HQ=e.target.value.trim();const h=$('#hlist');if(h)h.innerHTML=histList();return}const sx=e.target.dataset?.stx;if(sx)mark(day,sx,e.target.value);const k=e.target.dataset?.jg;if(k)(JG[day]??={})[k]=e.target.value;if(e.target.dataset?.l1){L1D[day]=e.target.value;l1sync(day);l1g()}const km=e.target.dataset?.km;if(km){const[k,j]=km.split(':').map(Number);kmOf(day,k)[j]=e.target.value}const pp=e.target.dataset?.pp;if(pp!=null){const x=PL[day+1]?.[+pp];if(x)x.p=e.target.value}const ta=e.target.dataset?.ta;if(ta!=null){const x=PL[day]?.[+ta];if(x)x.t=e.target.value}const tp=e.target.dataset?.tlp;if(tp!=null&&day+1<N){const b=TL[day+1]??=[];(b[+tp]??={s:0,t:''}).p=e.target.value}const th=e.target.dataset?.tlt;if(th!=null){const a=TL[day]??=[];(a[+th]??={s:0,t:''}).t=e.target.value}});
 document.addEventListener('toggle',e=>{const c=e.target.dataset?.kmc;if(c!=null)e.target.open?KMC.delete(+c):KMC.add(+c);const k=e.target.dataset?.mo;if(k)e.target.open?MO.add(k):MO.delete(k)},true);
-document.addEventListener('input',e=>{const id=e.target.dataset?.rqm;if(!id)return;RQM[id]={t:e.target.value,at:Date.now()};rqSave();document.querySelectorAll(`[data-rqm="${id}"]`).forEach(x=>{if(x!==e.target)x.value=e.target.value});document.querySelectorAll(`[data-rqat="${id}"]`).forEach(s=>s.textContent='저장 '+rqAt(RQM[id].at));{const c=$('.rqh span');if(c){const n=Object.entries(RQM).filter(([k,x])=>!k.startsWith('b:')&&x.t&&x.t.trim()).length;c.textContent=`메모 ${n}/${RQ.reduce((a,[,l])=>a+l.length,0)}`}}});
+document.addEventListener('input',e=>{const id=e.target.dataset?.rqm;if(!id)return;RQM[id]={t:e.target.value,at:Date.now()};rqSave();rqPush();document.querySelectorAll(`[data-rqm="${id}"]`).forEach(x=>{if(x!==e.target)x.value=e.target.value});document.querySelectorAll(`[data-rqat="${id}"]`).forEach(s=>s.textContent='저장 '+rqAt(RQM[id].at));{const c=$('.rqh span');if(c){const n=Object.entries(RQM).filter(([k,x])=>!k.startsWith('b:')&&x.t&&x.t.trim()).length;c.textContent=`메모 ${n}/${RQ.reduce((a,[,l])=>a+l.length,0)}`}}});
 document.addEventListener('change',e=>{if(e.target.dataset?.kms){if(e.target.checked)KM._s=1;else delete KM._s;saveD();keepScroll();return}
  const t=e.target,d=t.dataset;
  if(d.lv){LVL=+t.value;keepScroll();return} if(d.pyd){PROFILE.yd=t.value;saveP();rstk();render();return} if(d.plv){PROFILE.lv=t.value;saveP();if(LVD()!=null)LVL=LVD();rstk();keepScroll();return}
@@ -2936,5 +2940,6 @@ console.assert(fsug(28,25)===3&&fsug(0,1)===1&&fsug(5,0)===0,'빈도 제안');
 }
 </script>
 <script src="dan.js?v=37" defer></script>
+<script src="feedback.js?v=1" defer></script>
 </body>
 </html>
