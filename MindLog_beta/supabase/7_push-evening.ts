@@ -1,7 +1,7 @@
 // MindLog 베타 · 저녁 알림 보내기 (Supabase Edge Function, 이름: push-evening, "Verify JWT" 끔)
 // 23_alarm.sql의 예약이 두 가지로 부름.
 // ① 저녁(밤 8·9·10시 가운데 기기가 고른 때, 하루 한 번), 아래 경우에만 알림 한 건:
-//   오늘 일기(한 줄·유무념·정기일기 등)를 하나도 안 적었을 때 / 다음 날이 법회 날(내 정보의 법회 요일)·단회 날(달력에서 정한 날)이거나 일정이 있을 때
+//   오늘 일기(한 줄·유무념·정기일기 등)를 하나도 안 적었을 때 / 다음 날이 법회 날(내 정보의 법회 요일)·단회 날(달력에서 정한 날)이거나 일정이 있을 때 / 회화 미리 연마의 마감이 내일인데 아직 안 적었을 때(28_yeonma.sql)
 // ② {"k":"ev"}: 매시 0·20·30·50분. 고른 만큼(정각·10·30·60분) 뒤에 시작하는 일정(분류 있음)·작업 시간(분류 없음)마다 한 건
 // 비밀 칸(Edge Function Secrets)에 VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY 를 넣어야 함(tools/vapid.html에서 만듦).
 // GET으로 부르면 공개 열쇠만 돌려줌(앱이 알림을 켤 때 씀).
@@ -70,6 +70,11 @@ export function lines(data: any, idx: number, tmIso: string, tmDow: number): str
   return L;
 }
 
+// 회화 미리 연마: 내일이 마감인데 아직 적지 않은 단원에게 덧붙이는 줄. dan은 내일이 단회 날인지, hide는 알림에 내용을 가린 기기
+export const yeonma = (t: { theme: string; dan: boolean } | undefined, L: string[], hide: boolean): string[] => !t ? [] : [
+  ...(t.dan && !L.some((x) => x.includes("단회 날")) ? ["내일은 단회 날이에요."] : []),
+  (hide ? "회화 미리 연마" : `회화 주제 ‘${t.theme.replace(/\s+/g, " ").slice(0, 60)}’`) + (t.dan ? "에 한 줄 남겨 보세요." : ", 내일이 마감이에요. 한 줄 남겨 보세요.")];
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   // 공개 열쇠는 87자 안팎. 짧은 값(43자)은 비공개 열쇠를 잘못 넣은 것이라 내보내지 않음
@@ -96,8 +101,10 @@ Deno.serve(async (req) => {
     const idx = Math.round((t0 - D0) / 864e5), tm = t0 + 864e5, tmIso = iso(tm), tmDow = new Date(tm).getUTCDay();
     ({ data: subs, error } = await admin.from("push_subs").update({ last_day: today })
       .eq("eve", hour).or(`last_day.is.null,last_day.lt.${today}`).select("endpoint,user_id,sub,hide"));
+    const { data: due } = await admin.rpc("dan_top_due"), DU = new Map((due || []).map((x: any) => [x.member, x]));   // 읽지 못해도 나머지 알림은 보냄
     make = (s, data) => {
-      const L = lines(data, idx, tmIso, tmDow), E = tomorrow(evs(data, idx + 1, tmIso));
+      const L = lines(data, idx, tmIso, tmDow); L.push(...yeonma(DU.get(s.user_id) as any, L, s.hide));
+      const E = tomorrow(evs(data, idx + 1, tmIso));
       if (!L.length && !E.length) return [];
       const show = s.hide ? [] : E.slice(0, 3).map((e) => `${e.b > e.a ? `${ap(e.a)} ${hm(e.a)}` : "종일"} · ${e.t}`).concat(E.length > 3 ? [`그 밖에 ${E.length - 3}개`] : []);
       return [{ ico: "moon", title: E.length ? `내일 일정 ${E.length}개가 있어요` : "교화단 MindLog", body: [...show, ...L].join("\n") }];
