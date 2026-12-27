@@ -665,7 +665,7 @@ html = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
-<header><a href="../MindLog/" style="display:inline-block;margin-bottom:18px;padding:10px 18px;border:2px solid currentColor;border-radius:999px;color:inherit;font-weight:700;text-decoration:none">‹ MindLog 소개 페이지</a><p class="k">출가교화단 · 공부 일기</p><h1>MindLog <small>활용 가이드 (베타)</small></h1><p>가상 단원 한결의 3년을 실제 화면으로 따라가며<br>쓰는 법을 봅니다</p></header>
+<header><a href="../MindLog/" style="display:inline-block;margin-bottom:18px;padding:10px 18px;border:2px solid currentColor;border-radius:999px;color:inherit;font-weight:700;text-decoration:none">‹ MindLog 첫 화면</a><p class="k">출가교화단 · 공부 일기</p><h1>MindLog <small>활용 가이드 (베타)</small></h1><p>가상 단원 한결의 3년을 실제 화면으로 따라가며<br>쓰는 법을 봅니다</p></header>
 <div class="srch"><input id="q" type="search" placeholder="궁금한 말로 찾기 (예: 유념, 점검표, 설치)" aria-label="가이드 안에서 찾기" autocomplete="off"><div class="chips">{CHIPS}</div><div id="rs" class="rs" aria-live="polite"></div></div><div id="rb" class="rb" aria-live="polite"></div>
 <nav aria-label="단계"><div><a href="#begin">시작</a><a href="#daily">매일</a><a href="#weekly">매주</a><a href="#monthly">매월</a><a href="#yearly">매년</a><a href="#three">3년</a><a href="#together">함께</a><a href="#alert">알림</a></div></nav>
 <main>{intro}{begin}{daily}{week}{month}{year}{three}{together}{alert}{start}{log}</main>
