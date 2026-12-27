@@ -102,7 +102,7 @@ h1 small{font-size:20px;font-weight:500;color:var(--sub);margin-left:6px;letter-
 <script>
 // 소개 창: 처음 온 분께 한 번만 저절로 띄움. 이 기기에 이미 일기가 있거나(앱을 쓰는 분) 한 번 본 분은 'MindLog 소개 ›'를 누를 때만
 {const K='ml-intro-seen',v=document.getElementById('pv'),f=v.querySelector('iframe'),x=document.getElementById('pvx');let first=true;
- const open=()=>{if(!f.src)f.src='../MindLogGuide/';else f.contentDocument?.querySelector('main')?.scrollTo(0,0);
+ const open=()=>{if(!f.src)f.src='../MindLogGuide/?v=1228'/* 소개를 고치면 이 번호도 바꿈: 기기에 남은 옛 소개가 뜨지 않게 */;else f.contentDocument?.querySelector('main')?.scrollTo(0,0);
   x.textContent=first?'건너뛰기':'닫기';v.hidden=false;requestAnimationFrame(()=>v.classList.add('on'));x.focus();try{localStorage.setItem(K,'1')}catch(_){}};
  const close=()=>{first=false;v.classList.remove('on');setTimeout(()=>v.hidden=true,300)};
  x.addEventListener('click',close);
