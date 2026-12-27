@@ -304,7 +304,7 @@ dialog.pk{box-sizing:border-box;width:min(600px,96vw);max-height:92vh;border:1.5
 .tgc i{height:44px;background:var(--soft);border-right:1px solid var(--card)}.tgc i.busy{background:var(--line)}.tgc i.on{background:var(--sun)}.tgc i.end{border-radius:0 12px 12px 0;box-shadow:inset -6px 0 0 var(--honey)}
 dialog.pk [data-ok]{width:100%}
 .tbar{position:relative;height:22px;background:var(--soft);border-radius:6px;margin:8px 0 20px}.tbar i{position:absolute;top:0;bottom:0;background:var(--line);border-radius:4px}.tbar i.b1{background:var(--sun)}.tbar i.b2{background:var(--warn);opacity:.6}.tbar span{position:absolute;top:24px;font-size:12px;color:var(--sub);transform:translateX(-50%)}
-.tlr select{font-size:15px;padding:4px 6px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.tld{flex-wrap:wrap;border-bottom:1px solid var(--line);padding:6px 0}.tlt{font-size:13px;color:var(--sub);width:7.5em;flex:none}.tlx{flex:1 1 10em;min-width:0}.tlx input{width:100%;box-sizing:border-box}.seg{display:inline-flex;gap:4px;flex:none}.tls.on{background:var(--sun);color:#fff;border-color:var(--accent)}
+.tlr select{font-size:15px;padding:4px 6px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.tld input{min-width:0}.tld{flex-wrap:wrap;border-bottom:1px solid var(--line);padding:6px 0}.tlt{font-size:13px;color:var(--sub);width:7.5em;flex:none}.tlx{flex:1 1 10em;min-width:0}.tlx input{width:100%;box-sizing:border-box}.seg{display:inline-flex;gap:4px;flex:none}.tls.on{background:var(--sun);color:#fff;border-color:var(--accent)}
 .sgx{display:block;font-size:12px;color:#9a6b00;margin-top:2px}.sgx.diff{font-weight:700}
 #board .bd{display:flex;flex-direction:column;flex-wrap:nowrap;gap:6px}.row{display:flex;flex-wrap:wrap;gap:6px}#board .bd .row>.blk{flex:1 1 200px;min-width:0;display:block}
 #board .blk{border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--bg)}#board .bh{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:14px;color:var(--accent)}body:not(.deco) #board .bh .grip,body:not(.deco) #board .bh .bmv{display:none}
@@ -1107,7 +1107,7 @@ async function pPaint(){const e=$q('#mlpush');if(!e)return;e.parentNode.classLis
   if(!pOK){hide();e.textContent='이 브라우저에서는 받을 수 없습니다(아이폰은 홈 화면에 추가한 앱에서만 됩니다).';return}
   if(!ses){hide();e.innerHTML='<span class="small" style="color:#5b6765">로그인하면 켤 수 있습니다</span>';return}
   if(Notification.permission==='denied'){hide();e.textContent='휴대폰(브라우저) 설정에서 이 앱의 알림이 막혀 있습니다.';return}
-  const s=await pSub(),[o,ev0,nw,off]=await Promise.all([pOpt(s),s?pEve(s):false,pNews(s),pOff0()]);AL=o;NOFF=off;
+  const s=await pSub();if(!ses)return pPaint();const[o,ev0,nw,off]=await Promise.all([pOpt(s),s?pEve(s):false,pNews(s),pOff0()]);AL=o;NOFF=off;
   pSw(e,o?o.eve!=null:ev0,'',"저녁 알림");
   if(o)$q('#al-evd').textContent='일기를 적지 않은 날, 내일이 법회·단회인 날. 내일 일정도 함께';
   $q('#al-x').hidden=!o;
