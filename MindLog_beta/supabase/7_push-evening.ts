@@ -51,7 +51,7 @@ export function alarms(data: any, sub: { ev: number | null; wk: number | null; h
 }
 
 // 한 사람의 알림 문구(없으면 빈 배열 → 보내지 않음)
-export function lines(data: any, idx: number, tmIso: string, tmDow: number): string[] {
+export function lines(data: any, idx: number, tmIso: string, tmDow: number, hide = false): string[] {
   const d = parse(data?.["yeongye-diary"]), p = parse(data?.["yeongye-profile"]), o = d.o || {}, a = d.a || {};
   // 오늘 적은 것이 하나라도 있으면 '적음'(앱의 wrote()와 같은 기준): 한 줄·정기일기·유무념·계문·심신작용 등
   const j = o.JG?.[idx] || {}, n = (x: any) => +x || 0;
@@ -61,18 +61,20 @@ export function lines(data: any, idx: number, tmIso: string, tmDow: number): str
     || n(a.yu?.[idx]) + n(a.mu?.[idx]) + (a.bum?.[idx]?.length || 0) + (a.sb?.[idx]?.length || 0)
        + (a.cy?.[idx] || []).reduce((s: number, x: any) => s + n(x), 0) + (a.cm?.[idx] || []).reduce((s: number, x: any) => s + n(x), 0) > 0;
   const yd = p.yd != null && p.yd !== "" ? +p.yd : 0;   // 법회 요일, 기본 일요일(앱과 같음)
-  const bh = tmDow === yd, dh = p.dh?.[tmIso.slice(0, 7)] === tmIso;
+  // 단회 날(앱의 dhName과 같음): dh {날짜: 이름}, 예전 것 {달: 날짜}, dhl {달: 단장님이 정한 날짜}
+  const m = tmIso.slice(0, 7), dn = p.dh?.[tmIso] ?? (p.dh?.[m] === tmIso || p.dhl?.[m] === tmIso ? "" : null);
+  const bh = tmDow === yd, dh = dn != null, nm = (!hide && String(dn || "").trim().slice(0, 10)) || "단회";
   const L: string[] = [];
   if (!wrote) L.push("오늘 마음 챙긴 순간을 한 줄 남겨 보세요.");
-  if (bh && dh) L.push("내일은 법회 가는 날이자 단회 날이에요.");
+  if (bh && dh) L.push(`내일은 법회 가는 날이자 ${nm} 날이에요.`);
   else if (bh) L.push("내일은 법회 가는 날이에요.");
-  else if (dh) L.push("내일은 단회 날이에요.");
+  else if (dh) L.push(`내일은 ${nm} 날이에요.`);
   return L;
 }
 
 // 회화 미리 연마: 내일이 마감인데 아직 적지 않은 단원에게 덧붙이는 줄. dan은 내일이 단회 날인지, hide는 알림에 내용을 가린 기기
 export const yeonma = (t: { theme: string; dan: boolean } | undefined, L: string[], hide: boolean): string[] => !t ? [] : [
-  ...(t.dan && !L.some((x) => x.includes("단회 날")) ? ["내일은 단회 날이에요."] : []),
+  ...(t.dan && !L.some((x) => x.endsWith(" 날이에요.") && x !== "내일은 법회 가는 날이에요.") ? ["내일은 단회 날이에요."] : []),
   (hide ? "회화 미리 연마" : `회화 주제 ‘${t.theme.replace(/\s+/g, " ").slice(0, 60)}’`) + (t.dan ? "에 한 줄 남겨 보세요." : ", 내일이 마감이에요. 한 줄 남겨 보세요.")];
 
 Deno.serve(async (req) => {
@@ -104,7 +106,7 @@ Deno.serve(async (req) => {
       .eq("eve", hour).or(`last_day.is.null,last_day.lt.${today}`).select("endpoint,user_id,sub,hide"));
     const { data: due } = await admin.rpc("dan_top_due"), DU = new Map((due || []).map((x: any) => [x.member, x]));   // 읽지 못해도 나머지 알림은 보냄
     make = (s, data) => {
-      const L = lines(data, idx, tmIso, tmDow); L.push(...yeonma(DU.get(s.user_id) as any, L, s.hide));
+      const L = lines(data, idx, tmIso, tmDow, s.hide); L.push(...yeonma(DU.get(s.user_id) as any, L, s.hide));
       const E = tomorrow(evs(data, idx + 1, tmIso));
       if (!L.length && !E.length) return [];
       const show = s.hide ? [] : E.slice(0, 3).map((e) => `${e.b > e.a ? `${ap(e.a)} ${hm(e.a)}` : "종일"} · ${e.t}`).concat(E.length > 3 ? [`그 밖에 ${E.length - 3}개`] : []);
