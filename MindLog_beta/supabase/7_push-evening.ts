@@ -87,7 +87,7 @@ Deno.serve(async (req) => {
   webpush.setVapidDetails("mailto:comechoi7@gmail.com", PUB, PRIV);
 
   // 누가 불러도 정한 때에, 같은 때 한 번만 보냄: 아직 처리하지 않은 기기를 '처리함'으로 바꾸면서 가져옴(last_day, last_ev)
-  let subs: any[] | null, error: any, make: (s: any, data: any) => any[], ttl: number;
+  let subs: any[] | null, error: any, make: (s: any, data: any) => any[], ttl: number, near: number[] = [];
   if (ev) {
     const slot = [50, 30, 20, 0].find((m) => m <= now.getUTCMinutes())!;
     if (now.getUTCMinutes() - slot > 5) return out({ skip: "minute" });   // 늦게 불리면 보내지 않음
@@ -95,6 +95,7 @@ Deno.serve(async (req) => {
     ({ data: subs, error } = await admin.from("push_subs").update({ last_ev: n })
       .or("ev.not.is.null,wk.not.is.null").or(`last_ev.is.null,last_ev.lt.${n}`).select("endpoint,user_id,sub,ev,wk,hide"));
     make = (s, data) => alarms(data, s, at); ttl = 900;
+    near = [at, at + 36e5];   // 가장 긴 미리 알림이 1시간이라 볼 날짜는 이 둘뿐
   } else {
     if (!HOURS.includes(hour)) return out({ skip: "hour" });
     const today = iso(kst), t0 = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
@@ -114,9 +115,14 @@ Deno.serve(async (req) => {
   if (error) return out({ error: error.message });
   if (!subs?.length) return out({ sent: 0 });
 
-  // shortcut: 켠 분의 일기를 통째로 읽음, 켠 분이 수백 명이 되면 앱이 앞으로의 일정만 따로 올리게 바꿀 것
+  // 일정 알림은 해당 날짜의 일정·분류만 받음(35_alarm_data.sql). 실패하거나 저녁 알림이면 일기를 통째로 읽음
   const ids = [...new Set(subs.map((s) => s.user_id))];
-  const { data: rows } = await admin.from("diaries").select("user_id,data").in("user_id", ids);
+  let rows: any[] | null = null;
+  if (ev) {
+    const r = await admin.rpc("alarm_data", { p_ids: ids, p_idx: near.map((t) => Math.floor((t - D0) / 864e5)), p_days: near.map(iso) });
+    if (!r.error) rows = r.data;
+  }
+  rows ||= (await admin.from("diaries").select("user_id,data").in("user_id", ids)).data;
   const by = new Map((rows || []).map((r) => [r.user_id, r.data]));
 
   let sent = 0; const gone: string[] = [];

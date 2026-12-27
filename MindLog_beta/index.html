@@ -1077,7 +1077,7 @@ const b=document.createElement('div');b.id='mlauth';const me=document.getElement
     // 가입 창에 쓸 두 가지를 미리 물어봄(답이 없으면 예전 가입 그대로)
     const pw0=sb.rpc('pw_on').then(({data})=>{PWO=data===true},()=>{});sb.rpc('join_on').then(({data})=>{JO=data===true;$q('#mldlg')?.mlPaint()},()=>{});fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}}).then(r=>r.json()).then(j=>{JM=j.mailer_autoconfirm===true},()=>{});
     const s0=(await sb.auth.getSession()).data.session;ses=await gate(s0)?s0:null;if(ses&&localStorage.getItem(MJ)===ses.user.id){localStorage.removeItem(MJ);sessionStorage.setItem('ml-okd','1')}bar();adm();rdy();
-    if(ses){if(!dev())await login();else if(!sessionStorage.getItem('ml-pulled'))await check()}sessionStorage.removeItem('ml-pulled');setTimeout(()=>{welcome();pw0.then(tmpChk)},800);if(sessionStorage.getItem('ml-blkn')){sessionStorage.removeItem('ml-blkn');if(!ses)note(BT,'쓴 일기는 이 기기와 서버에 그대로 있습니다.')}
+    if(ses){if(!dev())await login();else if(!sessionStorage.getItem('ml-pulled'))await check()}sessionStorage.removeItem('ml-pulled');setTimeout(()=>{welcome();pw0.then(tmpChk)},800);setTimeout(pKeep,3000);if(sessionStorage.getItem('ml-blkn')){sessionStorage.removeItem('ml-blkn');if(!ses)note(BT,'쓴 일기는 이 기기와 서버에 그대로 있습니다.')}
     sb.auth.onAuthStateChange((ev,s2)=>{if(!LIN&&s2&&PU&&s2.user.id!==PU){freeze();return}if(ev==='SIGNED_OUT')setTimeout(()=>{if(stale())freeze()},600);if(ev==='SIGNED_IN'&&!LIN&&stale()){freeze();return}if(ev==='PASSWORD_RECOVERY'&&!ses){setTimeout(resetDlg,0);return}
       // 아직 들어오지 않은 창: 승인을 확인한 뒤에만 로그인된 것으로 함
       if(!ses&&s2){if(ev==='SIGNED_IN')setTimeout(async()=>{if(await gate(s2)){if(!ses)enter(s2)}else bar()},0);return}
@@ -1122,7 +1122,18 @@ async function pTog(k,on){
   if(k.startsWith('o:')){const c=k.slice(2),{error}=await sb.from('news_opt').upsert({user_id:ses.user.id,off:on?NOFF.filter(x=>x!==c):[...NOFF,c]});if(error)throw error;return}
   if(AL)return pSet({[k||'eve']:k==='hide'?on:on?{'':21,ev:30,wk:0}[k]:null});
   if(on){const s=await pNew();if(s)await pRow(s)}else{const s=await pSub();if(s)await pDel(s)}}
-const pTry=async f=>{try{await f()}catch(x){alert('알림을 바꾸지 못했습니다. 잠시 뒤 다시 해 주세요.')}pPaint()};
+// 알림 설정을 기기에도 적어 두고, 서버 등록이 사라졌으면 같은 설정으로 다시 등록함(직접 끈 것은 끈 대로)
+const PK='ml-push',pGet=()=>{try{return JSON.parse(localStorage.getItem(PK)||'null')}catch(e){return null}};
+const pNow=async s=>{if(!s)return{o:null,n:false};const[r,n]=await Promise.all([sb.from('push_subs').select('eve,ev,wk,hide').eq('endpoint',s.endpoint),sb.rpc('news_mine',{p_endpoint:s.endpoint})]);if(r.error||n.error)throw 0;return{o:r.data[0]||null,n:!!n.data}};
+const pNote=async()=>{const s=await pSub(),v=await pNow(s);localStorage.setItem(PK,JSON.stringify({u:ses.user.id,ep:s?.endpoint||'',...v}))};
+let pKB=false,pKA=0;
+async function pKeep(){if(pKB||!ses||!pOK||Notification.permission!=='granted'||Date.now()-pKA<36e5)return;pKB=true;
+  try{let s=await pSub();const k=pGet();if(k&&k.u===ses.user.id){const v=await pNow(s),lost=(k.o&&!v.o)||(k.n&&!v.n);
+      if(lost){if(s&&s.endpoint===k.ep){await s.unsubscribe();s=null}  // 서버가 지운 주소는 죽었을 수 있어 새로 만듦
+        s=s||await pNew();if(s){const o=k.o||v.o;if(o)await pRow(s,o);if(k.n||v.n){const{error}=await sb.rpc('news_on',{p:s.toJSON()});if(error)throw error}}}}
+    await pNote();pKA=Date.now();pPaint()}catch(e){}finally{pKB=false}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pKeep()});
+const pTry=async f=>{try{await f();await pNote().catch(()=>{})}catch(x){alert('알림을 바꾸지 못했습니다. 잠시 뒤 다시 해 주세요.')}pPaint()};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-mlpush]');if(!t)return;document.querySelectorAll('#al-box .mlsw').forEach(x=>x.disabled=true);t.classList.toggle('on',t.dataset.mlpush==='on');pTry(()=>pTog(t.dataset.k,t.dataset.mlpush==='on'))});
 document.addEventListener('change',e=>{const k=e.target.dataset?.alv;if(k)pTry(()=>pSet({[k]:+e.target.value}))});
 window.mlPushPaint=pPaint;
