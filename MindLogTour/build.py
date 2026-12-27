@@ -6,7 +6,9 @@ try: POS = json.load(open('img/pinpos.json'))  # tools/pinfix.py가 가리지 �
 except FileNotFoundError: POS = {}
 N = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫'
 
+TALL = {'j5_gd', 'm5_say', 'r6_hoe', 'r14_tk', 'r11_hoe1', 'r11_hoe1b', 'r12_hoe2', 'm3_sheet', 's_ky', 's_au', 'w1_week'}  # 세로로 긴 그림: 창 안에서 번호를 누르며 봄
 def fig(img, items, title='', lead='', tip='', cls=''):
+    if img in TALL: cls += ' tall'
     """items: [(meta 번호 또는 None, 설명)] — 번호가 잡힌 것만 그림 위에 동그라미를 찍는다"""
     pts, lis, k = [], [], 0
     for mi, text in items:
@@ -24,7 +26,7 @@ def fig(img, items, title='', lead='', tip='', cls=''):
     h = f'<h3>{title}</h3>' if title else ''
     l = f'<p>{lead}</p>' if lead else ''
     t = f'<p class="tip">{tip}</p>' if tip else ''
-    return f'''<div class="fig{cls}">{h}{l}<figure><img src="img/{img}.webp" alt="{title or img} 화면" loading="lazy">{''.join(pts)}</figure>
+    return f'''<div class="fig{cls}">{h}{l}<figure><div class="in"><img src="img/{img}.webp" alt="{title or img} 화면" loading="lazy">{''.join(pts)}</div></figure>
 <ol class="ex">{''.join(lis)}</ol>{t}</div>'''
 
 sec = lambda id_, cls, kick, h2, lead, body: f'<section id="{id_}" class="sec {cls}"><p class="kick">{kick}</p><h2>{h2}</h2><p>{lead}</p>{body}</section>'
@@ -102,6 +104,13 @@ daily = sec('daily', 'c1', '2 · 매일 · 일기', '하루를 적습니다', '�
     fig('j3_free', [(0, '<b>자유롭게 적기</b>를 고른 모습입니다.'),
                     (1, '칸이 하나뿐입니다. <b>적는 법 다섯 가지</b>를 펼쳐 마음에 두고 한 번에 적습니다. 스스로 점검과 AI 감정은 그대로 쓸 수 있습니다.')],
         '자유롭게 적기'),
+    fig('j5_gd', [(0, '정기일기의 <b>감정 기준 · 본보기 보기</b>를 누르면 열립니다. 넓은 화면에서는 오른쪽에 열려 일기를 적으면서 볼 수 있고, 휴대폰에서는 아래에서 올라옵니다. <b>닫기</b>로 접습니다.'),
+                  (1, '<b>심신작용 처리건</b> 적는 법 다섯 가지와 『정전』 일기법의 뜻'),
+                  (2, '<b>감각감상</b> 적는 법 다섯 가지, 감각과 감상의 다른 점'),
+                  (3, '<b>감정은 이렇게 매깁니다</b>: 丁 · 丙 · 乙 · 甲 · 2甲 · 3甲~ 등급마다 무엇을 보는지 적은 표입니다. 처리건은 시비이해와 취사를, 감각감상은 대소유무의 이치가 밝아진 정도를 봅니다.'),
+                  (4, '<b>본보기 일기</b>: 박길선 선진님 일기와 대종사님 감정을 요약한 다섯 편입니다. 내 일기와 견주어 봅니다.'),
+                  (None, 'AI 연습 감정도 이 기준과 본보기에 견주어 매깁니다.')],
+        '감정 기준 · 본보기 일기', '일기를 어떻게 적고, 감정을 어떤 기준으로 매기는지 보는 칸입니다.', '', ' ph'),
     fig('r1_ai', [(0, '<b>AI 감정 받아 보기</b>: 정기일기를 적은 뒤 누르면 연습 감정이 나옵니다. 한 사람이 하루에 쓸 수 있는 횟수가 정해져 있습니다.'),
                   (1, '<b>공감</b>: 쓴 사람의 마음과 상황을 먼저 알아줍니다.'),
                   (2, '<b>지금 모습</b>: 적는 법의 틀(주제·당일 기재·객관성·주제 유지·취사)로 비추어 잘된 것부터 말합니다.'),
@@ -466,7 +475,7 @@ LOG = [
   '<b>우리 단</b>: 단 이름·종류·중앙, 이 단 마치기와 지난 단, 이끄는 단회와 단원으로 가는 단회 나누기, 단원 화면 닫기 단추',
   '<b>한마디</b>: 단원 화면 위에서 바로 보내기, 새싹 이모티콘 여섯 가지',
   '<b>매일·달력</b>: 매일 화면 새 배치와 우리 단 카드, 종일 일정 순서 바꾸기',
-  '<b>활용 가이드</b>: 12월 27일 앱으로 다시 찍고, 단회를 여섯 칸으로 나누어 설명, 한마디·알림 설명 보충'], []),
+  '<b>활용 가이드</b>: 12월 27일 앱으로 다시 찍고, 단회를 여섯 칸으로 나누어 설명, 감정 기준·한마디·알림 설명 보충, 긴 그림은 창 안에서 번호를 누르며 보게 바꿈'], []),
 ]
 DLOG = [
  ('일기장 개편 시안', '원기111. 12. 17 · 반영됨', '오늘의 일기·상시일기·정기일기 화면을 다시 그린 시안. 2차 시범판과 자체 가입판의 화면이 이 시안을 바탕으로 만들어졌고, 지금 앱은 여기서 더 발전했습니다.', [
@@ -531,6 +540,13 @@ figure img{display:block;width:100%;height:auto;border-radius:13px}
 @media(max-width:760px){.ph{display:block;max-width:360px}.ph .ex{padding-top:0}.srch{padding:8px 16px 0}}
 @media(max-width:760px){.ex{grid-template-columns:1fr}header h1{font-size:32px}h2{font-size:24px}nav a{font-size:14px}.pin{width:20px;height:20px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.in{position:relative}.tall .ex{align-items:start}
+.tall figure{height:560px;overflow-y:auto;border-radius:14px;box-shadow:0 2px 14px rgba(60,50,20,.16);scroll-behavior:smooth;margin-left:0;margin-right:0}
+.tall figure img{box-shadow:none;border-radius:0}.tall figure{padding-left:22px;background:#EFEADC}.tall .pin{cursor:pointer}.tall .pin.on{outline:5px solid rgba(201,74,50,.35)}
+.tall .ex li:not(.plain){cursor:pointer}.tall .ex li.on{background:#E9E3D2;border-radius:12px;box-shadow:0 0 0 6px #E9E3D2}.tall .stp{display:none}
+@media(min-width:761px){.tall.ph{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tall.ph .ex{max-height:560px;overflow-y:auto;gap:6px 0;padding:8px}}
+@media(max-width:760px){.tall{max-width:none}.tall figure{height:400px}.tall .stp{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 8px}.tall .stp button{width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:20px;background:#fff;color:#B8432F;font:700 18px/1 'Noto Sans KR',sans-serif}.tall .stp .on{background:#C0392B;color:#fff}.tall .ex li:not(.plain):not(.on){display:none}.tall .ex li.on{background:none;box-shadow:none}}
 '''
 TAGS = {
  '오늘의 일기': '오늘한줄 일기쓰기 첫화면 잠들기전 씨앗심기 말로적기 음성',
@@ -545,6 +561,7 @@ TAGS = {
  '이 탭 꾸미기 (2층)': '꾸미기 2층 탭 색 배치',
  '정기일기 · 두 갈래': '정기일기 두갈래 길잡이 자유 선택',
  '길잡이 따라 적기': '정기일기 길잡이 처리건 감각감상 수입지출 작업시간 감정기준',
+ '감정 기준 · 본보기 일기': '감정기준 본보기 등급 정기일기 처리건 감각감상 박길선 갑을병정 시비이해 대소유무',
  '자유롭게 적기': '정기일기 자유 적는법 스스로점검',
  '이달의 일기에 내기': '이달의일기 내기 법명 거두기 공유',
  '지난 일기 · 달력': '달력 지난일기 날짜 점 이달달력',
@@ -604,6 +621,11 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.f
 # 해시태그 → 먼저 갈 곳(제목 글 또는 #칸), 함께 볼 곳
 CHIPMAP = {"가입": ["가입 신청과 승인", []], "설치": ["앱으로 설치하기", ["여러 기기에서 쓸 때"]], "일기쓰기": ["오늘의 일기", ["오늘 더 적어 볼까요", "상시일기 ② 상시응용 주의사항", "정기일기 · 두 갈래"]], "말로적기": ["오늘의 일기", ["단회 제출·발표 준비"]], "유념": ["상시일기 ② 상시응용 주의사항", ["오늘의 유무념 단추 (휴대폰)", "유무념 창에서 바로 세기", "상시일기 점검표", "올해 돌아보기", "법마상전급 칸"]], "계문": ["상시일기 ③ 계문", ["이달 많이 적힌 계문", "부당등급", "일기 기준과 어긋날 때"]], "정기일기": ["정기일기 · 두 갈래", ["길잡이 따라 적기", "자유롭게 적기", "AI 연습 감정", "이달의 일기에 내기"]], "이달의일기": ["이달의 일기에 내기", ["이달의 일기 함께 읽기", "이달의 선진님 일기"]], "점검표": ["상시일기 점검표", ["이달 점검 시작", "단회 제출·발표 준비", "월 점검표 12개월 요약"]], "단회": ["단회 ① 준비", ["단회 제출·발표 준비", "우리 단 · 단장과 단원"]], "신분검사": ["#yearly", ["당연등급", "부당등급", "수지대조", "자기평가", "한 해를 거두기 · 수확 증서"]], "3년": ["#three", ["교도 법위 기초 조사서", "문답할 거리", "제출용 기초조사서"]], "우리단": ["우리 단 · 단장과 단원", ["단회 ① 준비", "여쭙기와 답"]], "여쭙기": ["여쭙기와 답", ["교당내왕시 주의사항"]], "매니저": ["일기 매니저", ["여쭙기와 답"]], "알림": ["#alert", ["저녁 알림", "종 · 소식 모아 보기", "소식 알림과 관리자"]], "종": ["종 · 소식 모아 보기", ["소식 알림과 관리자"]], "업데이트": ["#log", ["디자인 개발 로그"]]}
 import json as _j
+JS += '''
+document.querySelectorAll('.fig.tall').forEach(f=>{const g=f.querySelector('figure'),P=[...f.querySelectorAll('.pin')],L=[...f.querySelectorAll('.ex li:not(.plain)')],s=document.createElement('div');s.className='stp';g.after(s);g.tabIndex=0;
+ const pick=(k,mv)=>{[P,L,[...s.children]].forEach(A=>A.forEach((e,i)=>e.classList.toggle('on',i===k)));if(mv)g.scrollTop=P[k].offsetTop-g.clientHeight*.2};
+ L.forEach((e,k)=>{const b=document.createElement('button');b.type='button';b.textContent=e.querySelector('.mk').textContent;b.onclick=()=>pick(k,1);s.append(b);e.onclick=()=>pick(k,1)});P.forEach((e,k)=>e.onclick=()=>pick(k));pick(0)});
+'''
 JS = 'const TAGS='+_j.dumps(TAGS,ensure_ascii=False)+';\nconst CHIPMAP='+_j.dumps(CHIPMAP,ensure_ascii=False)+';\n'+JS+'''
 const ID=[...document.querySelectorAll('main h3,#begin h2,#together h2,#alert h2,#log h2')].map(h=>({h,t:h.textContent.trim(),k:(TAGS[h.textContent.trim()]||'').split(' ').map(x=>x.toLowerCase()),b:(h.closest('.fig,section')||h).textContent.replace(/\\s+/g,'').toLowerCase()}));
 const q=document.getElementById('q'),rs=document.getElementById('rs'),nz=v=>v.replace(/^#+/,'').replace(/\\s+/g,'').toLowerCase();

@@ -1920,7 +1920,7 @@ const GUIDE=`<p class="gi">정기일기는 하루 가운데 <b>한 가지</b>를
 <div><span class="gb">丙</span> 오늘 있었던 일 · 함께 풀을 매다가, 남의 눈이 부끄러우면 교무 말이라도 안 하겠다는 생각을 함<small>→ 지도인의 명을 따르는 시비이해를 밝히지 못함</small></div>
 <div><span class="gb g">甲</span> 오늘 알아진 것 · 부처와 성현이 얼굴과 몸이 아니라 도덕과 정의에 있음을 깨달음<small>→ 소(小)·유무 자리가 밝아지고 핵심이 논리적으로 드러남</small></div>
 <div><span class="gb">乙</span> 오늘 알아진 것 · 선과 악이 모두 나의 선생이라는 느낌<small>→ 소 자리는 밝아지나 대·소·유무와의 연결이 약함</small></div></div>
-<p class="small muted" style="margin:8px 0 0">전문은 일기장 아래 '이달의 일기'에서 읽을 수 있습니다. AI 감정도 이 기준과 본보기에 견주어 매깁니다.</p>`;
+<p class="small muted" style="margin:8px 0 0">전문은 달력의 '이달의 일기'에서 읽을 수 있습니다. AI 감정도 이 기준과 본보기에 견주어 매깁니다.</p>`;
 const STP=[...GUIDE.matchAll(/<ol class="st">(.*?)<\/ol>/g)].map(m=>[...m[1].matchAll(/<li>(.*?)<\/li>/g)].map(x=>x[1]));
 function gdOpen(o){let d=document.getElementById('gdrw');if(!d){d=document.createElement('aside');d.id='gdrw';d.className='gdrw';d.setAttribute('aria-label','감정 기준 · 본보기 일기');d.innerHTML=`<div class="gdh"><span class="grab" aria-hidden="true"></span><b>감정 기준 · 본보기 일기</b><button type="button" class="rqgo" data-gdx="1">닫기</button></div><div class="gdb ex">${GUIDE}</div>`;document.body.appendChild(d);
  let y0=null,h0=0;const h=d.querySelector('.gdh');h.addEventListener('pointerdown',e=>{if(innerWidth>=1000||e.target.closest('button'))return;y0=e.clientY;h0=d.offsetHeight;h.setPointerCapture(e.pointerId)});h.addEventListener('pointermove',e=>{if(y0==null)return;d.style.height=Math.max(80,Math.min(innerHeight*.9,h0+y0-e.clientY))+'px'});h.addEventListener('pointerup',()=>{if(y0==null)return;y0=null;if(d.offsetHeight<innerHeight*.2){d.style.height='';gdOpen(false)}})}

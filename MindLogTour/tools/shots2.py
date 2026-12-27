@@ -205,6 +205,13 @@ def join():
     from PIL import Image
     Image.open(f'{OUT}/r0_join.png').convert('RGB').save(f'{OUT}/r0_join.webp', 'WEBP', quality=82, method=4); os.remove(f'{OUT}/r0_join.png')
 
+def guide(pg):  # 감정 기준 · 본보기 일기 칸(오른쪽에 열리는 것)을 통째로
+    go(pg, 'jeonggi'); pg.locator('[data-gdopen]').first.click(); pg.wait_for_timeout(700)
+    pg.evaluate("(()=>{const d=document.querySelector('#gdrw');d.style.cssText='height:max-content;max-height:none;bottom:auto';d.querySelector('.gdb').style.cssText='max-height:none;overflow:visible'})()")
+    pg.set_viewport_size({'width': W, 'height': int(pg.evaluate("document.querySelector('#gdrw').scrollHeight")) + 120}); pg.wait_for_timeout(500)
+    r = pg.locator('#gdrw').bounding_box(); pg.screenshot(path=f'{OUT}/j5_gd.png', clip=r)
+    META['j5_gd'] = pg.evaluate(FIND, [['감정 기준 · 본보기 일기', '오늘 있었던 일과', '오늘 알아진 것', '감정은 이렇게', '본보기 일기 '], r['x'], r['y'], r['width'], r['height'], True]); print(META['j5_gd'])
+
 def phone(pg):  # 휴대폰 폭: 떠 있는 유무념 단추와 창
     global W
     pg.set_viewport_size({'width': 400, 'height': 860}); W = 400; pg.evaluate(EV); go(pg, 'daily'); pg.wait_for_timeout(600)
@@ -214,6 +221,7 @@ def phone(pg):  # 휴대폰 폭: 떠 있는 유무념 단추와 창
 if __name__ == '__main__':
     a = sys.argv[1:]
     if 'day' in a: run(dt.datetime(2028, 11, 16, 21), day)
+    if 'guide' in a: run(dt.datetime(2028, 11, 16, 21), guide)
     if 'phone' in a: run(dt.datetime(2028, 11, 16, 21), phone)
     if 'sj' in a: run(dt.datetime(2028, 11, 16, 21), seonjin)
     if 'week' in a: run(dt.datetime(2028, 11, 18, 22), week)
