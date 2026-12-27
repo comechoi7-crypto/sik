@@ -63,9 +63,8 @@ h1 small{font-size:20px;font-weight:500;color:var(--sub);margin-left:6px;letter-
 .pvc{width:min(760px,100%);height:min(calc(100vh - 32px),900px);display:flex;flex-direction:column;background:var(--bg);border-radius:22px;overflow:hidden;opacity:0;transform:scale(.94);transition:opacity .5s ease,transform .5s ease;box-shadow:0 20px 60px rgba(0,0,0,.25)}
 .pv.on .pvc{opacity:1;transform:none}
 .pvc iframe{flex:1;width:100%;border:0;background:var(--paper)}
-.pvf{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 24px 14px;border-top:1px solid var(--line);background:var(--bg)}
-.pvf label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);cursor:pointer}.pvf input{width:18px;height:18px;accent-color:var(--sun)}
-.pvf button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 20px;font:inherit;font-weight:700;cursor:pointer}
+.pvc{position:relative}#pvx{position:absolute;top:14px;right:14px;z-index:1;min-height:44px;border:0;border-radius:999px;padding:8px 18px;background:rgba(20,32,26,.62);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#pvx:focus-visible{outline:3px solid #D9B765;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.pv,.pvc{transition:none}}
 </style>
 </head>
@@ -97,20 +96,20 @@ h1 small{font-size:20px;font-weight:500;color:var(--sub);margin-left:6px;letter-
   <div class="foot"><span>문의 : 수위단회사무처 출가교화단과 최광식</span><button type="button" id="pvopen">MindLog 소개 ›</button></div>
 </main>
 <div class="pv" id="pv" role="dialog" aria-modal="true" aria-label="MindLog 소개" hidden><div class="pvc">
-  <iframe src="../MindLogGuide/" title="MindLog 소개"></iframe>
-  <div class="pvf"><label><input type="checkbox" id="pvskip"> 오늘은 다시 보지 않기</label><button type="button" id="pvx">닫기</button></div>
+  <button type="button" id="pvx">건너뛰기</button>
+  <iframe title="MindLog 소개"></iframe>
 </div></div>
 <script>
-// 처음 들어오면 소개 창을 띄움. '오늘은 다시 보지 않기'를 체크하면 그날은 띄우지 않음
-{const K='ml-intro-skip',v=document.getElementById('pv'),day=()=>new Date().toLocaleDateString('sv');
- const open=()=>{v.hidden=false;requestAnimationFrame(()=>v.classList.add('on'));document.getElementById('pvx').focus()};
- const close=()=>{v.classList.remove('on');setTimeout(()=>v.hidden=true,300)};
- document.getElementById('pvskip').addEventListener('change',e=>{try{e.target.checked?localStorage.setItem(K,day()):localStorage.removeItem(K)}catch(_){}});
- document.getElementById('pvx').addEventListener('click',close);
- document.getElementById('pvopen').addEventListener('click',open);
+// 소개 창: 처음 온 분께 한 번만 저절로 띄움. 이 기기에 이미 일기가 있거나(앱을 쓰는 분) 한 번 본 분은 'MindLog 소개 ›'를 누를 때만
+{const K='ml-intro-seen',v=document.getElementById('pv'),f=v.querySelector('iframe'),x=document.getElementById('pvx');let first=true;
+ const open=()=>{if(!f.src)f.src='../MindLogGuide/';else f.contentDocument?.querySelector('main')?.scrollTo(0,0);
+  x.textContent=first?'건너뛰기':'닫기';v.hidden=false;requestAnimationFrame(()=>v.classList.add('on'));x.focus();try{localStorage.setItem(K,'1')}catch(_){}};
+ const close=()=>{first=false;v.classList.remove('on');setTimeout(()=>v.hidden=true,300)};
+ x.addEventListener('click',close);
+ document.getElementById('pvopen').addEventListener('click',()=>{first=false;open()});
  v.addEventListener('click',e=>{if(e.target===v)close()});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!v.hidden)close()});
- let sk='';try{sk=localStorage.getItem(K)||''}catch(_){} if(sk!==day())open()}
+ let seen=false;try{seen=[K,'ml-owner','yeongye-diary'].some(k=>localStorage.getItem(k))}catch(_){} if(!seen)open()}
 </script>
 </body>
 </html>
