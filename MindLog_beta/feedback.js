@@ -56,6 +56,7 @@ const open=async()=>{$('#fbx')?.remove();const d=document.createElement('dialog'
 const paint=()=>{const b=$('#fbx .fbl')||$('#rq .fbl');if(b)b.innerHTML=`<div class="fbr"><button type="button" class="fbp" data-copy>모아 복사</button></div><p class="small" role="status"></p>${L.length?L.map(card).join(''):'<p class="muted">아직 받은 의견이 없습니다.</p>'}`;
   window.mlFbN=L.length;const n=$('#rq [data-fbtab="1"]');if(n)n.textContent='받은 의견 '+L.length};
 const tasks=()=>window.mlFbTasks=L.filter(f=>f.task).map(f=>({id:'fb'+f.id,t:`${f.kind} · ${f.body||'(글 없이 보냄)'} (${f.screen})`}));
+window.mlFbBox=open;
 window.mlFbLoad=async()=>{try{L=await rpc('fb_list')||[];window.mlFbN=L.length;tasks();return true}catch(e){return false}};
 document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
   if(t.dataset.fbopen){window.mlFbOpen();return}

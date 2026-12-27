@@ -540,6 +540,7 @@ let GO='';const goNews=async()=>{const g=GO;GO='';if(/^cal:\d{4}-\d\d-\d\d$/.tes
   if(g==='month'){location.hash='monthly';return}
   if(g==='set'){if($('#me-panel')?.hidden)$('#b-me')?.click();$('#dan-set')?.scrollIntoView({block:'center'});return}
   if(g==='msg'){window.mlGo(iso(new Date()));window.mlRender?.();return}
+  if(g==='feedback'&&me.admin)return window.mlFbBox?.();
   if(g==='board'&&me.admin)return tap('board');
   if(g==='members'&&me.admin)return tap('admin');
   if(g==='dan'&&(me.leader||me.manager))return tap('mates');
