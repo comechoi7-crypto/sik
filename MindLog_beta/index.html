@@ -1288,7 +1288,7 @@ const AIP=`당신은 원불교 정기일기를 읽고 첫 감정을 돕는 연�
 감각감상 甲: 부처와 성현이 얼굴과 몸에 있지 않고 도덕과 정의에 있음을 깨닫고, 가르치신 대로 따르면 현생에 부처·성현이 될 수 있음을 알아 즐거움. → 틀이 모두 지켜졌고 소 자리와 유무 자리가 밝아졌으며 핵심이 논리적으로 드러남.`;
 // 내 일기장 꾸미기: 항목(스티커)을 붙이고 떼기. 간이일기 구성이 기본
 const STK=[['ye','예회·입선'],['jw','염불·좌선'],['gj','경전·법규 연습'],['ui','의두·성리 연마'],['sg','심고·기도'],['mdh','문답·감정·해오'],['sd','소득 실행'],['kye','계문'],['yumu','유념·무념'],['sim','심계(말자는 조목)'],['pre','미리 연마'],['wt','작업 시간 수'],['mn','수입·지출'],['hh','혜시·혜수'],['jg','심신작용 처리건·감각감상']];
-const PRE={'첫걸음':['yumu'],'간이일기':['jw','gj','ui','mdh','kye'],'정식일기':['ye','jw','gj','ui','sg','mdh','sd','kye','yumu','pre','sim','hh']};
+const PRE={'첫걸음':['yumu'],'간이일기':['jw','gj','ui','mdh','kye','jg'],'정식일기':STK.map(x=>x[0])};
 let TOFF=new Set(),DTAB=null,CFG=false,ORD=STK.map(x=>x[0]),PBASE='',LVL=0,DECO=false,BRD=['ye','jw','ui','sg','mdh','sd','yumu','pre','wt','tl','mn','hh','ch','kye','sim','jg'],BR=new Set(BRD);try{const s=JSON.parse(localStorage.getItem('yeongye-stk')||'null');if(s){ORD=s.on.map(k=>k==='ip'?'ye':k==='tl'?'pre':k==='ch'?'yumu':k).filter((k,j,a)=>STK.some(x=>x[0]===k)&&a.indexOf(k)===j);LVL=s.lv;if(s.br)BR=new Set(s.br);if(s.toff)TOFF=new Set(s.toff);if(!s.v2&&!ORD.includes('jg'))ORD.push('jg');if(!s.v3){ORD=STK.map(x=>x[0]);BR=new Set(BRD)}if(!s.v4&&ORD.includes('mn')&&!ORD.includes('hh')){ORD.push('hh');BR.add('hh')}PBASE=s.b||''}}catch(e){}
 const S=k=>ORD.includes(k),stkSave=()=>{try{localStorage.setItem('yeongye-stk',JSON.stringify({on:ORD,lv:LVL,br:[...BR],toff:[...TOFF],b:PBASE,v2:1,v3:1,v4:1}))}catch(e){}};MO.add('intro'); // 정기일기: 날짜별 {t:주제 c|g, k:감각|감상, d:[대·소·유무], gyeong, sibi, al, daejo, c0~c4}
 const wrote=i=>!!((JG[i]?.gyeong||JG[i]?.al||JG[i]?.fr||L1[i]||'').trim())||Object.values(ST[i]||{}).some(Boolean)||yu[i]+mu[i]+bum[i].length+cy[i][0]+cy[i][1]+cm[i][0]+cm[i][1]+sb[i].length>0;
@@ -1769,7 +1769,7 @@ function trayHTML(){const gj=location.hash==='#jeonggi',rest=STK.filter(([k])=>!
 const tabKs=id=>id==='j'?STK.map(x=>x[0]).filter(k=>JGK.has(k)):GS.find(g=>g[0]===id)[2];
 const isOn=k=>S(k)&&!TOFF.has(JGK.has(k)?'j':gsOf(k));
 const toffSync=()=>{TOFF=new Set(['sg','gd','ky','hh','j'].filter(id=>!tabKs(id).some(S)))};
-const PRED={'첫걸음':'유무념','간이일기':'3·4·5조, 해오, 계문','정식일기':'상시응용, 교당내왕, 계문, 심고·기도, 혜시·혜수'};
+const PRED={'첫걸음':'유무념','간이일기':'3·4·5조, 해오, 계문, 처리건·감각감상','정식일기':'상시일기 + 정기일기 전부'};
 const SWG=[['상시응용',['yumu','pre','gj','ui','jw']],['마음 대조',['sg','kye','sim','hh']],['교당내왕',['mdh','ye','sd']],['정기일기',['wt','mn','jg']]];
 const skn=k=>STK.find(x=>x[0]===k)[1].replace(/\(.*/,'');
 function preHTML2(){const on=STK.map(x=>x[0]).filter(isOn),same=l=>l.length===on.length&&l.every(isOn),hit=Object.keys(PRE).find(p=>same(PRE[p]));
