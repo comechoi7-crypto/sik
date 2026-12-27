@@ -34,7 +34,7 @@ window.mlFbOpen=errs=>{if(!window.mlIn?.()){alert('로그인하면 의견을 보
     else if(t.dataset.rm){imgs.splice(+t.dataset.rm,1);thumbs()}
     else if('x' in t.dataset)d.close();
     else if('s' in t.dataset){if(!ta.value.trim()&&!imgs.length&&!errs){msg.textContent='한마디를 적거나 화면을 올려 주세요.';return}
-      t.disabled=true;msg.textContent='보내는 중…';try{await window.mlFbSend(kind,ta.value,errs,imgs);if(errs)window.mlErrDone?.();d.innerHTML='<b style="font-size:18px">보냈습니다. 고맙습니다.</b><div class="fbr" style="justify-content:flex-end"><button type="button" class="fbp go" data-x>닫기</button></div>'}
+      t.disabled=true;msg.textContent='보내는 중…';try{await window.mlFbSend(kind,ta.value,errs,imgs);if(errs)window.mlErrDone?.();d.innerHTML='<b style="font-size:18px">보냈습니다. 고맙습니다.</b><div class="fbr" style="justify-content:flex-end"><button type="button" class="fbp go" data-x>닫기</button></div>';window.mlPop?.('감사해요','의견을 잘 받았습니다')}
       catch(x){t.disabled=false;msg.textContent=/too_many/.test(x?.message)?'하루에 20건까지 보낼 수 있습니다.':/not_granted/.test(x?.message)?'관리자 승인 뒤에 보낼 수 있습니다.':'보내지 못했습니다. 적은 것은 그대로 있으니 다시 눌러 주세요.'}}};
   d.onclose=()=>d.remove();document.body.append(d);d.showModal()};
 // 관리자: 받은 의견

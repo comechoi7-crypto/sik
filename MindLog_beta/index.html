@@ -1897,7 +1897,7 @@ const hvNm=y=>[`수확증서_원기${WK(YRS[y])}년`,PROFILE.name].filter(Boolea
 async function hvDlg(y){try{await document.fonts?.ready}catch(e){}if(!SELF[y].hv)return;HVIMG={y,url:hvPng(y),name:hvNm(y)};$('#hvdb').innerHTML=`<div class="bar"><a class="btn" style="text-decoration:none" href="${HVIMG.url}" download="${HVIMG.name}">증서 이미지 내려받기</a></div>${window.mlSentBox?.('hv',y)||''}<img class="sheet-img hvimg" src="${HVIMG.url}" alt="원기 ${WK(YRS[y])}년 수확 증서"><p class="small muted">내려받기가 안 되면 이미지를 길게 눌러 저장하세요. ${window.mlSentOn?.()?'‘단장님께 보내기’를 누르면 분석·문답받을 거리도 확인 번호와 함께 갑니다.':'단장께는 이 이미지를 보내 드리고, 확인 번호가 지금 앱의 번호와 같은지 견주어 보시면 됩니다.'}</p>`}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-ysave],[data-gsave],[data-gshow],[data-hvshow]');if(!a)return;if(a.dataset.ysave!=null)SHEETS['sv'+year]={at:Date.now()};else if(a.dataset.gsave!=null){SHEETS.gicho={at:Date.now()};DLG='gcd'}else{DLG=a.dataset.gshow!=null?'gcd':'hvd';if(DLG==='hvd')hvRefresh(year)}saveD();keepScroll()});
 document.addEventListener('change',e=>{if(e.target.dataset?.mseed==null)return;const{y,m}=month;SHEET(y,m).seed=e.target.value.trim();svSoon()});
-document.addEventListener('click',e=>{const k=e.target.closest('[data-mkye]');if(k){const d=document.querySelector('details[data-mo="mkye"]');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}return}const gf=e.target.closest('[data-mgofirst]');if(gf){const id=mBlank(month.y,month.m)[0]?.[1],el=id&&document.getElementById(id);if(el){mShow(el);el.closest('details')?.setAttribute('open','');el.scrollIntoView({block:'center'});el.focus({preventScroll:true})}return}const sv=e.target.closest('[data-msave]');if(sv){const{y,m}=month;SHEET(y,m).done=Date.now();saveD();keepScroll();setTimeout(()=>{document.getElementById('mcard')?.scrollIntoView({behavior:'smooth',block:'start'});const b=document.querySelector('.wkbtn.soft');b?.classList.add('fruit');setTimeout(()=>b?.classList.remove('fruit'),2000)},80);return}
+document.addEventListener('click',e=>{const k=e.target.closest('[data-mkye]');if(k){const d=document.querySelector('details[data-mo="mkye"]');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}return}const gf=e.target.closest('[data-mgofirst]');if(gf){const id=mBlank(month.y,month.m)[0]?.[1],el=id&&document.getElementById(id);if(el){mShow(el);el.closest('details')?.setAttribute('open','');el.scrollIntoView({block:'center'});el.focus({preventScroll:true})}return}const sv=e.target.closest('[data-msave]');if(sv){const{y,m}=month;SHEET(y,m).done=Date.now();saveD();keepScroll();window.mlPop?.('고생했어요','이달 점검을 저장했습니다');setTimeout(()=>{document.getElementById('mcard')?.scrollIntoView({behavior:'smooth',block:'start'});const b=document.querySelector('.wkbtn.soft');b?.classList.add('fruit');setTimeout(()=>b?.classList.remove('fruit'),2000)},80);return}
 const g=e.target.closest('[data-mgo]');if(g){month.y=year;month.m=+g.dataset.mgo;location.hash='monthly';return}});
 
 function wkHTML(i){const s=i-(dates[i].getDay()+6)%7,done=Array.from({length:7},(_,d)=>s+d).filter(k=>k>=0&&k<=TD&&wrote(k)).length;return `<section class="wkcard" aria-label="이번 주 달력"><div class="wkhd"><span class="wktit">이번 주 <span class="wkseed">🌱 심은 씨앗 ${done}/7</span></span><a class="wkmore" href="#cal">이달 달력 ›</a></div><nav class="wk" aria-label="이번 주">${Array.from({length:7},(_,d)=>{const k=s+d;if(k<0||k>=N)return '<button type="button" disabled></button>';return `<button type="button" data-wkd="${k}" class="${k===TD?'td':''}${d===6?' sun':''}" aria-current="${k===i}" ${k>TD?'disabled':''} aria-label="${md(k)}${k<=TD&&wrote(k)?' · 적음':''}${k<=TD&&dayN(k)?' · '+stageNm(dayN(k),wkWet(k)):''}"><small>${WD[(d+1)%7]}</small><b>${dates[k].getDate()}</b>${k<=TD?plantSvg(k):'<span class="pl"></span>'}</button>`}).join('')}</nav><p class="small muted wkcap">한 일이 많을수록 자라고, 교당내왕을 하면 물을 주고 꽃이 핍니다.</p></section>`}
@@ -1911,6 +1911,8 @@ function l1HTML(i){const t=i===TD?'오늘 한 줄':'이날 한 줄';return `<sec
  <div class="bar l1b" style="margin:10px 0 0"><button type="button" class="mic btn ghost" data-mic="l1-t">🎤 말로 적기</button><button type="button" class="btn" data-l1save="1">🌱 ${L1E?.i===i?'고친 줄 심기':'씨앗 심기'}</button>${L1E?.i===i?'<button type="button" class="btn ghost" data-l1edx="1">고치기 취소</button>':''}</div>${l1List(i)}<div id="l1-out" aria-live="polite">${l1Out(i)}</div></section>`}
 // 오늘 한 줄 여러 건: L1S[i]=[{t,at,p,ai}] 적은 차례대로. ai = 그 줄에 받은 한마디. 대표 = 고정(p)한 줄, 없으면 가장 최근 줄
 const l1s=i=>L1S[i]||[],l1rep=i=>{const a=l1s(i);return(a.find(x=>x.p)||a[a.length-1])?.t||''};
+// 앞의 사흘이 비었고 그보다 전에 적은 날이 있으면 다시 시작한 것으로 봄
+const seedPop=i=>{const back=[1,2,3].every(n=>!L1[i-n])&&Object.keys(L1).some(k=>+k<i-3&&L1[k]);window.mlPop?.(back?'힘내요':'잘 챙겼어요',back?'다시 씨앗을 심었습니다':'씨앗 하나를 심었습니다')};
 const l1sync=i=>{L1[i]=l1rep(i)||String(L1D[i]||'').trim()};// 저장 전 적던 글도 '적은 날'로 셈(예전처럼)
 const l1all=i=>l1s(i).map(x=>x.t).join(' ');
 let L1E=null,L1M=false,L1U=null;// 고치는 줄, 더 보기, 지운 줄 되돌리기
@@ -2245,7 +2247,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-hv],[data-
  if(t.dataset.hvimg!=null){const y=+t.dataset.hvimg;(async()=>{try{await document.fonts?.ready}catch(e){}HVIMG={y,url:hvPng(y),name:[`수확증서_원기${WK(YRS[y])}년`,PROFILE.name].filter(Boolean).map(v=>v.replace(/[^\p{L}\p{N} ._-]/gu,'').trim()).join('_')+'.png'};keepScroll()})();return}
  const y=+t.dataset.hv,S=SELF[y],old=S.hv;
  if(!confirm(old?'지금 값으로 다시 거둘까요? 확인 번호가 새로 바뀌고, 처음 거둔 날과 번호는 증서에 작게 남습니다.':`원기 ${WK(YRS[y])}년 수확 증서를 만들까요? 거둔 날짜·시각과 확인 번호가 찍힙니다. 만든 뒤에도 고칠 수 있지만, 고치면 번호가 바뀝니다.`))return;
- DLG='hvd';S.hv={at:Date.now(),code:hvCode(y),sm:hvSum(y),seed:old?.seed||{a:CH[0]||'',b:CH[1]||'',k:hvSum(y).top[0]?.[0]||'',auto:true},...(old?{first:old.first||{at:old.at,code:old.code}}:{})};HVIMG=null;saveD();keepScroll()});
+ DLG='hvd';S.hv={at:Date.now(),code:hvCode(y),sm:hvSum(y),seed:old?.seed||{a:CH[0]||'',b:CH[1]||'',k:hvSum(y).top[0]?.[0]||'',auto:true},...(old?{first:old.first||{at:old.at,code:old.code}}:{})};HVIMG=null;saveD();keepScroll();window.mlPop?.('잘 컸네요','수확 증서를 만들었습니다')});
 // 단장님께 보내기: 지금 화면의 값과 '문답할 거리'를 그대로 담음. 계문에서 나온 것은 gye 칸·걸러냄(계문을 나누지 않으면 보내지 않음)
 const plain=h=>String(h??'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim(),GYE=/계문|범과|부당|일기 기록보다/;
 window.mlHvData=(y,sc)=>{const h=SELF[y].hv;if(!h)return null;const sm=hvSum(y),s=SELF[y].suji||{},t=k=>Math.round(+s[k]||0),Y=WK(YRS[y]);
@@ -2757,7 +2759,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.l1save){const i0=day,nt=String(L1D[i0]||'').replace(/\s+/g,' ').trim(),a=L1S[i0]??=[],ek=L1E?.i===i0?L1E.k:-1;
   if(nt){if(a.some((x,k)=>k!==ek&&x.t.replace(/\s+/g,' ')===nt)){vToast('같은 줄이 이미 있습니다','');return}
    if(ek<0&&a.length>=10){vToast('하루에 10줄까지 적을 수 있습니다','');return}
-   if(ek>=0)a[ek].t=nt;else a.push({t:nt,at:Date.now()});L1D[i0]='';L1E=null;l1sync(i0);keepScroll()}else if(ek>=0){L1E=null;keepScroll()}
+   if(ek>=0)a[ek].t=nt;else a.push({t:nt,at:Date.now()});L1D[i0]='';L1E=null;l1sync(i0);keepScroll();if(ek<0&&a.length===1&&i0===idx[ymd(new Date())])seedPop(i0)}else if(ek>=0){L1E=null;keepScroll()}
   saveD();const txt=nt&&ek<0?nt:'',FB=(txt||l1s(i0).length)?['오늘 한 번 돌아본 그 자리가 씨앗입니다. 내일도 한 번만 챙겨 보세요.','마음을 챙긴 순간을 적어 두셨습니다. 그 한 줄이 공부의 밑거름이 됩니다.','적는 동안 오늘 마음이 한 번 더 밝아졌습니다. 수고하셨습니다.']:['한 줄을 적지 않아도 괜찮습니다. 오늘 챙긴 순간 하나만 떠올려 보세요.'],at=txt?a[a.length-1].at:0,m=!txt&&M1[i0]&&(!M1[i0].at||l1s(i0).some(x=>x.at===M1[i0].at))?M1[i0]:M1[i0]={l:mirror(i0),ai:'',fb:FB[i0%FB.length],at},show=()=>{const o=$('#l1-out');if(o&&day===i0)o.innerHTML=l1Out(i0)};m.l=mirror(i0);saveD();l1Re(i0);show();rt();
   if(txt)(async()=>{const s=await window.claude?.use?.('sample');if(!s)return;L1W.add(at);show();try{const r=await s(`다음은 원불교 상시일기의 '오늘 한 줄'입니다. 쓴 사람이 실제로 한 행동이나 마음 한 가지를 콕 짚어 알아주고, 그 마음이 어떤 공부였는지 따뜻하게 비추는 한국어 두 문장(100자 안쪽)으로만 답하세요. 첫 문장은 일기 속 구체적인 장면으로, 둘째 문장은 힘이 되는 말로 쓰세요. 평가·등급·훈계·경전 인용은 하지 마세요. 따옴표나 마크다운 기호는 쓰지 마세요.\n\n오늘 한 줄: ${txt}`,{modelTier:'quick',onText:({text})=>{m.ai=text;show()}});m.ai=r.text;const x=l1s(i0).find(x=>x.at===at),c=M1[i0];if(x)x.ai=r.text;if(c&&c.at===at)c.ai=r.text;saveD();if(c?.at!==at)l1Re(i0)}catch(e){}L1W.delete(at);show()})();return}
  if(t.dataset.sjcalc){document.querySelectorAll('[id^="sc-"]').forEach(e=>{if('value' in e&&e.id!=='sc-out')SCV[e.id]=e.value});const n=id=>+SCV[id]||0,[,t1,t2]=T1[n('sc-edu')],hs=t1+n('sc-yrs')*t2,hi=n('sc-m1')*12*n('sc-y1')+n('sc-m2')*12*n('sc-y2')+n('sc-big'),s=SELF[year].suji;s.hyesuPrev=hs;s.hyesiPrev=hi;keepScroll();const o=document.getElementById('sc-out');if(o)o.textContent=`혜수 ${hs.toLocaleString()}만 원, 혜시 ${hi.toLocaleString()}만 원을 넣었습니다.`;return}
@@ -2978,7 +2980,7 @@ console.assert(K.length===33&&D.length===23,'계문 33·갈래 23');
 console.assert(fsug(28,25)===3&&fsug(0,1)===1&&fsug(5,0)===0,'빈도 제안');
 }
 </script>
-<script src="dan.js?v=40" defer></script>
-<script src="feedback.js?v=3" defer></script>
+<script src="dan.js?v=41" defer></script>
+<script src="feedback.js?v=4" defer></script>
 </body>
 </html>
