@@ -340,7 +340,7 @@ body:not(.rs) :is(.whyb,tr.why,#trace,#rq-fab,#rq,[data-cmp],.tagx,.tagd,.rsx){d
 </style>
 <header class="hero"><div class="wrap">
   <div class="top"><span class="small">교화단 MindLog · 공부 일기 (베타)</span>
-    <details class="setm" id="setm"><summary class="mebtn">⚙ 설정</summary><div><button type="button" class="mebtn" id="b-me" aria-expanded="false" aria-controls="me-panel">내 정보 설정</button><button type="button" class="mebtn" data-cfg="1">내 일기장 설정</button><button type="button" class="mebtn" data-fbopen="1">의견 보내기</button></div></details><button type="button" class="mebtn" id="b-rs" aria-pressed="false" title="반영 근거·조항별 대조표·연구 과제 점검·연동 확인을 함께 보입니다">연구용 보기</button></div>
+    <details class="setm" id="setm"><summary class="mebtn">⚙ 설정</summary><div><button type="button" class="mebtn" id="b-me" aria-expanded="false" aria-controls="me-panel">내 정보 설정</button><button type="button" class="mebtn" data-cfg="1">내 일기장 설정</button><button type="button" class="mebtn" data-imp="1">원불교 일기 가져오기</button><button type="button" class="mebtn" data-fbopen="1">의견 보내기</button></div></details><button type="button" class="mebtn" id="b-rs" aria-pressed="false" title="반영 근거·조항별 대조표·연구 과제 점검·연동 확인을 함께 보입니다">연구용 보기</button></div>
   <div class="mepanel" id="me-panel" hidden>
     <div class="mgt"><h2>설정</h2><button type="button" onclick="document.getElementById('b-me').click()">닫기</button></div>
     <section class="mg"><h3>나</h3><div class="mc"><details id="mp-mine"><summary class="mrow"><span class="mav" id="mp-av" aria-hidden="true"></span><span class="mtx"><b id="mp-nm"></b><small id="mp-sb"></small></span><span class="mch" aria-hidden="true">›</span></summary>
@@ -913,6 +913,7 @@ const local=()=>Object.fromEntries(KEYS.map(k=>[k,localStorage.getItem(k)]).filt
 const atOf=d=>{try{return JSON.parse(d?.['yeongye-diary']||'null')?.at||0}catch(e){return 0}};
 const hm=t=>new Date(t).toTimeString().slice(0,5);
 // 관리자(members.is_admin)일 때만 시범판 도구(연구용 보기)를 보임
+window.mlBackup=()=>badd('device',local());  // 가져오기 전에 예비 사본
 const adm=async()=>{let a=false;if(ses){const{data}=await sb.from('members').select('is_admin').eq('user_id',ses.user.id).maybeSingle();a=!!data?.is_admin}document.body.classList.toggle('mladmin',a)};
 const bar=()=>{document.documentElement.dataset.ml=ses?'in':'out';const b=$q('#mlauth');if(!b)return;
   const m=$q('#setm');if(m){ses?m.querySelector('div').append(b):m.before(b)}
@@ -2978,6 +2979,16 @@ document.addEventListener('change',e=>{const n=e.target.dataset?.dhn;if(n==null)
 const newDay=()=>{const n=idx[ymd(new Date())];if(document.hidden||n==null||n<=TD||String(L1D[TD]||'').trim()||L1E||document.activeElement?.matches?.('input,textarea,select')||document.querySelector('dialog[open]'))return;
  const o=TD;saveD();TD=n;if(day===o){day=n;if(yr(n)!==yr(o)||dates[n].getMonth()!==dates[o].getMonth()){if(month.y===yr(o)&&month.m===dates[o].getMonth())month={y:yr(n),m:dates[n].getMonth()};if(year===yr(o))year=yr(n)}}keepScroll()};
 document.addEventListener('visibilitychange',newDay);addEventListener('pageshow',newDay);setInterval(newDay,30000);
+// 원불교 일기에서 옮겨 오기(import.js). 하루 한 칸이라 같은 날 여러 편은 소제목을 달아 '자유롭게' 칸에 이어 붙임. 있던 글은 지우지 않음
+window.mlImport=list=>{window.mlBackup?.();const by={},Z=s=>String(s||'').replace(/\s/g,'');let n=0,skip=0,out=0;
+  for(const e of list){const i=idx[e.date];if(i==null)out++;else(by[i]??=[]).push(e)}
+  for(const[i,es]of Object.entries(by)){const j=JG[i]??={},guided=[j.gyeong,j.sibi,j.al,j.daejo].filter(x=>String(x||'').trim()).join('\n\n'),
+      old=String((j.m==='f'?j.fr:[guided,j.fr].filter(Boolean).join('\n\n'))||'').trim(),have=Z(old)+Z(guided),add=es.filter(e=>!have.includes(Z(e.body)));
+    skip+=es.length-add.length;if(!add.length)continue;
+    const alone=!old&&!String(j.title||'').trim()&&add.length===1;
+    j.fr=alone?add[0].body:[old,...add.map(e=>`[${e.t==='g'?'감각감상':'처리건'}] ${e.title}\n${e.body}`)].filter(Boolean).join('\n\n');
+    j.t||=add[0].t;if(j.t==='g')j.k||='감상';if(!String(j.title||'').trim())j.title=add[0].title;j.m='f';n+=add.length}
+  const ok=saveD();keepScroll();return{ok,n,skip,out,off:TOFF.has('j')||!S('jg')}};
 window.mlRender=()=>{if(document.querySelector('#view :is(input,textarea):focus'))return;keepScroll()};
 window.mlPlant=f=>plantSvg(0,'',Array.isArray(f)?f:[0,0]);window.mlGo=d=>{if(idx[d]!=null){day=idx[d];$('#dn')?.close();if(location.hash==='#daily')render();else location.hash='daily';scrollTo(0,0)}};
 window.mlRe=()=>{if(SEC(location.hash.slice(1)||'daily')==='d')danRe()};
@@ -2989,5 +3000,6 @@ console.assert(fsug(28,25)===3&&fsug(0,1)===1&&fsug(5,0)===0,'빈도 제안');
 </script>
 <script src="dan.js?v=43" defer></script>
 <script src="feedback.js?v=4" defer></script>
+<script src="import.js?v=1" defer></script>
 </body>
 </html>
